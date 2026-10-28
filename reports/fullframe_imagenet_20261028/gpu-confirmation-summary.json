@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "artifact_sha256": "af6ddb04067db8680e75b7fdba985546c2ad21c1e83b6c921f102dd3974ad4a7",
+  "cli_arguments": [
+    "--workers",
+    "2",
+    "--output",
+    "reports\\fullframe_imagenet_20261028\\gpu-benchmark-confirmation.json"
+  ],
+  "execution_semantics": {
+    "version": "exact_gelu_ieee_v1",
+    "mha_fastpath_enabled": false,
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
+  },
+  "cache_sha256_checked_before_timing": {
+    "passed": true,
+    "checked_at_utc": "2026-10-28T23:30:02.574583+00:00",
+    "checked_before_timing": true,
+    "files": [
+      "source-dimensions.npy",
+      "train-images.npy",
+      "train-labels.npy"
+    ]
+  },
+  "all_streamed_resident_inputs": {
+    "passed": true,
+    "images_compared_byte_for_byte": 51200,
+    "labels_and_original_row_order_equal": true,
+    "original_identity_mapping": "Equal cache-row order references the same SHA256-verified source-manifest filename/label mapping",
+    "visit_order_sha256": "e05b131d93bf74ff7ae3338d3b07d46c07840e5b877799a8c2fbb1865e32a190"
+  },
+  "numerical_checks": {
+    "cnn": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 2.592455712147057e-05,
+        "gradient_cosine": 0.9999465942382812,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "baseline_vs_optimized_one_update_max_parameter_difference": 0.0,
+      "baseline_vs_optimized_one_update_optimizer_difference": 0.0,
+      "resident_vs_streamed_one_update_model_state_difference": 0.0,
+      "resident_vs_streamed_one_update_optimizer_difference": 0.0,
+      "maximum_one_update_loss_difference": 0.0,
+      "exact_native_rollout_max_logit_error": null,
+      "passed": true
+    },
+    "vit": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 0.0009517688304185867,
+        "gradient_cosine": 0.999943733215332,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "baseline_vs_optimized_one_update_max_parameter_difference": 0.0,
+      "baseline_vs_optimized_one_update_optimizer_difference": 0.0,
+      "resident_vs_streamed_one_update_model_state_difference": 0.0,
+      "resident_vs_streamed_one_update_optimizer_difference": 0.0,
+      "maximum_one_update_loss_difference": 0.0,
+      "exact_native_rollout_max_logit_error": 4.470348358154297e-07,
+      "passed": true
+    }
+  },
+  "tracked_executable_source_clean": true,
+  "source_files_hashed": 122,
+  "requested_trials": 3,
+  "requested_steps": 400,
+  "minimum_retained_seconds": 5,
+  "timings": [
+    {
+      "model": "cnn",
+      "mode": "streamed_baseline",
+      "workers": 2,
+      "median_images_per_second": 7923.4032230142675,
+      "setup_seconds": null,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        5.563417700002901,
+        1.6288326999929268,
+        1.6175814000016544
+      ]
+    },
+    {
+      "model": "cnn",
+      "mode": "streamed_combined_finite_cached_normalization",
+      "workers": 2,
+      "median_images_per_second": 8098.567090629551,
+      "setup_seconds": 0.0007747999916318804,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        5.612223200005246,
+        1.589821799992933,
+        1.5930240000016056
+      ]
+    },
+    {
+      "model": "cnn",
+      "mode": "gpu_resident_upper_bound",
+      "workers": 0,
+      "median_images_per_second": 8325.76642582806,
+      "setup_seconds": 1.6923518999974476,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        1.557234400010202,
+        1.5374464000051375,
+        1.5344886000093538
+      ]
+    },
+    {
+      "model": "vit",
+      "mode": "streamed_baseline",
+      "workers": 2,
+      "median_images_per_second": 16073.204909465674,
+      "setup_seconds": null,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        4.747760300000664,
+        0.7747187000059057,
+        0.8097288999997545
+      ]
+    },
+    {
+      "model": "vit",
+      "mode": "streamed_combined_finite_cached_normalization",
+      "workers": 2,
+      "median_images_per_second": 17477.947830847996,
+      "setup_seconds": 0.0007542999956058338,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        4.6516769000008935,
+        0.7568547999981092,
+        0.7511001999955624
+      ]
+    },
+    {
+      "model": "vit",
+      "mode": "gpu_resident_upper_bound",
+      "workers": 0,
+      "median_images_per_second": 19226.607461719974,
+      "setup_seconds": 1.6657116999995196,
+      "actual_steps": [
+        400,
+        400,
+        400
+      ],
+      "warmup_seconds": [
+        0.6784327999921516,
+        0.6847744999977294,
+        0.6819078999978956
+      ]
+    }
+  ],
+  "scope": "Steady-state51200-image pilot with setup/preload costs reported separately. Does not predict actual1mcache paging/IO or whole-job speed. No validation/test images and no quality training."
+}
