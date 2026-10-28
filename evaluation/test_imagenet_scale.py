@@ -12,12 +12,27 @@ import torch
 from torch.nn import functional as F
 from data.cat_data import build_transform
 from data.imagenet128 import CAT_CLASSES, CachedImages, FullCoverageBatches, decode_rgb, freeze_indices, unique_candidates
-from training.imagenet_scale import preprocess_batch, weighted_example_loss, probability_metrics, schedule, make_optimizer, train_epoch, make_loader, assert_cuda_execution, load_protocol
-from training.train import make_model
+from training.imagenet_scale import preprocess_batch, weighted_example_loss, probability_metrics, schedule, make_optimizer, train_epoch, make_loader, assert_cuda_execution, load_protocol, checkpoint
+from training.train import make_model, load_checkpoint
 from data.imagenet128_source import REVISION
 
 
 class ImageNetScaleTests(unittest.TestCase):
+    def test_checkpoint_metadata_reloads_with_weights_only_and_inference_loader(self):
+        model = make_model("cnn").eval()
+        # This is the real TorchVersion object, not a synthetic plain string.
+        config = {"torch": torch.__version__, "nested": {"version": torch.__version__}}
+        artifact = checkpoint(model, "cnn", 1, config)
+        self.assertIs(type(artifact["training_config"]["torch"]), str)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "best.pt"
+            torch.save(artifact, path)
+            reloaded, data = load_checkpoint(path, torch.device("cpu"))
+            self.assertEqual(data["training_config"]["nested"]["version"], str(torch.__version__))
+            image = torch.randn(1, 3, 128, 128)
+            with torch.no_grad():
+                torch.testing.assert_close(model(image), reloaded(image), rtol=0, atol=0)
+
     def test_unreviewed_protocol_cannot_start_full_training(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "protocol.json"

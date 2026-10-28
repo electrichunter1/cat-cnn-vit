@@ -219,9 +219,13 @@ def schedule(images, batch, epochs=10, minimum_steps=500):
 
 
 def checkpoint(model, name, epoch, config, optimizer=None):
+    # Metadata is JSON, so persist plain builtin values. In particular,
+    # torch.__version__ is a TorchVersion str subclass that weights_only=True
+    # deliberately refuses to unpickle if stored directly inside a checkpoint.
+    metadata = json.loads(json.dumps(config))
     result = {"model_config": {"name": name, "image_size": 128},
               "model_state_dict": {key: value.detach().cpu() for key, value in model.state_dict().items()},
-              "epoch": epoch, "class_to_idx": {"not_cat": 0, "cat": 1}, "training_config": config}
+              "epoch": epoch, "class_to_idx": {"not_cat": 0, "cat": 1}, "training_config": metadata}
     if optimizer is not None:
         result["optimizer_state_dict"] = optimizer.state_dict()
         result["torch_rng_state"] = torch.get_rng_state()
@@ -258,7 +262,7 @@ def run_one(name, size, protocol, protocol_path, data, output):
               "unique_image_presentations_planned": epochs * len(train),
               "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
               "code_sha256": {str(path): sha256(path) for path in (Path(__file__), Path("data/imagenet128.py"), Path("models/cat_CNN.py"), Path("models/cat_ViT.py"))},
-              "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "platform": platform.platform(),
+              "torch": str(torch.__version__), "gpu": torch.cuda.get_device_name(0), "platform": platform.platform(),
               "cuda_runtime": torch.version.cuda, "optimizer_implementation": "fused capturable AdamW; all optimizer tensor state asserted CUDA",
               "created_at_utc": datetime.now(timezone.utc).isoformat()}
     output.mkdir(parents=True)
