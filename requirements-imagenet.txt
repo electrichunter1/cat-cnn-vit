@@ -1,0 +1,2 @@
+-r requirements-analysis.txt
+pyarrow==26.0.0
