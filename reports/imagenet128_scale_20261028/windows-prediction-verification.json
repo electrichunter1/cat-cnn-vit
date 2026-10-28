@@ -1,5 +1,5 @@
 {
-  "completed_runs_verified": 7,
+  "completed_runs_verified": 8,
   "runs": {
     "cnn_1000000_seed42": {
       "passed": true,
@@ -36,6 +36,15 @@
       "natural_balanced_accuracy": 0.6595979899497487,
       "natural_roc_auc": 0.7049547336683417,
       "seconds": 45.81382109998958
+    },
+    "vit_1000000_seed42": {
+      "passed": true,
+      "updates": 39070,
+      "selected_epoch": 10,
+      "balanced_accuracy": 0.736,
+      "natural_balanced_accuracy": 0.734643216080402,
+      "natural_roc_auc": 0.8080492864321608,
+      "seconds": 634.8826157000003
     },
     "vit_100000_seed42": {
       "passed": true,
