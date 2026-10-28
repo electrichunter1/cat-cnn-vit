@@ -1,0 +1,41 @@
+{
+  "completed_at_utc": "2026-10-28T23:08:23.201882+00:00",
+  "passed": true,
+  "summary": [
+    {
+      "model": "cnn",
+      "best_pilot_workers": 2,
+      "baseline_images_per_second": 7904.379486301374,
+      "optimized_images_per_second": 8109.237575422182,
+      "relative_speed_gain": 0.02591703617922647,
+      "gpu_resident_upper_bound_images_per_second": 8310.940529422192
+    },
+    {
+      "model": "vit",
+      "best_pilot_workers": 2,
+      "baseline_images_per_second": 16029.497531450908,
+      "optimized_images_per_second": 17223.16466537837,
+      "relative_speed_gain": 0.074466908996081,
+      "gpu_resident_upper_bound_images_per_second": 19080.028477689153
+    }
+  ],
+  "warmup_batches_per_trial": 50,
+  "repetitions": 3,
+  "minimum_retained_seconds": 5,
+  "minimum_successful_updates": 400,
+  "batch_size": 256,
+  "source_code_matches_commit": "3d70633",
+  "code_sha256": {
+    "evaluation/benchmark_fullframe_gpu.py": "b83b483f38bb8a8a5d45b05bbc8c4fe4f87495b6205d371cdfc1cae7cebb671d",
+    "training/imagenet_scale.py": "1c0462645c73e1f3d5f82bc745c2ba5c2e658d86bb9f40a257ce8e881d8b1d36",
+    "models/execution.py": "12ef02287ee453a6ea94f635442f603725129a1fe7a85dac47cc1d0b936dfaa2",
+    "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
+  },
+  "limitations": [
+    "51,200-image2.34GiBpilot fits in system memory. It does not measure full1mcache disk throughput.",
+    "Background original-source download continued during measurements.",
+    "Models used for timing are discarded. No validation/test images or quality scores used.",
+    "GPU residency is an upperbound measured on pilot, not a claim that1muint8data fitsVRAM.",
+    "Cold worker startup reported separately in warmup timing; final settings still subject to coordinator review/full-data checks."
+  ]
+}

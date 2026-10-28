@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-10-28T23:03:36.280156+00:00",
+  "updated_at_utc": "2026-10-28T23:09:36.238887+00:00",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_files": 324,
   "expected_source_bytes": 153248194711,
-  "complete_local_shards": 39,
-  "complete_local_bytes": 20562695604,
+  "complete_local_shards": 47,
+  "complete_local_bytes": 25055184476,
   "current_download_session": 36707,
   "download_backend": "huggingface_hub2.3.0 +hf_xet1.7.1, public token=False, pinned SHA256 verified",
   "eta": "Observed transfers fluctuate; full-source download remains the long stage. Timestamped verified bytes retained for coordinator ETA assessment.",
@@ -20,12 +20,32 @@
   "windows_gpu": "RTX5070Ti CUDA",
   "human_windows_slide_steering": "User permits up to6 slides, asks less condensed basic explanations and GitHub integration with a real screenshot. Retain existing deck and historical cropped results.",
   "review_scope": "Original source retains full frames; train/eval/predict checkpoint consistency, all-source identity match, held-out membership and crop/preprocessing-only comparison before broader efficiency/model changes.",
-  "bounded_gpu_benchmark_session": 35801,
+  "bounded_gpu_benchmark_session": null,
   "pilot_prepared": {
     "images": 51200,
     "cats": 256,
     "nonsquare": 50429,
     "only_training_split": true
   },
-  "review_status": "Strict contracts/canonical exact GELU/finite guard updates ready; runtime measurements in progress. No long quality runs started."
+  "review_status": "Strict contracts/canonical exact GELU/finite guard updates ready; runtime measurements in progress. No long quality runs started.",
+  "bounded_gpu_benchmark_complete": true,
+  "gpu_benchmark_summary": [
+    {
+      "model": "cnn",
+      "best_pilot_workers": 2,
+      "baseline_images_per_second": 7904.379486301374,
+      "optimized_images_per_second": 8109.237575422182,
+      "relative_speed_gain": 0.02591703617922647,
+      "gpu_resident_upper_bound_images_per_second": 8310.940529422192
+    },
+    {
+      "model": "vit",
+      "best_pilot_workers": 2,
+      "baseline_images_per_second": 16029.497531450908,
+      "optimized_images_per_second": 17223.16466537837,
+      "relative_speed_gain": 0.074466908996081,
+      "gpu_resident_upper_bound_images_per_second": 19080.028477689153
+    }
+  ],
+  "quality_training_started": false
 }
