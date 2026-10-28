@@ -4,7 +4,7 @@ This repository compares separate CNN and ViT classifiers for cat versus non-cat
 
 Before switching computers, save your edits, review Changes in GitHub Desktop, commit with a clear summary, and Push origin. On the other computer, use Fetch origin and Pull origin before editing. GitHub syncs commits; unsaved changes and uncommitted files stay local. Avoid editing the same files on both computers before pushing and pulling.
 
-Mac checkout: `/Users/maxnguyen/Desktop/Bruh Moment`.
+Mac checkout: `/Users/maxnguyen/Developer/cat-cnn-vit`.
 Windows checkout: `C:\Users\maxhu\Documents\GitHub\cat-cnn-vit`.
 
 Use a separate `.venv` on each computer. Do not copy the Mac virtual environment to Windows. Python 3.12 is recommended. Install `requirements.txt`; for heatmaps also install `requirements-analysis.txt`.
