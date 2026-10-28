@@ -1,0 +1,63 @@
+{
+  "selected_epoch": 3,
+  "selection_looks": 10,
+  "optimizer_updates": 3910,
+  "image_presentations": 1000000,
+  "natural_test": {
+    "accuracy": 0.77032,
+    "balanced_accuracy": 0.7512562814070352,
+    "cat_precision": 0.01577586206896552,
+    "cat_recall": 0.732,
+    "not_cat_recall": 0.7705125628140703,
+    "cat_f1": 0.030886075949367087,
+    "not_cat_f1": 0.8697220646625071,
+    "macro_f1": 0.4503040703059371,
+    "confusion_matrix": [
+      [
+        38333,
+        11417
+      ],
+      [
+        67,
+        183
+      ]
+    ],
+    "roc_auc": 0.820060824120603,
+    "images": 50000,
+    "cat_count": 250,
+    "negative_count": 49750,
+    "loss": 0.4643803125
+  },
+  "balanced_test": {
+    "accuracy": 0.744,
+    "balanced_accuracy": 0.744,
+    "cat_precision": 0.75,
+    "cat_recall": 0.732,
+    "not_cat_recall": 0.756,
+    "cat_f1": 0.7408906882591093,
+    "not_cat_f1": 0.7470355731225297,
+    "macro_f1": 0.7439631306908194,
+    "confusion_matrix": [
+      [
+        189,
+        61
+      ],
+      [
+        67,
+        183
+      ]
+    ],
+    "roc_auc": 0.828496,
+    "images": 500,
+    "cat_count": 250,
+    "negative_count": 250
+  },
+  "checkpoint_sha256": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318",
+  "gpu_telemetry": {
+    "samples": 66,
+    "mean_gpu_utilization_percent": 75.74242424242425,
+    "maximum_vram_mib": 8136,
+    "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+  },
+  "elapsed_seconds_including_validation_saving_test": 134.27630140000838
+}

@@ -1,0 +1,144 @@
+{
+  "protocol": {
+    "approved_for_full_training": true,
+    "dataset": "benjamin-paine/imagenet-1k-128x128",
+    "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+    "seed": 42,
+    "sizes": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "models": [
+      "cnn",
+      "vit"
+    ],
+    "input_size": 128,
+    "cat_classes": [
+      281,
+      282,
+      283,
+      284,
+      285
+    ],
+    "label_scope": "Five domestic-cat primary classes vs other primary classes; not verified cat absence",
+    "source_preprocessing": "Provider center-square crop, Lanczos to 256 then 128; no additional cache crop/resize",
+    "cache_audit_sha256": "6031b70d58055e1a83e75ba3371e81705189ff14a4b7153cc467ea6b1302b208",
+    "identity_audit_sha256": "e6ae7e6f87c032c90bd00c0cb4c3c4a95dfdc1f523dfa6a540ba4d0090ca2e06",
+    "indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "batch_size": 256,
+    "epochs": 10,
+    "minimum_optimizer_steps": 500,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "gradient_clip_norm": 1.0,
+    "precision": "bf16",
+    "workers": 4,
+    "persistent_workers": true,
+    "loss": "mean of per-example cross entropy times fixed N/(2*class_count); no per-batch weight renormalization",
+    "augmentation": "GPU horizontal flip p=.5; brightness/contrast/saturation factors U(.9,1.1), batch-shared random operation order; fixed independent augmentation generator",
+    "checkpoint_selection": "Ten predeclared ceil(k*max_epochs/10) balanced-validation looks, earliest tie; epoch10 extra diagnostic excluded unless already scheduled.",
+    "validation": "200 unique training cats per breed plus 1000 training non-cats, reserved first",
+    "test": "Official 50000 validation rows retained, including reported duplicate correlation; headline all 250 cat rows plus 250 seeded negative rows; unlabeled test ignored",
+    "schedule_note": "Candidate only. Root must confirm batch/lr/epochs and any full-epoch 500-step floor before training.",
+    "counts": {
+      "1000": {
+        "unique_images": 1000,
+        "cat": 5,
+        "not_cat": 995,
+        "by_cat_class": {
+          "281": 1,
+          "282": 1,
+          "283": 1,
+          "284": 1,
+          "285": 1
+        }
+      },
+      "10000": {
+        "unique_images": 10000,
+        "cat": 50,
+        "not_cat": 9950,
+        "by_cat_class": {
+          "281": 10,
+          "282": 10,
+          "283": 10,
+          "284": 10,
+          "285": 10
+        }
+      },
+      "100000": {
+        "unique_images": 100000,
+        "cat": 500,
+        "not_cat": 99500,
+        "by_cat_class": {
+          "281": 100,
+          "282": 100,
+          "283": 100,
+          "284": 100,
+          "285": 100
+        }
+      },
+      "1000000": {
+        "unique_images": 1000000,
+        "cat": 5000,
+        "not_cat": 995000,
+        "by_cat_class": {
+          "281": 1000,
+          "282": 1000,
+          "283": 1000,
+          "284": 1000,
+          "285": 1000
+        }
+      }
+    },
+    "approved_train_sizes": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "approval_scope": "Root coordination GO after checkpoint serialization regression, repeated real CUDA/AMP smokes, and complete frozen membership audit; all eight Windows GPU runs authorized.",
+    "optimizer_implementation": "fused capturable AdamW; parameter/input/gradient/optimizer tensors asserted CUDA"
+  },
+  "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+  "model": "vit",
+  "training_images": 10000,
+  "class_counts": [
+    9950,
+    50
+  ],
+  "fixed_class_weights": [
+    0.5025125741958618,
+    100.0
+  ],
+  "epochs": 13,
+  "selection_milestones": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+  ],
+  "optimizer_updates_planned": 520,
+  "unique_image_presentations_planned": 130000,
+  "code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+  "code_sha256": {
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py": "57b6e9b7afb1c9a7676b1884e483852bfeb759adab298d7af6dfce2d066550f1",
+    "data\\imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492"
+  },
+  "torch": "2.14.1+cu132",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cuda_runtime": "13.2",
+  "optimizer_implementation": "fused capturable AdamW; all optimizer tensor state asserted CUDA",
+  "created_at_utc": "2026-10-28T21:14:15.217885+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "file": "reports\\imagenet128_scale_20261028\\frozen-indices.npz",
+  "sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+  "arrays": {
+    "validation": 2000,
+    "train_1000": 1000,
+    "train_10000": 10000,
+    "train_100000": 100000,
+    "train_1000000": 1000000,
+    "balanced_test": 500
+  },
+  "contains_pixels": false
+}
