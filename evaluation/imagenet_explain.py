@@ -29,7 +29,7 @@ from evaluation.interpret import gradcam, normalize, occlusion, predict, vit_rol
 from evaluation.metrics import binary_roc_auc
 from training.train import choose_device, classification_metrics, load_checkpoint
 from data.full_frame import checkpoint_preprocessing, letterbox_geometry, validate_full_frame_spec
-from models.execution import checkpoint_execution
+from models.execution import checkpoint_execution, validate_checkpoint_execution
 
 CAT_SOURCE_LABELS = (281, 282, 283, 284, 285)
 CATEGORIES = ("TP", "TN", "FP", "FN")
@@ -221,6 +221,7 @@ def write_csv(path, records):
 
 
 def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=False):
+    validate_checkpoint_execution(checkpoint)
     mode = checkpoint_preprocessing(checkpoint)
     protocol = checkpoint.get("training_config", {}).get("protocol", {})
     expected_source = {key: protocol[key] for key in ("dataset", "revision") if key in protocol}

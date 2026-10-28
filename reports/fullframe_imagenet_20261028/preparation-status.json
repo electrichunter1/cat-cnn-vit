@@ -1,21 +1,21 @@
 {
-  "updated_at_utc": "2026-10-28T23:09:36.238887+00:00",
+  "updated_at_utc": "2026-10-28T23:22:53.057623+00:00",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_files": 324,
   "expected_source_bytes": 153248194711,
-  "complete_local_shards": 47,
-  "complete_local_bytes": 25055184476,
+  "complete_local_shards": 68,
+  "complete_local_bytes": 33573409757,
   "current_download_session": 36707,
   "download_backend": "huggingface_hub2.3.0 +hf_xet1.7.1, public token=False, pinned SHA256 verified",
   "eta": "Observed transfers fluctuate; full-source download remains the long stage. Timestamped verified bytes retained for coordinator ETA assessment.",
   "full_quality_runs_launched": false,
   "tests": {
-    "total": 74,
-    "passed": 72,
+    "total": 76,
+    "passed": 74,
     "skipped": 2,
     "reason": "Existing Windows symlink permissions",
-    "log_sha256": "322ac149a6e777faac7c20b750bf8b13409e33a51d32b995261af63672eab116"
+    "log_sha256": "effe14960ba09f383ec952edf986b5e55e36e7dca56d185c19842e5e1e090c24"
   },
   "windows_gpu": "RTX5070Ti CUDA",
   "human_windows_slide_steering": "User permits up to6 slides, asks less condensed basic explanations and GitHub integration with a real screenshot. Retain existing deck and historical cropped results.",
@@ -47,5 +47,7 @@
       "gpu_resident_upper_bound_images_per_second": 19080.028477689153
     }
   ],
-  "quality_training_started": false
+  "quality_training_started": false,
+  "source_download_received_MBps_5sec_all_adapters_at_1910_NY": 11.6,
+  "source_stage_expected_bytes": 153248194711
 }

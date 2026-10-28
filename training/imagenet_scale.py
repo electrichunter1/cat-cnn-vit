@@ -15,6 +15,7 @@ import math
 import platform
 from pathlib import Path
 import subprocess
+import sys
 import threading
 import time
 import numpy as np
@@ -29,7 +30,7 @@ from data.imagenet_fullframe_source import DATASET as FULL_DATASET, REVISION as 
 from evaluation.metrics import binary_roc_auc
 from training.train import make_model, classification_metrics
 from data.full_frame import full_frame_spec, validate_full_frame_spec
-from models.execution import execution_policy, EXACT_GELU
+from models.execution import execution_policy, EXACT_GELU, validate_checkpoint_execution
 
 
 @contextmanager
@@ -311,11 +312,38 @@ def checkpoint(model, name, epoch, config, optimizer=None):
         result["preprocessing_spec"] = metadata["protocol"]["preprocessing_spec"]
     if "execution_semantics" in metadata.get("protocol", {}):
         result["execution_semantics"] = metadata["protocol"]["execution_semantics"]
+    validate_checkpoint_execution(result)
     if optimizer is not None:
         result["optimizer_state_dict"] = optimizer.state_dict()
         result["torch_rng_state"] = torch.get_rng_state()
         result["cuda_rng_state"] = torch.cuda.get_rng_state_all()
     return result
+
+
+def executable_source_receipt():
+    root = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "-z"]).decode().split("\0")
+    selected = [p for p in tracked if p and (Path(p).suffix.lower() in (".py", ".ps1", ".sh")
+                                            or Path(p).name.startswith("requirements") or p == ".gitattributes")]
+    dirty = subprocess.check_output(["git", "-C", str(root), "diff", "--name-only", "HEAD", "--"]).decode().splitlines()
+    dirty_source = sorted(set(dirty).intersection(selected))
+    if dirty_source:
+        raise RuntimeError("Freeze tracked executable source before quality training: " + ", ".join(dirty_source))
+    untracked_imports = []
+    for module in list(sys.modules.values()):
+        filename = getattr(module, "__file__", None)
+        if filename:
+            path = Path(filename).resolve()
+            if path.is_relative_to(root) and path.suffix == ".py":
+                relative = path.relative_to(root).as_posix()
+                if relative.startswith(("data/", "models/", "training/", "evaluation/")) and relative not in selected:
+                    untracked_imports.append(relative)
+    if untracked_imports:
+        raise RuntimeError("Executed project helper is not tracked: " + ", ".join(sorted(set(untracked_imports))))
+    return {"code_sha256": {p: sha256(root / p) for p in selected},
+            "git_status_porcelain": subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"]).decode().splitlines(),
+            "tracked_executable_source_clean": True,
+            "scope": "All tracked Python/shell/requirements sources and .gitattributes; all imported project helpers must be tracked. Docs/result changes are recorded but do not block."}
 
 
 def run_one(name, size, protocol, protocol_path, data, output):
@@ -324,6 +352,7 @@ def run_one(name, size, protocol, protocol_path, data, output):
 
 
 def _run_one(name, size, protocol, protocol_path, data, output):
+    source_receipt = executable_source_receipt()
     if output.exists():
         raise ValueError("Choose a new run directory; existing runs are never overwritten")
     if protocol["precision"] not in ("bf16", "fp32"):
@@ -351,7 +380,7 @@ def _run_one(name, size, protocol, protocol_path, data, output):
               "selection_milestones": milestones, "optimizer_updates_planned": epochs * len(loader),
               "unique_image_presentations_planned": epochs * len(train),
               "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-              "code_sha256": {str(path): sha256(path) for path in (Path(__file__), Path("data/imagenet128.py"), Path("models/cat_CNN.py"), Path("models/cat_ViT.py"))},
+              **source_receipt,
               "torch": str(torch.__version__), "gpu": torch.cuda.get_device_name(0), "platform": platform.platform(),
               "cuda_runtime": torch.version.cuda, "optimizer_implementation": "fused capturable AdamW; all optimizer tensor state asserted CUDA",
               "created_at_utc": datetime.now(timezone.utc).isoformat()}

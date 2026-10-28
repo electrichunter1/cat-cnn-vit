@@ -25,7 +25,7 @@ from models.cat_ViT import CatViT
 from data.cat_data import build_dataset, dataset_summary, select_manifest
 from evaluation.metrics import binary_roc_auc
 from data.full_frame import full_frame_spec
-from models.execution import EXACT_GELU, execution_policy, checkpoint_execution
+from models.execution import EXACT_GELU, execution_policy, checkpoint_execution, validate_checkpoint_execution
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -166,6 +166,7 @@ def load_checkpoint(path, device):
     # Rebuild the architecture from its settings, then replace random weights
     # with saved weights. A checkpoint is data, not a separate model definition.
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    validate_checkpoint_execution(checkpoint)
     # model_config describes the layers; model_state_dict stores learned tensors
     # (plus buffers such as BatchNorm statistics). Both are needed to reload.
     model = make_model(**checkpoint["model_config"])

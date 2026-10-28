@@ -1,11 +1,11 @@
 {
-  "created_utc": "2026-10-28T23:03:36.278651+00:00",
+  "created_utc": "2026-10-28T23:22:53.056106+00:00",
   "tests": {
-    "total": 74,
-    "passed": 72,
+    "total": 76,
+    "passed": 74,
     "skipped": 2,
     "reason": "Existing Windows symlink permissions",
-    "log_sha256": "322ac149a6e777faac7c20b750bf8b13409e33a51d32b995261af63672eab116"
+    "log_sha256": "effe14960ba09f383ec952edf986b5e55e36e7dca56d185c19842e5e1e090c24"
   },
   "new_guards": [
     "Versioned exact preprocessing spec enforced in checkpoints/cache/protocol/prediction/evaluation",
@@ -14,7 +14,18 @@
     "Supplied explanation cache bytes/spec validated; explicit mismatches recorded only with cross-preprocessing control",
     "Content rectangle/padding retained for full-frame explanations",
     "Original filenames checked for nonempty/uniqueness and cross-split overlap by preparation script",
-    "Single finite barrier candidate checks BOTH loss and clipped gradient norm before optimizer update; infinite-loss-with-finite-gradients update-blocking test passed"
+    "Single finite barrier candidate checks BOTH loss and clipped gradient norm before optimizer update; infinite-loss-with-finite-gradients update-blocking test passed",
+    "Common checkpoint loader rejects missing/wrong canonical execution policy for new versioned full-frame checkpoints",
+    "Scoped policy sets and restores matmul IEEE, cuDNN convolution IEEE and benchmark=False; regression starts from TF32 and restores even on exception",
+    "Quality runner hashes all tracked executable/requirements sources, records full Git status, blocks dirty tracked executable sources and untracked imported model/data helpers"
   ],
-  "quality_training_started": false
+  "quality_training_started": false,
+  "execution_semantics": {
+    "version": "exact_gelu_ieee_v1",
+    "mha_fastpath_enabled": false,
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
+  }
 }

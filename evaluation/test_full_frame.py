@@ -18,10 +18,10 @@ from data.cat_data import build_transform, NORMALIZE_MEAN, NORMALIZE_STD
 from data.full_frame import FILL_RGB, FullFrameResize, checkpoint_preprocessing, letterbox_geometry, full_frame_spec
 from data.imagenet_fullframe import decode_original
 from inference.predict import main as predict_main
-from training.train import make_model
+from training.train import make_model, load_checkpoint
 from training.imagenet_scale import checkpoint, load_protocol, normalization_tensors, preprocess_batch, train_epoch, make_loader, make_optimizer, weighted_example_loss
 from data.imagenet128_source import REVISION
-from models.execution import EXACT_GELU, execution_policy
+from models.execution import EXACT_GELU, execution_policy, checkpoint_execution, validate_checkpoint_execution
 from evaluation.interpret import vit_rollout
 from evaluation.imagenet_explain import validate_cache_contract, verify_cache_file
 
@@ -113,7 +113,7 @@ class FullFrameTests(unittest.TestCase):
                     self.assertAlmostEqual(actual["scores"]["cat"], expected, places=6)
 
     def test_cached_checkpoint_records_letterbox_and_rejects_cropped_source_relabel(self):
-        saved = checkpoint(make_model("cnn"), "cnn", 1, {"protocol": {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}})
+        saved = checkpoint(make_model("cnn"), "cnn", 1, {"protocol": {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec(), "execution_semantics": EXACT_GELU}})
         self.assertEqual(saved["preprocessing"], "letterbox")
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "protocol.json"
@@ -162,7 +162,7 @@ class FullFrameTests(unittest.TestCase):
 
     def test_explanations_reject_mismatched_spec_and_audited_cache_bytes(self):
         saved = {"preprocessing": "letterbox", "preprocessing_spec": full_frame_spec(),
-                 "model_config": {"image_size": 128}}
+                 "model_config": {"image_size": 128}, "execution_semantics": EXACT_GELU}
         metadata = {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}
         self.assertFalse(validate_cache_contract(saved, metadata)["explicit_cross_preprocessing_override"])
         wrong = {**metadata, "preprocessing_spec": {**metadata["preprocessing_spec"], "fill_rgb": [0, 0, 0]}}
@@ -209,6 +209,60 @@ class FullFrameTests(unittest.TestCase):
         self.assertEqual(len(optimizer.state), 0)
         for old, parameter in zip(before, model.parameters()):
             torch.testing.assert_close(old, parameter, atol=0, rtol=0)
+
+    def test_versioned_checkpoint_rejects_missing_wrong_execution_and_raw_crop_inference(self):
+        from evaluation.evaluate import main as evaluate_main
+        model = make_model("cnn")
+        saved = {"model_config": {"name": "cnn", "image_size": 128}, "model_state_dict": model.state_dict(),
+                 "class_to_idx": {"not_cat": 0, "cat": 1}, "epoch": 0,
+                 "preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}
+        metadata = {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "bad.pt"
+            for policy in (None, {"version": "wrong"}):
+                if policy is None: saved.pop("execution_semantics", None)
+                else: saved["execution_semantics"] = policy
+                torch.save(saved, path)
+                with self.assertRaisesRegex(ValueError, "execution"):
+                    load_checkpoint(path, "cpu")
+                with self.assertRaisesRegex(ValueError, "execution"):
+                    validate_cache_contract(saved, metadata)
+                for function, arguments in ((predict_main, ["predict", str(path), "unused.png", "--device", "cpu"]),
+                                             (evaluate_main, ["evaluate", str(path), "--device", "cpu"])):
+                    with patch.object(sys, "argv", arguments), self.assertRaisesRegex(ValueError, "execution"):
+                        function()
+            historical = {key: value for key, value in saved.items() if key not in ("preprocessing", "preprocessing_spec", "execution_semantics")}
+            historical["training_config"] = {"protocol": {"dataset": "benjamin-paine/imagenet-1k-128x128"}}
+            torch.save(historical, path)
+            self.assertEqual(checkpoint_preprocessing(historical), "source_crop_128")
+            with patch.object(sys, "argv", ["predict", str(path), "unused.png", "--device", "cpu"]), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit): predict_main()
+
+    @unittest.skipUnless(torch.backends.cuda.is_built(), "CUDA precision policy")
+    def test_execution_policy_sets_ieee_and_restores_tf32_even_on_error(self):
+        previous = (torch.backends.mha.get_fastpath_enabled(), torch.backends.cuda.matmul.fp32_precision,
+                    torch.backends.cudnn.conv.fp32_precision, torch.backends.cudnn.benchmark)
+        try:
+            torch.backends.mha.set_fastpath_enabled(True)
+            torch.backends.cuda.matmul.fp32_precision = "tf32"
+            torch.backends.cudnn.conv.fp32_precision = "tf32"
+            torch.backends.cudnn.benchmark = True
+            with self.assertRaisesRegex(RuntimeError, "fixture"):
+                with execution_policy(EXACT_GELU):
+                    self.assertFalse(torch.backends.mha.get_fastpath_enabled())
+                    self.assertEqual(torch.backends.cuda.matmul.fp32_precision, "ieee")
+                    self.assertEqual(torch.backends.cudnn.conv.fp32_precision, "ieee")
+                    self.assertFalse(torch.backends.cudnn.benchmark)
+                    raise RuntimeError("fixture")
+            self.assertTrue(torch.backends.mha.get_fastpath_enabled())
+            self.assertEqual(torch.backends.cuda.matmul.fp32_precision, "tf32")
+            self.assertEqual(torch.backends.cudnn.conv.fp32_precision, "tf32")
+            self.assertTrue(torch.backends.cudnn.benchmark)
+        finally:
+            torch.backends.mha.set_fastpath_enabled(previous[0])
+            torch.backends.cuda.matmul.fp32_precision = previous[1]
+            torch.backends.cudnn.conv.fp32_precision = previous[2]
+            torch.backends.cudnn.benchmark = previous[3]
 
 
 if __name__ == "__main__":

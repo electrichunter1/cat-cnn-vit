@@ -14,6 +14,7 @@ import torch
 
 from data.imagenet128 import CachedImages, FullCoverageBatches
 from data.imagenet_fullframe_source import DEFAULT_DATA
+from data.imagenet128_source import sha256
 from data.full_frame import validate_full_frame_spec
 from models.execution import EXACT_GELU, execution_policy
 from training.train import make_model
@@ -52,6 +53,33 @@ class GPUResidentLoader:
             chosen = torch.as_tensor(batch, dtype=torch.int64, device="cuda")
             rows = torch.from_numpy(self.dataset.indices[np.asarray(batch)].copy())
             yield self.pixels.index_select(0, chosen), self.targets.index_select(0, chosen), rows
+
+
+def verify_pilot_cache(pilot, provenance):
+    for name, record in provenance["cache_files"].items():
+        path = pilot / "cache" / name
+        if path.stat().st_size != record["bytes"] or sha256(path) != record["sha256"]:
+            raise ValueError("Pilot cache differs from creation-time SHA256 receipt")
+    if sha256(pilot / "source-manifest.csv") != provenance["manifest_sha256"]:
+        raise ValueError("Pilot source identity manifest changed")
+    return {"passed": True, "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+            "checked_before_timing": True, "files": list(provenance["cache_files"])}
+
+
+def resident_input_parity(dataset, resident):
+    streamed = make_loader(dataset, 256, 0, training=True)
+    streamed.batch_sampler.set_epoch(13); resident.batch_sampler.set_epoch(13)
+    identities = []
+    for cpu, gpu in zip(streamed, resident, strict=True):
+        if not torch.equal(cpu[0].to("cuda"), gpu[0]) or not torch.equal(cpu[1].to("cuda"), gpu[1]) or not torch.equal(cpu[2], gpu[2]):
+            raise ValueError("Resident and streamed pixels/labels/original cache row identities differ")
+        identities.extend(cpu[2].tolist())
+    if sorted(identities) != sorted(dataset.indices.tolist()):
+        raise ValueError("Resident pilot coverage differs")
+    import hashlib
+    return {"passed": True, "images_compared_byte_for_byte": len(identities),
+            "labels_and_original_row_order_equal": True,
+            "visit_order_sha256": hashlib.sha256(np.array(identities, dtype="<i8").tobytes()).hexdigest()}
 
 
 def close_loader(loader):
@@ -100,25 +128,41 @@ def trial(name, loader, weights, optimized, steps, minimum_seconds):
         steps *= 2
 
 
-def numerical_checks(name, dataset, weights):
+def update_snapshot(name, loader, weights, optimized):
+    model = fresh_model(name)
+    optimizer = make_optimizer(model, .0003, .0001)
+    torch.manual_seed(114)
+    result = train_epoch(model, loader, torch.device("cuda"), optimizer, weights, precision="bf16", epoch=2,
+                         seed=42, max_batches=1, channels_last=name == "cnn",
+                         combine_finite_checks=optimized, cache_normalization=optimized)
+    snapshot = {"model": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()},
+                "optimizer": {f"{index}:{key}": value.detach().cpu().clone()
+                              for index, state in optimizer.state_dict()["state"].items()
+                              for key, value in state.items() if isinstance(value, torch.Tensor)}, "loss": result["loss"]}
+    return snapshot
+
+
+def state_difference(a, b, kind):
+    if a[kind].keys() != b[kind].keys(): raise ValueError("Optimizer/model state keys differ")
+    return max(float((a[kind][key].float() - b[kind][key].float()).abs().max()) for key in a[kind])
+
+
+def numerical_checks(name, dataset, weights, resident):
     loader = make_loader(dataset, 256, 0, training=True)
     images, labels, _ = next(iter(loader))
     reference = fresh_model(name)
     amp = real_amp_check(reference, images, labels, weights, torch.device("cuda"), channels_last=name == "cnn")
     if not amp["preliminary_gate"]:
         raise ValueError("Real original-image BF16 numerical gate failed")
-    final, losses = [], []
-    for optimized in (False, True):
-        model = copy.deepcopy(reference)
-        optimizer = make_optimizer(model, .0003, .0001)
-        torch.manual_seed(114)
-        result = train_epoch(model, loader, torch.device("cuda"), optimizer, weights, precision="bf16", epoch=2,
-                             seed=42, max_batches=1, channels_last=name == "cnn",
-                             combine_finite_checks=optimized, cache_normalization=optimized)
-        final.append([p.detach().cpu() for p in model.parameters()]); losses.append(result["loss"])
-        del model, optimizer
-    difference = max(float((a - b).abs().max()) for a, b in zip(*final, strict=True))
-    if difference > 1e-6 or abs(losses[0] - losses[1]) > 1e-6:
+    baseline = update_snapshot(name, loader, weights, False)
+    optimized = update_snapshot(name, loader, weights, True)
+    resident_state = update_snapshot(name, resident, weights, True)
+    difference = state_difference(baseline, optimized, "model")
+    optimizer_difference = state_difference(baseline, optimized, "optimizer")
+    resident_difference = state_difference(optimized, resident_state, "model")
+    resident_optimizer_difference = state_difference(optimized, resident_state, "optimizer")
+    loss_difference = max(abs(baseline["loss"] - optimized["loss"]), abs(optimized["loss"] - resident_state["loss"]))
+    if max(difference, optimizer_difference, resident_difference, resident_optimizer_difference, loss_difference) > 1e-6:
         raise ValueError("Candidate runtime optimization changes numerical update beyond tolerance")
     forward = None
     if name == "vit":
@@ -129,7 +173,10 @@ def numerical_checks(name, dataset, weights):
         forward = float((native - replay).abs().max())
         if forward > 2e-5: raise ValueError("Exact canonical native/rollout mismatch")
     return {"bf16": amp, "baseline_vs_optimized_one_update_max_parameter_difference": difference,
-            "baseline_vs_optimized_one_update_loss_difference": abs(losses[0] - losses[1]),
+            "baseline_vs_optimized_one_update_optimizer_difference": optimizer_difference,
+            "resident_vs_streamed_one_update_model_state_difference": resident_difference,
+            "resident_vs_streamed_one_update_optimizer_difference": resident_optimizer_difference,
+            "maximum_one_update_loss_difference": loss_difference,
             "exact_native_rollout_max_logit_error": forward, "passed": True}
 
 
@@ -139,6 +186,7 @@ def main():
     parser.add_argument("--trials", type=int, default=3)
     parser.add_argument("--steps", type=int, default=400)
     parser.add_argument("--minimum-seconds", type=float, default=5)
+    parser.add_argument("--workers", type=int, nargs="+", default=[0, 2, 4, 8])
     args = parser.parse_args()
     if platform.system() != "Windows" or not torch.cuda.is_available():
         raise RuntimeError("Benchmarks must run on the assigned Windows CUDA device")
@@ -150,6 +198,7 @@ def main():
     pilot = DEFAULT_DATA / "benchmark-51200"
     provenance = json.loads((pilot / "provenance.json").read_text())
     validate_full_frame_spec(provenance["preprocessing_spec"])
+    cache_verification = verify_pilot_cache(pilot, provenance)
     dataset = CachedImages(pilot / "cache", "train", np.arange(51200))
     counts = np.bincount(dataset.targets, minlength=2)
     if counts.tolist() != [50944, 256]: raise ValueError("Pilot binary counts differ")
@@ -157,16 +206,23 @@ def main():
     report = {"started_at_utc": datetime.now(timezone.utc).isoformat(), "platform": platform.platform(),
               "gpu": torch.cuda.get_device_name(0), "torch": str(torch.__version__), "batch_size": 256,
               "execution_semantics": EXACT_GELU, "pilot_provenance": provenance, "results": [], "numerical_checks": {},
+              "cache_sha256_verified_before_timing": cache_verification, "gpu_resident_input_parity": None,
+              "configured_workers": args.workers,
               "scope": "Warm50 batches; each retained timed trial >=5sec and >=400 updates, repeated3 times. Same51,200 real training-photo pilot is repeated for hardware measurements; no quality benchmark, validation/test access or long experiment. Includes preprocessing, transfer, forward/backward, finite guards, optimizer, per-image bookkeeping and final metrics."}
     def save():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     with keep_windows_awake(), execution_policy(EXACT_GELU):
+        resident = GPUResidentLoader(dataset)
+        report["gpu_resident_input_parity"] = resident_input_parity(dataset, resident)
         for name in ("cnn", "vit"):
-            report["numerical_checks"][name] = numerical_checks(name, dataset, weights)
+            report["numerical_checks"][name] = numerical_checks(name, dataset, weights, resident)
             save()
+        del resident
+        torch.cuda.empty_cache()
+        for name in ("cnn", "vit"):
             baseline = []
-            for workers in (0, 2, 4, 8):
+            for workers in args.workers:
                 loader = make_loader(dataset, 256, workers, training=True)
                 trials = [trial(name, loader, weights, False, args.steps, args.minimum_seconds) for _ in range(args.trials)]
                 row = {"model": name, "mode": "streamed_baseline", "workers": workers, "trials": trials,

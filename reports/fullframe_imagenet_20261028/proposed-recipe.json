@@ -127,9 +127,12 @@
     "implementation_sha256": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
   },
   "execution_semantics": {
-    "version": "exact_gelu_v1",
+    "version": "exact_gelu_ieee_v1",
     "mha_fastpath_enabled": false,
-    "gelu_approximation": "none"
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
   },
   "combine_finite_checks": false,
   "cache_normalization": false,
