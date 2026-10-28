@@ -1,0 +1,99 @@
+{
+  "approved_for_full_training": true,
+  "dataset": "benjamin-paine/imagenet-1k-128x128",
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "seed": 42,
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "models": [
+    "cnn",
+    "vit"
+  ],
+  "input_size": 128,
+  "cat_classes": [
+    281,
+    282,
+    283,
+    284,
+    285
+  ],
+  "label_scope": "Five domestic-cat primary classes vs other primary classes; not verified cat absence",
+  "source_preprocessing": "Provider center-square crop, Lanczos to 256 then 128; no additional cache crop/resize",
+  "cache_audit_sha256": "6031b70d58055e1a83e75ba3371e81705189ff14a4b7153cc467ea6b1302b208",
+  "identity_audit_sha256": "e6ae7e6f87c032c90bd00c0cb4c3c4a95dfdc1f523dfa6a540ba4d0090ca2e06",
+  "indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+  "batch_size": 256,
+  "epochs": 10,
+  "minimum_optimizer_steps": 500,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "precision": "bf16",
+  "workers": 4,
+  "persistent_workers": true,
+  "loss": "mean of per-example cross entropy times fixed N/(2*class_count); no per-batch weight renormalization",
+  "augmentation": "GPU horizontal flip p=.5; brightness/contrast/saturation factors U(.9,1.1), batch-shared random operation order; fixed independent augmentation generator",
+  "checkpoint_selection": "Ten predeclared ceil(k*epochs/10) balanced-validation looks; earliest tie. Extra epoch10 diagnostic is excluded unless already a milestone.",
+  "validation": "200 unique training cats per breed plus 1000 training non-cats, reserved first",
+  "test": "Official 50000 validation rows retained, including reported duplicate correlation; headline all 250 cat rows plus 250 seeded negative rows; unlabeled test ignored",
+  "schedule_note": "Candidate only. Root must confirm batch/lr/epochs and any full-epoch 500-step floor before training.",
+  "counts": {
+    "1000": {
+      "unique_images": 1000,
+      "cat": 5,
+      "not_cat": 995,
+      "by_cat_class": {
+        "281": 1,
+        "282": 1,
+        "283": 1,
+        "284": 1,
+        "285": 1
+      }
+    },
+    "10000": {
+      "unique_images": 10000,
+      "cat": 50,
+      "not_cat": 9950,
+      "by_cat_class": {
+        "281": 10,
+        "282": 10,
+        "283": 10,
+        "284": 10,
+        "285": 10
+      }
+    },
+    "100000": {
+      "unique_images": 100000,
+      "cat": 500,
+      "not_cat": 99500,
+      "by_cat_class": {
+        "281": 100,
+        "282": 100,
+        "283": 100,
+        "284": 100,
+        "285": 100
+      }
+    },
+    "1000000": {
+      "unique_images": 1000000,
+      "cat": 5000,
+      "not_cat": 995000,
+      "by_cat_class": {
+        "281": 1000,
+        "282": 1000,
+        "283": 1000,
+        "284": 1000,
+        "285": 1000
+      }
+    }
+  },
+  "approved_train_sizes": [
+    1000
+  ],
+  "approval_scope": "Conditional Mac coordination authorization: paired 1000-image Windows CUDA runs after full frozen-data audit and passing critical CUDA/AMP checks; larger sizes remain queued for code review."
+}

@@ -1,0 +1,141 @@
+{
+  "dataset": "benjamin-paine/imagenet-1k-128x128",
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "started_at_utc": "2026-10-28T20:40:30.154242+00:00",
+  "public_get_only": true,
+  "account_or_terms_acceptance_performed": false,
+  "unlabeled_test_downloaded": false,
+  "expected_bytes": 5708125191,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_lfs_sha256": null,
+      "source_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "verified": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 88263,
+      "sha256": "f3592c2c96631216af68062cbc63b84632872fed565c3ab2ceec328ecfa7c14b",
+      "source_lfs_sha256": null,
+      "source_git_blob": "2a547b0dcbfb2274ca01366cdb8dc4da88d848dc",
+      "verified": true
+    },
+    {
+      "path": "data/train-00001-of-00013.parquet",
+      "bytes": 434821377,
+      "sha256": "f6a99f617028f776b81e61a92255e3c28b484e7dad30496dee5dafec2b682ec0",
+      "source_lfs_sha256": "f6a99f617028f776b81e61a92255e3c28b484e7dad30496dee5dafec2b682ec0",
+      "source_git_blob": "fd652101e78ea679741b516bccf889023b270eb7",
+      "verified": true
+    },
+    {
+      "path": "data/train-00000-of-00013.parquet",
+      "bytes": 438333832,
+      "sha256": "f617a73124e5d5c84ee5caa29571cb9bc863544e12c7e9cbd5bda8754dcb2bd8",
+      "source_lfs_sha256": "f617a73124e5d5c84ee5caa29571cb9bc863544e12c7e9cbd5bda8754dcb2bd8",
+      "source_git_blob": "649d94b62b266981fc822377a249be04e3e03aee",
+      "verified": true
+    },
+    {
+      "path": "data/train-00003-of-00013.parquet",
+      "bytes": 433886942,
+      "sha256": "58f34dfe6be7ee7b514c62c00391752a47225c5f2708102eb2c713f59de3f78e",
+      "source_lfs_sha256": "58f34dfe6be7ee7b514c62c00391752a47225c5f2708102eb2c713f59de3f78e",
+      "source_git_blob": "aa7f0a728ade09d0cd4285e2791abb306c6648d3",
+      "verified": true
+    },
+    {
+      "path": "data/train-00002-of-00013.parquet",
+      "bytes": 423905295,
+      "sha256": "3224e0bc090483ac233a89f0bea346e9f5743fe17bf378fbf596f5c3aa82e857",
+      "source_lfs_sha256": "3224e0bc090483ac233a89f0bea346e9f5743fe17bf378fbf596f5c3aa82e857",
+      "source_git_blob": "be2e2f249a7660fd4ff8c8b00aa24d1f0af98567",
+      "verified": true
+    },
+    {
+      "path": "data/train-00005-of-00013.parquet",
+      "bytes": 421526738,
+      "sha256": "12423cb37afe115a5e4da8f3650e2ad8df64ede1135d00668e3d5fc05540edfd",
+      "source_lfs_sha256": "12423cb37afe115a5e4da8f3650e2ad8df64ede1135d00668e3d5fc05540edfd",
+      "source_git_blob": "cb3b8c1bea10954ed1131e69dc494665ff05fff3",
+      "verified": true
+    },
+    {
+      "path": "data/train-00004-of-00013.parquet",
+      "bytes": 444560555,
+      "sha256": "74ca36e13fb0302354c5d0e8b0c1be5cf7bba1ed1e086b3580c81c16a4c7060d",
+      "source_lfs_sha256": "74ca36e13fb0302354c5d0e8b0c1be5cf7bba1ed1e086b3580c81c16a4c7060d",
+      "source_git_blob": "b6f9094f2da5554b0e57fff9203f4a61768a7600",
+      "verified": true
+    },
+    {
+      "path": "data/train-00007-of-00013.parquet",
+      "bytes": 416273013,
+      "sha256": "e91a6578b4248f36021843ff1acd57524eee00f2e0dcb616569ec43c23e0e017",
+      "source_lfs_sha256": "e91a6578b4248f36021843ff1acd57524eee00f2e0dcb616569ec43c23e0e017",
+      "source_git_blob": "b06cd457520ed968ad433b0ad513f25f17e1ec87",
+      "verified": true
+    },
+    {
+      "path": "data/train-00006-of-00013.parquet",
+      "bytes": 413581335,
+      "sha256": "d7a2091b7aa8f11a28cf7da17e6e6a16af1a37077e37c7361deebf3f61921713",
+      "source_lfs_sha256": "d7a2091b7aa8f11a28cf7da17e6e6a16af1a37077e37c7361deebf3f61921713",
+      "source_git_blob": "a7df08804e46d0fd9d0a73cc6fbb28ac0e3e09c0",
+      "verified": true
+    },
+    {
+      "path": "data/train-00009-of-00013.parquet",
+      "bytes": 408355751,
+      "sha256": "7ebb756febf2c7dbb9d3cbed1bfeb6eaa35144dae45390d5e30fd7cc94ae2de2",
+      "source_lfs_sha256": "7ebb756febf2c7dbb9d3cbed1bfeb6eaa35144dae45390d5e30fd7cc94ae2de2",
+      "source_git_blob": "08ed29d59ef8b890a0b7ccab16c2dc6b767b58e0",
+      "verified": true
+    },
+    {
+      "path": "data/train-00010-of-00013.parquet",
+      "bytes": 407412507,
+      "sha256": "5a28c3c1797bc0d37800c056961cad8a2d9b168c2ff0be2e2f96468e4b7a22fe",
+      "source_lfs_sha256": "5a28c3c1797bc0d37800c056961cad8a2d9b168c2ff0be2e2f96468e4b7a22fe",
+      "source_git_blob": "566dbd3e4b9fc7b5edcc0e9cb9d5aadf9595a877",
+      "verified": true
+    },
+    {
+      "path": "data/train-00008-of-00013.parquet",
+      "bytes": 401723451,
+      "sha256": "640756e65d16557e950f3c5e2f1ebf480ad8277abbf1d7d5eb431a3ed270076f",
+      "source_lfs_sha256": "640756e65d16557e950f3c5e2f1ebf480ad8277abbf1d7d5eb431a3ed270076f",
+      "source_git_blob": "40ec5b7d34afc7bb3c5628d0f6c61d94eacf85ed",
+      "verified": true
+    },
+    {
+      "path": "data/train-00011-of-00013.parquet",
+      "bytes": 413388405,
+      "sha256": "8f41beb883568ec47db094af370f2578fdf7dfed574d4853827bf065bb2800dc",
+      "source_lfs_sha256": "8f41beb883568ec47db094af370f2578fdf7dfed574d4853827bf065bb2800dc",
+      "source_git_blob": "328eb8f1145dcd1aef4904b2e1bb9c84e4b35f9f",
+      "verified": true
+    },
+    {
+      "path": "data/validation-00000-of-00001.parquet",
+      "bytes": 216663606,
+      "sha256": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+      "source_lfs_sha256": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+      "source_git_blob": "20fc029524ecafd97757757c0992d0c261535545",
+      "verified": true
+    },
+    {
+      "path": "data/train-00012-of-00013.parquet",
+      "bytes": 433604121,
+      "sha256": "f6a9e8ece58aab927b686ff20112e40077a87de530cb70c2996ad013fb99133d",
+      "source_lfs_sha256": "f6a9e8ece58aab927b686ff20112e40077a87de530cb70c2996ad013fb99133d",
+      "source_git_blob": "409ca10149983bd67e878425c3e7e56f9b5e82cd",
+      "verified": true
+    }
+  ],
+  "completed_at_utc": "2026-10-28T20:49:56.122403+00:00",
+  "license_file_bytes": 0
+}

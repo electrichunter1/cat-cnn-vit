@@ -1,0 +1,42 @@
+{
+  "accuracy": 0.5960523744381474,
+  "balanced_accuracy": 0.5482525034360888,
+  "cat_precision": 0.005805515239477504,
+  "cat_recall": 0.5,
+  "not_cat_recall": 0.5965050068721774,
+  "cat_f1": 0.011477761836441894,
+  "not_cat_f1": 0.746162348028982,
+  "macro_f1": 0.3788200549327119,
+  "confusion_matrix": [
+    [
+      3038,
+      2055
+    ],
+    [
+      12,
+      12
+    ]
+  ],
+  "roc_auc": 0.5604138032593756,
+  "images": 5117,
+  "cat_count": 24,
+  "negative_count": 5093,
+  "loss": 0.813465588815468,
+  "optimizer_steps": 20,
+  "batches_presented": 20,
+  "unique_ids_visited": 5117,
+  "visited_id_order_sha256": "0be3b355ca35d7e3a92e592bef636071f6c701dccfc1aab50589459cd7c92af5",
+  "coverage_complete": false,
+  "model": "vit",
+  "warm_pipeline_seconds": 0.30322349999914877,
+  "numerical": {
+    "finite_loss_and_gradients": true,
+    "relative_loss_difference": 0.0020613607484847307,
+    "gradient_cosine": 0.9999818205833435,
+    "preliminary_gate": true,
+    "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+  },
+  "images_per_second": 16875.341126312323,
+  "peak_gpu_allocated_gib": 0.7138910293579102,
+  "scope": "Twenty real training batches on disposable random weights; no checkpoint, validation or test"
+}

@@ -1,0 +1,35 @@
+{
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "created_at_utc": "2026-10-28T21:02:30.724980+00:00",
+  "train": {
+    "rows": 1281167,
+    "unique_pixel_hashes": 1275219,
+    "duplicate_rows": 5948,
+    "conflicting_binary_hash_groups": 11,
+    "cross_split_hash_groups_excluded": 797,
+    "eligible_unique_rows": 1274411
+  },
+  "official_validation": {
+    "rows": 50000,
+    "unique_pixel_hashes": 49971,
+    "duplicate_rows": 29,
+    "conflicting_binary_hash_groups": 0,
+    "cross_split_hash_groups_excluded": 0,
+    "eligible_unique_rows": 49971
+  },
+  "eligible_train_cat_counts": {
+    "281": 1294,
+    "282": 1287,
+    "283": 1300,
+    "284": 1296,
+    "285": 1297
+  },
+  "eligible_test_cat_counts": {
+    "281": 50,
+    "282": 50,
+    "283": 50,
+    "284": 50,
+    "285": 50
+  },
+  "scope": "Exact decoded RGB identity only; near duplicates are not detected. Training excludes every official-validation pixel hash."
+}

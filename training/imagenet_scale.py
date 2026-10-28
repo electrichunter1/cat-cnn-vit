@@ -6,7 +6,8 @@ protocol with approved_for_full_training=true; smoke mode never opens a test set
 import argparse
 import csv
 import copy
-from contextlib import nullcontext
+from contextlib import nullcontext, contextmanager
+import ctypes
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -14,6 +15,7 @@ import math
 import platform
 from pathlib import Path
 import subprocess
+import threading
 import time
 import numpy as np
 import torch
@@ -25,6 +27,23 @@ from data.imagenet128 import CachedImages, FullCoverageBatches, CAT_CLASSES, SIZ
 from data.imagenet128_source import DEFAULT_DATA, REVISION, sha256
 from evaluation.metrics import binary_roc_auc
 from training.train import make_model, classification_metrics
+
+
+@contextmanager
+def keep_windows_awake():
+    """Main-thread execution request only; no persistent power-policy edit."""
+    if platform.system() != "Windows":
+        raise RuntimeError("Windows execution request cannot run on another platform")
+    continuous, system_required = 0x80000000, 0x00000001
+    function = ctypes.windll.kernel32.SetThreadExecutionState
+    function.argtypes, function.restype = [ctypes.c_uint], ctypes.c_uint
+    previous = function(continuous | system_required)
+    if not previous:
+        raise OSError("Windows keep-awake request failed")
+    try:
+        yield
+    finally:
+        function(previous | continuous)
 
 
 def assert_cuda_execution(model, images, targets, optimizer=None):
@@ -40,6 +59,38 @@ def assert_cuda_execution(model, images, targets, optimizer=None):
 
 def make_optimizer(model, lr, weight_decay):
     return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, fused=True, capturable=True)
+
+
+class GPUMonitor:
+    """Low-frequency device utilization/VRAM samples, including pipeline waits."""
+    def __init__(self, output):
+        self.output, self.stop = output, threading.Event()
+        self.samples = []
+        self.thread = threading.Thread(target=self.loop, daemon=True)
+        self.thread.start()
+
+    def loop(self):
+        while not self.stop.is_set():
+            try:
+                measured = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total", "--format=csv,noheader,nounits"],
+                                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                                          timeout=3, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                values = [int(value.strip()) for value in measured.stdout.splitlines()[0].split(",")]
+                sample = {"utc": datetime.now(timezone.utc).isoformat(), "gpu_utilization_percent": values[0],
+                          "used_vram_mib": values[1], "total_vram_mib": values[2]}
+                self.samples.append(sample)
+                with (self.output / "gpu-telemetry.jsonl").open("a", encoding="utf-8", newline="\n") as handle:
+                    handle.write(json.dumps(sample) + "\n")
+            except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+                pass
+            self.stop.wait(2)
+
+    def close(self):
+        self.stop.set(); self.thread.join(timeout=4)
+        return {"samples": len(self.samples),
+                "mean_gpu_utilization_percent": float(np.mean([x["gpu_utilization_percent"] for x in self.samples])) if self.samples else None,
+                "maximum_vram_mib": max((x["used_vram_mib"] for x in self.samples), default=None),
+                "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"}
 
 
 def weighted_example_loss(logits, targets, weights):
@@ -267,6 +318,7 @@ def run_one(name, size, protocol, protocol_path, data, output):
               "created_at_utc": datetime.now(timezone.utc).isoformat()}
     output.mkdir(parents=True)
     (output / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
+    monitor = GPUMonitor(output)
     best_score, best_epoch, updates, presentations = -1.0, None, 0, 0
     experiment_start = time.perf_counter()
     for epoch in range(1, epochs + 1):
@@ -318,6 +370,7 @@ def run_one(name, size, protocol, protocol_path, data, output):
               "optimizer_updates": updates, "image_presentations": presentations,
               "natural_test": natural, "balanced_test": balanced,
               "checkpoint_sha256": sha256(output / "best.pt"),
+              "gpu_telemetry": monitor.close(),
               "elapsed_seconds_including_validation_saving_test": time.perf_counter() - experiment_start}
     (output / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     return result
@@ -347,7 +400,8 @@ def main():
             raise ValueError("This training size has not received explicit protocol approval")
         if args.output is None:
             parser.error("--output must be a new run directory")
-        run_one(args.model, args.size, protocol, path, args.data, args.output)
+        with keep_windows_awake():
+            run_one(args.model, args.size, protocol, path, args.data, args.output)
     else:
         # A partial, discarded training microbenchmark; no validation or test reads.
         frozen = np.load(args.data / "cache/frozen-indices.npz", allow_pickle=False)
