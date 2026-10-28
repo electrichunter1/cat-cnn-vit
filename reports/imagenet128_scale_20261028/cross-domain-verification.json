@@ -1,0 +1,286 @@
+{
+  "passed": true,
+  "matrix": [
+    {
+      "model": "cnn",
+      "trained_on": "old_openimages",
+      "tested_on": "imagenet_official_validation",
+      "images": 50000,
+      "cat_count": 250,
+      "metrics": {
+        "accuracy": 0.90244,
+        "balanced_accuracy": 0.6684020100502512,
+        "macro_f1": 0.49550230062120604,
+        "cat_recall": 0.432,
+        "not_cat_recall": 0.9048040201005025,
+        "roc_auc": 0.8141500703517588,
+        "confusion_matrix": [
+          [
+            45014,
+            4736
+          ],
+          [
+            142,
+            108
+          ]
+        ]
+      },
+      "frozen_balanced500_metrics": {
+        "accuracy": 0.668,
+        "balanced_accuracy": 0.668,
+        "macro_f1": 0.6484183059692641,
+        "cat_recall": 0.432,
+        "not_cat_recall": 0.904,
+        "roc_auc": 0.818752,
+        "confusion_matrix": [
+          [
+            226,
+            24
+          ],
+          [
+            142,
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "old_openimages",
+      "tested_on": "old_openimages_frozen_test",
+      "images": 1232,
+      "cat_count": 1038,
+      "metrics": {
+        "accuracy": 0.7516233766233766,
+        "balanced_accuracy": 0.6241781379735019,
+        "macro_f1": 0.6016096579476862,
+        "cat_recall": 0.8102119460500964,
+        "not_cat_recall": 0.4381443298969072,
+        "roc_auc": 0.6844645730290209,
+        "confusion_matrix": [
+          [
+            85,
+            109
+          ],
+          [
+            197,
+            841
+          ]
+        ]
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "imagenet_1m",
+      "tested_on": "imagenet_official_validation",
+      "images": 50000,
+      "cat_count": 250,
+      "metrics": {
+        "accuracy": 0.87652,
+        "balanced_accuracy": 0.7966633165829146,
+        "macro_f1": 0.49437620548771144,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.8773266331658292,
+        "roc_auc": 0.8721460904522613,
+        "confusion_matrix": [
+          [
+            43647,
+            6103
+          ],
+          [
+            71,
+            179
+          ]
+        ]
+      },
+      "frozen_balanced500_metrics": {
+        "accuracy": 0.796,
+        "balanced_accuracy": 0.796,
+        "macro_f1": 0.7946859903381642,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.876,
+        "roc_auc": 0.876656,
+        "confusion_matrix": [
+          [
+            219,
+            31
+          ],
+          [
+            71,
+            179
+          ]
+        ]
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "imagenet_1m",
+      "tested_on": "old_openimages_frozen_test",
+      "images": 1232,
+      "cat_count": 1038,
+      "metrics": {
+        "accuracy": 0.7069805194805194,
+        "balanced_accuracy": 0.6291192419998808,
+        "macro_f1": 0.5834028829608564,
+        "cat_recall": 0.7427745664739884,
+        "not_cat_recall": 0.5154639175257731,
+        "roc_auc": 0.6553592356434856,
+        "confusion_matrix": [
+          [
+            100,
+            94
+          ],
+          [
+            267,
+            771
+          ]
+        ]
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "old_openimages",
+      "tested_on": "imagenet_official_validation",
+      "images": 50000,
+      "cat_count": 250,
+      "metrics": {
+        "accuracy": 0.67824,
+        "balanced_accuracy": 0.6850854271356783,
+        "macro_f1": 0.4142677121198679,
+        "cat_recall": 0.692,
+        "not_cat_recall": 0.6781708542713568,
+        "roc_auc": 0.7661803015075377,
+        "confusion_matrix": [
+          [
+            33739,
+            16011
+          ],
+          [
+            77,
+            173
+          ]
+        ]
+      },
+      "frozen_balanced500_metrics": {
+        "accuracy": 0.67,
+        "balanced_accuracy": 0.6699999999999999,
+        "macro_f1": 0.6698402026580865,
+        "cat_recall": 0.692,
+        "not_cat_recall": 0.648,
+        "roc_auc": 0.754048,
+        "confusion_matrix": [
+          [
+            162,
+            88
+          ],
+          [
+            77,
+            173
+          ]
+        ]
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "old_openimages",
+      "tested_on": "old_openimages_frozen_test",
+      "images": 1232,
+      "cat_count": 1038,
+      "metrics": {
+        "accuracy": 0.7297077922077922,
+        "balanced_accuracy": 0.567164253222891,
+        "macro_f1": 0.5557033213736878,
+        "cat_recall": 0.8044315992292871,
+        "not_cat_recall": 0.32989690721649484,
+        "roc_auc": 0.6160141429791629,
+        "confusion_matrix": [
+          [
+            64,
+            130
+          ],
+          [
+            203,
+            835
+          ]
+        ]
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "imagenet_1m",
+      "tested_on": "imagenet_official_validation",
+      "images": 50000,
+      "cat_count": 250,
+      "metrics": {
+        "accuracy": 0.72934,
+        "balanced_accuracy": 0.734643216080402,
+        "macro_f1": 0.43471489205860186,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.729286432160804,
+        "roc_auc": 0.8080492864321608,
+        "confusion_matrix": [
+          [
+            36282,
+            13468
+          ],
+          [
+            65,
+            185
+          ]
+        ]
+      },
+      "frozen_balanced500_metrics": {
+        "accuracy": 0.736,
+        "balanced_accuracy": 0.736,
+        "macro_f1": 0.7359957759324149,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.732,
+        "roc_auc": 0.820464,
+        "confusion_matrix": [
+          [
+            183,
+            67
+          ],
+          [
+            65,
+            185
+          ]
+        ]
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "imagenet_1m",
+      "tested_on": "old_openimages_frozen_test",
+      "images": 1232,
+      "cat_count": 1038,
+      "metrics": {
+        "accuracy": 0.6915584415584416,
+        "balanced_accuracy": 0.57176767375802,
+        "macro_f1": 0.5457491606993848,
+        "cat_recall": 0.7466281310211946,
+        "not_cat_recall": 0.39690721649484534,
+        "roc_auc": 0.6265965476828953,
+        "confusion_matrix": [
+          [
+            77,
+            117
+          ],
+          [
+            263,
+            775
+          ]
+        ]
+      }
+    }
+  ],
+  "actual_heatmap_inputs_verified": 8,
+  "native_rollout_max_logit_abs_error": 8.344650268554688e-07,
+  "method": "Independent CSV confusion counts and direct pairwise AUC with tie half-credit, actual frozen test paths/targets, original source indices, numeric maps and exact cached input bytes.",
+  "scope": "Fixed saved checkpoints and argmax rule; no fitting, threshold selection or additional training.",
+  "limitations": [
+    "Sources differ in labels, prevalence, preprocessing and training recipe. The matrix does not isolate data quantity or a single cause.",
+    "One seed; tiny models trained from scratch. No confidence intervals or convergence claim.",
+    "Illustrative heatmaps are not population estimates or proof of object-level causal recognition."
+  ]
+}

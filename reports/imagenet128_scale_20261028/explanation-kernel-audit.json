@@ -1,0 +1,62 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.14.1+cu132",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "index": 129,
+  "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+  "checkpoint_unchanged": true,
+  "saved_test_cat_score": 0.6585903763771057,
+  "probes": {
+    "native_cuda_batch256": {
+      "logits": [
+        -0.11994136869907379,
+        0.5370774269104004
+      ],
+      "cat_score": 0.6585903763771057,
+      "max_abs_logit_error_from_native_batch": 0.0
+    },
+    "native_cuda_single": {
+      "logits": [
+        -0.11994095146656036,
+        0.5370771884918213
+      ],
+      "cat_score": 0.6585902571678162,
+      "max_abs_logit_error_from_native_batch": 4.172325134277344e-07
+    },
+    "cpu_default": {
+      "logits": [
+        -0.11968246102333069,
+        0.5367844104766846
+      ],
+      "cat_score": 0.6584662795066833,
+      "max_abs_logit_error_from_native_batch": 0.0002930164337158203
+    },
+    "cuda_rollout_gelu_none": {
+      "logits": [
+        -0.11968237161636353,
+        0.5367845296859741
+      ],
+      "cat_score": 0.6584663391113281,
+      "max_abs_logit_error_from_native_batch": 0.00029289722442626953
+    },
+    "cuda_rollout_gelu_tanh": {
+      "logits": [
+        -0.11994174122810364,
+        0.5370780229568481
+      ],
+      "cat_score": 0.6585906147956848,
+      "max_abs_logit_error_from_native_batch": 5.960464477539062e-07
+    },
+    "cuda_native_fastpath_disabled": {
+      "logits": [
+        -0.11968207359313965,
+        0.5367841720581055
+      ],
+      "cat_score": 0.658466100692749,
+      "max_abs_logit_error_from_native_batch": 0.0002932548522949219
+    }
+  },
+  "original_score_tolerance": 2e-05,
+  "original_rollout_logit_tolerance": 2e-05,
+  "resolution": "Use CUDA for explanations and explicit tanh GELU only inside attention reconstruction. Actual measured native CUDA forward is reproduced below the unchanged tolerance. CPU/default exact GELU replay exceeds tolerance and is not used for the final figures. No training, model, checkpoint or original prediction changed. This is an empirical check for this Torch build, not a universal kernel guarantee."
+}

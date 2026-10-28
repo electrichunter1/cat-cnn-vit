@@ -1,0 +1,67 @@
+{
+  "split": "test",
+  "images": 1232,
+  "loss": 0.621860340044096,
+  "accuracy": 0.6915584415584416,
+  "balanced_accuracy": 0.57176767375802,
+  "cat_precision": 0.8688340807174888,
+  "cat_recall": 0.7466281310211946,
+  "not_cat_recall": 0.39690721649484534,
+  "cat_f1": 0.8031088082901554,
+  "not_cat_f1": 0.2883895131086142,
+  "macro_f1": 0.5457491606993848,
+  "confusion_matrix": [
+    [
+      77,
+      117
+    ],
+    [
+      263,
+      775
+    ]
+  ],
+  "roc_auc": 0.6265965476828953,
+  "checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt",
+  "checkpoint_epoch": 10,
+  "model": "vit",
+  "device": "cuda",
+  "batch_size": 256,
+  "evaluation_seconds": 6.125,
+  "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
+  "dataset": {
+    "split": "test",
+    "data_root": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\assets\\downloaded_images",
+    "total": 1232,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 194,
+      "cat": 1038
+    },
+    "available_counts": {
+      "not_cat": 194,
+      "cat": 1038
+    },
+    "missing_counts": {
+      "not_cat": 0,
+      "cat": 0
+    },
+    "ignored_files": 0
+  },
+  "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",
+  "confusion_matrix_order": {
+    "rows": [
+      "not_cat",
+      "cat"
+    ],
+    "columns": [
+      "not_cat",
+      "cat"
+    ]
+  },
+  "source_manifest": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\cnn_all_100808_images_seed42_20261014\\test\\manifest.csv",
+  "source_manifest_sha256": "6b93a204ee65b2651872d9adeefa66cc837e27893f29a8619794e74fc0c342bd",
+  "manifest_sha256": "7683bdb894656ac31aeef353d38381061120407f4c5a067efa38f8caf2f3a949"
+}

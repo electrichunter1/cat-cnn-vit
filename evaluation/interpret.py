@@ -75,7 +75,7 @@ def gradcam(model,x):
         h.remove()
         model.zero_grad(set_to_none=True)
 
-def vit_rollout(model,x):
+def vit_rollout(model,x,gelu_approximation=None):
     """Equivalent pre-norm forward, requesting all heads' attention.
 
     Rollout averages heads, adds residual identity, row-normalizes each layer,
@@ -93,7 +93,13 @@ def vit_rollout(model,x):
             output,a=layer.self_attn(n,n,n,need_weights=True,average_attn_weights=False)
             tokens=tokens+layer.dropout1(output)
             n=layer.norm2(tokens)
-            tokens=tokens+layer.dropout2(layer.linear2(layer.dropout(layer.activation(layer.linear1(n)))))
+            hidden=layer.linear1(n)
+            # The deployed fused CUDA Transformer can use tanh GELU. An
+            # explicit override lets its instrumented replay match that kernel;
+            # callers must still check logits against the untouched model.
+            activated=(F.gelu(hidden,approximate=gelu_approximation)
+                       if gelu_approximation is not None else layer.activation(hidden))
+            tokens=tokens+layer.dropout2(layer.linear2(layer.dropout(activated)))
             weights.append(a.cpu().numpy())
             averaged=a.mean(1)+torch.eye(a.shape[-1],device=x.device)[None]
             averaged=averaged/averaged.sum(-1,keepdim=True)
@@ -111,9 +117,9 @@ def occlusion(model,x,chunk=16):
         # Zero in normalized space equals fixed mean RGB, not black.
         variants[idx,:,row*16:(row+1)*16,col*16:(col+1)*16]=0
     logits=torch.cat([predict(model,variants[i:i+chunk])[0] for i in range(0,64,chunk)])
-    drop_score=(base_score-logits.softmax(1)[:,1]).numpy().reshape(8,8)
+    drop_score=(base_score-logits.softmax(1)[:,1]).cpu().numpy().reshape(8,8)
     base_margin=(base_logits[:,1]-base_logits[:,0])
-    drop_margin=(base_margin-(logits[:,1]-logits[:,0])).numpy().reshape(8,8)
+    drop_margin=(base_margin-(logits[:,1]-logits[:,0])).cpu().numpy().reshape(8,8)
     return drop_score,drop_margin,base_logits
 
 def coarsen(cam):

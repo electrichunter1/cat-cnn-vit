@@ -8,12 +8,27 @@
     "skipped": 0
   },
   "windows_tests": {
-    "passed": 32,
-    "skipped": 1,
-    "reason": "Existing Windows account cannot create symlinks"
+    "passed": 61,
+    "skipped": 2,
+    "total": 63,
+    "date": "2026-10-28",
+    "scope": "Current full evaluation test suite, including actual CUDA checks",
+    "reason": "Two symlink creation tests skipped under existing Windows account permissions"
   },
   "photo_archive_jpg_hashes_verified": 102456,
   "photo_archive_upload": "complete; remote sizes and SHA256 match",
-  "windows_photos_restored": false,
-  "release_url": "https://github.com/electrichunter1/cat-cnn-vit/releases/tag/dataset-20261028"
+  "windows_photos_restored": true,
+  "release_url": "https://github.com/electrichunter1/cat-cnn-vit/releases/tag/dataset-20261028",
+  "windows_restored_split_counts": {
+    "train": 100808,
+    "validation": 416,
+    "test": 1232
+  },
+  "windows_photo_integrity_receipt": "reports/interpretability_20261028/windows-restore-verification.json",
+  "windows_photo_integrity": "All 102456 restored JPG SHA256 values match frozen October14 audit; 75 protected historical checkpoint/manifest files unchanged",
+  "windows_tests_historical_setup": {
+    "passed": 32,
+    "skipped": 1,
+    "reason": "Existing Windows account cannot create symlinks"
+  }
 }

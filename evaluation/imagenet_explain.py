@@ -144,11 +144,11 @@ def select_indices(predictions, count):
     return selected
 
 
-def tensor_from_cache(images, indices):
+def tensor_from_cache(images, indices, device="cpu"):
     # Copy only requested records from read-only memory maps. A uint8 CHW cache
     # avoids an unnecessary second image resize or access to uncropped originals.
     pixels = np.array(images[np.asarray(indices, dtype=np.int64)], copy=True)
-    tensor = torch.from_numpy(pixels).float().div_(255.0)
+    tensor = torch.from_numpy(pixels).to(device).float().div_(255.0)
     mean = tensor.new_tensor(NORMALIZE_MEAN).view(1, 3, 1, 1)
     std = tensor.new_tensor(NORMALIZE_STD).view(1, 3, 1, 1)
     return tensor.sub_(mean).div_(std)
@@ -226,8 +226,9 @@ def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output
     with torch.inference_mode():
         for start in range(0, len(indices), batch_size):
             current = indices[start:start + batch_size]
-            scores = model(tensor_from_cache(images, current).to(device)).softmax(1).cpu()
-            predicted = scores.argmax(1).numpy()
+            logits = model(tensor_from_cache(images, current).to(device))
+            scores = logits.softmax(1).cpu()
+            predicted = logits.argmax(1).cpu().numpy()
             for index, pred, score in zip(current, predicted, scores[:, 1].numpy()):
                 source_label = int(labels[index])
                 target = int(source_label in CAT_SOURCE_LABELS)
@@ -256,6 +257,9 @@ def main(argv=None):
     parser.add_argument("--examples", type=int, default=8)
     parser.add_argument("--score-tolerance", type=float, default=2e-5)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--explanation-device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--rollout-gelu-approximation", choices=("none", "tanh"), default="none",
+                        help="Reconstruction only; must pass unchanged-model logit equivalence. Windows fused CUDA forward uses tanh in the measured build.")
     parser.add_argument("--source-metadata", type=Path, help="Optional cache/dataset provenance JSON to retain in the methods record")
     parser.add_argument("--cross-domain-cnn-checkpoint", type=Path)
     parser.add_argument("--cross-domain-vit-checkpoint", type=Path)
@@ -270,12 +274,16 @@ def main(argv=None):
         raise FileExistsError(f"Refusing to overwrite existing explanation directory: {args.output}")
     start = time.time()
     torch.set_num_threads(args.threads)
+    torch.backends.cuda.matmul.fp32_precision = "ieee"
+    torch.backends.cudnn.conv.fp32_precision = "ieee"
+    torch.backends.cudnn.benchmark = False
     images, labels = load_cache(args.images, args.labels)
     paths = {name: getattr(args, name + "_checkpoint") for name in ("cnn", "vit")}
     prediction_paths = {name: getattr(args, name + "_predictions") for name in paths}
     predictions = {name: load_predictions(path, labels) for name, path in prediction_paths.items()}
     selected = select_indices(predictions, args.examples)
-    loaded = {name: checked_checkpoint(path, name) for name, path in paths.items()}
+    explanation_device = choose_device(args.explanation_device)
+    loaded = {name: checked_checkpoint(path, name, explanation_device) for name, path in paths.items()}
     models = {name: pair[0] for name, pair in loaded.items()}
     checkpoints = {name: pair[1] for name, pair in loaded.items()}
     checkpoint_hashes = {name: sha256(path) for name, path in paths.items()}
@@ -287,11 +295,11 @@ def main(argv=None):
     evidence, slide_data = [], {}
     max_rollout_error = 0.0
     for index in selected:
-        x = tensor_from_cache(images, [index])
+        x = tensor_from_cache(images, [index], explanation_device)
         pixels = np.array(images[index], copy=True)
         maps = {}
         cam, cnn_logits = gradcam(models["cnn"], x)
-        rollout, vit_logits, attention = vit_rollout(models["vit"], x)
+        rollout, vit_logits, attention = vit_rollout(models["vit"], x, args.rollout_gelu_approximation)
         normal_vit_logits = predict(models["vit"], x)[0]
         rollout_error = float((vit_logits - normal_vit_logits).abs().max())
         if rollout_error > 2e-5:
@@ -361,7 +369,8 @@ def main(argv=None):
         raise RuntimeError("A supplied checkpoint changed during explanation")
     result = {
         "created_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "device_for_explanations": "cpu", "torch_version": str(torch.__version__),
+        "device_for_explanations": str(explanation_device), "torch_version": str(torch.__version__),
+        "numerical_precision": "FP32; CUDA matrix multiplication and cuDNN convolution use IEEE precision; no autocast",
         "cache": {"images": str(args.images.resolve()), "labels": str(args.labels.resolve()),
                   "shape": list(images.shape), "image_dtype": str(images.dtype), "label_dtype": str(labels.dtype),
                   "comparison_prediction_rows": len(predictions["cnn"]),
@@ -380,6 +389,8 @@ def main(argv=None):
         "methods": {"preprocessing": "uint8 RGB /255, then the existing ImageNet mean/std normalization; no extra crop or resize",
                     "gradcam": "Positive Grad-CAM at final CNN feature grid, targeting cat logit minus not_cat logit; per-image scaled for display; negative evidence clipped.",
                     "rollout": "Class-agnostic mean-head attention + residual identity, row-normalized and composed across all four layers; CLS-to-patches. Ignores signed feature transformations and MLP attribution.",
+                    "rollout_gelu_approximation": args.rollout_gelu_approximation,
+                    "rollout_numeric_scope": "Only the instrumented reconstruction selects this GELU formula; original model, checkpoint, test predictions and training are unchanged. Every example must match untouched native forward within the original logit tolerance.",
                     "occlusion": "Replace one of all 64 non-overlapping 16 x 16 patches by fixed normalized zero (mean RGB). Signed original P(cat) minus masked P(cat); red lowers, blue raises cat score. Both models share symmetric scale within each figure.",
                     "probabilities": "Softmax scores are uncalibrated; a visual map is not proof of semantic recognition or a complete causal explanation."},
         "equivalence": {"rollout_max_logit_abs_error": max_rollout_error, "rollout_logit_tolerance": 2e-5,

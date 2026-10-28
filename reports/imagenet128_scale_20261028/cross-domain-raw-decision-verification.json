@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "cnn": {
+      "device": "cuda",
+      "images": 50000,
+      "predictions_sha256": "1ad5f31ff14057fd762534db8fe78ca47d4f8bfd53a837bf80221610752b1eac",
+      "byte_identical_raw_logit_argmax_replay": true
+    },
+    "vit": {
+      "device": "cuda",
+      "images": 50000,
+      "predictions_sha256": "188f2d86936cfc955e3f8610cf1df49ef5f8b31988f981340af84c47c02c4fe3",
+      "byte_identical_raw_logit_argmax_replay": true
+    }
+  }
+}

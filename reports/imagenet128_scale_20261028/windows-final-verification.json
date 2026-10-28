@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-10-28T21:55:37.277783+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.14.1+cu132",
+  "cuda_runtime": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "training_queue_exit_code": 0,
+  "completed_runs": 8,
+  "all_eight_prediction_and_training_contract_audits_passed": true,
+  "cross_domain_matrix_cells_verified": 8,
+  "heatmap_examples_verified": 8,
+  "tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s evaluation -p test_*.py -v",
+    "exit_code": 0,
+    "total": 63,
+    "passed": 61,
+    "skipped": 2,
+    "skip_reason": "Windows account symlink permissions; no CUDA skips",
+    "log_sha256": "f27f6446f6f42dc003b69ca549d48cbe32d51d53533de6ea058f81b1afba209c"
+  },
+  "current_source_sha256": {
+    "training/imagenet_scale.py": "57b6e9b7afb1c9a7676b1884e483852bfeb759adab298d7af6dfce2d066550f1",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "evaluation/imagenet_explain.py": "ac54d06898c7c6c2ac0d7e1c975c3789e5ee29ae10cdf0dc77501629354b67bc",
+    "evaluation/interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+    "evaluation/test_imagenet_explain.py": "72f7c3b005adb046d2db10d574a563b2c4357eae392cab531e87b1c32e92b645",
+    "evaluation/verify_imagenet_scale_results.py": "a702c30e64197cc01fccd8f5e80af67bdf2da230e4f115ec35854a6b91c79b91",
+    "evaluation/verify_cross_domain_results.py": "4c996888e696db164248d78b3b31d514b891616acb08db271f59248e45d8e0ec"
+  },
+  "restored_old_images_verified": 102456,
+  "protected_historical_checkpoint_and_manifest_files_unchanged": 75,
+  "full_source_corpus_published_to_git": false,
+  "small_illustrative_image_inputs_in_explanations": 8,
+  "precision": "BF16 CUDA training; FP32 IEEE CUDA selection/test/cross-domain/explanations; explicit tanh GELU only in rollout reconstruction, checked against native forward",
+  "limitations": "One seed; finite unequal update/exposure budgets; cross-source labels/preprocessing differ. Independent Mac review and final exactly-three-slide editing occur separately."
+}

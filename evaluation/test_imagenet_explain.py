@@ -17,9 +17,38 @@ from evaluation.imagenet_explain import (CAT_SOURCE_LABELS, SOFTMAX_BOUNDARY_LOW
                                          load_cache, load_predictions, select_indices,
                                          sha256, tensor_from_cache)
 from training.train import make_model
+from evaluation.interpret import occlusion, vit_rollout
+from training.imagenet_scale import preprocess_batch
 
 
 class ImageNetExplanationTests(unittest.TestCase):
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA native-forward explanation check")
+    def test_cuda_rollout_and_cache_preprocessing_match_native_forward(self):
+        torch.manual_seed(118)
+        images = np.random.default_rng(118).integers(0, 256, (2, 3, 128, 128), dtype=np.uint8)
+        previous_matmul = torch.backends.cuda.matmul.fp32_precision
+        previous_conv = torch.backends.cudnn.conv.fp32_precision
+        try:
+            torch.backends.cuda.matmul.fp32_precision = "ieee"
+            torch.backends.cudnn.conv.fp32_precision = "ieee"
+            x = tensor_from_cache(images, [0, 1], "cuda")
+            expected = preprocess_batch(torch.from_numpy(images), torch.device("cuda"))
+            torch.testing.assert_close(x, expected, rtol=0, atol=0)
+            model = make_model("vit").eval().cuda()
+            with torch.no_grad():
+                native = model(x)
+            heat, replay, attention = vit_rollout(model, x, "tanh")
+            torch.testing.assert_close(replay, native, rtol=1e-5, atol=2e-5)
+            self.assertEqual(heat.shape, (8, 8))
+            self.assertEqual(len(attention), 4)
+            score, margin, logits = occlusion(model, x[:1])
+            self.assertEqual(score.shape, (8, 8))
+            self.assertTrue(np.isfinite(margin).all())
+            self.assertEqual(logits.device.type, "cuda")
+        finally:
+            torch.backends.cuda.matmul.fp32_precision = previous_matmul
+            torch.backends.cudnn.conv.fp32_precision = previous_conv
+
     def setUp(self):
         torch.set_num_threads(2)
         self.temp = tempfile.TemporaryDirectory()
@@ -174,6 +203,9 @@ class ImageNetExplanationTests(unittest.TestCase):
         self.assertEqual(result["cross_domain"]["cnn"]["images"], 8)
         confusion = result["cross_domain"]["cnn"]["metrics"]["confusion_matrix"]
         self.assertEqual(sum(map(sum, confusion)), 8)
+        # This deliberately collapsed head has unequal raw logits while its
+        # float32 softmax rounds to a tie. Cross-domain decisions use raw logits.
+        self.assertEqual(confusion, [[0, 4], [0, 4]])
         for name, path in checkpoints.items():
             self.assertEqual(sha256(path), hashes[name])
         # The narrow band permits CSV parsing, but replay must resolve the

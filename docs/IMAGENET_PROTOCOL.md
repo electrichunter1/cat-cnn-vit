@@ -1,6 +1,6 @@
 # CNN and ViT million image scaling protocol
 
-Status: dataset preparation and GPU profiling. The recipe below is predeclared before test evaluation; batch 256 remains contingent on the GPU smoke/profile and code audit. No new training results are claimed here.
+Status: all eight Windows CUDA runs completed and independently verified on October 28, 2026. The recipe below was declared before test evaluation; actual approval, data hashes, smoke results and frozen membership are retained in `reports/imagenet128_scale_20261028/approved-protocol.json` and its supporting receipts. See `reports/imagenet128_scale_20261028/RESULTS.md` for measured results and cross-domain limitations. Historical candidate metadata is preserved without changing the protocol hash used by the runs.
 
 ## Source and binary labels
 
@@ -18,7 +18,7 @@ After checking exact duplicate/cross-split image hashes and positive availabilit
 
 A full training epoch must visit every selected unique image once. Do not substitute repeated augmentation or replacement sampling for unique image count. Use explicit class handling for the rare positive class; full permutations with a fixed global class-weighted mean loss preserve coverage. If batches are stratified, retain every image exactly once and record the quota rule. Report actual unique examples visited and total image presentations separately.
 
-## Models and pending GPU recipe
+## Models and GPU recipe
 
 Use the same scratch CatCNN (93,730 parameters) and CatViT (900,482), 128 RGB inputs, 16-pixel ViT patches, and two-class output mapping not_cat 0, cat 1. Preserve the earlier checkpoints. Use Windows CUDA on the RTX 5070 Ti, with a real-device assertion, finite-gradient/optimizer checks, measured throughput and memory, and explicitly recorded mixed precision if used.
 
