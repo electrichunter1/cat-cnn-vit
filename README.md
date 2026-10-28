@@ -1,5 +1,24 @@
 # Cat vision baselines
 
+## October 28 audit and cross-computer workflow
+
+The project is now versioned in the private [GitHub repository](https://github.com/electrichunter1/cat-cnn-vit). It contains **separate CNN and ViT cat-versus-non-cat models**, not a hybrid model.
+
+The saved 100,808-image checkpoints pass the architecture and evaluation audit. **Both use the full 128×128 photo**; the ViT processes 64 patches plus its class token. Their held-out balanced accuracies remain modest: CNN **62.42%**, ViT **56.72%**. Fresh evaluation exactly reproduced all 1,232 saved probabilities for both models.
+
+- [Full audit report](reports/interpretability_20261028/REPORT.md)
+- [Interactive heatmap gallery with 16 examples](reports/interpretability_20261028/gallery.html) (download/open locally; GitHub displays HTML source)
+- [What the heatmaps mean and their limits](reports/interpretability_20261028/INTERPRETATION.md)
+- [Architecture tests and the center-patch question](reports/interpretability_20261028/architecture_audit.md)
+- [Independent data and metric checks](reports/interpretability_20261028/evaluation_audit.md)
+- [Mac and Windows GitHub Desktop workflow](docs/CROSS_COMPUTER_WORKFLOW.md)
+- [Restore the frozen photos from the GitHub Release](docs/DATA_RESTORE.md)
+- [October 28 Letting Claude Cook slides](https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY)
+
+Run checks with `python -m unittest discover -s evaluation -p "test_*.py"`. After restoring images, reproduce the saved evaluation with `python -m evaluation.audit_saved_runs --device auto` and explanations with `python -m evaluation.interpret`.
+
+Historical reports below retain the dates and experimental scope they originally describe. Saved CSV bytes and checkpoint weights remain unchanged. New evaluation supports `--manifest` to replay a frozen split on either computer; saved checkpoint weights support inference but omit optimizer/RNG states required for exact interrupted-training continuation.
+
 ## Folder layout
 
 | Folder | Purpose | Start with |

@@ -1,0 +1,38 @@
+{
+  "audit_date": "2026-10-28",
+  "tests_run": 15,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "test_runtime_platform": "macOS CPU; Windows and Mac path strings covered in fixtures; native Windows execution not performed",
+  "real_historical_training_manifest": {
+    "source": "runs/cnn_all_100808_images_seed42_20261014/train_manifest.csv",
+    "rows_replayed": 100808,
+    "class_counts": {
+      "cat": 49808,
+      "not_cat": 51000
+    },
+    "source_sha256_before": "50f84e052a1adc4353c885859e9e3790fb42e7946924490b8cbb1091ba5665e5",
+    "source_sha256_after": "50f84e052a1adc4353c885859e9e3790fb42e7946924490b8cbb1091ba5665e5"
+  },
+  "fixes": [
+    "Resolve precise historical downloaded_images/split/class/id.jpg suffixes under current checked dataset root, preserving original CSV bytes.",
+    "Add optional evaluation --manifest and record source_manifest_sha256; default uses current available split."
+  ],
+  "protected_boundaries": [
+    "parent traversal",
+    "symlink escape",
+    "duplicate aliases",
+    "wrong split",
+    "wrong label",
+    "ambiguous downloaded_images markers",
+    "arbitrary outside basename matching"
+  ],
+  "frozen_evaluation_cli_fixture": {
+    "available_test_images": 4,
+    "selected_csv_images": 2,
+    "evaluated_images": 2,
+    "source_bytes_unchanged": true
+  },
+  "regression_coverage": "Direct and foreign-prefix paths reject official-ID symlinks escaping the dataset root, even when a rebuilt dataset lists the symlink."
+}

@@ -1,0 +1,8 @@
+{
+  "native_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "slide_count": 6,
+  "source_deck_preserved": true,
+  "all_slides_rendered_and_inspected": true,
+  "one_repair": "Removed inherited excessive paragraph spacing to resolve final-slide overflow",
+  "checks": "No unresolved structural issue-checker errors; captions and figures retain aspect ratios; editable native titles/captions/notes"
+}

@@ -11,7 +11,7 @@ already downloaded into their correct split and class directories are loaded.
 # Start at build_dataset() to follow how these pieces are assembled.
 
 import csv
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import random
 import re
 import warnings
@@ -225,15 +225,44 @@ def select_manifest(dataset, manifest_path):
     trains. It also supports explicit class counts when downloads do not permit
     a perfectly equal split. A CSV cannot introduce new files, change labels,
     borrow validation/test images, or repeat an image to inflate the count.
+
+    Historical CSVs record absolute paths from the computer that made the run.
+    When that prefix differs, an exact ``downloaded_images/split/class/id.jpg``
+    suffix is resolved beneath this dataset's image root. Paths already beneath
+    the current root and ``split/class/id.jpg`` relative paths also work. The
+    source CSV remains unchanged, preserving its historical SHA-256 fingerprint.
     """
     allowed = {str(Path(path).resolve()): target for path, target in dataset.samples}
+    image_root = Path(dataset.data_root).resolve()
     samples, seen = [], set()
     with Path(manifest_path).open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != ["path", "target"]:
             raise ValueError("Image manifest must have exactly the columns path,target")
         for row in reader:
-            path = str(Path(row["path"]).expanduser().resolve())
+            raw_path = row["path"]
+            # A manifest is an image selection, never a request to traverse the
+            # filesystem. Normalize separators so Windows CSVs work on macOS too.
+            parts = PurePosixPath(raw_path.replace("\\", "/")).parts
+            if ".." in parts:
+                raise ValueError(f"Parent traversal is not allowed in manifest paths: {raw_path}")
+            path = str(Path(raw_path).expanduser().resolve())
+            if path not in allowed:
+                markers = [index for index, part in enumerate(parts)
+                           if part == "downloaded_images"]
+                if len(markers) > 1:
+                    raise ValueError(f"Ambiguous downloaded_images path in manifest: {raw_path}")
+                suffix = parts[markers[0] + 1:] if markers else parts
+                if (len(suffix) == 3 and suffix[0] in SPLITS
+                        and suffix[1] in CLASS_TO_IDX
+                        and re.fullmatch(r"[0-9a-fA-F]{16}\.jpg", suffix[2])):
+                    candidate = Path(dataset.data_root).joinpath(*suffix).resolve()
+                    # Reject symlink escapes as well as explicit '..' segments.
+                    if not candidate.is_relative_to(image_root):
+                        raise ValueError(f"Manifest image escapes the dataset root: {raw_path}")
+                    path = str(candidate)
+            if path in allowed and not Path(path).is_relative_to(image_root):
+                raise ValueError(f"Manifest image escapes the dataset root: {raw_path}")
             if path not in allowed:
                 raise ValueError(f"Manifest image is not in the checked {dataset.split} split: {path}")
             target = int(row["target"])

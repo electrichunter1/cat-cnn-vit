@@ -8,13 +8,14 @@
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 import time
 
 from torch.utils.data import DataLoader
 
-from data.cat_data import build_dataset, dataset_summary
+from data.cat_data import build_dataset, dataset_summary, select_manifest
 from training.train import ROOT, choose_device, load_checkpoint, run_epoch, write_manifest
 
 
@@ -24,6 +25,8 @@ def main():
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--split", choices=("validation", "test"), default="validation")
     parser.add_argument("--data-root", type=Path, default=ROOT / "data/assets/downloaded_images")
+    parser.add_argument("--manifest", type=Path,
+                        help="Replay an exact frozen path,target CSV from this split, including paths from another computer.")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
     parser.add_argument("--output", type=Path, help="New folder for metrics, predictions and exact image list.")
@@ -37,8 +40,11 @@ def main():
     device = choose_device(args.device)
     model, checkpoint = load_checkpoint(args.checkpoint, device)
     # Use the input size the weights were trained with. This rebuilds the chosen
-    # split from files available NOW; it does not replay a saved run's CSV subset.
+    # split from files available NOW. --manifest restricts it to a frozen list;
+    # without that flag the historical/default behavior uses all available files.
     dataset = build_dataset(args.data_root, args.split, checkpoint["model_config"]["image_size"])
+    if args.manifest is not None:
+        dataset = select_manifest(dataset, args.manifest)
     # A swapped label map would make correct scores appear to predict the wrong class.
     if dataset.class_to_idx != checkpoint["class_to_idx"]:
         raise ValueError("Checkpoint and dataset class mappings differ.")
@@ -58,6 +64,9 @@ def main():
               "dataset": dataset_summary(dataset),
               "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",
               "confusion_matrix_order": {"rows": ["not_cat", "cat"], "columns": ["not_cat", "cat"]}}
+    if args.manifest is not None:
+        result["source_manifest"] = str(args.manifest.resolve())
+        result["source_manifest_sha256"] = hashlib.sha256(args.manifest.read_bytes()).hexdigest()
     if args.output is not None:
         args.output.mkdir(parents=True, exist_ok=False)
         result["manifest_sha256"] = write_manifest(dataset, args.output / "manifest.csv")

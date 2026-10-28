@@ -1,0 +1,57 @@
+{
+  "repository": "electrichunter1/cat-cnn-vit",
+  "release": "dataset-20261028",
+  "format": "Concatenate parts in listed order to obtain gzip-compressed tar; root prefix data/assets",
+  "jpg_count": 102456,
+  "train_jpg": 100808,
+  "validation_jpg": 416,
+  "test_jpg": 1232,
+  "parts": [
+    {
+      "name": "dataset.tar.gz.part-aa",
+      "bytes": 1572864000,
+      "sha256": "4c25807868a86469d71208ee817ec93f76232cdb27d3e03fbf8ac953188389e9"
+    },
+    {
+      "name": "dataset.tar.gz.part-ab",
+      "bytes": 1572864000,
+      "sha256": "3e5fa09a2b4f35caa99ef3f903a9ddcfee21d7ba9351c79194941e2c8141cf30"
+    },
+    {
+      "name": "dataset.tar.gz.part-ac",
+      "bytes": 1572864000,
+      "sha256": "217b8ab8be7efee59e5afdd024da91496c7c9ce35d06a4ec30fc47f4d7d51c86"
+    },
+    {
+      "name": "dataset.tar.gz.part-ad",
+      "bytes": 1572864000,
+      "sha256": "300856fe0bcab5b5a40654b53ed0bd585ff6c8b99d61d89f242f8439b721fa37"
+    },
+    {
+      "name": "dataset.tar.gz.part-ae",
+      "bytes": 1572864000,
+      "sha256": "96fa4268c8c77ba76aa557a5d3c314f8e0cd73785b401c0eab36dab1fc525b77"
+    },
+    {
+      "name": "dataset.tar.gz.part-af",
+      "bytes": 1572864000,
+      "sha256": "2d6dd0f473e10c594a9258eba2d5a7a29a9b5de95027f1ef0802f36e3ad239ea"
+    },
+    {
+      "name": "dataset.tar.gz.part-ag",
+      "bytes": 1572864000,
+      "sha256": "1dfb639676633f4b0ad44ba975b349ec27718a18b860186e5613070c8294fe55"
+    },
+    {
+      "name": "dataset.tar.gz.part-ah",
+      "bytes": 1572864000,
+      "sha256": "53169cc9c4b47afcd1ab5fb945170fbf4e12a1827f55f6711eb8a892d7b1a969"
+    },
+    {
+      "name": "dataset.tar.gz.part-ai",
+      "bytes": 1026150112,
+      "sha256": "4a5dcb51d631e4b3d022499c9c84f17c2988e4c96624394ff365349d4ccc6181"
+    }
+  ],
+  "total_archive_bytes": 13609062112
+}

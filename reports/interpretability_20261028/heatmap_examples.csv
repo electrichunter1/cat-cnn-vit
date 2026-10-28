@@ -1,0 +1,17 @@
+image_id,label,path_relative,cnn_cat_probability,cnn_category,cnn_prediction_live,cnn_historical_score_abs_error,vit_cat_probability,vit_category,vit_prediction_live,vit_historical_score_abs_error,rollout_logit_max_abs_error,cnn_gradcam_all_zero,figure
+00b6be538644be0b,cat,data/assets/downloaded_images/test/cat/00b6be538644be0b.jpg,0.7885823845863342,TP,cat,0.0,0.8185483813285828,TP,cat,1.1920928955078125e-07,0.0,False,heatmaps/01_00b6be538644be0b.png
+00d9419e2faa59fa,cat,data/assets/downloaded_images/test/cat/00d9419e2faa59fa.jpg,0.5549761056900024,TP,cat,5.960464477539063e-08,0.6703407168388367,TP,cat,5.960464477539063e-08,0.0,False,heatmaps/02_00d9419e2faa59fa.png
+0146ea9ba8c007b7,non-cat,data/assets/downloaded_images/test/not_cat/0146ea9ba8c007b7.jpg,0.3662755787372589,TN,non-cat,0.0,0.5410351157188416,FP,cat,5.960464477539063e-08,0.0,False,heatmaps/03_0146ea9ba8c007b7.png
+0698dcb3d83020c4,non-cat,data/assets/downloaded_images/test/not_cat/0698dcb3d83020c4.jpg,0.34401169419288635,TN,non-cat,5.960464477539063e-08,0.6039901375770569,FP,cat,5.960464477539063e-08,0.0,False,heatmaps/04_0698dcb3d83020c4.png
+014a106c70423f16,non-cat,data/assets/downloaded_images/test/not_cat/014a106c70423f16.jpg,0.8316159248352051,FP,cat,0.0,0.6906507611274719,FP,cat,0.0,0.0,False,heatmaps/05_014a106c70423f16.png
+02ecda99aed5218a,non-cat,data/assets/downloaded_images/test/not_cat/02ecda99aed5218a.jpg,0.9213733077049255,FP,cat,0.0,0.6504531502723694,FP,cat,0.0,0.0,False,heatmaps/06_02ecda99aed5218a.png
+00567dcce4a5f7d9,cat,data/assets/downloaded_images/test/cat/00567dcce4a5f7d9.jpg,0.41275539994239807,FN,non-cat,2.9802322387695312e-08,0.444832980632782,FN,non-cat,1.1920928955078125e-07,0.0,False,heatmaps/07_00567dcce4a5f7d9.png
+01180d9b9f2237f6,cat,data/assets/downloaded_images/test/cat/01180d9b9f2237f6.jpg,0.1447536200284958,FN,non-cat,0.0,0.1606866419315338,FN,non-cat,5.960464477539063e-08,0.0,False,heatmaps/08_01180d9b9f2237f6.png
+09e617098f3a6a5b,non-cat,data/assets/downloaded_images/test/not_cat/09e617098f3a6a5b.jpg,0.45264264941215515,TN,non-cat,2.9802322387695312e-08,0.4150707721710205,TN,non-cat,0.0,0.0,False,heatmaps/09_09e617098f3a6a5b.png
+0bbc17b8d5637323,non-cat,data/assets/downloaded_images/test/not_cat/0bbc17b8d5637323.jpg,0.40314993262290955,TN,non-cat,0.0,0.3504583239555359,TN,non-cat,1.1920928955078125e-07,0.0,False,heatmaps/10_0bbc17b8d5637323.png
+00dd6d717c50e78b,cat,data/assets/downloaded_images/test/cat/00dd6d717c50e78b.jpg,0.9213295578956604,TP,cat,0.0,0.8484081029891968,TP,cat,0.0,0.0,False,heatmaps/11_00dd6d717c50e78b.png
+012b40f0d9ccba39,cat,data/assets/downloaded_images/test/cat/012b40f0d9ccba39.jpg,0.892306387424469,TP,cat,0.0,0.7721637487411499,TP,cat,5.960464477539063e-08,0.0,False,heatmaps/12_012b40f0d9ccba39.png
+017c776a67956dd9,cat,data/assets/downloaded_images/test/cat/017c776a67956dd9.jpg,0.789397120475769,TP,cat,0.0,0.8427345156669617,TP,cat,0.0,0.0,False,heatmaps/13_017c776a67956dd9.png
+018376cd9ec14643,cat,data/assets/downloaded_images/test/cat/018376cd9ec14643.jpg,0.8135071396827698,TP,cat,0.0,0.8327513933181763,TP,cat,0.0,0.0,False,heatmaps/14_018376cd9ec14643.png
+01a471db31e88727,cat,data/assets/downloaded_images/test/cat/01a471db31e88727.jpg,0.8790602087974548,TP,cat,0.0,0.7847559452056885,TP,cat,0.0,0.0,False,heatmaps/15_01a471db31e88727.png
+01cc07838fc28a68,cat,data/assets/downloaded_images/test/cat/01cc07838fc28a68.jpg,0.7727051973342896,TP,cat,0.0,0.7938542366027832,TP,cat,5.960464477539063e-08,0.0,False,heatmaps/16_01cc07838fc28a68.png
