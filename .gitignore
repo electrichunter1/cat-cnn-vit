@@ -25,3 +25,7 @@ docs/**/final.json
 docs/**/requests.json
 
 .venv
+
+# Million-image source data and local decoded caches.
+data/external/
+data/imagenet_cache/

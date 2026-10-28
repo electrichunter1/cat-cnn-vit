@@ -1,0 +1,237 @@
+{
+  "repo": "benjamin-paine/imagenet-1k-128x128",
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "train_rows": 1281167,
+  "validation_rows": 50000,
+  "train_plus_val_bytes": 5708036928,
+  "footer_bytes_read": 14448,
+  "files_verified": 14,
+  "files": [
+    {
+      "path": "data/train-00000-of-00013.parquet",
+      "size": 438333832,
+      "sha256": "f617a73124e5d5c84ee5caa29571cb9bc863544e12c7e9cbd5bda8754dcb2bd8",
+      "parquet_rows": 98552,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2514273,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00000-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00001-of-00013.parquet",
+      "size": 434821377,
+      "sha256": "f6a99f617028f776b81e61a92255e3c28b484e7dad30496dee5dafec2b682ec0",
+      "parquet_rows": 98552,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2762259,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00001-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00002-of-00013.parquet",
+      "size": 423905295,
+      "sha256": "3224e0bc090483ac233a89f0bea346e9f5743fe17bf378fbf596f5c3aa82e857",
+      "parquet_rows": 98552,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2680774,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00002-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00003-of-00013.parquet",
+      "size": 433886942,
+      "sha256": "58f34dfe6be7ee7b514c62c00391752a47225c5f2708102eb2c713f59de3f78e",
+      "parquet_rows": 98552,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2562280,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00003-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00004-of-00013.parquet",
+      "size": 444560555,
+      "sha256": "74ca36e13fb0302354c5d0e8b0c1be5cf7bba1ed1e086b3580c81c16a4c7060d",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2389422,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00004-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00005-of-00013.parquet",
+      "size": 421526738,
+      "sha256": "12423cb37afe115a5e4da8f3650e2ad8df64ede1135d00668e3d5fc05540edfd",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2946484,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00005-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00006-of-00013.parquet",
+      "size": 413581335,
+      "sha256": "d7a2091b7aa8f11a28cf7da17e6e6a16af1a37077e37c7361deebf3f61921713",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3309957,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00006-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00007-of-00013.parquet",
+      "size": 416273013,
+      "sha256": "e91a6578b4248f36021843ff1acd57524eee00f2e0dcb616569ec43c23e0e017",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3031994,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00007-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00008-of-00013.parquet",
+      "size": 401723451,
+      "sha256": "640756e65d16557e950f3c5e2f1ebf480ad8277abbf1d7d5eb431a3ed270076f",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3486839,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00008-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00009-of-00013.parquet",
+      "size": 408355751,
+      "sha256": "7ebb756febf2c7dbb9d3cbed1bfeb6eaa35144dae45390d5e30fd7cc94ae2de2",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3300447,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00009-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00010-of-00013.parquet",
+      "size": 407412507,
+      "sha256": "5a28c3c1797bc0d37800c056961cad8a2d9b168c2ff0be2e2f96468e4b7a22fe",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3270239,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00010-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00011-of-00013.parquet",
+      "size": 413388405,
+      "sha256": "8f41beb883568ec47db094af370f2578fdf7dfed574d4853827bf065bb2800dc",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 3194104,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00011-of-00013.parquet"
+    },
+    {
+      "path": "data/train-00012-of-00013.parquet",
+      "size": 433604121,
+      "sha256": "f6a9e8ece58aab927b686ff20112e40077a87de530cb70c2996ad013fb99133d",
+      "parquet_rows": 98551,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 2694147,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/train-00012-of-00013.parquet"
+    },
+    {
+      "path": "data/validation-00000-of-00001.parquet",
+      "size": 216663606,
+      "sha256": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+      "parquet_rows": 50000,
+      "schema": [
+        "schema",
+        "image",
+        "bytes",
+        "path",
+        "label"
+      ],
+      "parquet_metadata_total_bytes": 1536561,
+      "bytes_read": 1032,
+      "url": "https://huggingface.co/datasets/benjamin-paine/imagenet-1k-128x128/resolve/dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b/data/validation-00000-of-00001.parquet"
+    }
+  ],
+  "errors": [],
+  "verification_boundary": "Parquet file headers/footers, LFS hashes, primary metadata and sample rows only. Not a complete pixel download, decode, or content checksum verification."
+}
