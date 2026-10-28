@@ -4,8 +4,10 @@
   "windows_receipt_commit": "bec4f6aa61da64e13b699f950a0f42fcd47a08f3",
   "fresh_remote_clone_evidence_files_exact": 296,
   "mac_tests": {
-    "passed": 44,
-    "skipped": 0
+    "total": 63,
+    "passed": 60,
+    "skipped": 3,
+    "skip_reason": "CUDA-specific checks; CUDA checks passed on Windows"
   },
   "windows_tests": {
     "passed": 61,
@@ -30,5 +32,11 @@
     "passed": 32,
     "skipped": 1,
     "reason": "Existing Windows account cannot create symlinks"
-  }
+  },
+  "mac_tests_historical_setup": {
+    "passed": 44,
+    "skipped": 0
+  },
+  "final_three_slide_deck": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit",
+  "all_eight_new_runs_windows_cuda": true
 }

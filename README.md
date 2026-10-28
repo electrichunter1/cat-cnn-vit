@@ -1,5 +1,18 @@
 # Cat vision baselines
 
+## October 28: million-image Windows GPU update
+
+All eight new scratch runs (CNN and ViT at 1,000 / 10,000 / 100,000 / 1,000,000 distinct images) completed on the Windows RTX 5070 Ti CUDA GPU. The new source has 1,281,167 raw training rows. Selected training images are unique and disjoint from validation/test pixels. The million-image subset includes 5,000 cats. On the full 50,000-row test, balanced accuracy is 79.67% for CNN and 73.46% for ViT, with important false-alarm and prevalence limits.
+
+- [Final three-page seminar slides](reports/imagenet128_scale_20261028/Seminar-Three-Slides.pdf)
+- [Editable Google Slides](https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit)
+- [Results, cross-domain checks and explanations](reports/imagenet128_scale_20261028/RESULTS.md)
+- [Actual new heatmap gallery](reports/imagenet128_scale_20261028/gallery.html)
+- [Protocol and exact counts](docs/IMAGENET_PROTOCOL.md)
+- [GitHub Desktop workflow between Mac and Windows](docs/CROSS_COMPUTER_WORKFLOW.md)
+
+The new `training.imagenet_scale` entry point requires Windows and CUDA and stops if they are unavailable. The original historical experiments below are preserved.
+
 ## October 28 audit and cross-computer workflow
 
 The project is now versioned in the private [GitHub repository](https://github.com/electrichunter1/cat-cnn-vit). It contains **separate CNN and ViT cat-versus-non-cat models**, not a hybrid model.

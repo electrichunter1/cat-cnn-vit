@@ -1,0 +1,905 @@
+{
+  "created_at_utc": "2026-10-28T21:41:02.399556+00:00",
+  "status": "partial - seven completed runs, including million-image CNN; million-image ViT not yet present",
+  "is_final": false,
+  "input_git_commit": "d1678767c4416a0b76db8daa0f379832767cef21",
+  "expected_runs": [
+    "cnn_1000_seed42",
+    "vit_1000_seed42",
+    "cnn_10000_seed42",
+    "vit_10000_seed42",
+    "cnn_100000_seed42",
+    "vit_100000_seed42",
+    "cnn_1000000_seed42",
+    "vit_1000000_seed42"
+  ],
+  "method": "Independent CSV parsing, direct confusion counts, explicit positive-negative score comparisons with half-credit ties. No import of experiment metric/evaluation functions. Checked CSV versus NPZ, checkpoint metadata/hash, frozen index membership, epoch/update/coverage records, and validation-only earliest-tie selection. No fresh image inference performed.",
+  "frozen_indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+  "frozen_indices_checks": {
+    "unique_balanced_test_rows": 500,
+    "unique_internal_validation_rows": 2000,
+    "nested_unique_training_sets": true,
+    "internal_validation_row_ids_disjoint_from_training": true,
+    "note": "Internal train/validation row identities share the original training pool; official test row integers are a separate identity namespace. Fresh train labels/pixel hashes were not reloaded on this Mac."
+  },
+  "runs": {
+    "cnn_1000_seed42": {
+      "passed": true,
+      "training_unique_images": 1000,
+      "training_unique_cats_from_config": 5,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 125,
+      "optimizer_updates": 500,
+      "image_presentations": 125000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+      "selection": {
+        "selected_epoch": 13,
+        "selected_validation_balanced_accuracy": 0.6345000000000001,
+        "eligible_epochs": [
+          13,
+          25,
+          38,
+          50,
+          63,
+          75,
+          88,
+          100,
+          113,
+          125
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.6345000000000001,
+          0.595,
+          0.585,
+          0.527,
+          0.52,
+          0.5385,
+          0.5225,
+          0.5585,
+          0.5485,
+          0.5025
+        ],
+        "epoch10_validation_balanced_accuracy": 0.625,
+        "epoch10_selection_eligible": false,
+        "last_validation_balanced_accuracy": 0.5025,
+        "last_train_balanced_accuracy": 0.9974874371859297,
+        "first_train_balanced_accuracy": 0.5889447236180905,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.6196,
+          "balanced_accuracy": 0.6595979899497487,
+          "cat_precision": 0.009152719665271966,
+          "cat_recall": 0.7,
+          "not_cat_recall": 0.6191959798994975,
+          "cat_f1": 0.018069179143004648,
+          "not_cat_f1": 0.7641076522386209,
+          "macro_f1": 0.39108841569081276,
+          "roc_auc": 0.7049547336683417,
+          "confusion_matrix": [
+            [
+              30805,
+              18945
+            ],
+            [
+              75,
+              175
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.674,
+          "balanced_accuracy": 0.6739999999999999,
+          "cat_precision": 0.6653992395437263,
+          "cat_recall": 0.7,
+          "not_cat_recall": 0.648,
+          "cat_f1": 0.682261208576998,
+          "not_cat_f1": 0.6652977412731006,
+          "macro_f1": 0.6737794749250493,
+          "roc_auc": 0.725696,
+          "confusion_matrix": [
+            [
+              162,
+              88
+            ],
+            [
+              75,
+              175
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 5.841255187988281e-06,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        500.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 45.81382109998958,
+      "input_sha256": {
+        "config.json": "24f4838027df53f51751bbb69574eee2c61f2a720826d5460ab8e80e1c93f96f",
+        "history.jsonl": "c5ec6b208ab4c6370ba6b925c4064846cd98e7529d107f5c8a876b4bb1977495",
+        "result.json": "061e0c62b377fa34dff0afb50f0296c46de208bd6cccbb3e1a86060f6944f5f1",
+        "test-predictions.csv": "8bd50c6733bfd9c6b7ffb3cfea57c5d51b215ec81de0be77b8265a6f2fa385e5",
+        "test-predictions.npz": "4250360dacd8e789a126bbcea916d5832e564e82f27312a5075705def5c692dc",
+        "best.pt": "023404af65321ffc056e9fccbca4e62232b42796ee8775653fccd33f000aeb20"
+      }
+    },
+    "vit_1000_seed42": {
+      "passed": true,
+      "training_unique_images": 1000,
+      "training_unique_cats_from_config": 5,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 125,
+      "optimizer_updates": 500,
+      "image_presentations": 125000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+      "selection": {
+        "selected_epoch": 38,
+        "selected_validation_balanced_accuracy": 0.502,
+        "eligible_epochs": [
+          13,
+          25,
+          38,
+          50,
+          63,
+          75,
+          88,
+          100,
+          113,
+          125
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.4885,
+          0.4995,
+          0.502,
+          0.501,
+          0.4985,
+          0.5,
+          0.5,
+          0.5,
+          0.501,
+          0.5005
+        ],
+        "epoch10_validation_balanced_accuracy": 0.4965,
+        "epoch10_selection_eligible": false,
+        "last_validation_balanced_accuracy": 0.5005,
+        "last_train_balanced_accuracy": 1.0,
+        "first_train_balanced_accuracy": 0.3221105527638191,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.97954,
+          "balanced_accuracy": 0.5041708542713568,
+          "cat_precision": 0.007643312101910828,
+          "cat_recall": 0.024,
+          "not_cat_recall": 0.9843417085427135,
+          "cat_f1": 0.011594202898550725,
+          "not_cat_f1": 0.9896630121760218,
+          "macro_f1": 0.5006286075372862,
+          "roc_auc": 0.46997672361809045,
+          "confusion_matrix": [
+            [
+              48971,
+              779
+            ],
+            [
+              244,
+              6
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.504,
+          "balanced_accuracy": 0.504,
+          "cat_precision": 0.6,
+          "cat_recall": 0.024,
+          "not_cat_recall": 0.984,
+          "cat_f1": 0.046153846153846156,
+          "not_cat_f1": 0.6648648648648648,
+          "macro_f1": 0.3555093555093555,
+          "roc_auc": 0.4736,
+          "confusion_matrix": [
+            [
+              246,
+              4
+            ],
+            [
+              244,
+              6
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 0.00015544891357421875,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        500.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 36.85025869999663,
+      "input_sha256": {
+        "config.json": "c92e77d05068103dfcb3d8543d25679ef22ac1d518b1066c118f64b686325500",
+        "history.jsonl": "569af78d54874deadbda5e426fef405120345d01922e715b45c3f6a459b18fc4",
+        "result.json": "22254aa7bb707237ce17d9e474da6f49c20f852885c00cb0765d84913bce772c",
+        "test-predictions.csv": "a53e0dfa5fb7b572a4e02eac00785b5e113400663afaa89374dd496aa4a37d84",
+        "test-predictions.npz": "5719bfd71d046da874a282adfe599cbd9872c22800a9c62f608a42791a7dc07e",
+        "best.pt": "a5b8e16b9474048a33c1e26a42a386b85010a34362a18c3f2a847042aca75f2b"
+      }
+    },
+    "cnn_10000_seed42": {
+      "passed": true,
+      "training_unique_images": 10000,
+      "training_unique_cats_from_config": 50,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 13,
+      "optimizer_updates": 520,
+      "image_presentations": 130000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+      "selection": {
+        "selected_epoch": 12,
+        "selected_validation_balanced_accuracy": 0.6795,
+        "eligible_epochs": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.64,
+          0.656,
+          0.6315,
+          0.653,
+          0.6174999999999999,
+          0.6114999999999999,
+          0.6145,
+          0.5985,
+          0.6795,
+          0.6365
+        ],
+        "epoch10_validation_balanced_accuracy": 0.6145,
+        "epoch10_selection_eligible": true,
+        "last_validation_balanced_accuracy": 0.6365,
+        "last_train_balanced_accuracy": 0.7511557788944724,
+        "first_train_balanced_accuracy": 0.6481407035175879,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.74876,
+          "balanced_accuracy": 0.6707738693467337,
+          "cat_precision": 0.011738578680203046,
+          "cat_recall": 0.592,
+          "not_cat_recall": 0.7495477386934674,
+          "cat_f1": 0.023020687509721575,
+          "not_cat_f1": 0.8558444837162332,
+          "macro_f1": 0.4394325856129774,
+          "roc_auc": 0.7422433366834171,
+          "confusion_matrix": [
+            [
+              37290,
+              12460
+            ],
+            [
+              102,
+              148
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.688,
+          "balanced_accuracy": 0.688,
+          "cat_precision": 0.7326732673267327,
+          "cat_recall": 0.592,
+          "not_cat_recall": 0.784,
+          "cat_f1": 0.6548672566371682,
+          "not_cat_f1": 0.7153284671532847,
+          "macro_f1": 0.6850978618952264,
+          "roc_auc": 0.766496,
+          "confusion_matrix": [
+            [
+              196,
+              54
+            ],
+            [
+              102,
+              148
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 6.973743438720703e-06,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        520.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 43.190772899994045,
+      "input_sha256": {
+        "config.json": "14e46ff0a236e136bdf0d9605967836892daa229c20851cf09a99ace2742b8bc",
+        "history.jsonl": "d74a56f7ec337d5f9c2972064061fc750f91cd9ae1209b572cae61c861d4fd71",
+        "result.json": "af8a90e0c8d4958a18d98024c1fbe61097ce08d5a041f08f128e0362abc7c8eb",
+        "test-predictions.csv": "75a70c8ec1b446411515a10e390ff04d1cc5f7a7cfec5894ad59fe3a69362460",
+        "test-predictions.npz": "b17340d21447068587c602543c5d35532f97e636f8483cd86401294dd06a3063",
+        "best.pt": "e293586e3125fecfa0802adb32093ff3828329a17f598324c665ac7038bb9589"
+      }
+    },
+    "vit_10000_seed42": {
+      "passed": true,
+      "training_unique_images": 10000,
+      "training_unique_cats_from_config": 50,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 13,
+      "optimizer_updates": 520,
+      "image_presentations": 130000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+      "selection": {
+        "selected_epoch": 11,
+        "selected_validation_balanced_accuracy": 0.6154999999999999,
+        "eligible_epochs": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.581,
+          0.5660000000000001,
+          0.5945,
+          0.5795,
+          0.5875,
+          0.5469999999999999,
+          0.5835,
+          0.6154999999999999,
+          0.5465,
+          0.589
+        ],
+        "epoch10_validation_balanced_accuracy": 0.5835,
+        "epoch10_selection_eligible": true,
+        "last_validation_balanced_accuracy": 0.589,
+        "last_train_balanced_accuracy": 0.6619597989949748,
+        "first_train_balanced_accuracy": 0.48678391959798994,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.39206,
+          "balanced_accuracy": 0.6188844221105527,
+          "cat_precision": 0.006934676654345622,
+          "cat_recall": 0.848,
+          "not_cat_recall": 0.3897688442211055,
+          "cat_f1": 0.013756854092988546,
+          "not_cat_f1": 0.5606036513971002,
+          "macro_f1": 0.2871802527450444,
+          "roc_auc": 0.6597454472361809,
+          "confusion_matrix": [
+            [
+              19391,
+              30359
+            ],
+            [
+              38,
+              212
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.592,
+          "balanced_accuracy": 0.592,
+          "cat_precision": 0.5608465608465608,
+          "cat_recall": 0.848,
+          "not_cat_recall": 0.336,
+          "cat_f1": 0.6751592356687898,
+          "not_cat_f1": 0.45161290322580644,
+          "macro_f1": 0.5633860694472981,
+          "roc_auc": 0.627488,
+          "confusion_matrix": [
+            [
+              84,
+              166
+            ],
+            [
+              38,
+              212
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 8.940696716308594e-06,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        520.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 32.818423499993514,
+      "input_sha256": {
+        "config.json": "f4ffcd2bfb2b6f8d961d0c10ab1b1085a03c8c251c7906b4bac7edd9752ed18e",
+        "history.jsonl": "5df7a5fc42e0bfddffb504ed53d830e1045791e70d1d428cc450c169d3de3726",
+        "result.json": "966838439f638569b5bdb470a77ecbbd9e4f98d5b1447b2e20256b0ddf3f882c",
+        "test-predictions.csv": "ef67fa9bd786152fa1ec959ca90125c82328611e74e56c8081f5f6e898708b7f",
+        "test-predictions.npz": "5db40588910a34bab503b48e6c148ee08eb8e0c4ad343fc95f409f51803521ad",
+        "best.pt": "0601075949ba2e7b7e376da2632dc322a997a03433256742eade8e1e4abb52e9"
+      }
+    },
+    "cnn_100000_seed42": {
+      "passed": true,
+      "training_unique_images": 100000,
+      "training_unique_cats_from_config": 500,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 10,
+      "optimizer_updates": 3910,
+      "image_presentations": 1000000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "c3b15799dc130222415a6726fe8bdfb8475f1f15",
+      "selection": {
+        "selected_epoch": 3,
+        "selected_validation_balanced_accuracy": 0.7535000000000001,
+        "eligible_epochs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.675,
+          0.6945,
+          0.7535000000000001,
+          0.6985,
+          0.7045,
+          0.7075,
+          0.744,
+          0.711,
+          0.721,
+          0.732
+        ],
+        "epoch10_validation_balanced_accuracy": 0.732,
+        "epoch10_selection_eligible": true,
+        "last_validation_balanced_accuracy": 0.732,
+        "last_train_balanced_accuracy": 0.7299195979899498,
+        "first_train_balanced_accuracy": 0.6634522613065327,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.77032,
+          "balanced_accuracy": 0.7512562814070352,
+          "cat_precision": 0.01577586206896552,
+          "cat_recall": 0.732,
+          "not_cat_recall": 0.7705125628140703,
+          "cat_f1": 0.030886075949367087,
+          "not_cat_f1": 0.8697220646625071,
+          "macro_f1": 0.4503040703059371,
+          "roc_auc": 0.820060824120603,
+          "confusion_matrix": [
+            [
+              38333,
+              11417
+            ],
+            [
+              67,
+              183
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.744,
+          "balanced_accuracy": 0.744,
+          "cat_precision": 0.75,
+          "cat_recall": 0.732,
+          "not_cat_recall": 0.756,
+          "cat_f1": 0.7408906882591093,
+          "not_cat_f1": 0.7470355731225297,
+          "macro_f1": 0.7439631306908194,
+          "roc_auc": 0.828496,
+          "confusion_matrix": [
+            [
+              189,
+              61
+            ],
+            [
+              67,
+              183
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 2.0563602447509766e-05,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        3910.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 134.27630140000838,
+      "input_sha256": {
+        "config.json": "58977a804a20dbae76e91908e5b96bc87e0294b92b0b1ec1546afa29174e0341",
+        "history.jsonl": "bc14dca0a0dc5f5afc9e8208b1862f9ec8ee71bd7c1ed89df8a70f2a5d809045",
+        "result.json": "522d6512aec1c92d069cf55f6652798861c7d47380c92497f6ba0d599a594b0a",
+        "test-predictions.csv": "0654cd677f7276084ea5014101da1aeb2b73ea5e6d21dab21f064e1239c445a8",
+        "test-predictions.npz": "38438f3e4221056884941baeedc12b9b2870d4b1a1b9803c4b1128e91333a20b",
+        "best.pt": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318"
+      }
+    },
+    "vit_100000_seed42": {
+      "passed": true,
+      "training_unique_images": 100000,
+      "training_unique_cats_from_config": 500,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 10,
+      "optimizer_updates": 3910,
+      "image_presentations": 1000000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "4ae4b8967abf7bada320f1341beba2bcb584d5ea",
+      "selection": {
+        "selected_epoch": 9,
+        "selected_validation_balanced_accuracy": 0.6755,
+        "eligible_epochs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.5425,
+          0.605,
+          0.591,
+          0.615,
+          0.641,
+          0.6495,
+          0.6725,
+          0.655,
+          0.6755,
+          0.607
+        ],
+        "epoch10_validation_balanced_accuracy": 0.607,
+        "epoch10_selection_eligible": true,
+        "last_validation_balanced_accuracy": 0.607,
+        "last_train_balanced_accuracy": 0.6926733668341709,
+        "first_train_balanced_accuracy": 0.5584472361809045,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.69358,
+          "balanced_accuracy": 0.6689145728643215,
+          "cat_precision": 0.010459299681673489,
+          "cat_recall": 0.644,
+          "not_cat_recall": 0.6938291457286432,
+          "cat_f1": 0.020584286901489484,
+          "not_cat_f1": 0.8183790319712649,
+          "macro_f1": 0.4194816594363772,
+          "roc_auc": 0.7407822713567839,
+          "confusion_matrix": [
+            [
+              34518,
+              15232
+            ],
+            [
+              89,
+              161
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.672,
+          "balanced_accuracy": 0.6719999999999999,
+          "cat_precision": 0.6822033898305084,
+          "cat_recall": 0.644,
+          "not_cat_recall": 0.7,
+          "cat_f1": 0.6625514403292181,
+          "not_cat_f1": 0.6809338521400778,
+          "macro_f1": 0.671742646234648,
+          "roc_auc": 0.744032,
+          "confusion_matrix": [
+            [
+              175,
+              75
+            ],
+            [
+              89,
+              161
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 4.9173831939697266e-06,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        3910.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 77.48238479999418,
+      "input_sha256": {
+        "config.json": "adc5dc8fbff6eddd1455ddbe3e0acd0296e12d38404d055e970da787dafef245",
+        "history.jsonl": "89063901e3a69d0d312e59346c0f3eb6e544a522e336c68630ab9fc6bbfb5c74",
+        "result.json": "cc6675a911417bb0d012925091fbd1b7839d2f8b52486220656d31c5b2e6f0cb",
+        "test-predictions.csv": "a508a6df8cb34054084757a6ef30d3ce996d830027e4f8e947baa58497d666f9",
+        "test-predictions.npz": "2eb147991ef990a77993743aac1a2cef0be7a52d278a22416b4e141b7f66663a",
+        "best.pt": "c3d2801196f96a6d15728852ffff5ce80da3aaed01702d71d796c87d94a700f9"
+      }
+    },
+    "cnn_1000000_seed42": {
+      "passed": true,
+      "training_unique_images": 1000000,
+      "training_unique_cats_from_config": 5000,
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 10,
+      "optimizer_updates": 39070,
+      "image_presentations": 10000000,
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16",
+      "recorded_code_commit": "4ae4b8967abf7bada320f1341beba2bcb584d5ea",
+      "selection": {
+        "selected_epoch": 6,
+        "selected_validation_balanced_accuracy": 0.7945,
+        "eligible_epochs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "selection_looks": 10,
+        "eligible_validation_balanced_accuracies": [
+          0.7324999999999999,
+          0.745,
+          0.781,
+          0.7605,
+          0.7865,
+          0.7945,
+          0.7869999999999999,
+          0.7484999999999999,
+          0.7789999999999999,
+          0.783
+        ],
+        "epoch10_validation_balanced_accuracy": 0.783,
+        "epoch10_selection_eligible": true,
+        "last_validation_balanced_accuracy": 0.783,
+        "last_train_balanced_accuracy": 0.7830356783919599,
+        "first_train_balanced_accuracy": 0.7082105527638192,
+        "earliest_max_validation_rule_passed": true
+      },
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.87652,
+          "balanced_accuracy": 0.7966633165829146,
+          "cat_precision": 0.028494110156001274,
+          "cat_recall": 0.716,
+          "not_cat_recall": 0.8773266331658292,
+          "cat_f1": 0.05480710349050827,
+          "not_cat_f1": 0.9339453074849147,
+          "macro_f1": 0.49437620548771144,
+          "roc_auc": 0.8721460904522613,
+          "confusion_matrix": [
+            [
+              43647,
+              6103
+            ],
+            [
+              71,
+              179
+            ]
+          ],
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750
+        },
+        "balanced_test": {
+          "accuracy": 0.796,
+          "balanced_accuracy": 0.796,
+          "cat_precision": 0.8523809523809524,
+          "cat_recall": 0.716,
+          "not_cat_recall": 0.876,
+          "cat_f1": 0.7782608695652173,
+          "not_cat_f1": 0.8111111111111111,
+          "macro_f1": 0.7946859903381642,
+          "roc_auc": 0.876656,
+          "confusion_matrix": [
+            [
+              219,
+              31
+            ],
+            [
+              71,
+              179
+            ]
+          ],
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_check": {
+        "exact_half_cat_scores": 0,
+        "stored_argmax_vs_probability_gt_half_disagreements": 0,
+        "disagreement_indices": [],
+        "minimum_absolute_score_distance_from_half": 9.5367431640625e-06,
+        "scope": "Stored class predictions preserved; no raw logits saved for direct replay."
+      },
+      "saved_arrays_equal_csv": true,
+      "frozen_balanced_membership_verified": true,
+      "best_checkpoint_metadata_hash_verified": true,
+      "last_optimizer_parameter_step_counters": [
+        39070.0
+      ],
+      "elapsed_seconds_including_validation_saving_test": 1061.6935630999942,
+      "input_sha256": {
+        "config.json": "2e12795cbbbbd2c1707cdf5f0c6f638c3e7b93311b4801bcb14dd1dd093c7c35",
+        "history.jsonl": "72bc842b3e7c8838051210fcfb01294f9442f8438227824b08bd35a981ae9d67",
+        "result.json": "a93465a86ac578f021f503fb6cb1a1463f46a014cb069ecb65b967f49cdadf03",
+        "test-predictions.csv": "e1f26795ccafe1c450ff45c1f7b2997607e1f8b7a3b8617c458546c2df29364b",
+        "test-predictions.npz": "336700585aeb1a4343736e4816eadcbed1ecabffb065f9b03a378c8362058ad2",
+        "best.pt": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397"
+      }
+    }
+  },
+  "limitations": [
+    "Only one initialization/training seed; confidence across training runs is not measured.",
+    "N=1000 has only five unique cat photographs (one per breed), N=10000 has 50, N=100000 has 500; repeated augmentations/epochs do not increase unique examples.",
+    "Budget is 125/13/10/10 full epochs and 500/520/3910/39070 optimizer updates, not an equal-compute scaling law.",
+    "The balanced 500-row view shares all 250 cats with the full 50000-row view; their scores are correlated. Differences in balanced accuracy/AUC between views arise from negative sampling.",
+    "The full official 50000-row test retains 29 duplicate RGB rows (49971 unique pixels) according to the saved identity audit; image independence is imperfect.",
+    "Other primary ImageNet classes are negatives, not verified absence of incidental cats. Source images were already center-square cropped; this changes corpus and spatial preprocessing relative to the old Open Images run.",
+    "Saved probabilities are rounded floating-point outputs; stored raw-logit argmax predictions are authoritative. This audit checks score-threshold agreement and records exact-half cases, but original raw logits were not saved."
+  ],
+  "completed_runs_verified": 7,
+  "missing_runs": [
+    "vit_1000000_seed42"
+  ],
+  "all_available_runs_passed": true,
+  "same_official_row_order_and_source_labels_across_completed_runs": true,
+  "paired_architectures_same_per_epoch_identity_order": "Verified for 1k/10k/100k pairs; million-image pair awaits ViT.",
+  "cnn_million_vs_100k_primary_delta": {
+    "accuracy": 0.10619999999999996,
+    "balanced_accuracy": 0.04540703517587941,
+    "roc_auc": 0.05208526633165833,
+    "cat_recall": -0.016000000000000014,
+    "not_cat_recall": 0.10681407035175883,
+    "cat_precision": 0.012718248087035755
+  }
+}

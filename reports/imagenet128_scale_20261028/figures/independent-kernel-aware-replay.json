@@ -1,0 +1,105 @@
+{
+  "scope": "Independent local CPU arithmetic reconstruction of the actual recorded CUDA explanation function. ViT uses explicit tanh GELU only in reconstruction to reproduce the empirically audited native CUDA fused kernel. Native/default CPU exact-GELU outputs are deliberately reported separately, not claimed identical. No source files/checkpoints changed.",
+  "rows": [
+    {
+      "index": 129,
+      "cnn_CPU_score_error_vs_saved_CUDA": 0.0,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 6.556510925292969e-07,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 0.00012373924255371094,
+      "cnn_gradcam_max_abs_error": 8.195638656616211e-08,
+      "vit_rollout_max_abs_error": 4.842877388000488e-08,
+      "vit_attention_max_abs_error": 2.86102294921875e-06,
+      "cnn_live_argmax": 1,
+      "vit_reconstructed_argmax": 1,
+      "cnn_occlusion_probability_max_abs_error": 2.980232238769531e-07,
+      "cnn_occlusion_margin_max_abs_error": 2.1457672119140625e-06,
+      "vit_occlusion_probability_max_abs_error": 1.0728836059570312e-06,
+      "vit_occlusion_margin_max_abs_error": 5.066394805908203e-06
+    },
+    {
+      "index": 0,
+      "cnn_CPU_score_error_vs_saved_CUDA": 2.9802322387695312e-08,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 6.705522537231445e-08,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 7.838010787963867e-06,
+      "cnn_gradcam_max_abs_error": 2.60770320892334e-08,
+      "vit_rollout_max_abs_error": 6.705522537231445e-08,
+      "vit_attention_max_abs_error": 1.4901161193847656e-06,
+      "cnn_live_argmax": 0,
+      "vit_reconstructed_argmax": 0
+    },
+    {
+      "index": 2,
+      "cnn_CPU_score_error_vs_saved_CUDA": 0.0,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 1.1920928955078125e-07,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 2.4974346160888672e-05,
+      "cnn_gradcam_max_abs_error": 6.332993507385254e-08,
+      "vit_rollout_max_abs_error": 4.842877388000488e-08,
+      "vit_attention_max_abs_error": 3.933906555175781e-06,
+      "cnn_live_argmax": 1,
+      "vit_reconstructed_argmax": 1,
+      "cnn_occlusion_probability_max_abs_error": 1.1920928955078125e-07,
+      "cnn_occlusion_margin_max_abs_error": 2.384185791015625e-06,
+      "vit_occlusion_probability_max_abs_error": 2.384185791015625e-07,
+      "vit_occlusion_margin_max_abs_error": 1.9073486328125e-06
+    },
+    {
+      "index": 732,
+      "cnn_CPU_score_error_vs_saved_CUDA": 0.0,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 5.364418029785156e-07,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 2.6226043701171875e-05,
+      "cnn_gradcam_max_abs_error": 5.2619725465774536e-08,
+      "vit_rollout_max_abs_error": 6.705522537231445e-08,
+      "vit_attention_max_abs_error": 2.384185791015625e-06,
+      "cnn_live_argmax": 0,
+      "vit_reconstructed_argmax": 1
+    },
+    {
+      "index": 1340,
+      "cnn_CPU_score_error_vs_saved_CUDA": 1.1641532182693481e-10,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 6.332993507385254e-08,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 8.359551429748535e-06,
+      "cnn_gradcam_max_abs_error": 3.864988684654236e-08,
+      "vit_rollout_max_abs_error": 4.470348358154297e-08,
+      "vit_attention_max_abs_error": 2.6226043701171875e-06,
+      "cnn_live_argmax": 0,
+      "vit_reconstructed_argmax": 0
+    },
+    {
+      "index": 1,
+      "cnn_CPU_score_error_vs_saved_CUDA": 1.1175870895385742e-08,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 7.450580596923828e-08,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 1.0669231414794922e-05,
+      "cnn_gradcam_max_abs_error": 5.960464477539063e-08,
+      "vit_rollout_max_abs_error": 3.725290298461914e-08,
+      "vit_attention_max_abs_error": 1.7881393432617188e-06,
+      "cnn_live_argmax": 0,
+      "vit_reconstructed_argmax": 0
+    },
+    {
+      "index": 3,
+      "cnn_CPU_score_error_vs_saved_CUDA": 5.960464477539063e-08,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 2.980232238769531e-07,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 1.1146068572998047e-05,
+      "cnn_gradcam_max_abs_error": 3.3527612686157227e-08,
+      "vit_rollout_max_abs_error": 8.009374141693115e-08,
+      "vit_attention_max_abs_error": 3.159046173095703e-06,
+      "cnn_live_argmax": 1,
+      "vit_reconstructed_argmax": 1
+    },
+    {
+      "index": 4,
+      "cnn_CPU_score_error_vs_saved_CUDA": 0.0,
+      "vit_CPU_tanh_reconstruction_score_error_vs_saved_CUDA": 8.940696716308594e-08,
+      "vit_default_CPU_exact_GELU_score_error_vs_saved_CUDA": 3.039836883544922e-06,
+      "cnn_gradcam_max_abs_error": 4.6566128730773926e-08,
+      "vit_rollout_max_abs_error": 5.21540641784668e-08,
+      "vit_attention_max_abs_error": 2.294778823852539e-06,
+      "cnn_live_argmax": 0,
+      "vit_reconstructed_argmax": 0
+    }
+  ],
+  "all_eight_saved_argmax_decisions_reproduced": true,
+  "all_eight_score_errors_below_original_2e_5_tolerance": true,
+  "selected_two_occlusion_maps_recomputed_within_2e_5": true,
+  "source_kernel_audit_sha256": "0df04d4e2dbeb871e94e72149eec6283bee32498d6a0b710848601daf0a55939"
+}

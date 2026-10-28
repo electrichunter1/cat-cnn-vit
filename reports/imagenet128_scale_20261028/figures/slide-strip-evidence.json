@@ -1,0 +1,123 @@
+{
+  "source_commit": "1ebf7f3",
+  "structural_checks": [
+    {
+      "index": 129,
+      "source_label": 283,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 2.980232238769531e-07,
+      "rollout_recomputation_max_abs_error": 1.4901161193847656e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 0,
+      "source_label": 65,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 2.980232238769531e-07,
+      "rollout_recomputation_max_abs_error": 6.705522537231445e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 3.5762786865234375e-07,
+      "rollout_recomputation_max_abs_error": 1.4901161193847656e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 732,
+      "source_label": 283,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 2.980232238769531e-07,
+      "rollout_recomputation_max_abs_error": 1.1175870895385742e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 2.980232238769531e-07,
+      "rollout_recomputation_max_abs_error": 2.2351741790771484e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 1,
+      "source_label": 970,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 3.5762786865234375e-07,
+      "rollout_recomputation_max_abs_error": 2.2351741790771484e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 3,
+      "source_label": 809,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 3.5762786865234375e-07,
+      "rollout_recomputation_max_abs_error": 2.2351741790771484e-08,
+      "cnn_cam_all_zero": false
+    },
+    {
+      "index": 4,
+      "source_label": 516,
+      "input_sha256_matches": true,
+      "arrays_finite_shapes_valid": true,
+      "attention_row_sum_max_abs_error": 2.384185791015625e-07,
+      "rollout_recomputation_max_abs_error": 2.60770320892334e-08,
+      "cnn_cam_all_zero": false
+    }
+  ],
+  "checkpoint_and_prediction_hashes_match": true,
+  "strips": [
+    {
+      "index": 129,
+      "source_label": 283,
+      "role": "matched true positive",
+      "file": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/imagenet-final-figures/slide_tp129_nobar.png",
+      "cnn_Pcat": 0.887738049030304,
+      "vit_Pcat": 0.6585902571678162,
+      "shared_occlusion_min": -0.32164496183395386,
+      "shared_occlusion_max": 0.32164496183395386,
+      "shared_occlusion_probability_points": 32.164496183395386,
+      "cnn_occlusion_minmax": [
+        -0.0008882880210876465,
+        0.08918362855911255
+      ],
+      "vit_occlusion_minmax": [
+        -0.14528268575668335,
+        0.32164496183395386
+      ],
+      "source_NPZ_sha256": "0414c44420ff2d75cc2a4556fceef9f0bc10b301550b37531d2d8284858b4f70",
+      "original_preserved": true
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "role": "matched dog false positive",
+      "file": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/imagenet-final-figures/slide_error2_nobar.png",
+      "cnn_Pcat": 0.9881306886672974,
+      "vit_Pcat": 0.888867974281311,
+      "shared_occlusion_min": -0.12075638771057129,
+      "shared_occlusion_max": 0.12075638771057129,
+      "shared_occlusion_probability_points": 12.075638771057129,
+      "cnn_occlusion_minmax": [
+        -0.0008638501167297363,
+        0.008826255798339844
+      ],
+      "vit_occlusion_minmax": [
+        -0.008367419242858887,
+        0.12075638771057129
+      ],
+      "source_NPZ_sha256": "9317ebaf7619d2d14ab9001fb26a541aab1a8cf5d04e696a3b8a4a341c264c6e",
+      "original_preserved": true
+    }
+  ],
+  "scope": "Read-only review of pushed CUDA evidence and faithful re-rendering of recorded arrays. This first stage does not claim native CPU logits equal the CUDA kernel."
+}

@@ -1,0 +1,39 @@
+{
+  "native_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit",
+  "reference_table_url": "https://docs.google.com/presentation/d/1QJyQ-RoqPae2yrBUa09mlBJhj2sSqaPKLwzYSo34Css/edit#slide=id.h35c4264bc9cb6ae4_0_27",
+  "native_revision": "mtX2TfSSmO14EA",
+  "slides": 3,
+  "pdf_pages": 3,
+  "pdf_sha256": "a92404fd30c61dc8c1c71db302e9d4bead07c758af5e91b536bac1136400077e",
+  "order": [
+    "How photos become model inputs",
+    "Actual heatmaps and plain explanations",
+    "Updated prior-format table"
+  ],
+  "native_table_rows_match_all_eight_result_files": true,
+  "actual_new_heatmaps_on_slide2": true,
+  "rendered_visual_review": "All3pages inspected; repaired table/caption overlap; no remaining clipping or overlap",
+  "structural_check": {
+    "totalIssues": 1,
+    "reportedIssues": 1,
+    "truncated": false,
+    "bySeverity": {
+      "warning": 1
+    },
+    "byCode": {
+      "TEXT_BELOW_NARRATIVE_TARGET": 1
+    }
+  },
+  "mac_tests": {
+    "total": 63,
+    "passed": 60,
+    "skipped": 3,
+    "skip_reason": "CUDA-specific checks; CUDA checks passed on Windows"
+  },
+  "windows_tests": {
+    "total": 63,
+    "passed": 61,
+    "skipped": 2,
+    "skip_reason": "Existing symlink permissions; no CUDA skips"
+  }
+}

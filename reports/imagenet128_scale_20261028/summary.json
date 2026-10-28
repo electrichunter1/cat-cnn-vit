@@ -1,0 +1,402 @@
+[
+  {
+    "model": "cnn",
+    "size": 1000,
+    "balanced_accuracy": 0.6595979899497487,
+    "roc_auc": 0.7049547336683417,
+    "cat_recall": 0.7,
+    "noncat_recall": 0.6191959798994975,
+    "confusion": [
+      [
+        30805,
+        18945
+      ],
+      [
+        75,
+        175
+      ]
+    ],
+    "accuracy": 0.6196,
+    "selected_epoch": 13,
+    "updates": 500,
+    "image_presentations": 125000,
+    "seconds": 45.81382109998958,
+    "balanced500": {
+      "accuracy": 0.674,
+      "balanced_accuracy": 0.6739999999999999,
+      "cat_precision": 0.6653992395437263,
+      "cat_recall": 0.7,
+      "not_cat_recall": 0.648,
+      "cat_f1": 0.682261208576998,
+      "not_cat_f1": 0.6652977412731006,
+      "macro_f1": 0.6737794749250493,
+      "confusion_matrix": [
+        [
+          162,
+          88
+        ],
+        [
+          75,
+          175
+        ]
+      ],
+      "roc_auc": 0.725696,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "023404af65321ffc056e9fccbca4e62232b42796ee8775653fccd33f000aeb20"
+  },
+  {
+    "model": "vit",
+    "size": 1000,
+    "balanced_accuracy": 0.5041708542713568,
+    "roc_auc": 0.46997672361809045,
+    "cat_recall": 0.024,
+    "noncat_recall": 0.9843417085427135,
+    "confusion": [
+      [
+        48971,
+        779
+      ],
+      [
+        244,
+        6
+      ]
+    ],
+    "accuracy": 0.97954,
+    "selected_epoch": 38,
+    "updates": 500,
+    "image_presentations": 125000,
+    "seconds": 36.85025869999663,
+    "balanced500": {
+      "accuracy": 0.504,
+      "balanced_accuracy": 0.504,
+      "cat_precision": 0.6,
+      "cat_recall": 0.024,
+      "not_cat_recall": 0.984,
+      "cat_f1": 0.046153846153846156,
+      "not_cat_f1": 0.6648648648648648,
+      "macro_f1": 0.3555093555093555,
+      "confusion_matrix": [
+        [
+          246,
+          4
+        ],
+        [
+          244,
+          6
+        ]
+      ],
+      "roc_auc": 0.4736,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "a5b8e16b9474048a33c1e26a42a386b85010a34362a18c3f2a847042aca75f2b"
+  },
+  {
+    "model": "cnn",
+    "size": 10000,
+    "balanced_accuracy": 0.6707738693467337,
+    "roc_auc": 0.7422433366834171,
+    "cat_recall": 0.592,
+    "noncat_recall": 0.7495477386934674,
+    "confusion": [
+      [
+        37290,
+        12460
+      ],
+      [
+        102,
+        148
+      ]
+    ],
+    "accuracy": 0.74876,
+    "selected_epoch": 12,
+    "updates": 520,
+    "image_presentations": 130000,
+    "seconds": 43.190772899994045,
+    "balanced500": {
+      "accuracy": 0.688,
+      "balanced_accuracy": 0.688,
+      "cat_precision": 0.7326732673267327,
+      "cat_recall": 0.592,
+      "not_cat_recall": 0.784,
+      "cat_f1": 0.6548672566371682,
+      "not_cat_f1": 0.7153284671532847,
+      "macro_f1": 0.6850978618952264,
+      "confusion_matrix": [
+        [
+          196,
+          54
+        ],
+        [
+          102,
+          148
+        ]
+      ],
+      "roc_auc": 0.766496,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "e293586e3125fecfa0802adb32093ff3828329a17f598324c665ac7038bb9589"
+  },
+  {
+    "model": "vit",
+    "size": 10000,
+    "balanced_accuracy": 0.6188844221105527,
+    "roc_auc": 0.6597454472361809,
+    "cat_recall": 0.848,
+    "noncat_recall": 0.3897688442211055,
+    "confusion": [
+      [
+        19391,
+        30359
+      ],
+      [
+        38,
+        212
+      ]
+    ],
+    "accuracy": 0.39206,
+    "selected_epoch": 11,
+    "updates": 520,
+    "image_presentations": 130000,
+    "seconds": 32.818423499993514,
+    "balanced500": {
+      "accuracy": 0.592,
+      "balanced_accuracy": 0.592,
+      "cat_precision": 0.5608465608465608,
+      "cat_recall": 0.848,
+      "not_cat_recall": 0.336,
+      "cat_f1": 0.6751592356687898,
+      "not_cat_f1": 0.45161290322580644,
+      "macro_f1": 0.5633860694472981,
+      "confusion_matrix": [
+        [
+          84,
+          166
+        ],
+        [
+          38,
+          212
+        ]
+      ],
+      "roc_auc": 0.627488,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "0601075949ba2e7b7e376da2632dc322a997a03433256742eade8e1e4abb52e9"
+  },
+  {
+    "model": "cnn",
+    "size": 100000,
+    "balanced_accuracy": 0.7512562814070352,
+    "roc_auc": 0.820060824120603,
+    "cat_recall": 0.732,
+    "noncat_recall": 0.7705125628140703,
+    "confusion": [
+      [
+        38333,
+        11417
+      ],
+      [
+        67,
+        183
+      ]
+    ],
+    "accuracy": 0.77032,
+    "selected_epoch": 3,
+    "updates": 3910,
+    "image_presentations": 1000000,
+    "seconds": 134.27630140000838,
+    "balanced500": {
+      "accuracy": 0.744,
+      "balanced_accuracy": 0.744,
+      "cat_precision": 0.75,
+      "cat_recall": 0.732,
+      "not_cat_recall": 0.756,
+      "cat_f1": 0.7408906882591093,
+      "not_cat_f1": 0.7470355731225297,
+      "macro_f1": 0.7439631306908194,
+      "confusion_matrix": [
+        [
+          189,
+          61
+        ],
+        [
+          67,
+          183
+        ]
+      ],
+      "roc_auc": 0.828496,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318"
+  },
+  {
+    "model": "vit",
+    "size": 100000,
+    "balanced_accuracy": 0.6689145728643215,
+    "roc_auc": 0.7407822713567839,
+    "cat_recall": 0.644,
+    "noncat_recall": 0.6938291457286432,
+    "confusion": [
+      [
+        34518,
+        15232
+      ],
+      [
+        89,
+        161
+      ]
+    ],
+    "accuracy": 0.69358,
+    "selected_epoch": 9,
+    "updates": 3910,
+    "image_presentations": 1000000,
+    "seconds": 77.48238479999418,
+    "balanced500": {
+      "accuracy": 0.672,
+      "balanced_accuracy": 0.6719999999999999,
+      "cat_precision": 0.6822033898305084,
+      "cat_recall": 0.644,
+      "not_cat_recall": 0.7,
+      "cat_f1": 0.6625514403292181,
+      "not_cat_f1": 0.6809338521400778,
+      "macro_f1": 0.671742646234648,
+      "confusion_matrix": [
+        [
+          175,
+          75
+        ],
+        [
+          89,
+          161
+        ]
+      ],
+      "roc_auc": 0.744032,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "c3d2801196f96a6d15728852ffff5ce80da3aaed01702d71d796c87d94a700f9"
+  },
+  {
+    "model": "cnn",
+    "size": 1000000,
+    "balanced_accuracy": 0.7966633165829146,
+    "roc_auc": 0.8721460904522613,
+    "cat_recall": 0.716,
+    "noncat_recall": 0.8773266331658292,
+    "confusion": [
+      [
+        43647,
+        6103
+      ],
+      [
+        71,
+        179
+      ]
+    ],
+    "accuracy": 0.87652,
+    "selected_epoch": 6,
+    "updates": 39070,
+    "image_presentations": 10000000,
+    "seconds": 1061.6935630999942,
+    "balanced500": {
+      "accuracy": 0.796,
+      "balanced_accuracy": 0.796,
+      "cat_precision": 0.8523809523809524,
+      "cat_recall": 0.716,
+      "not_cat_recall": 0.876,
+      "cat_f1": 0.7782608695652173,
+      "not_cat_f1": 0.8111111111111111,
+      "macro_f1": 0.7946859903381642,
+      "confusion_matrix": [
+        [
+          219,
+          31
+        ],
+        [
+          71,
+          179
+        ]
+      ],
+      "roc_auc": 0.876656,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397"
+  },
+  {
+    "model": "vit",
+    "size": 1000000,
+    "balanced_accuracy": 0.734643216080402,
+    "roc_auc": 0.8080492864321608,
+    "cat_recall": 0.74,
+    "noncat_recall": 0.729286432160804,
+    "confusion": [
+      [
+        36282,
+        13468
+      ],
+      [
+        65,
+        185
+      ]
+    ],
+    "accuracy": 0.72934,
+    "selected_epoch": 10,
+    "updates": 39070,
+    "image_presentations": 10000000,
+    "seconds": 634.8826157000003,
+    "balanced500": {
+      "accuracy": 0.736,
+      "balanced_accuracy": 0.736,
+      "cat_precision": 0.7341269841269841,
+      "cat_recall": 0.74,
+      "not_cat_recall": 0.732,
+      "cat_f1": 0.7370517928286853,
+      "not_cat_f1": 0.7349397590361446,
+      "macro_f1": 0.7359957759324149,
+      "confusion_matrix": [
+        [
+          183,
+          67
+        ],
+        [
+          65,
+          185
+        ]
+      ],
+      "roc_auc": 0.820464,
+      "images": 500,
+      "cat_count": 250,
+      "negative_count": 250
+    },
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "precision": "bf16",
+    "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7"
+  }
+]
