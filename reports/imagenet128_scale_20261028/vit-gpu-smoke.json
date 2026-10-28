@@ -28,7 +28,7 @@
   "visited_id_order_sha256": "0be3b355ca35d7e3a92e592bef636071f6c701dccfc1aab50589459cd7c92af5",
   "coverage_complete": false,
   "model": "vit",
-  "warm_pipeline_seconds": 0.30322349999914877,
+  "warm_pipeline_seconds": 0.3435505999950692,
   "numerical": {
     "finite_loss_and_gradients": true,
     "relative_loss_difference": 0.0020613607484847307,
@@ -36,7 +36,7 @@
     "preliminary_gate": true,
     "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
   },
-  "images_per_second": 16875.341126312323,
+  "images_per_second": 14894.458050934685,
   "peak_gpu_allocated_gib": 0.7138910293579102,
   "scope": "Twenty real training batches on disposable random weights; no checkpoint, validation or test"
 }

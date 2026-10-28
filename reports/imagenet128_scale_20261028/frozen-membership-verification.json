@@ -1,0 +1,53 @@
+{
+  "internal_validation_unique_pixels": 2000,
+  "training": {
+    "1000": {
+      "unique_pixels": 1000,
+      "by_cat_class": {
+        "281": 1,
+        "282": 1,
+        "283": 1,
+        "284": 1,
+        "285": 1
+      },
+      "validation_and_test_pixel_overlap": 0
+    },
+    "10000": {
+      "unique_pixels": 10000,
+      "by_cat_class": {
+        "281": 10,
+        "282": 10,
+        "283": 10,
+        "284": 10,
+        "285": 10
+      },
+      "validation_and_test_pixel_overlap": 0
+    },
+    "100000": {
+      "unique_pixels": 100000,
+      "by_cat_class": {
+        "281": 100,
+        "282": 100,
+        "283": 100,
+        "284": 100,
+        "285": 100
+      },
+      "validation_and_test_pixel_overlap": 0
+    },
+    "1000000": {
+      "unique_pixels": 1000000,
+      "by_cat_class": {
+        "281": 1000,
+        "282": 1000,
+        "283": 1000,
+        "284": 1000,
+        "285": 1000
+      },
+      "validation_and_test_pixel_overlap": 0
+    }
+  },
+  "official_test_rows": 50000,
+  "official_test_unique_pixels": 49971,
+  "balanced_test_unique_pixels": 500,
+  "passed": true
+}
