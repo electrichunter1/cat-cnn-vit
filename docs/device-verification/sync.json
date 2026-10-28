@@ -1,0 +1,19 @@
+{
+  "mac_to_github_to_windows": true,
+  "windows_to_github_to_mac": true,
+  "windows_receipt_commit": "bec4f6aa61da64e13b699f950a0f42fcd47a08f3",
+  "fresh_remote_clone_evidence_files_exact": 296,
+  "mac_tests": {
+    "passed": 44,
+    "skipped": 0
+  },
+  "windows_tests": {
+    "passed": 32,
+    "skipped": 1,
+    "reason": "Existing Windows account cannot create symlinks"
+  },
+  "photo_archive_jpg_hashes_verified": 102456,
+  "photo_archive_upload": "complete; remote sizes and SHA256 match",
+  "windows_photos_restored": false,
+  "release_url": "https://github.com/electrichunter1/cat-cnn-vit/releases/tag/dataset-20261028"
+}

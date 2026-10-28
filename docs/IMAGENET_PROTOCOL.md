@@ -1,6 +1,6 @@
 # CNN and ViT million image scaling protocol
 
-Status: dataset preparation and GPU profiling; final batch size and training budget will be frozen before test evaluation. No new training results are claimed here.
+Status: dataset preparation and GPU profiling. The recipe below is predeclared before test evaluation; batch 256 remains contingent on the GPU smoke/profile and code audit. No new training results are claimed here.
 
 ## Source and binary labels
 
@@ -22,7 +22,11 @@ A full training epoch must visit every selected unique image once. Do not substi
 
 Use the same scratch CatCNN (93,730 parameters) and CatViT (900,482), 128 RGB inputs, 16-pixel ViT patches, and two-class output mapping not_cat 0, cat 1. Preserve the earlier checkpoints. Use Windows CUDA on the RTX 5070 Ti, with a real-device assertion, finite-gradient/optimizer checks, measured throughput and memory, and explicitly recorded mixed precision if used.
 
-Use one fixed recipe across all four sizes after validation-only profiling. Ten epochs is the historical reference; a minimum optimizer-update budget is under review so a larger GPU batch does not reduce the smallest run to only a few dozen updates. Record the final batch, epochs, updates, augmentation, optimizer, learning rate, class weights, precision and checkpoint rule. Select best checkpoint on validation balanced accuracy only; do not choose settings on the test set. One seed remains a limitation.
+Use AdamW learning rate 0.0003, weight decay 0.0001, gradient clipping norm 1, model dropout 0.1 and batch 256 if profiling validates it. CUDA BF16 training is conditional on finite loss/gradient/optimizer checks; evaluation uses FP32. Keep every selected unique image in each full epoch, including the last batch. Global class weights are N/(2N_class); multiply unreduced per-example cross entropy by those weights and take the arithmetic mean, without batch-weight-sum renormalization.
+
+The budget is max(10, ceil(500 / batches_per_epoch)) full epochs. At batch 256, training sizes 1k/10k/100k/1m receive respectively 125/13/10/10 epochs and 500/520/3,910/39,070 optimizer updates. This minimum is a pragmatic guard against a 1,000-image GPU run receiving only 40 updates; it is not evidence of convergence or a pure data scaling law. Actual image presentations are N times actual full epochs, separately from unique N. Record actual successful optimizer steps and any numerical skips.
+
+Give every run ten predeclared checkpoint-selection opportunities at epochs ceil(k times max_epochs / 10), k from 1 to 10. Select the highest validation balanced accuracy, earliest on ties. For extended small runs save an extra epoch-10 checkpoint/validation diagnostic, excluded from selection unless epoch 10 is already a scheduled selection point. This retains an optimization-budget sensitivity record while avoiding 125 versus 10 selection trials. Test predictions cannot choose settings or checkpoints. One seed and different compute/exposure budgets remain limitations.
 
 ## Interpretation and deliverable
 
