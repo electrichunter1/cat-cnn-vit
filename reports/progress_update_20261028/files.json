@@ -1,0 +1,66 @@
+{
+  "speaker-notes.md": {
+    "bytes": 8519,
+    "sha256": "555eeb90293d4ea9566b5d007ef127442c627cad79738a6400626557a035c56a"
+  },
+  "historical-training-fact-audit.json": {
+    "bytes": 22271,
+    "sha256": "4148006dac37c7c2e701e17f103fbf48799b740eae0cae219b01e0ca6e404af8"
+  },
+  "historical-training-fact-audit.md": {
+    "bytes": 3094,
+    "sha256": "3936230edefe6c9e24e1b87fe2c1561384b5083d91148510587ff67ee5b50908"
+  },
+  "README.md": {
+    "bytes": 1732,
+    "sha256": "6b4b07edcdbeaf945ca33b1fa16eb5381a5753e94fbf66312944c4620a433592"
+  },
+  "Progress-Update.pdf": {
+    "bytes": 880903,
+    "sha256": "7c70e036e09e1a9b7566a2b24d4faaf10cd24b640b040fb48693aa514a001801"
+  },
+  "verification.json": {
+    "bytes": 1098,
+    "sha256": "26730398e0b48184f07dbad381a2f0d14e32feb0ebff34bf0d1d3026c575beb0"
+  },
+  "figures/fullframe-dog128.png": {
+    "bytes": 23946,
+    "sha256": "5a308c851acb2c5bc86dd7365129dff9064a5e759e59f0bddb2f36dc4d83a5a3"
+  },
+  "figures/fullframe-dog64tiles.png": {
+    "bytes": 53313,
+    "sha256": "9ee9fcdcc381da0544e6472d1f82e4613c9f787a3ca1a9f80f2d50a4d33bf595"
+  },
+  "figures/input-framing-comparison.png": {
+    "bytes": 441262,
+    "sha256": "0ee2010d5443dff90dcad8e8d5a8f30e485b957a641cff3e83fa52b5076044fb"
+  },
+  "figures/slide-2.png": {
+    "bytes": 215543,
+    "sha256": "00c4d0c1f13d2457c169a05f593d2ae0d5064a72a05d510ad3f8a15d4e36edfa"
+  },
+  "figures/slide-3.png": {
+    "bytes": 136508,
+    "sha256": "e39c24a9996f53e9d36937c5c6b67efbb21336607db69115f13f75c9dd4a601f"
+  },
+  "figures/slide-1.png": {
+    "bytes": 415502,
+    "sha256": "0bddc0637c00013d731917755539fd74f49214dc2e91053a7c48393e461b4d42"
+  },
+  "figures/slide-4.png": {
+    "bytes": 191281,
+    "sha256": "e72b5226bc52291de43e5091ff35ef605fcdd72b6f4dfa4029bda16e9a5ca084"
+  },
+  "figures/slide-5.png": {
+    "bytes": 446858,
+    "sha256": "2a420478c47e854a715ff7e526f8d02177e4c6922eb6022830d2bf1ad6edee6f"
+  },
+  "figures/github-desktop-mac.png": {
+    "bytes": 519984,
+    "sha256": "5dd071338549ca7b7851abc63364058e7a797088eaedf24c47f7f76e947ba3c7"
+  },
+  "figures/slide-6.png": {
+    "bytes": 284146,
+    "sha256": "84f800b129bd2978300e0eedcf14dd43507718bd0331b5f04bd646b4c8802964"
+  }
+}

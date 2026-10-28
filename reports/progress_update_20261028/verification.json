@@ -1,0 +1,24 @@
+{
+  "verified_at_utc": "2026-10-28T23:51:21.446848+00:00",
+  "presentation_id": "17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU",
+  "presentation_url": "https://docs.google.com/presentation/d/17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU/edit",
+  "revision_id": "LlKh-bmcXLuBmw",
+  "slides": [
+    "audit_20261028_1",
+    "progress_input",
+    "audit_20261028_2",
+    "progress_scaling",
+    "audit_20261028_3",
+    "progress_workflow"
+  ],
+  "slide_count": 6,
+  "historical_table_matches_all_eight_verified_results": true,
+  "all_six_rendered_pages_visually_inspected": true,
+  "repair": "Footer clipping corrected in one consolidated repair; all six pages re-rendered and inspected.",
+  "narrative_and_tables_editable": true,
+  "all_six_slides_have_speaker_notes": true,
+  "scope": "Separate progress snapshot. Historical cropped-source results and heatmaps; corrected quality training remains pending.",
+  "pdf_sha256": "7c70e036e09e1a9b7566a2b24d4faaf10cd24b640b040fb48693aa514a001801",
+  "pdf_bytes": 880903,
+  "notes_sha256": "555eeb90293d4ea9566b5d007ef127442c627cad79738a6400626557a035c56a"
+}

@@ -1,0 +1,762 @@
+{
+  "status": "Historical completed provider-cropped ImageNet128 runs only; not results from the corrected full-frame rerun",
+  "models": {
+    "cnn": {
+      "parameters": 93730
+    },
+    "vit": {
+      "parameters": 900482,
+      "tiles": 64,
+      "tile_pixels": [
+        16,
+        16
+      ],
+      "tokens_with_summary": 65
+    }
+  },
+  "historical_recipe": {
+    "source": "benjamin-paine/imagenet-1k-128x128",
+    "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+    "upstream_preprocessing": "Provider center-square crop; Lanczos through256 to128. Neither classifier performs an additional center crop. Missing outer context cannot be recovered from this cache.",
+    "input_rgb": [
+      3,
+      128,
+      128
+    ],
+    "seed": 42,
+    "batch_max": 256,
+    "random_initialization": true,
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "dropout": 0.1,
+    "gradient_clip_norm": 1,
+    "training_precision": "CUDA BF16",
+    "selection_test_precision": "CUDA FP32 IEEE, historical native fused ViT GELU behavior retained",
+    "class_weights": "N/(2*N_class), per-example weighted CE mean",
+    "gpu": "NVIDIA GeForce RTX5070Ti on Windows BuzzPC",
+    "validation": {
+      "images": 2000,
+      "cats": 1000,
+      "negatives": 1000,
+      "origin": "reserved training-source images before subset selection"
+    },
+    "test": {
+      "official_rows": 50000,
+      "cats": 250,
+      "negatives": 49750,
+      "distinct_decoded_images": 49971,
+      "duplicate_rows": 29,
+      "all_negative_accuracy": 0.995,
+      "all_negative_balanced_accuracy": 0.5
+    }
+  },
+  "runs": [
+    {
+      "model": "cnn",
+      "unique_training_images": 1000,
+      "unique_training_cats": 5,
+      "unique_training_negatives": 995,
+      "full_epochs": 125,
+      "updates": 500,
+      "image_presentations": 125000,
+      "selected_epoch": 13,
+      "selected_validation_balanced_accuracy": 0.6345000000000001,
+      "actual_training_epoch_seconds": 23.89550810001674,
+      "training_validation_saving_test_seconds": 45.81382109998958,
+      "natural_test": {
+        "accuracy": 0.6196,
+        "balanced_accuracy": 0.6595979899497487,
+        "cat_recall": 0.7,
+        "not_cat_recall": 0.6191959798994975,
+        "cat_precision": 0.009152719665271966,
+        "false_positive_rate": 0.3808040201005025,
+        "cat_f1": 0.018069179143004648,
+        "macro_f1": 0.39108841569081276,
+        "roc_auc": 0.7049547336683417,
+        "confusion_matrix": [
+          [
+            30805,
+            18945
+          ],
+          [
+            75,
+            175
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.674,
+        "balanced_accuracy": 0.6739999999999999,
+        "cat_precision": 0.6653992395437263,
+        "cat_recall": 0.7,
+        "not_cat_recall": 0.648,
+        "cat_f1": 0.682261208576998,
+        "not_cat_f1": 0.6652977412731006,
+        "macro_f1": 0.6737794749250493,
+        "confusion_matrix": [
+          [
+            162,
+            88
+          ],
+          [
+            75,
+            175
+          ]
+        ],
+        "roc_auc": 0.725696,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "023404af65321ffc056e9fccbca4e62232b42796ee8775653fccd33f000aeb20",
+      "artifact_folder": "runs/imagenet128_scale_20261028/cnn_1000_seed42",
+      "display_table": [
+        "1,000",
+        "CNN",
+        "61.96%",
+        "65.96%",
+        "0.0181",
+        "0.3911",
+        "0.7050"
+      ]
+    },
+    {
+      "model": "vit",
+      "unique_training_images": 1000,
+      "unique_training_cats": 5,
+      "unique_training_negatives": 995,
+      "full_epochs": 125,
+      "updates": 500,
+      "image_presentations": 125000,
+      "selected_epoch": 38,
+      "selected_validation_balanced_accuracy": 0.502,
+      "actual_training_epoch_seconds": 17.529268299913383,
+      "training_validation_saving_test_seconds": 36.85025869999663,
+      "natural_test": {
+        "accuracy": 0.97954,
+        "balanced_accuracy": 0.5041708542713568,
+        "cat_recall": 0.024,
+        "not_cat_recall": 0.9843417085427135,
+        "cat_precision": 0.007643312101910828,
+        "false_positive_rate": 0.015658291457286432,
+        "cat_f1": 0.011594202898550725,
+        "macro_f1": 0.5006286075372862,
+        "roc_auc": 0.46997672361809045,
+        "confusion_matrix": [
+          [
+            48971,
+            779
+          ],
+          [
+            244,
+            6
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.504,
+        "balanced_accuracy": 0.504,
+        "cat_precision": 0.6,
+        "cat_recall": 0.024,
+        "not_cat_recall": 0.984,
+        "cat_f1": 0.046153846153846156,
+        "not_cat_f1": 0.6648648648648648,
+        "macro_f1": 0.3555093555093555,
+        "confusion_matrix": [
+          [
+            246,
+            4
+          ],
+          [
+            244,
+            6
+          ]
+        ],
+        "roc_auc": 0.4736,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "a5b8e16b9474048a33c1e26a42a386b85010a34362a18c3f2a847042aca75f2b",
+      "artifact_folder": "runs/imagenet128_scale_20261028/vit_1000_seed42",
+      "display_table": [
+        "1,000",
+        "ViT",
+        "97.95%",
+        "50.42%",
+        "0.0116",
+        "0.5006",
+        "0.4700"
+      ]
+    },
+    {
+      "model": "cnn",
+      "unique_training_images": 10000,
+      "unique_training_cats": 50,
+      "unique_training_negatives": 9950,
+      "full_epochs": 13,
+      "updates": 520,
+      "image_presentations": 130000,
+      "selected_epoch": 12,
+      "selected_validation_balanced_accuracy": 0.6795,
+      "actual_training_epoch_seconds": 22.172858399979305,
+      "training_validation_saving_test_seconds": 43.190772899994045,
+      "natural_test": {
+        "accuracy": 0.74876,
+        "balanced_accuracy": 0.6707738693467337,
+        "cat_recall": 0.592,
+        "not_cat_recall": 0.7495477386934674,
+        "cat_precision": 0.011738578680203046,
+        "false_positive_rate": 0.25045226130653264,
+        "cat_f1": 0.023020687509721575,
+        "macro_f1": 0.4394325856129774,
+        "roc_auc": 0.7422433366834171,
+        "confusion_matrix": [
+          [
+            37290,
+            12460
+          ],
+          [
+            102,
+            148
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.688,
+        "balanced_accuracy": 0.688,
+        "cat_precision": 0.7326732673267327,
+        "cat_recall": 0.592,
+        "not_cat_recall": 0.784,
+        "cat_f1": 0.6548672566371682,
+        "not_cat_f1": 0.7153284671532847,
+        "macro_f1": 0.6850978618952264,
+        "confusion_matrix": [
+          [
+            196,
+            54
+          ],
+          [
+            102,
+            148
+          ]
+        ],
+        "roc_auc": 0.766496,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "e293586e3125fecfa0802adb32093ff3828329a17f598324c665ac7038bb9589",
+      "artifact_folder": "runs/imagenet128_scale_20261028/cnn_10000_seed42",
+      "display_table": [
+        "10,000",
+        "CNN",
+        "74.88%",
+        "67.08%",
+        "0.0230",
+        "0.4394",
+        "0.7422"
+      ]
+    },
+    {
+      "model": "vit",
+      "unique_training_images": 10000,
+      "unique_training_cats": 50,
+      "unique_training_negatives": 9950,
+      "full_epochs": 13,
+      "updates": 520,
+      "image_presentations": 130000,
+      "selected_epoch": 11,
+      "selected_validation_balanced_accuracy": 0.6154999999999999,
+      "actual_training_epoch_seconds": 15.72011609999754,
+      "training_validation_saving_test_seconds": 32.818423499993514,
+      "natural_test": {
+        "accuracy": 0.39206,
+        "balanced_accuracy": 0.6188844221105527,
+        "cat_recall": 0.848,
+        "not_cat_recall": 0.3897688442211055,
+        "cat_precision": 0.006934676654345622,
+        "false_positive_rate": 0.6102311557788944,
+        "cat_f1": 0.013756854092988546,
+        "macro_f1": 0.2871802527450444,
+        "roc_auc": 0.6597454472361809,
+        "confusion_matrix": [
+          [
+            19391,
+            30359
+          ],
+          [
+            38,
+            212
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.592,
+        "balanced_accuracy": 0.592,
+        "cat_precision": 0.5608465608465608,
+        "cat_recall": 0.848,
+        "not_cat_recall": 0.336,
+        "cat_f1": 0.6751592356687898,
+        "not_cat_f1": 0.45161290322580644,
+        "macro_f1": 0.5633860694472981,
+        "confusion_matrix": [
+          [
+            84,
+            166
+          ],
+          [
+            38,
+            212
+          ]
+        ],
+        "roc_auc": 0.627488,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "0601075949ba2e7b7e376da2632dc322a997a03433256742eade8e1e4abb52e9",
+      "artifact_folder": "runs/imagenet128_scale_20261028/vit_10000_seed42",
+      "display_table": [
+        "10,000",
+        "ViT",
+        "39.21%",
+        "61.89%",
+        "0.0138",
+        "0.2872",
+        "0.6597"
+      ]
+    },
+    {
+      "model": "cnn",
+      "unique_training_images": 100000,
+      "unique_training_cats": 500,
+      "unique_training_negatives": 99500,
+      "full_epochs": 10,
+      "updates": 3910,
+      "image_presentations": 1000000,
+      "selected_epoch": 3,
+      "selected_validation_balanced_accuracy": 0.7535000000000001,
+      "actual_training_epoch_seconds": 113.02142190001905,
+      "training_validation_saving_test_seconds": 134.27630140000838,
+      "natural_test": {
+        "accuracy": 0.77032,
+        "balanced_accuracy": 0.7512562814070352,
+        "cat_recall": 0.732,
+        "not_cat_recall": 0.7705125628140703,
+        "cat_precision": 0.01577586206896552,
+        "false_positive_rate": 0.22948743718592965,
+        "cat_f1": 0.030886075949367087,
+        "macro_f1": 0.4503040703059371,
+        "roc_auc": 0.820060824120603,
+        "confusion_matrix": [
+          [
+            38333,
+            11417
+          ],
+          [
+            67,
+            183
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.744,
+        "balanced_accuracy": 0.744,
+        "cat_precision": 0.75,
+        "cat_recall": 0.732,
+        "not_cat_recall": 0.756,
+        "cat_f1": 0.7408906882591093,
+        "not_cat_f1": 0.7470355731225297,
+        "macro_f1": 0.7439631306908194,
+        "confusion_matrix": [
+          [
+            189,
+            61
+          ],
+          [
+            67,
+            183
+          ]
+        ],
+        "roc_auc": 0.828496,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318",
+      "artifact_folder": "runs/imagenet128_scale_20261028/cnn_100000_seed42",
+      "display_table": [
+        "100,000",
+        "CNN",
+        "77.03%",
+        "75.13%",
+        "0.0309",
+        "0.4503",
+        "0.8201"
+      ]
+    },
+    {
+      "model": "vit",
+      "unique_training_images": 100000,
+      "unique_training_cats": 500,
+      "unique_training_negatives": 99500,
+      "full_epochs": 10,
+      "updates": 3910,
+      "image_presentations": 1000000,
+      "selected_epoch": 9,
+      "selected_validation_balanced_accuracy": 0.6755,
+      "actual_training_epoch_seconds": 60.201023699963116,
+      "training_validation_saving_test_seconds": 77.48238479999418,
+      "natural_test": {
+        "accuracy": 0.69358,
+        "balanced_accuracy": 0.6689145728643215,
+        "cat_recall": 0.644,
+        "not_cat_recall": 0.6938291457286432,
+        "cat_precision": 0.010459299681673489,
+        "false_positive_rate": 0.30617085427135676,
+        "cat_f1": 0.020584286901489484,
+        "macro_f1": 0.4194816594363772,
+        "roc_auc": 0.7407822713567839,
+        "confusion_matrix": [
+          [
+            34518,
+            15232
+          ],
+          [
+            89,
+            161
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.672,
+        "balanced_accuracy": 0.6719999999999999,
+        "cat_precision": 0.6822033898305084,
+        "cat_recall": 0.644,
+        "not_cat_recall": 0.7,
+        "cat_f1": 0.6625514403292181,
+        "not_cat_f1": 0.6809338521400778,
+        "macro_f1": 0.671742646234648,
+        "confusion_matrix": [
+          [
+            175,
+            75
+          ],
+          [
+            89,
+            161
+          ]
+        ],
+        "roc_auc": 0.744032,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "c3d2801196f96a6d15728852ffff5ce80da3aaed01702d71d796c87d94a700f9",
+      "artifact_folder": "runs/imagenet128_scale_20261028/vit_100000_seed42",
+      "display_table": [
+        "100,000",
+        "ViT",
+        "69.36%",
+        "66.89%",
+        "0.0206",
+        "0.4195",
+        "0.7408"
+      ]
+    },
+    {
+      "model": "cnn",
+      "unique_training_images": 1000000,
+      "unique_training_cats": 5000,
+      "unique_training_negatives": 995000,
+      "full_epochs": 10,
+      "updates": 39070,
+      "image_presentations": 10000000,
+      "selected_epoch": 6,
+      "selected_validation_balanced_accuracy": 0.7945,
+      "actual_training_epoch_seconds": 1035.0630486000155,
+      "training_validation_saving_test_seconds": 1061.6935630999942,
+      "natural_test": {
+        "accuracy": 0.87652,
+        "balanced_accuracy": 0.7966633165829146,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.8773266331658292,
+        "cat_precision": 0.028494110156001274,
+        "false_positive_rate": 0.12267336683417085,
+        "cat_f1": 0.05480710349050827,
+        "macro_f1": 0.49437620548771144,
+        "roc_auc": 0.8721460904522613,
+        "confusion_matrix": [
+          [
+            43647,
+            6103
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.796,
+        "balanced_accuracy": 0.796,
+        "cat_precision": 0.8523809523809524,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.876,
+        "cat_f1": 0.7782608695652173,
+        "not_cat_f1": 0.8111111111111111,
+        "macro_f1": 0.7946859903381642,
+        "confusion_matrix": [
+          [
+            219,
+            31
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.876656,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "artifact_folder": "runs/imagenet128_scale_20261028/cnn_1000000_seed42",
+      "display_table": [
+        "1,000,000",
+        "CNN",
+        "87.65%",
+        "79.67%",
+        "0.0548",
+        "0.4944",
+        "0.8721"
+      ]
+    },
+    {
+      "model": "vit",
+      "unique_training_images": 1000000,
+      "unique_training_cats": 5000,
+      "unique_training_negatives": 995000,
+      "full_epochs": 10,
+      "updates": 39070,
+      "image_presentations": 10000000,
+      "selected_epoch": 10,
+      "selected_validation_balanced_accuracy": 0.727,
+      "actual_training_epoch_seconds": 604.3306760999694,
+      "training_validation_saving_test_seconds": 634.8826157000003,
+      "natural_test": {
+        "accuracy": 0.72934,
+        "balanced_accuracy": 0.734643216080402,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.729286432160804,
+        "cat_precision": 0.013550135501355014,
+        "false_positive_rate": 0.270713567839196,
+        "cat_f1": 0.02661296123138891,
+        "macro_f1": 0.43471489205860186,
+        "roc_auc": 0.8080492864321608,
+        "confusion_matrix": [
+          [
+            36282,
+            13468
+          ],
+          [
+            65,
+            185
+          ]
+        ],
+        "images": 50000,
+        "cats": 250,
+        "negatives": 49750
+      },
+      "balanced500_test": {
+        "accuracy": 0.736,
+        "balanced_accuracy": 0.736,
+        "cat_precision": 0.7341269841269841,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.732,
+        "cat_f1": 0.7370517928286853,
+        "not_cat_f1": 0.7349397590361446,
+        "macro_f1": 0.7359957759324149,
+        "confusion_matrix": [
+          [
+            183,
+            67
+          ],
+          [
+            65,
+            185
+          ]
+        ],
+        "roc_auc": 0.820464,
+        "images": 500,
+        "cat_count": 250,
+        "negative_count": 250
+      },
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "artifact_folder": "runs/imagenet128_scale_20261028/vit_1000000_seed42",
+      "display_table": [
+        "1,000,000",
+        "ViT",
+        "72.93%",
+        "73.46%",
+        "0.0266",
+        "0.4347",
+        "0.8080"
+      ]
+    }
+  ],
+  "eight_run_totals": {
+    "epochs": 316,
+    "updates": 88000,
+    "image_presentations": 22510000,
+    "sum_training_epoch_seconds": 1891.933921199874,
+    "sum_run_elapsed_seconds": 2067.008141199971
+  },
+  "earlier_openimages_models": [
+    {
+      "model": "cnn",
+      "unique_training_images": 100808,
+      "cats": 49808,
+      "negatives": 51000,
+      "epochs": 10,
+      "batch": 20,
+      "updates": 50410,
+      "device": "mps",
+      "selected_epoch": 2,
+      "training_epoch_seconds": 1300.2199893750076,
+      "train_validation_seconds": 1422.6391890410014,
+      "metrics": {
+        "accuracy": 0.7516233766233766,
+        "balanced_accuracy": 0.6241781379735019,
+        "cat_recall": 0.8102119460500964,
+        "not_cat_recall": 0.4381443298969072,
+        "cat_precision": 0.8852631578947369,
+        "false_positive_rate": 0.5618556701030928,
+        "cat_f1": 0.8460764587525151,
+        "macro_f1": 0.6016096579476862,
+        "roc_auc": 0.6844645730290209,
+        "confusion_matrix": [
+          [
+            85,
+            109
+          ],
+          [
+            197,
+            841
+          ]
+        ],
+        "images": 1232,
+        "cats": 1038,
+        "negatives": 194
+      },
+      "scope": "Original October14 Open Images whole-photo square stretch on AppleMPS, before the eight Windows cropped-source runs"
+    },
+    {
+      "model": "vit",
+      "unique_training_images": 100808,
+      "cats": 49808,
+      "negatives": 51000,
+      "epochs": 10,
+      "batch": 20,
+      "updates": 50410,
+      "device": "mps",
+      "selected_epoch": 5,
+      "training_epoch_seconds": 1756.781011583007,
+      "train_validation_seconds": 1880.2442808319975,
+      "metrics": {
+        "accuracy": 0.7297077922077922,
+        "balanced_accuracy": 0.567164253222891,
+        "cat_recall": 0.8044315992292871,
+        "not_cat_recall": 0.32989690721649484,
+        "cat_precision": 0.8652849740932642,
+        "false_positive_rate": 0.6701030927835051,
+        "cat_f1": 0.8337493759360959,
+        "macro_f1": 0.5557033213736878,
+        "roc_auc": 0.6160290407802474,
+        "confusion_matrix": [
+          [
+            64,
+            130
+          ],
+          [
+            203,
+            835
+          ]
+        ],
+        "images": 1232,
+        "cats": 1038,
+        "negatives": 194
+      },
+      "scope": "Original October14 Open Images whole-photo square stretch on AppleMPS, before the eight Windows cropped-source runs"
+    }
+  ],
+  "historical_heatmap_cases": [
+    {
+      "index": 129,
+      "source_label": 283,
+      "truth": "cat",
+      "cnn_score": 0.8877379894256592,
+      "vit_score": 0.6585903763771057,
+      "cnn_outcome": "TP",
+      "vit_outcome": "TP",
+      "png": "reports/imagenet128_scale_20261028/explanations_1m/example_00000129.png",
+      "npz": "reports/imagenet128_scale_20261028/explanations_1m/example_00000129.npz"
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "truth": "other primary class",
+      "cnn_score": 0.9881306886672974,
+      "vit_score": 0.888867974281311,
+      "cnn_outcome": "FP",
+      "vit_outcome": "FP",
+      "png": "reports/imagenet128_scale_20261028/explanations_1m/example_00000002.png",
+      "npz": "reports/imagenet128_scale_20261028/explanations_1m/example_00000002.npz"
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "truth": "cat",
+      "cnn_score": 0.0018547341460362077,
+      "vit_score": 0.05683301389217377,
+      "cnn_outcome": "FN",
+      "vit_outcome": "FN",
+      "png": "reports/imagenet128_scale_20261028/explanations_1m/example_00001340.png",
+      "npz": "reports/imagenet128_scale_20261028/explanations_1m/example_00001340.npz"
+    }
+  ],
+  "honest_takeaways": [
+    "All eight completed scaling runs used the Windows RTX5070Ti CUDA GPU, not the Mac.",
+    "These numbers and heatmaps are historical results from provider-cropped128 inputs. They do not measure the corrected full-frame pipeline.",
+    "Both models use the whole supplied input, but that fact does not recover borders discarded upstream.",
+    "At1m, full-test balanced accuracy is79.67%CNN/73.46%ViT; balanced500-view values are79.6%/73.6%. Do not mix the two views.",
+    "The million-image set contains5,000cats, not a million cats. Only5cats occur in the1k subset.",
+    "Higher balanced accuracy/AUC does not fix rare-cat alerts: 1m natural precision is2.85%CNN/1.35%ViT at fixed argmax.",
+    "One seed and larger update budgets confound pure data-quantity claims.",
+    "New full-frame results must be labeled pending until corrected runs actually complete; do not promise an improvement."
+  ]
+}
