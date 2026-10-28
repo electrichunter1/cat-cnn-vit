@@ -15,12 +15,15 @@ from PIL import Image, ImageDraw
 import torch
 
 from data.cat_data import build_transform, NORMALIZE_MEAN, NORMALIZE_STD
-from data.full_frame import FILL_RGB, FullFrameResize, checkpoint_preprocessing, letterbox_geometry
+from data.full_frame import FILL_RGB, FullFrameResize, checkpoint_preprocessing, letterbox_geometry, full_frame_spec
 from data.imagenet_fullframe import decode_original
 from inference.predict import main as predict_main
 from training.train import make_model
-from training.imagenet_scale import checkpoint, load_protocol
+from training.imagenet_scale import checkpoint, load_protocol, normalization_tensors, preprocess_batch, train_epoch, make_loader, make_optimizer, weighted_example_loss
 from data.imagenet128_source import REVISION
+from models.execution import EXACT_GELU, execution_policy
+from evaluation.interpret import vit_rollout
+from evaluation.imagenet_explain import validate_cache_contract, verify_cache_file
 
 
 class FullFrameTests(unittest.TestCase):
@@ -95,7 +98,10 @@ class FullFrameTests(unittest.TestCase):
                 for mode in ("letterbox", "stretch"):
                     saved = {"model_config": {"name": name, "image_size": 128}, "model_state_dict": model.state_dict(),
                              "class_to_idx": {"not_cat": 0, "cat": 1}, "epoch": 0}
-                    if mode == "letterbox": saved["preprocessing"] = mode
+                    if mode == "letterbox":
+                        saved["preprocessing"] = mode
+                        saved["preprocessing_spec"] = full_frame_spec()
+                        saved["execution_semantics"] = EXACT_GELU
                     path = folder / f"{name}_{mode}.pt"; torch.save(saved, path)
                     with torch.inference_mode():
                         expected = model(build_transform(128, preprocessing=mode)(image)[None]).softmax(1)[0, 1].item()
@@ -107,7 +113,7 @@ class FullFrameTests(unittest.TestCase):
                     self.assertAlmostEqual(actual["scores"]["cat"], expected, places=6)
 
     def test_cached_checkpoint_records_letterbox_and_rejects_cropped_source_relabel(self):
-        saved = checkpoint(make_model("cnn"), "cnn", 1, {"protocol": {"input_preprocessing": "letterbox"}})
+        saved = checkpoint(make_model("cnn"), "cnn", 1, {"protocol": {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}})
         self.assertEqual(saved["preprocessing"], "letterbox")
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "protocol.json"
@@ -115,6 +121,94 @@ class FullFrameTests(unittest.TestCase):
                                         "input_preprocessing": "letterbox"}))
             with self.assertRaisesRegex(ValueError, "cropped mirror"):
                 load_protocol(path, Path(temporary), require_approval=False)
+
+    def test_exif_rotation_preserves_all_four_oriented_corners(self):
+        image = Image.new("RGB", (400, 200), (20, 20, 20))
+        draw = ImageDraw.Draw(image)
+        colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0)]
+        for box, color in zip(((0, 0, 40, 40), (359, 0, 399, 40), (0, 159, 40, 199), (359, 159, 399, 199)), colors):
+            draw.rectangle(box, fill=color)
+        exif = image.getexif(); exif[274] = 6
+        buffer = io.BytesIO(); image.save(buffer, format="PNG", exif=exif)
+        decoded, _, _, dims, _ = decode_original({"bytes": buffer.getvalue(), "path": "rotated.PNG"})
+        np.testing.assert_array_equal(dims, [200, 400])
+        for (x, y), color in zip(((34, 2), (93, 2), (34, 125), (93, 125)), (colors[2], colors[0], colors[3], colors[1])):
+            np.testing.assert_array_equal(decoded[:, y, x], color)
+        with Image.open(io.BytesIO(buffer.getvalue())) as loaded:
+            actual = build_transform(128, preprocessing="letterbox")(loaded.convert("RGB"))
+        expected = (torch.from_numpy(decoded.copy()).float() / 255 - torch.tensor(NORMALIZE_MEAN)[:, None, None]) / torch.tensor(NORMALIZE_STD)[:, None, None]
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
+
+    def test_versioned_spec_rejects_missing_or_changed_recipe(self):
+        saved = {"preprocessing": "letterbox", "model_config": {"image_size": 128}}
+        with self.assertRaises(ValueError): checkpoint_preprocessing(saved)
+        saved["preprocessing_spec"] = full_frame_spec()
+        self.assertEqual(checkpoint_preprocessing(saved), "letterbox")
+        for key, changed in (("version", "future"), ("fill_rgb", [0, 0, 0]), ("canvas_size", 256), ("implementation_sha256", "wrong")):
+            altered = {**saved, "preprocessing_spec": {**saved["preprocessing_spec"], key: changed}}
+            with self.assertRaises(ValueError): checkpoint_preprocessing(altered)
+
+    def test_exact_gelu_execution_is_scoped_and_matches_instrumented_forward(self):
+        previous = torch.backends.mha.get_fastpath_enabled()
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        model = make_model("vit").eval().to(device)
+        x = torch.randn(1, 3, 128, 128, device=device)
+        with execution_policy(EXACT_GELU):
+            self.assertFalse(torch.backends.mha.get_fastpath_enabled())
+            with torch.no_grad(): native = model(x)
+            _, replay, _ = vit_rollout(model, x, "none")
+            torch.testing.assert_close(replay, native, atol=2e-5, rtol=1e-5)
+        self.assertEqual(torch.backends.mha.get_fastpath_enabled(), previous)
+
+    def test_explanations_reject_mismatched_spec_and_audited_cache_bytes(self):
+        saved = {"preprocessing": "letterbox", "preprocessing_spec": full_frame_spec(),
+                 "model_config": {"image_size": 128}}
+        metadata = {"input_preprocessing": "letterbox", "preprocessing_spec": full_frame_spec()}
+        self.assertFalse(validate_cache_contract(saved, metadata)["explicit_cross_preprocessing_override"])
+        wrong = {**metadata, "preprocessing_spec": {**metadata["preprocessing_spec"], "fill_rgb": [0, 0, 0]}}
+        with self.assertRaisesRegex(ValueError, "explicit"):
+            validate_cache_contract(saved, wrong)
+        self.assertTrue(validate_cache_contract(saved, wrong, True)["explicit_cross_preprocessing_override"])
+        with self.assertRaisesRegex(ValueError, "actual cache audit"):
+            validate_cache_contract(saved, None, True)
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "pixels.npy"
+            np.save(path, np.zeros((1, 3, 128, 128), dtype=np.uint8))
+            audit = {"splits": {"validation": {"cache_files": [{"path": "cache/pixels.npy", "bytes": path.stat().st_size,
+                                                               "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}]}}}
+            verify_cache_file(path, audit)
+            np.save(path, np.ones((1, 3, 128, 128), dtype=np.uint8))
+            with self.assertRaisesRegex(ValueError, "audited bytes"):
+                verify_cache_file(path, audit)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA normalization and pre-step guard")
+    def test_cached_normalization_matches_and_nonfinite_loss_blocks_update(self):
+        device = torch.device("cuda")
+        pixels = torch.randint(0, 256, (2, 3, 128, 128), dtype=torch.uint8)
+        normal = normalization_tensors(device)
+        for training in (False, True):
+            a = preprocess_batch(pixels, device, training=training, generator=torch.Generator(device=device).manual_seed(114))
+            b = preprocess_batch(pixels, device, training=training, generator=torch.Generator(device=device).manual_seed(114), normalization=normal)
+            torch.testing.assert_close(a, b, atol=0, rtol=0)
+        class Tiny(torch.utils.data.Dataset):
+            indices = np.arange(2)
+            targets = np.array([0, 1])
+            def __len__(self): return 2
+            def __getitem__(self, index): return pixels[index], int(self.targets[index]), index
+        model = make_model("cnn").to(device)
+        optimizer = make_optimizer(model, .0003, .0001)
+        before = [p.detach().clone() for p in model.parameters()]
+        def bad_loss(logits, target, weights):
+            # Infinite loss with finite gradients catches guards that only test norm.
+            return weighted_example_loss(logits, target, weights) + float("inf")
+        with patch("training.imagenet_scale.weighted_example_loss", side_effect=bad_loss):
+            with self.assertRaisesRegex(RuntimeError, "optimizer update blocked"):
+                train_epoch(model, make_loader(Tiny(), 2, 0, training=True), device, optimizer,
+                            torch.ones(2, device=device), precision="bf16", epoch=0, seed=42,
+                            combine_finite_checks=True, cache_normalization=True)
+        self.assertEqual(len(optimizer.state), 0)
+        for old, parameter in zip(before, model.parameters()):
+            torch.testing.assert_close(old, parameter, atol=0, rtol=0)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-10-28T23:03:36.278651+00:00",
+  "tests": {
+    "total": 74,
+    "passed": 72,
+    "skipped": 2,
+    "reason": "Existing Windows symlink permissions",
+    "log_sha256": "322ac149a6e777faac7c20b750bf8b13409e33a51d32b995261af63672eab116"
+  },
+  "new_guards": [
+    "Versioned exact preprocessing spec enforced in checkpoints/cache/protocol/prediction/evaluation",
+    "EXIF rotation plus all four edge landmarks tested",
+    "Canonical exact-GELU scoped execution tested against CUDA rollout",
+    "Supplied explanation cache bytes/spec validated; explicit mismatches recorded only with cross-preprocessing control",
+    "Content rectangle/padding retained for full-frame explanations",
+    "Original filenames checked for nonempty/uniqueness and cross-split overlap by preparation script",
+    "Single finite barrier candidate checks BOTH loss and clipped gradient norm before optimizer update; infinite-loss-with-finite-gradients update-blocking test passed"
+  ],
+  "quality_training_started": false
+}

@@ -1,22 +1,31 @@
 {
-  "updated_at_utc": "2026-10-28T22:41:29.830753+00:00",
+  "updated_at_utc": "2026-10-28T23:03:36.280156+00:00",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_files": 324,
   "expected_source_bytes": 153248194711,
-  "complete_local_shards": 9,
-  "complete_local_bytes": 4416144968,
+  "complete_local_shards": 39,
+  "complete_local_bytes": 20562695604,
   "current_download_session": 36707,
   "download_backend": "huggingface_hub2.3.0 +hf_xet1.7.1, public token=False, pinned SHA256 verified",
-  "eta": "Not reliable yet; initial plain-HTTP transfers stalled and were replaced by the official resumable Xet client.",
+  "eta": "Observed transfers fluctuate; full-source download remains the long stage. Timestamped verified bytes retained for coordinator ETA assessment.",
   "full_quality_runs_launched": false,
   "tests": {
-    "total": 69,
-    "passed": 67,
+    "total": 74,
+    "passed": 72,
     "skipped": 2,
-    "skips": "Existing Windows symlink permissions"
+    "reason": "Existing Windows symlink permissions",
+    "log_sha256": "322ac149a6e777faac7c20b750bf8b13409e33a51d32b995261af63672eab116"
   },
   "windows_gpu": "RTX5070Ti CUDA",
   "human_windows_slide_steering": "User permits up to6 slides, asks less condensed basic explanations and GitHub integration with a real screenshot. Retain existing deck and historical cropped results.",
-  "review_scope": "Original source retains full frames; train/eval/predict checkpoint consistency, all-source identity match, held-out membership and crop/preprocessing-only comparison before broader efficiency/model changes."
+  "review_scope": "Original source retains full frames; train/eval/predict checkpoint consistency, all-source identity match, held-out membership and crop/preprocessing-only comparison before broader efficiency/model changes.",
+  "bounded_gpu_benchmark_session": 35801,
+  "pilot_prepared": {
+    "images": 51200,
+    "cats": 256,
+    "nonsquare": 50429,
+    "only_training_split": true
+  },
+  "review_status": "Strict contracts/canonical exact GELU/finite guard updates ready; runtime measurements in progress. No long quality runs started."
 }

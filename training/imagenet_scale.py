@@ -28,6 +28,8 @@ from data.imagenet128_source import DEFAULT_DATA, DATASET, REVISION, sha256
 from data.imagenet_fullframe_source import DATASET as FULL_DATASET, REVISION as FULL_REVISION
 from evaluation.metrics import binary_roc_auc
 from training.train import make_model, classification_metrics
+from data.full_frame import full_frame_spec, validate_full_frame_spec
+from models.execution import execution_policy, EXACT_GELU
 
 
 @contextmanager
@@ -100,7 +102,13 @@ def weighted_example_loss(logits, targets, weights):
     return (values * weights[targets]).mean()
 
 
-def preprocess_batch(images, device, *, training=False, generator=None, order=(0, 1, 2), channels_last=False):
+def normalization_tensors(device):
+    return (torch.tensor(NORMALIZE_MEAN, dtype=torch.float32, device=device)[None, :, None, None],
+            torch.tensor(NORMALIZE_STD, dtype=torch.float32, device=device)[None, :, None, None])
+
+
+def preprocess_batch(images, device, *, training=False, generator=None, order=(0, 1, 2), channels_last=False,
+                     normalization=None):
     if images.dtype != torch.uint8 or images.ndim != 4 or tuple(images.shape[1:]) != (3, 128, 128):
         raise ValueError("Expected uint8 NCHW released 128px RGB images")
     x = images.to(device, non_blocking=True).float().div_(255)
@@ -119,8 +127,7 @@ def preprocess_batch(images, device, *, training=False, generator=None, order=(0
                 gray = (x * gray_weights).sum(1, keepdim=True)
                 other = gray.mean((-2, -1), keepdim=True) if operation == 1 else gray
                 x = (factor * x + (1 - factor) * other).clamp_(0, 1)
-    mean = x.new_tensor(NORMALIZE_MEAN)[None, :, None, None]
-    std = x.new_tensor(NORMALIZE_STD)[None, :, None, None]
+    mean, std = normalization if normalization is not None else normalization_tensors(device)
     return (x - mean) / std
 
 
@@ -161,7 +168,8 @@ def evaluate(model, loader, device, channels_last=False):
     return result, {"row": np.concatenate(identities), "target": targets, "prediction": predictions, "cat_score": scores}
 
 
-def train_epoch(model, loader, device, optimizer, weights, *, precision, epoch, seed, clip=1.0, max_batches=None, channels_last=False):
+def train_epoch(model, loader, device, optimizer, weights, *, precision, epoch, seed, clip=1.0, max_batches=None, channels_last=False,
+                combine_finite_checks=False, cache_normalization=False):
     model.train()
     loader.batch_sampler.set_epoch(epoch)
     random = torch.Generator(device=device).manual_seed(seed + 100000 + epoch)
@@ -171,11 +179,15 @@ def train_epoch(model, loader, device, optimizer, weights, *, precision, epoch, 
     total, actual_updates = 0, 0
     scaler = torch.amp.GradScaler("cuda", enabled=precision == "fp16", init_scale=1024)
     dtype = {"bf16": torch.bfloat16, "fp16": torch.float16}.get(precision)
+    if combine_finite_checks and precision == "fp16":
+        raise ValueError("Combined finite-check benchmark supports BF16/FP32 only")
+    normalization = normalization_tensors(device) if cache_normalization else None
     for step, (images, labels, rows) in enumerate(loader):
         if max_batches is not None and step >= max_batches:
             break
         x = preprocess_batch(images, device, training=True, generator=random,
-                             order=tuple(order_rng.permutation(3)), channels_last=channels_last)
+                             order=tuple(order_rng.permutation(3)), channels_last=channels_last,
+                             normalization=normalization)
         y = labels.to(device, non_blocking=True)
         assert_cuda_execution(model, x, y, optimizer)
         optimizer.zero_grad(set_to_none=True)
@@ -183,14 +195,16 @@ def train_epoch(model, loader, device, optimizer, weights, *, precision, epoch, 
         with context:
             logits = model(x)
         loss = weighted_example_loss(logits, y, weights)
-        if not bool(torch.isfinite(loss)):
+        if not combine_finite_checks and not bool(torch.isfinite(loss)):
             raise RuntimeError("Non-finite training loss")
         scaler.scale(loss).backward()
         if any(parameter.grad is None or parameter.grad.device.type != "cuda" for parameter in model.parameters() if parameter.requires_grad):
             raise RuntimeError("Trainable gradients must be present on CUDA")
         scaler.unscale_(optimizer)
         norm = nn.utils.clip_grad_norm_(model.parameters(), clip)
-        if not bool(torch.isfinite(norm)) and precision != "fp16":
+        if combine_finite_checks and not bool(torch.isfinite(torch.stack((loss.detach().float(), norm.detach().float()))).all()):
+            raise RuntimeError("Non-finite loss or unscaled gradients; optimizer update blocked")
+        if not combine_finite_checks and not bool(torch.isfinite(norm)) and precision != "fp16":
             raise RuntimeError("Non-finite unscaled gradients")
         scale_before = scaler.get_scale()
         scaler.step(optimizer); scaler.update()
@@ -260,6 +274,12 @@ def load_protocol(path, data, require_approval):
         if sha256(data / "cache" / filename) != protocol[field]:
             raise ValueError(f"Protocol provenance changed: {filename}")
     audit = json.loads((data / "cache/cache-audit.json").read_text())
+    if full_frame:
+        validate_full_frame_spec(protocol.get("preprocessing_spec"))
+        if protocol.get("execution_semantics") != EXACT_GELU:
+            raise ValueError("Full-frame protocol must declare canonical exact-GELU execution")
+        if audit.get("preprocessing_spec") != protocol["preprocessing_spec"]:
+            raise ValueError("Full-frame protocol/cache preprocessing specs differ")
     if full_frame and (audit.get("dataset") != FULL_DATASET or audit.get("revision") != FULL_REVISION
                        or audit.get("input_preprocessing") != "letterbox"
                        or not all(s.get("every_source_box_is_entire_oriented_photograph") for s in audit["splits"].values())):
@@ -288,6 +308,9 @@ def checkpoint(model, name, epoch, config, optimizer=None):
               "epoch": epoch, "class_to_idx": {"not_cat": 0, "cat": 1}, "training_config": metadata}
     if metadata.get("protocol", {}).get("input_preprocessing") == "letterbox":
         result["preprocessing"] = "letterbox"
+        result["preprocessing_spec"] = metadata["protocol"]["preprocessing_spec"]
+    if "execution_semantics" in metadata.get("protocol", {}):
+        result["execution_semantics"] = metadata["protocol"]["execution_semantics"]
     if optimizer is not None:
         result["optimizer_state_dict"] = optimizer.state_dict()
         result["torch_rng_state"] = torch.get_rng_state()
@@ -296,6 +319,11 @@ def checkpoint(model, name, epoch, config, optimizer=None):
 
 
 def run_one(name, size, protocol, protocol_path, data, output):
+    with execution_policy(protocol.get("execution_semantics")):
+        return _run_one(name, size, protocol, protocol_path, data, output)
+
+
+def _run_one(name, size, protocol, protocol_path, data, output):
     if output.exists():
         raise ValueError("Choose a new run directory; existing runs are never overwritten")
     if protocol["precision"] not in ("bf16", "fp32"):
@@ -337,7 +365,9 @@ def run_one(name, size, protocol, protocol_path, data, output):
         start = time.perf_counter()
         trained = train_epoch(model, loader, device, optimizer, weights,
                               precision=protocol["precision"], epoch=epoch, seed=protocol["seed"],
-                              clip=protocol["gradient_clip_norm"], channels_last=name == "cnn")
+                              clip=protocol["gradient_clip_norm"], channels_last=name == "cnn",
+                              combine_finite_checks=protocol.get("combine_finite_checks", False),
+                              cache_normalization=protocol.get("cache_normalization", False))
         torch.cuda.synchronize(); elapsed = time.perf_counter() - start
         updates += trained["optimizer_steps"]; presentations += trained["images"]
         if trained["optimizer_steps"] != len(loader):

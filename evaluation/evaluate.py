@@ -18,6 +18,7 @@ from torch.utils.data import DataLoader
 from data.cat_data import build_dataset, dataset_summary, select_manifest
 from data.full_frame import checkpoint_preprocessing
 from training.train import ROOT, choose_device, load_checkpoint, run_epoch, write_manifest
+from models.execution import checkpoint_execution
 
 
 def main():
@@ -30,6 +31,9 @@ def main():
                         help="Replay an exact frozen path,target CSV from this split, including paths from another computer.")
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    parser.add_argument("--allow-cross-preprocessing", action="store_true")
+    parser.add_argument("--input-preprocessing", choices=("letterbox", "stretch"),
+                        help="Explicit fixed-checkpoint raw-input control, requires --allow-cross-preprocessing when different")
     parser.add_argument("--output", type=Path, help="New folder for metrics, predictions and exact image list.")
     args = parser.parse_args()
     if args.batch_size <= 0:
@@ -43,7 +47,11 @@ def main():
     # Use the input size the weights were trained with. This rebuilds the chosen
     # split from files available NOW. --manifest restricts it to a frozen list;
     # without that flag the historical/default behavior uses all available files.
-    preprocessing = checkpoint_preprocessing(checkpoint)
+    expected_preprocessing = checkpoint_preprocessing(checkpoint)
+    preprocessing = args.input_preprocessing or ("stretch" if expected_preprocessing == "source_crop_128" else expected_preprocessing)
+    cross_preprocessing = preprocessing != expected_preprocessing
+    if cross_preprocessing and not args.allow_cross_preprocessing:
+        parser.error("Raw-input preprocessing differs from checkpoint training. Use the original cached source, or explicitly allow this fixed-checkpoint cross-preprocessing control.")
     dataset = build_dataset(args.data_root, args.split, checkpoint["model_config"]["image_size"],
                             preprocessing=preprocessing)
     if args.manifest is not None:
@@ -56,13 +64,18 @@ def main():
     # choices; reserve test for the final chosen model to avoid tuning to the test.
     predictions = []
     start = time.monotonic()
-    metrics = run_epoch(model, DataLoader(dataset, batch_size=args.batch_size), device,
-                        predictions=predictions)
+    with checkpoint_execution(checkpoint):
+        metrics = run_epoch(model, DataLoader(dataset, batch_size=args.batch_size), device,
+                            predictions=predictions)
     seconds = time.monotonic() - start
     result = {"split": args.split, "images": len(dataset), **metrics,
               "checkpoint": str(args.checkpoint.resolve()), "checkpoint_epoch": checkpoint["epoch"],
               "model": checkpoint["model_config"]["name"], "device": str(device), "preprocessing": preprocessing,
+              "checkpoint_expected_preprocessing": expected_preprocessing,
+              "explicit_cross_preprocessing_override": cross_preprocessing,
               "batch_size": args.batch_size, "evaluation_seconds": seconds,
+              "preprocessing_spec": checkpoint.get("preprocessing_spec"),
+              "execution_semantics": checkpoint.get("execution_semantics", "historical default"),
               "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
               "dataset": dataset_summary(dataset),
               "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",

@@ -24,6 +24,8 @@ from models.cat_CNN import CatCNN
 from models.cat_ViT import CatViT
 from data.cat_data import build_dataset, dataset_summary, select_manifest
 from evaluation.metrics import binary_roc_auc
+from data.full_frame import full_frame_spec
+from models.execution import EXACT_GELU, execution_policy, checkpoint_execution
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -247,6 +249,9 @@ def main():
                    "train": dataset_summary(train_data), "validation": dataset_summary(val_data),
                    "train_manifest_sha256": write_manifest(train_data, output / "train_manifest.csv"),
                    "validation_manifest_sha256": write_manifest(val_data, output / "validation_manifest.csv")})
+    if args.preprocessing == "letterbox":
+        config["preprocessing_spec"] = full_frame_spec(args.image_size)
+        config["execution_semantics"] = EXACT_GELU
     (output / "config.json").write_text(json.dumps(config, indent=2) + "\n")
     print(f"{args.model}: {config['parameters']:,} parameters on {device}; output: {output}", flush=True)
     print(f"Training: {len(train_data):,}, validation: {len(val_data):,}; classes: {train_data.class_to_idx}", flush=True)
@@ -259,11 +264,13 @@ def main():
     for epoch in range(1, args.epochs + 1):
         start = time.monotonic()
         # TRAIN: this call receives the optimizer, so it changes model weights.
-        train_metrics = run_epoch(model, train_loader, device, weights, optimizer)
+        with execution_policy(config.get("execution_semantics")):
+            train_metrics = run_epoch(model, train_loader, device, weights, optimizer)
         train_seconds = time.monotonic() - start
         # VALIDATE: no optimizer; the model's weights stay fixed. Its unweighted
         # loss is not directly comparable to the class-weighted training loss above.
-        val_metrics = run_epoch(model, val_loader, device)
+        with execution_policy(config.get("execution_semantics")):
+            val_metrics = run_epoch(model, val_loader, device)
         record = {"epoch": epoch, "seconds": time.monotonic() - start,
                   "train_seconds": train_seconds,
                   "validation_seconds": time.monotonic() - start - train_seconds,
@@ -278,6 +285,9 @@ def main():
                       "model_state_dict": model.state_dict(), "epoch": epoch,
                       "class_to_idx": train_data.class_to_idx, "metrics": record,
                       "training_config": config}
+        if args.preprocessing == "letterbox":
+            checkpoint["preprocessing_spec"] = config["preprocessing_spec"]
+            checkpoint["execution_semantics"] = EXACT_GELU
         torch.save(checkpoint, output / "last.pt")
         # last.pt = most recent epoch; best.pt = highest validation balanced accuracy.
         # Selecting with test results instead would contaminate the final assessment.
@@ -291,7 +301,7 @@ def main():
     # shape. This checks the artifact's usability, not its predictive quality.
     restored, _ = load_checkpoint(output / "best.pt", device)
     images, _ = next(iter(val_loader))
-    with torch.inference_mode():
+    with torch.inference_mode(), checkpoint_execution(checkpoint):
         logits = restored(images[:2].to(device))
     if logits.shape != (min(2, images.shape[0]), 2) or not torch.isfinite(logits).all():
         raise RuntimeError("Checkpoint reload verification failed.")

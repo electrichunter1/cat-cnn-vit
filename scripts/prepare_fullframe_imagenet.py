@@ -13,6 +13,8 @@ from data.imagenet_fullframe import prepare_cache
 from data.imagenet_fullframe_source import DEFAULT_DATA, DATASET, REVISION
 from data.imagenet128 import CAT_CLASSES, SIZES, freeze_indices, unique_candidates
 from data.imagenet128_source import sha256
+from data.full_frame import full_frame_spec
+from models.execution import EXACT_GELU
 
 
 def legacy_identity_comparison(cache, legacy=Path("data/external/imagenet128")):
@@ -39,6 +41,18 @@ def legacy_identity_comparison(cache, legacy=Path("data/external/imagenet128")):
 def freeze(folder=DEFAULT_DATA):
     cache = folder / "cache"
     audit = prepare_cache(folder)
+    source_id_audit = {}
+    source_identities = {}
+    for split in ("train", "validation"):
+        source_identities[split] = np.load(cache / f"{split}-source-identities.npy", mmap_mode="r", allow_pickle=False)
+        ids = source_identities[split]
+        if len(np.unique(ids)) != len(ids) or (ids == b"").any():
+            raise ValueError("Original split filenames are empty or repeated")
+        source_id_audit[split] = {"rows": len(ids), "unique_nonempty_filenames": len(ids)}
+    overlap = np.intersect1d(source_identities["train"], source_identities["validation"])
+    if len(overlap):
+        raise ValueError("Original filename identity occurs in train and held-out split")
+    source_id_audit["cross_split_filename_overlap"] = 0
     labels = np.load(cache / "train-labels.npy", mmap_mode="r", allow_pickle=False)
     test_labels = np.load(cache / "validation-labels.npy", mmap_mode="r", allow_pickle=False)
     hashes = np.load(cache / "train-pixel-sha256.npy", mmap_mode="r", allow_pickle=False)
@@ -56,6 +70,7 @@ def freeze(folder=DEFAULT_DATA):
                freeze_indices(labels, train, test_labels, np.arange(len(test_labels))))
     identity = {"dataset": DATASET, "revision": REVISION, "created_at_utc": datetime.now(timezone.utc).isoformat(),
                 "train": train_audit, "official_validation": test_audit, "legacy_identity_comparison": comparison,
+                "source_filename_identity_audit": source_id_audit,
                 "reused_exact_previous_image_membership": can_reuse,
                 "membership_scope": "Exact prior photo identities retained if source names/order/labels and all new pixel-uniqueness/disjointness checks permit; otherwise newly frozen nested sets, explicitly reported.",
                 "eligible_train_cat_counts": {str(i): int((labels[train] == i).sum()) for i in CAT_CLASSES},
@@ -71,6 +86,7 @@ def freeze(folder=DEFAULT_DATA):
         recipe.pop(obsolete, None)
     recipe.update({"approved_for_full_training": False, "approved_train_sizes": [],
                    "dataset": DATASET, "revision": REVISION, "input_preprocessing": "letterbox",
+                   "preprocessing_spec": full_frame_spec(), "execution_semantics": EXACT_GELU,
                    "source_preprocessing": audit["source_preprocessing"],
                    "cache_audit_sha256": sha256(cache / "cache-audit.json"),
                    "identity_audit_sha256": sha256(cache / "identity-audit.json"),

@@ -10,7 +10,7 @@ import struct
 import numpy as np
 from PIL import Image, ImageOps
 
-from data.full_frame import FullFrameResize, letterbox_geometry
+from data.full_frame import FullFrameResize, full_frame_spec, validate_full_frame_spec
 from data.imagenet128 import label_names
 from data.imagenet128_source import sha256, verify
 from data.imagenet_fullframe_source import DATASET, REVISION, DEFAULT_DATA
@@ -49,8 +49,10 @@ def prepare_cache(folder=DEFAULT_DATA, workers=8):
         result = json.loads(completed.read_text())
         if result["revision"] != REVISION or result["preprocessing_code_sha256"] != code_hashes:
             raise ValueError("Existing full-frame cache has different source or preprocessing")
+        validate_full_frame_spec(result.get("preprocessing_spec"))
         return result
     report = {"dataset": DATASET, "revision": REVISION, "input_preprocessing": "letterbox",
+              "preprocessing_spec": full_frame_spec(),
               "source_preprocessing": "Original variable-size photographs; EXIF orientation, RGB conversion, full-image aspect-preserving bilinear resize and mean-RGB padding to 128. No cropping.",
               "preprocessing_code_sha256": code_hashes, "images_local_only": True,
               "created_at_utc": datetime.now(timezone.utc).isoformat(), "splits": {},

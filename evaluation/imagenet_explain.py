@@ -28,6 +28,8 @@ from data.cat_data import CLASS_TO_IDX, NORMALIZE_MEAN, NORMALIZE_STD
 from evaluation.interpret import gradcam, normalize, occlusion, predict, vit_rollout
 from evaluation.metrics import binary_roc_auc
 from training.train import choose_device, classification_metrics, load_checkpoint
+from data.full_frame import checkpoint_preprocessing, letterbox_geometry, validate_full_frame_spec
+from models.execution import checkpoint_execution
 
 CAT_SOURCE_LABELS = (281, 282, 283, 284, 285)
 CATEGORIES = ("TP", "TN", "FP", "FN")
@@ -218,12 +220,45 @@ def write_csv(path, records):
         writer.writerows(records)
 
 
-def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output, device_name, batch_size):
+def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=False):
+    mode = checkpoint_preprocessing(checkpoint)
+    protocol = checkpoint.get("training_config", {}).get("protocol", {})
+    expected_source = {key: protocol[key] for key in ("dataset", "revision") if key in protocol}
+    expected_spec = checkpoint.get("preprocessing_spec")
+    if mode == "letterbox" and metadata is None:
+        raise ValueError("Full-frame explanations require the actual cache audit/preprocessing spec")
+    mismatch = []
+    if metadata is not None:
+        for key, value in expected_source.items():
+            if metadata.get(key) != value:
+                mismatch.append(key)
+        if mode == "letterbox" and metadata.get("preprocessing_spec") != expected_spec:
+            mismatch.append("preprocessing_spec")
+        if mode == "stretch" and not expected_source and checkpoint.get("training_config") and metadata.get("input_preprocessing") == "letterbox":
+            mismatch.append("preprocessing_mode")
+    if mismatch and not allow_cross_preprocessing:
+        raise ValueError("Checkpoint/cache preprocessing contract differs; explicit --allow-cross-preprocessing is only for fixed-checkpoint input controls")
+    return {"checkpoint_mode": mode, "expected_source": expected_source, "expected_spec": expected_spec,
+            "cache_source": {key: metadata.get(key) for key in ("dataset", "revision", "input_preprocessing", "preprocessing_spec")} if metadata else None,
+            "mismatched_fields": mismatch, "explicit_cross_preprocessing_override": bool(mismatch and allow_cross_preprocessing),
+            "legacy_no_source_provenance": not bool(expected_source or expected_spec)}
+
+
+def verify_cache_file(path, metadata):
+    records = [record for split in metadata["splits"].values() for record in split["cache_files"]
+               if Path(record["path"]).name == path.name]
+    if len(records) != 1 or path.stat().st_size != records[0]["bytes"] or sha256(path) != records[0]["sha256"]:
+        raise ValueError("Supplied cache file differs from audited bytes")
+
+
+def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output, device_name, batch_size,
+                          source_metadata=None, allow_cross_preprocessing=False):
     device = choose_device(device_name)
     model, checkpoint = checked_checkpoint(checkpoint_path, name, device)
+    input_contract = validate_cache_contract(checkpoint, source_metadata, allow_cross_preprocessing)
     rows = []
     confusion = torch.zeros((2, 2), dtype=torch.int64)
-    with torch.inference_mode():
+    with torch.inference_mode(), checkpoint_execution(checkpoint):
         for start in range(0, len(indices), batch_size):
             current = indices[start:start + batch_size]
             logits = model(tensor_from_cache(images, current).to(device))
@@ -241,7 +276,7 @@ def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output
     metrics["roc_auc"] = binary_roc_auc([r["target"] for r in rows], [r["cat_score"] for r in rows])
     return {"checkpoint": str(Path(checkpoint_path).resolve()), "checkpoint_sha256": sha256(checkpoint_path),
             "checkpoint_epoch": checkpoint.get("epoch"), "device": str(device), "images": len(rows),
-            "metrics": metrics, "predictions_csv": path.name,
+            "metrics": metrics, "predictions_csv": path.name, "input_contract": input_contract,
             "scope": "Unmodified supplied cross-domain checkpoint scored on the same provided test indices; no fitting or threshold tuning."}
 
 
@@ -261,6 +296,9 @@ def main(argv=None):
     parser.add_argument("--rollout-gelu-approximation", choices=("none", "tanh"), default="none",
                         help="Reconstruction only; must pass unchanged-model logit equivalence. Windows fused CUDA forward uses tanh in the measured build.")
     parser.add_argument("--source-metadata", type=Path, help="Optional cache/dataset provenance JSON to retain in the methods record")
+    parser.add_argument("--source-dimensions", type=Path, help="Audited oriented original width,height array for full-frame padding rectangles")
+    parser.add_argument("--allow-cross-preprocessing", action="store_true",
+                        help="Explicit fixed-checkpoint crop/full-frame input control; all mismatches are recorded")
     parser.add_argument("--cross-domain-cnn-checkpoint", type=Path)
     parser.add_argument("--cross-domain-vit-checkpoint", type=Path)
     parser.add_argument("--cross-domain-device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
@@ -290,6 +328,22 @@ def main(argv=None):
     source_metadata = None
     if args.source_metadata is not None:
         source_metadata = json.loads(args.source_metadata.read_text(encoding="utf-8"))
+    contracts = {name: validate_cache_contract(checkpoints[name], source_metadata, args.allow_cross_preprocessing) for name in paths}
+    dimensions = None
+    if any(c["checkpoint_mode"] == "letterbox" for c in contracts.values()) or (source_metadata and source_metadata.get("input_preprocessing") == "letterbox"):
+        verify_cache_file(args.images, source_metadata)
+        verify_cache_file(args.labels, source_metadata)
+        if source_metadata.get("input_preprocessing") == "letterbox":
+            validate_full_frame_spec(source_metadata.get("preprocessing_spec"))
+            if args.source_dimensions is None:
+                raise ValueError("Full-frame input explanations require --source-dimensions")
+            verify_cache_file(args.source_dimensions, source_metadata)
+            dimensions = np.load(args.source_dimensions, mmap_mode="r", allow_pickle=False)
+            if dimensions.shape != (len(images), 2) or dimensions.dtype.kind not in "iu" or not (dimensions > 0).all():
+                raise ValueError("Invalid full-frame source dimensions")
+    for name in paths:
+        if checkpoints[name].get("execution_semantics", {}).get("gelu_approximation") == "none" and args.rollout_gelu_approximation != "none":
+            raise ValueError("Canonical exact-GELU checkpoint requires exact rollout reconstruction")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     evidence, slide_data = [], {}
@@ -298,9 +352,11 @@ def main(argv=None):
         x = tensor_from_cache(images, [index], explanation_device)
         pixels = np.array(images[index], copy=True)
         maps = {}
-        cam, cnn_logits = gradcam(models["cnn"], x)
-        rollout, vit_logits, attention = vit_rollout(models["vit"], x, args.rollout_gelu_approximation)
-        normal_vit_logits = predict(models["vit"], x)[0]
+        with checkpoint_execution(checkpoints["cnn"]):
+            cam, cnn_logits = gradcam(models["cnn"], x)
+        with checkpoint_execution(checkpoints["vit"]):
+            rollout, vit_logits, attention = vit_rollout(models["vit"], x, args.rollout_gelu_approximation)
+            normal_vit_logits = predict(models["vit"], x)[0]
         rollout_error = float((vit_logits - normal_vit_logits).abs().max())
         if rollout_error > 2e-5:
             raise RuntimeError(f"Instrumented ViT forward is not equivalent at cache index {index}: {rollout_error}")
@@ -311,8 +367,10 @@ def main(argv=None):
                "input_pixel_sha256": hashlib.sha256(pixels.tobytes()).hexdigest(),
                "rollout_max_logit_abs_error": rollout_error,
                "cnn_gradcam_all_zero": bool(np.max(cam) <= 0)}
+        row["content_rectangle_and_padding"] = letterbox_geometry(*map(int, dimensions[index])) if dimensions is not None else None
         for name in paths:
-            score_map, margin_map, logits = occlusion(models[name], x)
+            with checkpoint_execution(checkpoints[name]):
+                score_map, margin_map, logits = occlusion(models[name], x)
             live_score = float(logits.softmax(1)[0, 1])
             saved = predictions[name][index]
             live_prediction = int(logits.argmax(1)[0])
@@ -364,7 +422,8 @@ def main(argv=None):
         if path is not None:
             cross_domain[name] = cross_domain_evaluate(path, name, images, labels,
                                                        sorted(predictions[name]), output,
-                                                       args.cross_domain_device, args.batch_size)
+                                                       args.cross_domain_device, args.batch_size,
+                                                       source_metadata, args.allow_cross_preprocessing)
     if any(sha256(path) != checkpoint_hashes[name] for name, path in paths.items()):
         raise RuntimeError("A supplied checkpoint changed during explanation")
     result = {
@@ -384,6 +443,8 @@ def main(argv=None):
                                 "epoch": checkpoints[name].get("epoch"), "model_config": checkpoints[name]["model_config"]}
                         for name, path in paths.items()},
         "prediction_csv_sha256": {name: sha256(path) for name, path in prediction_paths.items()},
+        "checkpoint_cache_contracts": contracts,
+        "execution_semantics": {name: checkpoints[name].get("execution_semantics", "historical default") for name in paths},
         "selection": "Ascending cache indices; cover each available CNN/ViT TP,TN,FP,FN outcome, then fill to requested count. Deliberately illustrative, not a prevalence sample.",
         "columns_left_to_right": ["cached input", "CNN Grad-CAM", "ViT attention rollout", "CNN signed patch occlusion", "ViT signed patch occlusion"],
         "methods": {"preprocessing": "uint8 RGB /255, then the existing ImageNet mean/std normalization; no extra crop or resize",

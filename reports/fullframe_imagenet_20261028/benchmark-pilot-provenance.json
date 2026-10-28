@@ -1,0 +1,143 @@
+{
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "preprocessing_spec": {
+    "version": "letterbox_v1",
+    "canvas_size": 128,
+    "mode": "letterbox",
+    "resize_interpolation": "Pillow bilinear",
+    "orientation": "EXIF transpose before RGB",
+    "fill_rgb": [
+      124,
+      116,
+      104
+    ],
+    "alignment": "center",
+    "rounding": "round scaled side; clamp each side to1..canvas_size; floor left/top padding",
+    "normalization": {
+      "dtype": "float32",
+      "scale": "uint8/255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "crop": false,
+    "implementation_sha256": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
+  },
+  "images": 51200,
+  "cats": 256,
+  "negatives": 50944,
+  "cat_breed_counts": {
+    "281": 52,
+    "282": 51,
+    "283": 51,
+    "284": 51,
+    "285": 51
+  },
+  "nonsquare_source_images": 50429,
+  "sources": [
+    {
+      "path": "data/train-00000-of-00310.parquet",
+      "sha256": "66c132a4849850a26285772c5b5bcbf5d3a00ab1b612bf4fff0318d39e4086d0",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00001-of-00310.parquet",
+      "sha256": "b53d160e52660290f26e6625e8fbd512208196d693af317966a126afad944ba4",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00002-of-00310.parquet",
+      "sha256": "5018c72676d74d70d4bfec5dbd201d4e43c0aba18fb663971689003880f6ee8b",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00003-of-00310.parquet",
+      "sha256": "8df497f0b60f1358ad1f76adecb918d77348e6695128886d921faf61985e655c",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00004-of-00310.parquet",
+      "sha256": "9a59f874362e085ccb7b4aa3926654f915f8a1e8d23db99b9f9b06aaabd8053c",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00005-of-00310.parquet",
+      "sha256": "398434628ed9d381cc260cc0046e353df88907471c11b2b4e403dc61baa0ee86",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00006-of-00310.parquet",
+      "sha256": "2208d2c9f9ed9a2d81c51e965116463a7da7580578a83d6dee9549ed6faffaa9",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00007-of-00310.parquet",
+      "sha256": "63df4664886da7b66f5d93cb0b0a2773dc14caee8abaa1a5d3bc617e94ac0d5a",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00008-of-00310.parquet",
+      "sha256": "13150b6f559bc5ef47f4e0a29268068b9aba7e5e88043eea6501fc17e1da1514",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00009-of-00310.parquet",
+      "sha256": "2db90d9c99cb79b95023d645d801905616510cbceba2101a845dace9afbfc415",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00010-of-00310.parquet",
+      "sha256": "c01666144892a4f33416b0483273a6ca13490e13921dfe47c653b170d3af3838",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00011-of-00310.parquet",
+      "sha256": "9ae4338e72631f111b30a7607f584c41e6ac20ab3b09c19f7db7181abf4a9058",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00012-of-00310.parquet",
+      "sha256": "5b5dddb491333e8db02232abed0ba16235a976e5440267be380691e9a01fb715",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00086-of-00310.parquet",
+      "sha256": "cacf7eabd4296d58a426f664530048eadcaa91b20dcb0d820b07b3640232775d",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00087-of-00310.parquet",
+      "sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1",
+      "rows": 4133
+    },
+    {
+      "path": "data/train-00088-of-00310.parquet",
+      "sha256": "5ff562e4a89771eee66890907e32d4c4de64994843079143c3ac5e01a0900531",
+      "rows": 4133
+    }
+  ],
+  "cache_files": {
+    "source-dimensions.npy": {
+      "bytes": 409728,
+      "sha256": "b7b85937bae6d799f3f40186d31b5844570b8ba09751661c54379ed272d93be0"
+    },
+    "train-images.npy": {
+      "bytes": 2516582528,
+      "sha256": "be5d41e2962084a9158ea4011720e25c9db422d424c477001c3557ddd350d1ce"
+    },
+    "train-labels.npy": {
+      "bytes": 409728,
+      "sha256": "c9dcfadbd56ee297fe41d52bb0b9e60a27ffaa6f5fdb5370ec496eab057def65"
+    }
+  },
+  "manifest_sha256": "87b02bb3422abad86834bb13bbb27db579845579663b180df96d32bd9c103528",
+  "scope": "Hardware-only pilot from verified original TRAIN shards. No validation/test data, model selection or quality claim. Models/updates used by benchmark are discarded; repeats are presentations of this pilot, not additional unique images."
+}

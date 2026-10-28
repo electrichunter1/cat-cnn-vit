@@ -18,7 +18,13 @@ This follows the fit-and-pad approach documented for [Ultralytics ClassifyLetter
 
 New training defaults to letterbox and stores the mode in each checkpoint. Evaluation and single-photo prediction read that metadata. Metadata-free historical checkpoints retain their original stretch behavior. The new cached trainer is gated against calling the cropped source “full-frame.” Geometry tests cover wide, tall, square and extremely thin images; four colored edge landmarks remain visible in both wide and tall fixtures. Checkpoint prediction agrees with the specified saved preprocessing for both architectures.
 
-Current suite: 69 tests, 67 passed, 2 existing Windows symlink skips. Includes actual CUDA tests. Full original-source decode, all-row source identity checks and actual-data end-to-end GPU benchmarks are pending.
+Current suite: 74 tests, 72 passed, 2 existing Windows symlink skips. Includes actual CUDA tests, EXIF corner preservation, strict versioned preprocessing, canonical exact-GELU replay, cache-byte verification and a pre-step infinite-loss guard. Full original-source decode and all-row source identity checks remain pending. The bounded GPU benchmark is running on 51,200 physically verified original training photos, including 256 cats from all five breeds and 50,429 rectangular originals.
+
+The exact preprocessing spec includes canvas size, interpolation, EXIF orientation, fill, rounding, normalization and implementation SHA256. New explanations verify audited input bytes/spec and record original content rectangles and padding. Fixed-checkpoint cross-preprocessing controls require an explicit recorded override. Historical provider-crop checkpoints require prepared128 input for single-photo prediction, rather than silently treating a stretched original as equivalent.
+
+Canonical exact-GELU execution disables the fused MHA evaluation fastpath within a restoring process-scoped context. Training, evaluation, prediction and rollout use the same recorded policy. This is a separately documented numerical consistency correction; the historical checkpoint/prediction artifacts remain unchanged.
+
+Runtime candidates combine loss AND gradient-norm finiteness into one CPU barrier before any optimizer step and reuse normalization constants. They default off pending numerical and timing evidence. An infinite loss with finite gradients is explicitly tested to block the optimizer update. Measurements compare batch256, workers0/2/4/8, warmed repeated trials of at least5 seconds, and a bounded uint8 GPU-resident upper bound. The pilot uses only original training photos and is repeated for throughput; it is not a new quality experiment.
 
 ## Matched comparison and launch gates
 
