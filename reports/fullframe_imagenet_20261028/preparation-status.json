@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-10-28T23:22:53.057623+00:00",
+  "updated_at_utc": "2026-10-28T23:41:13.320342+00:00",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_files": 324,
   "expected_source_bytes": 153248194711,
-  "complete_local_shards": 68,
-  "complete_local_bytes": 33573409757,
+  "complete_local_shards": 96,
+  "complete_local_bytes": 46580189082,
   "current_download_session": 36707,
   "download_backend": "huggingface_hub2.3.0 +hf_xet1.7.1, public token=False, pinned SHA256 verified",
   "eta": "Observed transfers fluctuate; full-source download remains the long stage. Timestamped verified bytes retained for coordinator ETA assessment.",
@@ -49,5 +49,10 @@
   ],
   "quality_training_started": false,
   "source_download_received_MBps_5sec_all_adapters_at_1910_NY": 11.6,
-  "source_stage_expected_bytes": 153248194711
+  "source_stage_expected_bytes": 153248194711,
+  "guarded_gpu_confirmation_passed": true,
+  "auto_prepare_session": 1004,
+  "auto_prepare_state_file": "work/fullframe-auto-prepare-state.json",
+  "auxiliary_download_complete": true,
+  "next": "Complete original download, then automatic decode/hash/ID/frozen-membership preparation; coordinator review and real randomized1mcache performance before quality GO."
 }

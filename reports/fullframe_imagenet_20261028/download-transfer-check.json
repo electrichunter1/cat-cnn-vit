@@ -1,0 +1,99 @@
+{
+  "four_worker_samples": [
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:31.5687002Z",
+      "seconds": 5.0304877,
+      "received_bytes": 59030502.0,
+      "MB_per_second": 11.734548521011192
+    },
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:36.6164686Z",
+      "seconds": 5.0424846,
+      "received_bytes": 59230274.0,
+      "MB_per_second": 11.746247871535394
+    },
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:41.6519581Z",
+      "seconds": 5.0350751,
+      "received_bytes": 58942861.0,
+      "MB_per_second": 11.706451210628416
+    },
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:46.6826614Z",
+      "seconds": 5.0302539,
+      "received_bytes": 59239963.0,
+      "MB_per_second": 11.7767341724043
+    },
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:51.7185883Z",
+      "seconds": 5.0356862,
+      "received_bytes": 59595904.0,
+      "MB_per_second": 11.834713608643844
+    },
+    {
+      "phase": "four_workers",
+      "utc": "2026-10-28T23:23:56.7489942Z",
+      "seconds": 5.0301748,
+      "received_bytes": 59252299.0,
+      "MB_per_second": 11.779371762587653
+    }
+  ],
+  "bounded_up_to_eight_worker_samples": [
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:30.6809179Z",
+      "seconds": 5.0442914,
+      "received_bytes": 59494763.0,
+      "MB_per_second": 11.794473848199967
+    },
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:35.7170673Z",
+      "seconds": 5.0302922,
+      "received_bytes": 59557847.0,
+      "MB_per_second": 11.839838449146155
+    },
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:40.7560546Z",
+      "seconds": 5.0386657,
+      "received_bytes": 59407700.0,
+      "MB_per_second": 11.790363468646074
+    },
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:45.7869196Z",
+      "seconds": 5.0306641,
+      "received_bytes": 59450275.0,
+      "MB_per_second": 11.817579909578937
+    },
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:50.8276615Z",
+      "seconds": 5.0405578,
+      "received_bytes": 59478341.0,
+      "MB_per_second": 11.799952179895644
+    },
+    {
+      "phase": "up_to_eight_workers_bounded_aux",
+      "utc": "2026-10-28T23:28:55.8650271Z",
+      "seconds": 5.037213,
+      "received_bytes": 59051328.0,
+      "MB_per_second": 11.72301588199665
+    }
+  ],
+  "mean_four_MBps": 11.763011191135133,
+  "mean_up_to_eight_MBps": 11.794203956243905,
+  "active_adapter": {
+    "kind": "Wi-Fi",
+    "negotiated_link_speed_Mbps": 573.5,
+    "ethernet": "disconnected"
+  },
+  "decision": "Keep stable main four-worker resumable downloader; bounded auxiliary four training shards completed and verified. No meaningful receive-throughput improvement. No credentials or network settings changed.",
+  "limitation": "NIC receive counts describe aggregate network traffic, not a controlled Internet-capacity test. Negotiated Wi-Fi speed exceeds observed transfer rate; no proof of a100Mbit negotiated link or of a specific WAN/service bottleneck."
+}
