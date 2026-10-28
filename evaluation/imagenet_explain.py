@@ -31,6 +31,12 @@ from training.train import choose_device, classification_metrics, load_checkpoin
 
 CAT_SOURCE_LABELS = (281, 282, 283, 284, 285)
 CATEGORIES = ("TP", "TN", "FP", "FN")
+# A stored float32 softmax can round to exactly 0.5 although raw logits differ.
+# Use two representable float32 neighbors in each direction, not a broad
+# tolerance that could hide an inconsistent CSV decision rule.
+_half = np.float32(0.5)
+SOFTMAX_BOUNDARY_LOWER = float(np.nextafter(np.nextafter(_half, np.float32(-np.inf)), np.float32(-np.inf)))
+SOFTMAX_BOUNDARY_UPPER = float(np.nextafter(np.nextafter(_half, np.float32(np.inf)), np.float32(np.inf)))
 
 
 def sha256(path):
@@ -88,8 +94,10 @@ def load_predictions(path, source_labels):
                 raise ValueError(f"Prediction must be binary at index {index}")
             if not np.isfinite(score) or not 0.0 <= score <= 1.0:
                 raise ValueError(f"Cat score must be finite and in [0, 1] at index {index}")
-            if prediction != int(score > 0.5):
-                raise ValueError(f"Prediction disagrees with the fixed 0.5 decision rule at index {index}")
+            boundary_case = SOFTMAX_BOUNDARY_LOWER <= score <= SOFTMAX_BOUNDARY_UPPER
+            score_prediction_mismatch = prediction != int(score > 0.5)
+            if score_prediction_mismatch and not boundary_case:
+                raise ValueError(f"Prediction disagrees with raw-logit argmax outside the narrow softmax rounding boundary at index {index}")
             if "source_label" in row:
                 try:
                     recorded_source = int(row["source_label"])
@@ -98,7 +106,9 @@ def load_predictions(path, source_labels):
                 if recorded_source != source_label:
                     raise ValueError(f"Recorded source_label conflicts with cache at index {index}")
             rows[index] = {"index": index, "target": target, "prediction": prediction,
-                           "cat_score": score, "source_label": source_label}
+                           "cat_score": score, "source_label": source_label,
+                           "csv_softmax_boundary_case": bool(boundary_case),
+                           "csv_score_prediction_rounding_mismatch": bool(score_prediction_mismatch)}
     if not rows:
         raise ValueError("Prediction CSV must not be empty")
     return rows
@@ -291,11 +301,15 @@ def main(argv=None):
         row = {"index": index, "source_label": int(labels[index]),
                "target": int(int(labels[index]) in CAT_SOURCE_LABELS),
                "input_pixel_sha256": hashlib.sha256(pixels.tobytes()).hexdigest(),
-               "rollout_max_logit_abs_error": rollout_error}
+               "rollout_max_logit_abs_error": rollout_error,
+               "cnn_gradcam_all_zero": bool(np.max(cam) <= 0)}
         for name in paths:
             score_map, margin_map, logits = occlusion(models[name], x)
             live_score = float(logits.softmax(1)[0, 1])
             saved = predictions[name][index]
+            live_prediction = int(logits.argmax(1)[0])
+            if live_prediction != saved["prediction"]:
+                raise RuntimeError(f"Saved prediction disagrees with replayed raw-logit argmax for {name} index {index}: saved={saved['prediction']}, live={live_prediction}. A rounded softmax score alone cannot resolve this boundary.")
             score_error = abs(live_score - saved["cat_score"])
             if score_error > args.score_tolerance:
                 raise RuntimeError(f"Checkpoint/cache/prediction mismatch for {name} index {index}: |ΔP(cat)|={score_error}")
@@ -304,7 +318,10 @@ def main(argv=None):
             maps[name + "_occlusion"] = score_map
             maps[name + "_occlusion_margin"] = margin_map
             row.update({name + "_category": outcome(saved), name + "_saved_prediction": saved["prediction"],
-                        name + "_live_prediction": int(logits.argmax(1)[0]), name + "_saved_cat_score": saved["cat_score"],
+                        name + "_live_prediction": live_prediction,
+                        name + "_csv_softmax_boundary_case": saved["csv_softmax_boundary_case"],
+                        name + "_csv_score_prediction_rounding_mismatch": saved["csv_score_prediction_rounding_mismatch"],
+                        name + "_saved_cat_score": saved["cat_score"],
                         name + "_live_cat_score": live_score, name + "_score_abs_error": score_error})
         stem = f"example_{index:08d}"
         row["figure"] = stem + ".png"
@@ -352,7 +369,8 @@ def main(argv=None):
                   "scope": "Cached 128x128 RGB inputs only; this cache does not contain uncropped original source photographs."},
         "binary_task": {"positive_source_classes_zero_based": list(CAT_SOURCE_LABELS),
                         "negative_scope": "Other ImageNet source classes; not independently verified absence of domestic cats in the scene.",
-                        "threshold": "P(cat)>0.5; an exact tie selects not_cat", "class_to_idx": CLASS_TO_IDX},
+                        "decision_rule": "argmax of raw [not_cat, cat] logits; exact raw-logit ties select not_cat. Stored P(cat)=0.5 can be rounded and does not establish a raw-logit tie.",
+                        "class_to_idx": CLASS_TO_IDX},
         "checkpoints": {name: {"path": str(path.resolve()), "sha256": checkpoint_hashes[name],
                                 "epoch": checkpoints[name].get("epoch"), "model_config": checkpoints[name]["model_config"]}
                         for name, path in paths.items()},
@@ -366,6 +384,14 @@ def main(argv=None):
                     "probabilities": "Softmax scores are uncalibrated; a visual map is not proof of semantic recognition or a complete causal explanation."},
         "equivalence": {"rollout_max_logit_abs_error": max_rollout_error, "rollout_logit_tolerance": 2e-5,
                         "prediction_score_tolerance": args.score_tolerance,
+                        "csv_softmax_rounding_boundary": {"lower_inclusive": SOFTMAX_BOUNDARY_LOWER,
+                                                          "upper_inclusive": SOFTMAX_BOUNDARY_UPPER,
+                                                          "scope": "Two adjacent representable float32 values on each side of 0.5. A score/prediction disagreement is accepted only here; selected examples must still match replayed raw-logit argmax."},
+                        "csv_boundary_cases": {name: {"count": sum(row["csv_softmax_boundary_case"] for row in predictions[name].values()),
+                                                       "indices": [index for index, row in sorted(predictions[name].items()) if row["csv_softmax_boundary_case"]],
+                                                       "score_prediction_mismatch_count": sum(row["csv_score_prediction_rounding_mismatch"] for row in predictions[name].values()),
+                                                       "selected_verified_count": sum(row[name + "_csv_softmax_boundary_case"] for row in evidence)}
+                                               for name in paths},
                         "saved_live_prediction_disagreements_on_examples": {name: sum(row[name + "_saved_prediction"] != row[name + "_live_prediction"] for row in evidence) for name in paths}},
         "selected_examples": evidence, "slide_cases": slide_cases, "cross_domain": cross_domain,
         "limitations": ["Selected successes/errors do not estimate population behavior frequencies.",
@@ -381,6 +407,7 @@ def main(argv=None):
              "Five panels: actual cached input; CNN Grad-CAM of the cat-minus-noncat margin; **class-agnostic** ViT rollout; signed CNN occlusion; signed ViT occlusion.", "",
              "Red occlusion means replacing that 16 x 16 patch by fixed mean RGB lowers P(cat); blue means it raises P(cat). Scores are uncalibrated. Bright attention is not automatically positive cat evidence. Masking can create artifacts.", "",
              "Domestic-cat source labels 281–285 are positive. Other source labels are class negatives, not verified absence of cats in the scene. The selection intentionally spans successes/failures and is not a representative prevalence sample.", "",
+             "Decisions use argmax of raw logits; exact raw-logit ties select non-cat. A stored softmax P(cat)=0.5 can be rounded from unequal logits. CSV boundary rows are flagged within two adjacent float32 values of 0.5, and selected saved predictions must match live raw-logit argmax. All-zero CNN Grad-CAM maps are explicitly flagged rather than displayed as meaningful localization.", "",
              "See selected_examples.csv and methods_and_equivalence.json for exact index/source-label/score/provenance checks. Paired NPZs retain actual input pixels, numeric grids and all heads' attention.", "",
              "Slide figures contain five equal square columns with no baked-in narrative labels. Their indices/outcomes are recorded in the JSON; if a requested FP/FN outcome does not exist, that is explicitly recorded.", ""]
     for row in evidence:

@@ -12,7 +12,8 @@ from PIL import Image
 import torch
 
 from data.cat_data import CLASS_TO_IDX
-from evaluation.imagenet_explain import (CAT_SOURCE_LABELS, checked_checkpoint,
+from evaluation.imagenet_explain import (CAT_SOURCE_LABELS, SOFTMAX_BOUNDARY_LOWER,
+                                         SOFTMAX_BOUNDARY_UPPER, checked_checkpoint,
                                          load_cache, load_predictions, select_indices,
                                          sha256, tensor_from_cache)
 from training.train import make_model
@@ -69,7 +70,7 @@ class ImageNetExplanationTests(unittest.TestCase):
         for key, value, error in [("target", 0, "target conflicts"),
                                   ("source_label", 285, "source_label conflicts"),
                                   ("index", 80, "outside"), ("cat_score", float("nan"), "finite"),
-                                  ("prediction", 1, "decision rule")]:
+                                  ("prediction", 1, "outside the narrow")]:
             with self.subTest(key=key):
                 bad = self.valid_rows()
                 bad[0][key] = value
@@ -86,20 +87,52 @@ class ImageNetExplanationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exactly the same"):
             select_indices({"cnn": rows, "vit": {0: rows[0]}}, 8)
 
+    def test_float32_softmax_rounding_does_not_change_raw_logit_decision(self):
+        # The positive logit wins, although both stored float32 softmax values
+        # round to 0.5. Testing only score > 0.5 would incorrectly reject this.
+        logits = torch.tensor([[0.0, 1e-8]], dtype=torch.float32)
+        self.assertEqual(int(logits.argmax(1)[0]), 1)
+        score = float(logits.softmax(1)[0, 1])
+        self.assertEqual(score, 0.5)
+        rows = self.valid_rows()
+        rows[0].update(prediction=1, cat_score=score)
+        self.write_predictions(rows)
+        loaded = load_predictions(self.csv, self.labels)
+        self.assertTrue(loaded[0]["csv_softmax_boundary_case"])
+        self.assertTrue(loaded[0]["csv_score_prediction_rounding_mismatch"])
+        self.assertEqual(int(torch.zeros(1, 2).argmax(1)[0]), 0)
+        cases = [(float(np.nextafter(np.float32(SOFTMAX_BOUNDARY_UPPER), np.float32(np.inf))), 0),
+                 (float(np.nextafter(np.float32(SOFTMAX_BOUNDARY_LOWER), np.float32(-np.inf))), 1),
+                 (.9, 0), (.1, 1)]
+        for bad_score, bad_prediction in cases:
+            with self.subTest(score=bad_score):
+                rows[0].update(prediction=bad_prediction, cat_score=bad_score)
+                self.write_predictions(rows)
+                with self.assertRaisesRegex(ValueError, "outside the narrow"):
+                    load_predictions(self.csv, self.labels)
+
     def test_both_models_explain_actual_cache_pixels_and_cross_domain_contract(self):
         checkpoints, prediction_paths = {}, {}
         for name, seed in (("cnn", 3), ("vit", 4)):
             torch.manual_seed(seed)
             model = make_model(name).eval()
+            if name == "cnn":
+                # A collapsed constant head is useful here: raw argmax is cat,
+                # but P(cat) rounds to 0.5 and Grad-CAM must be explicitly zero.
+                with torch.no_grad():
+                    model.classifier[-1].weight.zero_()
+                    model.classifier[-1].bias.copy_(torch.tensor([0.0, 1e-8]))
             checkpoint = self.root / (name + ".pt")
             torch.save({"model_config": {"name": name, "image_size": 128},
                         "model_state_dict": model.state_dict(), "class_to_idx": CLASS_TO_IDX,
                         "epoch": 0}, checkpoint)
             checkpoints[name] = checkpoint
             with torch.inference_mode():
-                scores = model(tensor_from_cache(self.images, list(range(8)))).softmax(1)[:, 1].numpy()
+                logits = model(tensor_from_cache(self.images, list(range(8))))
+                scores = logits.softmax(1)[:, 1].numpy()
+                raw_predictions = logits.argmax(1).numpy()
             rows = [{"index": i, "target": int(self.labels[i] in CAT_SOURCE_LABELS),
-                     "prediction": int(score > .5), "cat_score": float(score),
+                     "prediction": int(raw_predictions[i]), "cat_score": float(score),
                      "source_label": int(self.labels[i])} for i, score in enumerate(scores)]
             prediction_paths[name] = self.write_predictions(rows, self.root / (name + ".csv"))
         with self.assertRaisesRegex(ValueError, "must contain a vit"):
@@ -121,7 +154,12 @@ class ImageNetExplanationTests(unittest.TestCase):
         self.assertEqual(len(result["selected_examples"]), 4)
         self.assertLessEqual(result["equivalence"]["rollout_max_logit_abs_error"], 2e-5)
         self.assertEqual(result["equivalence"]["saved_live_prediction_disagreements_on_examples"], {"cnn": 0, "vit": 0})
+        self.assertEqual(result["equivalence"]["csv_boundary_cases"]["cnn"]["count"], 8)
+        self.assertEqual(result["equivalence"]["csv_boundary_cases"]["cnn"]["score_prediction_mismatch_count"], 8)
         for row in result["selected_examples"]:
+            self.assertTrue(row["cnn_gradcam_all_zero"])
+            self.assertTrue(row["cnn_csv_softmax_boundary_case"])
+            self.assertEqual(row["cnn_live_prediction"], 1)
             with np.load(output / row["arrays"], allow_pickle=False) as arrays:
                 np.testing.assert_array_equal(arrays["input_rgb_uint8"], self.images[row["index"]])
                 self.assertEqual(arrays["cnn_gradcam"].shape, (16, 16))
@@ -138,6 +176,19 @@ class ImageNetExplanationTests(unittest.TestCase):
         self.assertEqual(sum(map(sum, confusion)), 8)
         for name, path in checkpoints.items():
             self.assertEqual(sha256(path), hashes[name])
+        # The narrow band permits CSV parsing, but replay must resolve the
+        # actual raw-logit winner rather than accepting an arbitrary label.
+        corrupted = []
+        with prediction_paths["cnn"].open(newline="") as handle:
+            corrupted = list(csv.DictReader(handle))
+        corrupted[0]["prediction"] = 0
+        self.write_predictions(corrupted, prediction_paths["cnn"])
+        inconsistent_command = command.copy()
+        inconsistent_command[inconsistent_command.index("--output") + 1] = str(self.root / "inconsistent")
+        inconsistent_command[inconsistent_command.index("--examples") + 1] = "8"
+        inconsistent = subprocess.run(inconsistent_command, cwd=repo, text=True, capture_output=True, timeout=90)
+        self.assertNotEqual(inconsistent.returncode, 0)
+        self.assertIn("Saved prediction disagrees with replayed raw-logit argmax", inconsistent.stderr)
         again = subprocess.run(command, cwd=repo, text=True, capture_output=True, timeout=30)
         self.assertNotEqual(again.returncode, 0)
         self.assertIn("Refusing to overwrite", again.stderr)
