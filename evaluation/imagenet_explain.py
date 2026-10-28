@@ -393,9 +393,15 @@ def main(argv=None):
         stem = f"example_{index:08d}"
         row["figure"] = stem + ".png"
         row["arrays"] = stem + ".npz"
+        exported_geometry = {}
+        if dimensions is not None:
+            g = row["content_rectangle_and_padding"]
+            exported_geometry = {"source_dimensions_wh": np.asarray(dimensions[index], dtype=np.int32),
+                                 "content_rect_xyxy": np.array([g["left"], g["top"], g["left"] + g["resized_width"], g["top"] + g["resized_height"]], dtype=np.int32),
+                                 "padding_ltrb": np.array([g["left"], g["top"], g["right"], g["bottom"]], dtype=np.int32)}
         np.savez_compressed(output / row["arrays"], **maps, input_rgb_uint8=pixels,
                             source_label=np.int64(labels[index]), binary_target=np.int64(row["target"]),
-                            vit_attention=np.asarray(attention))
+                            vit_attention=np.asarray(attention), **exported_geometry)
         caption = (f"Cache index {index} · source class {int(labels[index])} · binary truth {row['target']} · "
                    f"CNN P(cat) {row['cnn_live_cat_score']:.3f} ({row['cnn_category']}) · "
                    f"ViT {row['vit_live_cat_score']:.3f} ({row['vit_category']})")

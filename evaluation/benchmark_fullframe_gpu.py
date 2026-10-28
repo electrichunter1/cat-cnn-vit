@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import platform
 import statistics
+import sys
 import time
 
 import numpy as np
@@ -19,7 +20,7 @@ from data.full_frame import validate_full_frame_spec
 from models.execution import EXACT_GELU, execution_policy
 from training.train import make_model
 from training.imagenet_scale import (keep_windows_awake, make_loader, make_optimizer, train_epoch,
-                                     real_amp_check, preprocess_batch)
+                                     real_amp_check, preprocess_batch, executable_source_receipt)
 from evaluation.interpret import vit_rollout
 
 
@@ -79,6 +80,7 @@ def resident_input_parity(dataset, resident):
     import hashlib
     return {"passed": True, "images_compared_byte_for_byte": len(identities),
             "labels_and_original_row_order_equal": True,
+            "original_identity_mapping": "Equal cache-row order references the same SHA256-verified source-manifest filename/label mapping",
             "visit_order_sha256": hashlib.sha256(np.array(identities, dtype="<i8").tobytes()).hexdigest()}
 
 
@@ -139,12 +141,16 @@ def update_snapshot(name, loader, weights, optimized):
                 "optimizer": {f"{index}:{key}": value.detach().cpu().clone()
                               for index, state in optimizer.state_dict()["state"].items()
                               for key, value in state.items() if isinstance(value, torch.Tensor)}, "loss": result["loss"]}
+    if not math.isfinite(snapshot["loss"]) or not all(bool(torch.isfinite(value).all()) for kind in ("model", "optimizer") for value in snapshot[kind].values()):
+        raise ValueError("Nonfinite numerical-parity snapshot")
     return snapshot
 
 
 def state_difference(a, b, kind):
     if a[kind].keys() != b[kind].keys(): raise ValueError("Optimizer/model state keys differ")
-    return max(float((a[kind][key].float() - b[kind][key].float()).abs().max()) for key in a[kind])
+    difference = max(float((a[kind][key].float() - b[kind][key].float()).abs().max()) for key in a[kind])
+    if not math.isfinite(difference): raise ValueError("Nonfinite state difference cannot pass parity")
+    return difference
 
 
 def numerical_checks(name, dataset, weights, resident):
@@ -188,9 +194,12 @@ def main():
     parser.add_argument("--minimum-seconds", type=float, default=5)
     parser.add_argument("--workers", type=int, nargs="+", default=[0, 2, 4, 8])
     args = parser.parse_args()
+    if args.trials < 3 or args.steps < 200 or args.minimum_seconds < 5 or any(w < 0 for w in args.workers):
+        parser.error("Require >=3 trials, >=200 timed steps, >=5 seconds and nonnegative workers")
     if platform.system() != "Windows" or not torch.cuda.is_available():
         raise RuntimeError("Benchmarks must run on the assigned Windows CUDA device")
     if args.output.exists(): raise FileExistsError("Preserve existing benchmarks; choose a new output path")
+    source_receipt = executable_source_receipt()
     torch.set_num_threads(4)
     torch.backends.cuda.matmul.fp32_precision = "ieee"
     torch.backends.cudnn.conv.fp32_precision = "ieee"
@@ -204,11 +213,14 @@ def main():
     if counts.tolist() != [50944, 256]: raise ValueError("Pilot binary counts differ")
     weights = torch.tensor(51200 / (2 * counts), dtype=torch.float32, device="cuda")
     report = {"started_at_utc": datetime.now(timezone.utc).isoformat(), "platform": platform.platform(),
+              "cli_arguments": sys.argv[1:],
+              "requested_trial_count": args.trials, "requested_timed_steps": args.steps,
+              "minimum_retained_seconds": args.minimum_seconds, "executable_source_receipt": source_receipt,
               "gpu": torch.cuda.get_device_name(0), "torch": str(torch.__version__), "batch_size": 256,
               "execution_semantics": EXACT_GELU, "pilot_provenance": provenance, "results": [], "numerical_checks": {},
               "cache_sha256_verified_before_timing": cache_verification, "gpu_resident_input_parity": None,
               "configured_workers": args.workers,
-              "scope": "Warm50 batches; each retained timed trial >=5sec and >=400 updates, repeated3 times. Same51,200 real training-photo pilot is repeated for hardware measurements; no quality benchmark, validation/test access or long experiment. Includes preprocessing, transfer, forward/backward, finite guards, optimizer, per-image bookkeeping and final metrics."}
+              "scope": f"Warm50 batches; retained timed trials >={args.minimum_seconds}sec and >={args.steps} updates, repeated{args.trials} times. Same51,200 real training-photo pilot repeated for hardware measurements; no quality benchmark, validation/test access or long experiment. Includes preprocessing, transfer, forward/backward, finite guards, optimizer, per-image bookkeeping and final metrics. Steady-state timing excludes setup/preload, which is reported separately."}
     def save():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
