@@ -1,0 +1,13 @@
+{
+  "max_20261007_1_body": "3 × [convolution → BatchNorm → ReLU →\nmax pooling], with 32 → 64 → 128 filters.\nKernels: learned 3 × 3 spatial weights.\nThen average each map → 128 features →\ndense classifier (128 → 2 raw scores).\nDense = each output uses every input feature.\nThe entire CNN is a neural network.\n93,730 trainable parameters.",
+  "max_20261007_1_vit_caption": "128 × 128 → 64 patches, each 16 × 16.\nEach patch → learned 128-number embedding.\nAdd learned positions + a summary (class) token.\n4 encoder blocks (Q/K/V attention + MLP).\nNo decoder; summary → dense head → 2 scores.\nQ/K scores weight sums of V across tokens.\nAttention = softmax(QKT / √dk) V.\n900,482 trainable parameters.",
+  "max_20261007_1_decision": "Both: softmax converts 2 raw scores into probabilities that sum to 1.\nPredict cat if P(cat) > 0.50; otherwise non-cat (including an exact 50/50 tie).",
+  "max_20261007_2_body": "One epoch = see each of the 100 images once.\n10 epochs = see each image 10 times:\n1,000 total image uses, 50 weight updates.",
+  "max_20261007_2_val_label": "Validation = a check on separate images",
+  "max_20261007_2_val": "Predict on 416 separate images after each epoch;\ncompare predictions with the known answers.\nNo learning during this check. It selects the\nbest saved weights by balanced accuracy:\nCNN epoch 9; ViT epoch 7.\nFinal test: score those weights once on 1,232\nother images, never used to train or select.",
+  "max_20261007_3_body": "Accuracy = (TP + TN)/N\nBalanced accuracy = ½[TP/(TP + FN)\n+ TN/(TN + FP)]\nCat F1 = 2TP/(2TP + FP + FN)",
+  "max_20261007_3_formulas_right": "Non-cat F1 = 2TN/(2TN + FP + FN)\nMacro F1 = ½[F1(cat) + F1(non-cat)]\nROC AUC = (wins + ½ ties) / all cat–non-cat pairs\nWin: cat receives the higher cat score.",
+  "max_20261007_3_baseline": "Chance: fair-coin accuracy / balanced accuracy ≈50%; random-score AUC ≈0.50.\nCNN: modest separation; ViT: near chance in this run. CNN has higher macro F1.\nCat F1 and accuracy favor the common class: “always cat” gets 84.25% accuracy.",
+  "max_20261007_3_next": "Next: 1,000 training images (500/class); repeat with 3 seeds; tune on validation.\nReport the average and variation in balanced accuracy, macro F1 and AUC on test.",
+  "max_20261007_3_footer": "Pilot: 100 training images, one seed, unequal model sizes; this does not establish an architecture winner."
+}

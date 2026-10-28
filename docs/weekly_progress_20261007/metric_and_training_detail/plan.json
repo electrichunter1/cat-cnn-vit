@@ -1,0 +1,23 @@
+{
+  "scope": "Update only slides 8–10 in the existing authorized copy; preserve all source images, metrics table values, data table and original seven slides.",
+  "slides": [
+    {
+      "id": "max_20261007_1",
+      "role": "Explain kernels versus blocks and patching versus attention",
+      "exemplar": "max_20261007_1",
+      "construction": "Reuse all shapes and source images; move diagrams and expand captions."
+    },
+    {
+      "id": "max_20261007_2",
+      "role": "Explain source, optimization, epochs, validation and final testing",
+      "exemplar": "max_20261007_2",
+      "construction": "Reuse split table, labels and text boxes; expand notes."
+    },
+    {
+      "id": "max_20261007_3",
+      "role": "Report unchanged metrics with exact formulas and definitions",
+      "exemplar": "max_20261007_3",
+      "construction": "Reuse complete results table; replace definitions with native editable formulas and add a second text column."
+    }
+  ]
+}

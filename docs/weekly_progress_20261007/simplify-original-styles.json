@@ -1,0 +1,762 @@
+{
+  "max_20261007_1": [
+    {
+      "id": "max_20261007_1_title",
+      "textElements": [
+        {
+          "endIndex": 34,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 34,
+          "textRun": {
+            "content": "Max Nguyen: cat image classifiers\n",
+            "style": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "max_20261007_1_body",
+      "textElements": [
+        {
+          "endIndex": 17,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 17,
+          "textRun": {
+            "content": "BUILT WITH CODEX\n",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 17,
+          "endIndex": 79,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 17,
+          "endIndex": 79,
+          "textRun": {
+            "content": "Two PyTorch models for cat vs. non-cat, trained from scratch.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 79,
+          "endIndex": 80,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 79,
+          "endIndex": 80,
+          "textRun": {
+            "content": "\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 80,
+          "endIndex": 87,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 80,
+          "endIndex": 87,
+          "textRun": {
+            "content": "MODELS\n",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 87,
+          "endIndex": 126,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 87,
+          "endIndex": 126,
+          "textRun": {
+            "content": "CNN: local filters (93,730 parameters)\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 126,
+          "endIndex": 172,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 126,
+          "endIndex": 172,
+          "textRun": {
+            "content": "ViT: patches + attention (900,482 parameters)\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 172,
+          "endIndex": 173,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 172,
+          "endIndex": 173,
+          "textRun": {
+            "content": "\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 173,
+          "endIndex": 190,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 173,
+          "endIndex": 190,
+          "textRun": {
+            "content": "CODE + INFERENCE\n",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 190,
+          "endIndex": 230,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 190,
+          "endIndex": 230,
+          "textRun": {
+            "content": "Organized and commented files by stage.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 230,
+          "endIndex": 274,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 230,
+          "endIndex": 274,
+          "textRun": {
+            "content": "Saved models can classify a new photograph.\n",
+            "style": {}
+          }
+        }
+      ]
+    }
+  ],
+  "max_20261007_2": [
+    {
+      "id": "max_20261007_2_title",
+      "textElements": [
+        {
+          "endIndex": 33,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 33,
+          "textRun": {
+            "content": "Max Nguyen: 100-image experiment\n",
+            "style": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "max_20261007_2_body",
+      "textElements": [
+        {
+          "endIndex": 54,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 6,
+          "textRun": {
+            "content": "TRAIN:",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 6,
+          "endIndex": 54,
+          "textRun": {
+            "content": " 10 epochs, batches of 20, same images and seed\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 54,
+          "endIndex": 106,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 54,
+          "endIndex": 106,
+          "textRun": {
+            "content": "1 epoch = one pass through all 100 training images.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 106,
+          "endIndex": 159,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 106,
+          "endIndex": 115,
+          "textRun": {
+            "content": "VALIDATE:",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 115,
+          "endIndex": 159,
+          "textRun": {
+            "content": " choose the best checkpoint for each model.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 159,
+          "endIndex": 211,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 159,
+          "endIndex": 164,
+          "textRun": {
+            "content": "TEST:",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 164,
+          "endIndex": 211,
+          "textRun": {
+            "content": " score both on all 1,232 separate test images.\n",
+            "style": {}
+          }
+        }
+      ]
+    }
+  ],
+  "max_20261007_3": [
+    {
+      "id": "max_20261007_3_title",
+      "textElements": [
+        {
+          "endIndex": 35,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 35,
+          "textRun": {
+            "content": "Max Nguyen: results and next steps\n",
+            "style": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "max_20261007_3_body",
+      "textElements": [
+        {
+          "endIndex": 60,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "endIndex": 8,
+          "textRun": {
+            "content": "PROBLEM:",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 8,
+          "endIndex": 60,
+          "textRun": {
+            "content": " 84% of test images are cats. Accuracy can mislead.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 60,
+          "endIndex": 110,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 60,
+          "endIndex": 110,
+          "textRun": {
+            "content": "Both models are near chance on balanced accuracy.\n",
+            "style": {}
+          }
+        },
+        {
+          "startIndex": 110,
+          "endIndex": 167,
+          "paragraphMarker": {
+            "style": {
+              "lineSpacing": 110,
+              "indentStart": {
+                "unit": "PT"
+              },
+              "indentEnd": {
+                "unit": "PT"
+              },
+              "spaceAbove": {
+                "unit": "PT"
+              },
+              "spaceBelow": {
+                "magnitude": 2,
+                "unit": "PT"
+              },
+              "indentFirstLine": {
+                "unit": "PT"
+              },
+              "direction": "LEFT_TO_RIGHT"
+            }
+          }
+        },
+        {
+          "startIndex": 110,
+          "endIndex": 115,
+          "textRun": {
+            "content": "NEXT:",
+            "style": {
+              "bold": true
+            }
+          }
+        },
+        {
+          "startIndex": 115,
+          "endIndex": 167,
+          "textRun": {
+            "content": " larger subsets, repeated seeds, and my own photos.\n",
+            "style": {}
+          }
+        }
+      ]
+    }
+  ]
+}

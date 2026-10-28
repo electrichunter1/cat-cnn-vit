@@ -1,0 +1,15 @@
+{
+  "deck_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "revision": "NI9m_yEWNCs_-w",
+  "updated_slides": [
+    8,
+    9,
+    10
+  ],
+  "original_seven_preserved": true,
+  "full_metrics_and_exact_image_counts_verified": true,
+  "images": 2,
+  "image_aspect_ratios_preserved": true,
+  "speaker_notes_preserved_with_image_citations_added": true,
+  "visual_qa": "Three native thumbnails checked; one repair pass resolved caption overlap and a table number wrap."
+}

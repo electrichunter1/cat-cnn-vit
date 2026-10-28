@@ -1,0 +1,27 @@
+[
+  {
+    "path": "content-batch-1.json",
+    "requests": 152,
+    "has_image": false
+  },
+  {
+    "path": "content-batch-2.json",
+    "requests": 216,
+    "has_image": false
+  },
+  {
+    "path": "content-batch-3.json",
+    "requests": 239,
+    "has_image": true
+  },
+  {
+    "path": "content-batch-4.json",
+    "requests": 213,
+    "has_image": false
+  },
+  {
+    "path": "content-batch-5.json",
+    "requests": 5,
+    "has_image": false
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "presentationId": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "revisionId": "Q80BB6CaeL2qgQ",
+  "slideCount": 10,
+  "unchangedSlideOrder": true,
+  "unchangedOriginalSeven": true,
+  "textAndNotesMismatches": [],
+  "dataTableUnchanged": true,
+  "resultNumbersUnchanged": true,
+  "fonts": [
+    "Georgia"
+  ],
+  "referenceImageContentsUnchanged": true,
+  "qa": "Native Google Slides thumbnails inspected for slides 8-10. Consolidated repair 1 resolved formula-table overlap and clipped footers. Repair 2 resolved reference-image overlap with heading on slide 8. Final slides have no visible clipping or overlap.",
+  "trainingRun": false
+}

@@ -1,0 +1,109 @@
+{
+  "created_at": "2026-10-14T18:12:20.259324-04:00",
+  "training_sizes": [
+    100808
+  ],
+  "models": [
+    "cnn",
+    "vit"
+  ],
+  "epochs": 10,
+  "batch_size": 20,
+  "image_size": 128,
+  "seed": 42,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "device": "mps",
+  "num_workers": 2,
+  "initialization": "fresh random weights for each architecture; no pretrained weights",
+  "checkpoint_selection": "highest validation balanced accuracy; earliest tie",
+  "datasets": {
+    "train": {
+      "split": "train",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 100808,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 51000,
+        "cat": 49808
+      },
+      "available_counts": {
+        "not_cat": 51000,
+        "cat": 49808
+      },
+      "missing_counts": {
+        "not_cat": 375035,
+        "cat": 6939
+      },
+      "ignored_files": 0
+    },
+    "validation": {
+      "split": "validation",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 416,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "available_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    },
+    "test": {
+      "split": "test",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 1232,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "available_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    }
+  },
+  "manifest_sha256": {
+    "train": "50f84e052a1adc4353c885859e9e3790fb42e7946924490b8cbb1091ba5665e5",
+    "validation": "5e6cb89ec51dbe2984a843478d103d8adbb4665cba031f2dd5d3c2cfde6eea65",
+    "test": "6b93a204ee65b2651872d9adeefa66cc837e27893f29a8619794e74fc0c342bd"
+  },
+  "unique_training_images": 100808,
+  "image_uses_per_model": 1008080,
+  "optimizer_updates_per_model": 50410,
+  "batches_per_epoch": 5041,
+  "last_batch_images": 8,
+  "one_million_unique_images_available": false,
+  "verified_training_label_ids": 482782,
+  "class_balance_note": "All usable local training photos; inverse-frequency loss weights handle class imbalance",
+  "availability_scope": "All downloaded official-training images, not all source annotation IDs",
+  "test_policy": "Same 1,232 test images; score only the validation-selected checkpoint; no test tuning",
+  "duplicate_policy": "Exclude exact byte duplicates, train/evaluation copies, and contradictory duplicate labels",
+  "exclusions": 0,
+  "torch_version": "2.14.1",
+  "subset_method": "No subset selection: use all eligible downloaded training files",
+  "additional_training_images_vs_previous": 808
+}

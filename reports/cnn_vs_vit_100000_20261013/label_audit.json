@@ -1,0 +1,16 @@
+{
+  "not_cat": {
+    "unique_human_verified_labels": 426035,
+    "manifest_matches_annotation_csv": true,
+    "manifest_sha256": "848f00265165bac1de96d5bb7b692360f0c217186fd21512a37ef2f47d33e5a3"
+  },
+  "cat": {
+    "unique_human_verified_labels": 56747,
+    "manifest_matches_annotation_csv": true,
+    "manifest_sha256": "e9c08c3ac83704d55008d1f1f8340cf9cb6bff8893534562acf02093250dbb9a"
+  },
+  "total_verified_training_ids": 482782,
+  "one_million_possible_from_these_labels": false,
+  "annotation_csv": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/oidv7-train-annotations-human-imagelabels.csv",
+  "seconds": 6.444739833001222
+}

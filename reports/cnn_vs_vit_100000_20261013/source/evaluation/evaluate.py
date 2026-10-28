@@ -1,0 +1,78 @@
+"""Evaluate a trained checkpoint; use test only after choosing a final model."""
+
+# VALIDATE / TEST: use known labels to measure a saved model's predictions.
+# Input: a checkpoint (usually best.pt) and --split validation or --split test.
+# Output: JSON metrics; optional --output folder saves per-image scores and counts.
+# Reading map: main() loads weights -> loads the split -> checks labels -> scores.
+# Unlike predict.py, this script needs labeled images to count correct answers.
+
+import argparse
+import csv
+import json
+from pathlib import Path
+import time
+
+from torch.utils.data import DataLoader
+
+from data.cat_data import build_dataset, dataset_summary
+from training.train import ROOT, choose_device, load_checkpoint, run_epoch, write_manifest
+
+
+def main():
+    # SETTINGS: validation is the default so test remains a deliberate final step.
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkpoint", type=Path)
+    parser.add_argument("--split", choices=("validation", "test"), default="validation")
+    parser.add_argument("--data-root", type=Path, default=ROOT / "data/assets/downloaded_images")
+    parser.add_argument("--batch-size", type=int, default=64)
+    parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
+    parser.add_argument("--output", type=Path, help="New folder for metrics, predictions and exact image list.")
+    args = parser.parse_args()
+    if args.batch_size <= 0:
+        parser.error("batch-size must be positive")
+    if args.output is not None and args.output.exists():
+        parser.error("output folder already exists; choose a new folder to preserve past results")
+
+    # LOAD: the checkpoint supplies both architecture settings and learned weights.
+    device = choose_device(args.device)
+    model, checkpoint = load_checkpoint(args.checkpoint, device)
+    # Use the input size the weights were trained with. This rebuilds the chosen
+    # split from files available NOW; it does not replay a saved run's CSV subset.
+    dataset = build_dataset(args.data_root, args.split, checkpoint["model_config"]["image_size"])
+    # A swapped label map would make correct scores appear to predict the wrong class.
+    if dataset.class_to_idx != checkpoint["class_to_idx"]:
+        raise ValueError("Checkpoint and dataset class mappings differ.")
+    # VALIDATE / TEST: compare predictions with labels, then report aggregate metrics.
+    # No optimizer means no gradient updates. Evaluate on validation while making
+    # choices; reserve test for the final chosen model to avoid tuning to the test.
+    predictions = []
+    start = time.monotonic()
+    metrics = run_epoch(model, DataLoader(dataset, batch_size=args.batch_size), device,
+                        predictions=predictions)
+    seconds = time.monotonic() - start
+    result = {"split": args.split, "images": len(dataset), **metrics,
+              "checkpoint": str(args.checkpoint.resolve()), "checkpoint_epoch": checkpoint["epoch"],
+              "model": checkpoint["model_config"]["name"], "device": str(device),
+              "batch_size": args.batch_size, "evaluation_seconds": seconds,
+              "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
+              "dataset": dataset_summary(dataset),
+              "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",
+              "confusion_matrix_order": {"rows": ["not_cat", "cat"], "columns": ["not_cat", "cat"]}}
+    if args.output is not None:
+        args.output.mkdir(parents=True, exist_ok=False)
+        result["manifest_sha256"] = write_manifest(dataset, args.output / "manifest.csv")
+        # Saving scores lets us independently recalculate AUC/F1 later without
+        # another model pass, and inspect the actual examples each model missed.
+        with (args.output / "predictions.csv").open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["path", "target", "prediction", "cat_score"])
+            writer.writeheader()
+            for (path, target), prediction in zip(dataset.samples, predictions, strict=True):
+                if target != prediction["target"]:
+                    raise RuntimeError("Prediction order no longer matches dataset order")
+                writer.writerow({"path": path, **prediction})
+        (args.output / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

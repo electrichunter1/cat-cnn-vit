@@ -1,0 +1,5026 @@
+{
+  "max_20261007_2_title": [
+    {
+      "endIndex": 39,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "endIndex": 39,
+      "textRun": {
+        "content": "Buzz: Training, validation and testing\n",
+        "style": {
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "fontFamily": "Georgia",
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_body": [
+    {
+      "endIndex": 45,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "endIndex": 45,
+      "textRun": {
+        "content": "One epoch = see each of the 100 images once.\n",
+        "style": {
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 45,
+      "endIndex": 82,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 45,
+      "endIndex": 82,
+      "textRun": {
+        "content": "10 epochs = see each image 10 times:\n",
+        "style": {
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 125,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 125,
+      "textRun": {
+        "content": "1,000 total image uses, 50 weight updates.\n",
+        "style": {
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_val": [
+    {
+      "endIndex": 49,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 49,
+      "textRun": {
+        "content": "Predict on 416 separate images after each epoch;\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 49,
+      "endIndex": 93,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 49,
+      "endIndex": 93,
+      "textRun": {
+        "content": "compare predictions with the known answers.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 93,
+      "endIndex": 139,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 93,
+      "endIndex": 139,
+      "textRun": {
+        "content": "No learning during this check. It selects the\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 139,
+      "endIndex": 180,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 139,
+      "endIndex": 180,
+      "textRun": {
+        "content": "best saved weights by balanced accuracy:\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 180,
+      "endIndex": 206,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 180,
+      "endIndex": 206,
+      "textRun": {
+        "content": "CNN epoch 9; ViT epoch 7.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 206,
+      "endIndex": 252,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 206,
+      "endIndex": 252,
+      "textRun": {
+        "content": "Final test: score those weights once on 1,232\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 252,
+      "endIndex": 297,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 252,
+      "endIndex": 297,
+      "textRun": {
+        "content": "other images, never used to train or select.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_timing": [
+    {
+      "endIndex": 47,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 47,
+      "textRun": {
+        "content": "Train + validate: ≈3m50s/model (Apple M4 Max).\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.3372549,
+                "green": 0.38039216,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 9.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 47,
+      "endIndex": 74,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 47,
+      "endIndex": 74,
+      "textRun": {
+        "content": "Test: 5.2s CNN / 5.4s ViT.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.3372549,
+                "green": 0.38039216,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 9.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_table:1,1": [
+    {
+      "endIndex": 3,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 3,
+      "textRun": {
+        "content": "50\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019608,
+                "green": 0.18431373,
+                "blue": 0.2627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 15.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_table:1,2": [
+    {
+      "endIndex": 3,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 3,
+      "textRun": {
+        "content": "50\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019608,
+                "green": 0.18431373,
+                "blue": 0.2627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 15.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_2_table:1,3": [
+    {
+      "endIndex": 4,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 4,
+      "textRun": {
+        "content": "100\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019608,
+                "green": 0.18431373,
+                "blue": 0.2627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 15.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:1,1": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "78.98%\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137256,
+                "green": 0.45490196,
+                "blue": 0.4627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:1,2": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "54.20%\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137256,
+                "green": 0.45490196,
+                "blue": 0.4627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:1,3": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.8787\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137256,
+                "green": 0.45490196,
+                "blue": 0.4627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:1,4": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.5457\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137256,
+                "green": 0.45490196,
+                "blue": 0.4627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:1,5": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.5846\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137256,
+                "green": 0.45490196,
+                "blue": 0.4627451
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:2,1": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "51.06%\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392157,
+                "green": 0.34117648,
+                "blue": 0.6313726
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:2,2": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "49.58%\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392157,
+                "green": 0.34117648,
+                "blue": 0.6313726
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:2,3": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.6404\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392157,
+                "green": 0.34117648,
+                "blue": 0.6313726
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:2,4": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.4371\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392157,
+                "green": 0.34117648,
+                "blue": 0.6313726
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_table:2,5": [
+    {
+      "endIndex": 7,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "CENTER",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 7,
+      "textRun": {
+        "content": "0.5268\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392157,
+                "green": 0.34117648,
+                "blue": 0.6313726
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_title": [
+    {
+      "endIndex": 37,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "endIndex": 37,
+      "textRun": {
+        "content": "Buzz: Results on 1,232 unseen images\n",
+        "style": {
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "fontFamily": "Georgia",
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_subtitle": [
+    {
+      "endIndex": 82,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 82,
+      "textRun": {
+        "content": "TP = true positive; TN = true negative; FP = false positive; FN = false negative.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.3372549,
+                "green": 0.38039216,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 133,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 133,
+      "textRun": {
+        "content": "N = TP + TN + FP + FN = 1,232; positive means cat.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.3372549,
+                "green": 0.38039216,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_baseline": [
+    {
+      "endIndex": 77,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 77,
+      "textRun": {
+        "content": "Chance: fair-coin accuracy / balanced accuracy ≈50%; random-score AUC ≈0.50.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 77,
+      "endIndex": 156,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 77,
+      "endIndex": 156,
+      "textRun": {
+        "content": "CNN: modest separation; ViT: near chance in this run. CNN has higher macro F1.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 156,
+      "endIndex": 235,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 156,
+      "endIndex": 235,
+      "textRun": {
+        "content": "Cat F1 and accuracy favor the common class: “always cat” gets 84.25% accuracy.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.14509805,
+                "green": 0.19607843,
+                "blue": 0.23137255
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_next": [
+    {
+      "endIndex": 82,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 5,
+      "textRun": {
+        "content": "Next:",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.19607843,
+                "green": 0.40784314,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": true,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 700
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 5,
+      "endIndex": 82,
+      "textRun": {
+        "content": " 1,000 training images (500/class), repeated with 3 different random starts.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.19607843,
+                "green": 0.40784314,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 163,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "startIndex": 82,
+      "endIndex": 163,
+      "textRun": {
+        "content": "Choose settings on validation; report the average and variation of test metrics.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.19607843,
+                "green": 0.40784314,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "max_20261007_3_footer": [
+    {
+      "endIndex": 98,
+      "paragraphMarker": {
+        "style": {
+          "lineSpacing": 100,
+          "alignment": "START",
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "unit": "PT"
+          },
+          "spaceAbove": {
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT",
+          "spacingMode": "COLLAPSE_LISTS"
+        }
+      }
+    },
+    {
+      "endIndex": 98,
+      "textRun": {
+        "content": "Pilot: 100 training images, one seed, unequal model sizes  |  Slides created with the help of AI.\n",
+        "style": {
+          "backgroundColor": {},
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.3372549,
+                "green": 0.38039216,
+                "blue": 0.41568628
+              }
+            }
+          },
+          "bold": false,
+          "italic": false,
+          "fontFamily": "Georgia",
+          "fontSize": {
+            "magnitude": 9.5,
+            "unit": "PT"
+          },
+          "baselineOffset": "NONE",
+          "smallCaps": false,
+          "strikethrough": false,
+          "underline": false,
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          }
+        }
+      }
+    }
+  ],
+  "SLIDES_API220106816_3": [
+    {
+      "endIndex": 27,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "endIndex": 27,
+      "textRun": {
+        "content": "DATA AND COMPARISON DESIGN\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 27,
+      "endIndex": 490,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 27,
+      "endIndex": 490,
+      "textRun": {
+        "content": "Both models use exactly the same 100 unique training images: 50 cats and 50 explicitly labeled non-cats. The local collection contains 57,622 labeled images, but this first experiment uses a small subset to limit compute. There are still 6,939 expected training cat images missing from the download, so the full collection is not complete. Validation contains 416 images and test contains 1,232. We preserve the official splits and keep their image IDs separate.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 490,
+      "endIndex": 491,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 490,
+      "endIndex": 491,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 491,
+      "endIndex": 510,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 491,
+      "endIndex": 510,
+      "textRun": {
+        "content": "EPOCHS AND BATCHES\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 510,
+      "endIndex": 1001,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 510,
+      "endIndex": 1001,
+      "textRun": {
+        "content": "One epoch is one complete pass through the selected training set. Ten epochs process the same 100 images ten times, giving 1,000 image presentations per full run. This does not increase the number of unique training images. A batch is a group processed together. With a batch size of 20, the model computes its error and updates its weights after each group of 20 images. There are five updates per epoch and 50 per full run. Random flips and small color changes apply only during training.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1001,
+      "endIndex": 1002,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1001,
+      "endIndex": 1002,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1002,
+      "endIndex": 1025,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1002,
+      "endIndex": 1025,
+      "textRun": {
+        "content": "VALIDATION AND TESTING\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1025,
+      "endIndex": 1383,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1025,
+      "endIndex": 1383,
+      "textRun": {
+        "content": "Validation checks predictions without updating model weights. It chooses the checkpoint with the highest validation balanced accuracy. A checkpoint is a saved set of weights. CNN selected epoch 9 and ViT selected epoch 7. The held-out test set measures the chosen checkpoints after selection. Test images do not train the models or choose their checkpoints.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1383,
+      "endIndex": 1384,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1383,
+      "endIndex": 1384,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1384,
+      "endIndex": 1412,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1384,
+      "endIndex": 1412,
+      "textRun": {
+        "content": "SHARED SETTINGS AND COMPUTE\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1412,
+      "endIndex": 1910,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1412,
+      "endIndex": 1910,
+      "textRun": {
+        "content": "Both models receive the same image lists, resizing to 128 by 128 pixels, normalization, augmentation policy, AdamW optimizer, learning rate 0.0003, weight decay 0.0001, and seed 42. A seed makes random choices reproducible. Training plus validation took about 3 minutes 50 seconds per model on an Apple M4 Max using MPS. Testing all 1,232 images took 5.2 seconds for CNN and 5.4 seconds for ViT. Timing includes data loading and metric calculation and excludes initial setup and checkpoint writes.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1910,
+      "endIndex": 1911,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1910,
+      "endIndex": 1911,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1911,
+      "endIndex": 2045,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1911,
+      "endIndex": 2045,
+      "textRun": {
+        "content": "Sources: reports/cnn_vs_vit_100_images_20261007/plan.json, the run config.json files, history.jsonl files, and saved image manifests.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2045,
+      "endIndex": 2046,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2045,
+      "endIndex": 2046,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2046,
+      "endIndex": 2075,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2046,
+      "endIndex": 2075,
+      "textRun": {
+        "content": "DETAILED ACCOUNT OF THIS RUN\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2075,
+      "endIndex": 2087,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2075,
+      "endIndex": 2087,
+      "textRun": {
+        "content": "DATA ORIGIN\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2087,
+      "endIndex": 2692,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2087,
+      "endIndex": 2692,
+      "textRun": {
+        "content": "The project uses Google Open Images V7 human-verified image-level annotation files: oidv7-train-annotations-human-imagelabels.csv, oidv7-val-annotations-human-imagelabels.csv and oidv7-test-annotations-human-imagelabels.csv. We select the cat category /m/01yrx. Confidence 1 means cat is explicitly present; Confidence 0 means explicitly absent. A missing cat label is not treated as a non-cat label. Photos come from the downloaded Open Images collection, using the official CVDF mirror and official source metadata where needed. These are not my own camera photos and the full download is not complete.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2692,
+      "endIndex": 2693,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2692,
+      "endIndex": 2693,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2693,
+      "endIndex": 3227,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2693,
+      "endIndex": 3227,
+      "textRun": {
+        "content": "We preserve the official train, validation and test assignment and check that image IDs do not cross splits. The selected training subset is fixed at 50 cats plus 50 non-cats, chosen with seed 42 from available local files. CNN and ViT use identical saved training, validation and test manifests. Training images are resized to 128 × 128 RGB, randomly flipped horizontally and slightly color-jittered, then converted to tensors and normalized. Validation and test get the same resizing and normalization, without random augmentation.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3227,
+      "endIndex": 3228,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3227,
+      "endIndex": 3228,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3228,
+      "endIndex": 3247,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3228,
+      "endIndex": 3247,
+      "textRun": {
+        "content": "WHAT TRAINING DOES\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3247,
+      "endIndex": 3825,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3247,
+      "endIndex": 3825,
+      "textRun": {
+        "content": "Both networks begin with randomly initialized weights. For each batch of 20 labeled images, the network predicts two scores per image. Cross-entropy loss measures how poorly those scores agree with the known labels. Backpropagation computes the gradient: how a small change in each weight would change the loss. AdamW uses those gradients to update the weights, with learning rate 0.0003 and weight decay 0.0001. Gradients are clipped to a total norm of 1.0. The code supports class weighting; because this run has exactly 50 examples in each class, both class weights are 1.0.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3825,
+      "endIndex": 3826,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3825,
+      "endIndex": 3826,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3826,
+      "endIndex": 4141,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3826,
+      "endIndex": 4141,
+      "textRun": {
+        "content": "This is gradient-based neural-network optimization, not gradient boosting. Gradient boosting, such as the XGBoost model in my earlier planet project, builds an ensemble by adding models sequentially. Here we adjust the parameters of one CNN or one ViT per run. No boosted-tree model was trained in this comparison.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4141,
+      "endIndex": 4142,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4141,
+      "endIndex": 4142,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4142,
+      "endIndex": 4167,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4142,
+      "endIndex": 4167,
+      "textRun": {
+        "content": "ONE EPOCH AND TEN EPOCHS\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4167,
+      "endIndex": 4571,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4167,
+      "endIndex": 4571,
+      "textRun": {
+        "content": "One epoch processes all 100 selected images once. Batch size 20 gives 100 / 20 = 5 parameter updates per epoch. Ten epochs therefore give 50 updates and 1,000 image presentations per model, but only 100 unique source images. The weights carry forward between epochs; the model does not restart. Training order is shuffled, and random augmentation may make repeated presentations look slightly different.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4571,
+      "endIndex": 4572,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4571,
+      "endIndex": 4572,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4572,
+      "endIndex": 4583,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4572,
+      "endIndex": 4583,
+      "textRun": {
+        "content": "VALIDATION\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4583,
+      "endIndex": 5141,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4583,
+      "endIndex": 5141,
+      "textRun": {
+        "content": "After every epoch, evaluation mode disables dropout and stops BatchNorm statistics from changing. With no gradient tracking or optimizer updates, all 416 validation images are predicted and compared with their labels. We save the checkpoint with the highest validation balanced accuracy; the earliest checkpoint wins a tie. The selected checkpoints are CNN epoch 9 and ViT epoch 7. Each complete training run still lasted 10 epochs. The selected checkpoints therefore contain 45 and 35 training updates respectively, rather than the final 50-update weights.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5141,
+      "endIndex": 5142,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5141,
+      "endIndex": 5142,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5142,
+      "endIndex": 5150,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5142,
+      "endIndex": 5150,
+      "textRun": {
+        "content": "TESTING\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5150,
+      "endIndex": 5715,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5150,
+      "endIndex": 5715,
+      "textRun": {
+        "content": "After validation selects a checkpoint, load that saved model and evaluate all 1,232 test images (1,038 cats and 194 non-cats) with frozen weights. Choose the larger of the two class scores; exact ties choose non-cat. Compare those predictions with the known labels for accuracy and F1. Retain the softmax cat score for ROC AUC, which evaluates ranking across thresholds. The test set does not choose the epoch, tune a decision threshold or update weights. Both architectures use the identical test manifest. Metrics and each image's prediction are saved for audit.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5715,
+      "endIndex": 5716,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5715,
+      "endIndex": 5716,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5716,
+      "endIndex": 5956,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5716,
+      "endIndex": 5956,
+      "textRun": {
+        "content": "Sources: data/dataset_picker.py, data/cat_data.py, training/train.py, evaluation/evaluate.py; both run config.json, history.jsonl and test/metrics.json files; reports/cnn_vs_vit_100_images_20261007/plan.json and comparison/comparison.json.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5956,
+      "endIndex": 6051,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5956,
+      "endIndex": 6051,
+      "textRun": {
+        "content": "Official dataset documentation: https://storage.googleapis.com/openimages/web/download_v7.html\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6051,
+      "endIndex": 6146,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6051,
+      "endIndex": 6146,
+      "textRun": {
+        "content": "Optimizer documentation: https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6146,
+      "endIndex": 6147,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6146,
+      "endIndex": 6147,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6147,
+      "endIndex": 6187,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6147,
+      "endIndex": 6187,
+      "textRun": {
+        "content": "EXACTLY WHAT HAPPENS TO ONE BATCH OF 20\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6187,
+      "endIndex": 6571,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6187,
+      "endIndex": 6571,
+      "textRun": {
+        "content": "Take the first group of 20 images from the shuffled training loader. Apply training augmentation, resize and normalize them, then run all 20 through the same model using the current weights. Each image produces two class scores. Cross-entropy converts these to a loss relative to its known label. In this balanced run the class weights are both 1, so batch loss is the ordinary mean:\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6571,
+      "endIndex": 6614,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6571,
+      "endIndex": 6614,
+      "textRun": {
+        "content": "L_batch = -(1/20) Σ_(i=1)^20 log p_i(y_i),\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6614,
+      "endIndex": 6697,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6614,
+      "endIndex": 6697,
+      "textRun": {
+        "content": "where p_i(y_i) is the model probability assigned to the correct class for image i.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6697,
+      "endIndex": 6698,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6697,
+      "endIndex": 6698,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6698,
+      "endIndex": 7245,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6698,
+      "endIndex": 7245,
+      "textRun": {
+        "content": "Clear previous gradients, backpropagate this one batch loss to calculate gradients for the learned parameters, clip the total gradient norm to 1.0, and call AdamW once. That one optimizer call is one weight update. The next group of 20 is predicted using the newly updated weights. Five such groups cover all 100 images: one epoch. Complete ten epochs for 50 total optimizer updates and 1,000 image presentations. The dataset still contains only 100 unique source images. Weights are carried forward; they are not reset after each batch or epoch.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7245,
+      "endIndex": 7246,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7245,
+      "endIndex": 7246,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7246,
+      "endIndex": 7273,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7246,
+      "endIndex": 7273,
+      "textRun": {
+        "content": "ADAMW: WHAT “UPDATE” MEANS\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7273,
+      "endIndex": 7421,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7273,
+      "endIndex": 7421,
+      "textRun": {
+        "content": "AdamW keeps running averages of gradients and squared gradients, uses them to scale the step for each parameter, and applies separate weight decay:\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7421,
+      "endIndex": 7468,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7421,
+      "endIndex": 7468,
+      "textRun": {
+        "content": "θ_t = (1 - ηλ) θ_(t-1) - η m̂_t / (√v̂_t + ε).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7468,
+      "endIndex": 7784,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7468,
+      "endIndex": 7784,
+      "textRun": {
+        "content": "Here θ is a learned weight, η is the learning rate, λ is weight decay, m̂ is the bias-corrected running gradient average, and v̂ is the bias-corrected running squared-gradient average. η = 0.0003 and λ = 0.0001 in this run. The update aims to reduce loss; it does not guarantee that every step improves every image.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7784,
+      "endIndex": 7785,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7784,
+      "endIndex": 7785,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7785,
+      "endIndex": 7819,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7785,
+      "endIndex": 7819,
+      "textRun": {
+        "content": "UPDATES VERSUS IMAGE AUGMENTATION\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7819,
+      "endIndex": 8512,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7819,
+      "endIndex": 8512,
+      "textRun": {
+        "content": "An update changes the numbers in learned filters, dense layers, attention projections and other trainable parameters. It does not choose a black-and-white photo filter, add new filters to the architecture, or alter the original image files. In a CNN, existing convolution filters change their coefficients as learning proceeds; their counts remain 32, 64 and 128. Separately, augmentation changes an input presentation: random horizontal flipping and small brightness, contrast and saturation changes. This pipeline does not perform a dedicated grayscale conversion. Random augmentation can make repeated views of the same source image differ, but it does not create new unique source images.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8512,
+      "endIndex": 8513,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8512,
+      "endIndex": 8513,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8513,
+      "endIndex": 8727,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8513,
+      "endIndex": 8727,
+      "textRun": {
+        "content": "Diagram simplification: the figure shows one training batch. Gradient clipping is omitted from the diagram for readability but is present in the code. Validation and test bypass backpropagation and AdamW entirely.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8727,
+      "endIndex": 8728,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8727,
+      "endIndex": 8728,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8728,
+      "endIndex": 8939,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8728,
+      "endIndex": 8939,
+      "textRun": {
+        "content": "Sources: training/train.py, data/cat_data.py, saved run configs; https://docs.pytorch.org/docs/2.14/generated/torch.nn.CrossEntropyLoss.html ; https://docs.pytorch.org/docs/2.14/generated/torch.optim.AdamW.html\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8939,
+      "endIndex": 8940,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8939,
+      "endIndex": 8940,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8940,
+      "endIndex": 8985,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8940,
+      "endIndex": 8985,
+      "textRun": {
+        "content": "WHAT REPEATED IMAGE USES AND VALIDATION MEAN\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 8985,
+      "endIndex": 9527,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 8985,
+      "endIndex": 9527,
+      "textRun": {
+        "content": "A presentation means one use of an image as training input. One image use is one input example processed during training. The run has 100 distinct training images. Each epoch visits each once in five groups of 20, performing one weight update per group. Ten epochs therefore use each image ten times: 1,000 total image uses and 50 updates. These are not 1,000 different downloaded images. The order is shuffled and training augmentations can make the input look slightly different each time; weights carry forward between batches and epochs.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 9527,
+      "endIndex": 10024,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 9527,
+      "endIndex": 10024,
+      "textRun": {
+        "content": "Validation is a check on 416 labeled images that are separate from the 100 used to learn the weights. After every training epoch, pause learning, predict on these images and compare predictions with their known cat/non-cat answers. Compute balanced accuracy, which averages the fraction of cats correctly identified and the fraction of non-cats correctly identified. Validation asks whether the model can apply what it learned to other images rather than only doing well on its training examples.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 10024,
+      "endIndex": 10407,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 10024,
+      "endIndex": 10407,
+      "textRun": {
+        "content": "Validation directly changes no model weights: no backward pass or optimizer step runs, and evaluation mode freezes BatchNorm running statistics and disables dropout. Validation still influences model selection: of the ten saved epoch candidates, keep the highest validation balanced accuracy (CNN epoch 9; ViT epoch 7). It therefore is not an independent final performance estimate.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 10407,
+      "endIndex": 10720,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 10407,
+      "endIndex": 10720,
+      "textRun": {
+        "content": "The test set contains 1,232 different images. Once a saved model is chosen using validation, evaluate it on test images. Test answers do not train weights or choose the epoch. Both architectures use the same train, validation and test image lists. This is one fixed validation split, not k-fold cross-validation.\n",
+        "style": {}
+      }
+    }
+  ],
+  "SLIDES_API220106816_5": [
+    {
+      "endIndex": 24,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "endIndex": 24,
+      "textRun": {
+        "content": "HOW TO READ THE METRICS\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 24,
+      "endIndex": 377,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 24,
+      "endIndex": 377,
+      "textRun": {
+        "content": "Accuracy is the fraction of all predictions that are correct. Balanced accuracy calculates recall separately for each class and averages the two results. Cat recall is the fraction of real cats identified as cats. Non-cat recall is the fraction of non-cats correctly rejected. Equal weighting prevents the larger cat group from dominating this measure.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 377,
+      "endIndex": 378,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 377,
+      "endIndex": 378,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 378,
+      "endIndex": 780,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 378,
+      "endIndex": 780,
+      "textRun": {
+        "content": "For cat predictions, precision asks: of the images called cat, how many really contain a cat? Recall asks: of the real cat images, how many did the model find? Cat F1 is the harmonic mean of precision and recall, so a high F1 requires both few missed cats and few false cat predictions. Macro F1 computes F1 for each class and averages the two scores equally. In this table, cat is the positive class.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 780,
+      "endIndex": 781,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 780,
+      "endIndex": 781,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 781,
+      "endIndex": 1146,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 781,
+      "endIndex": 1146,
+      "textRun": {
+        "content": "ROC AUC assesses scores rather than just the final class decision. It is the probability that a randomly selected real cat receives a higher cat score than a randomly selected non-cat, with ties receiving half credit. AUC of 0.5 is chance ranking and 1.0 is perfect ranking. Accuracy and F1 here use the larger of the model's two output scores to choose the class.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1146,
+      "endIndex": 1147,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1146,
+      "endIndex": 1147,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1147,
+      "endIndex": 1171,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1147,
+      "endIndex": 1171,
+      "textRun": {
+        "content": "RESULTS AND LIMITATIONS\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1171,
+      "endIndex": 1624,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1171,
+      "endIndex": 1624,
+      "textRun": {
+        "content": "CNN performed better than ViT on these metrics in this particular run. However, 1,038 of 1,232 test images are cats, or 84.25%. Always predicting cat therefore obtains 84.25% accuracy and cat F1 of 0.9145 while identifying zero non-cats. Its balanced accuracy and AUC are only 0.5. This explains why raw accuracy and cat F1 alone are misleading here. CNN identified 938 cats and 35 non-cats correctly. ViT identified 537 cats and 92 non-cats correctly.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1624,
+      "endIndex": 1625,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1624,
+      "endIndex": 1625,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 1625,
+      "endIndex": 2126,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 1625,
+      "endIndex": 2126,
+      "textRun": {
+        "content": "The result is preliminary: only 100 unique training images, one seed, and different parameter counts. A shared training recipe may also suit the two architectures differently. The next experiments would use larger fixed training subsets and repeated runs with different seeds. Those experiments have not started. I also plan to try my own photos as a qualitative demonstration. Further tuning should use validation, with a fresh final holdout before making stronger claims after repeated comparisons.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2126,
+      "endIndex": 2127,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2126,
+      "endIndex": 2127,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2127,
+      "endIndex": 2239,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2127,
+      "endIndex": 2239,
+      "textRun": {
+        "content": "Sources: reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json and each run's test/predictions.csv.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2239,
+      "endIndex": 2240,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2239,
+      "endIndex": 2240,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2240,
+      "endIndex": 2277,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2240,
+      "endIndex": 2277,
+      "textRun": {
+        "content": "METRIC FORMULAS AND A WORKED EXAMPLE\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2277,
+      "endIndex": 2304,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2277,
+      "endIndex": 2304,
+      "textRun": {
+        "content": "Cat is the positive class:\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2304,
+      "endIndex": 2340,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2304,
+      "endIndex": 2340,
+      "textRun": {
+        "content": "TP = a cat correctly predicted cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2340,
+      "endIndex": 2384,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2340,
+      "endIndex": 2384,
+      "textRun": {
+        "content": "TN = a non-cat correctly predicted non-cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2384,
+      "endIndex": 2440,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2384,
+      "endIndex": 2440,
+      "textRun": {
+        "content": "FP = a non-cat incorrectly predicted cat (false alarm).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2440,
+      "endIndex": 2495,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2440,
+      "endIndex": 2495,
+      "textRun": {
+        "content": "FN = a cat incorrectly predicted non-cat (missed cat).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2495,
+      "endIndex": 2526,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2495,
+      "endIndex": 2526,
+      "textRun": {
+        "content": "N = TP + TN + FP + FN = 1,232.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2526,
+      "endIndex": 2527,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2526,
+      "endIndex": 2527,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2527,
+      "endIndex": 2553,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2527,
+      "endIndex": 2553,
+      "textRun": {
+        "content": "Accuracy = (TP + TN) / N.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2553,
+      "endIndex": 2582,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2553,
+      "endIndex": 2582,
+      "textRun": {
+        "content": "Cat recall = TP / (TP + FN).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2582,
+      "endIndex": 2615,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2582,
+      "endIndex": 2615,
+      "textRun": {
+        "content": "Non-cat recall = TN / (TN + FP).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2615,
+      "endIndex": 2668,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2615,
+      "endIndex": 2668,
+      "textRun": {
+        "content": "Balanced accuracy = 0.5 × [TP/(TP+FN) + TN/(TN+FP)].\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2668,
+      "endIndex": 2700,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2668,
+      "endIndex": 2700,
+      "textRun": {
+        "content": "Cat precision = TP / (TP + FP).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2700,
+      "endIndex": 2780,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2700,
+      "endIndex": 2780,
+      "textRun": {
+        "content": "Cat F1 = 2 × precision × recall / (precision + recall) = 2TP / (2TP + FP + FN).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2780,
+      "endIndex": 2816,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2780,
+      "endIndex": 2816,
+      "textRun": {
+        "content": "Non-cat F1 = 2TN / (2TN + FP + FN).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2816,
+      "endIndex": 2854,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2816,
+      "endIndex": 2854,
+      "textRun": {
+        "content": "Macro F1 = [Cat F1 + Non-cat F1] / 2.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2854,
+      "endIndex": 2987,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2854,
+      "endIndex": 2987,
+      "textRun": {
+        "content": "Accuracy and balanced accuracy are displayed as percentages; multiply the fractions by 100. F1 and AUC are displayed on a 0–1 scale.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2987,
+      "endIndex": 2988,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2987,
+      "endIndex": 2988,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 2988,
+      "endIndex": 3121,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 2988,
+      "endIndex": 3121,
+      "textRun": {
+        "content": "ROC AUC = [number of correctly ranked cat/non-cat image pairs + 0.5 × number of tied pairs] / (number of cats × number of non-cats).\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3121,
+      "endIndex": 3589,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3121,
+      "endIndex": 3589,
+      "textRun": {
+        "content": "There are 1,038 × 194 = 201,372 such pairs here. For each pair, use each image's model score for “cat.” A win occurs when the actual cat receives a higher cat score than the actual non-cat. A tie contributes one half. Equivalently AUC = P(s_positive > s_negative) + 0.5 P(s_positive = s_negative), where the images are drawn independently from the two classes. This evaluates score ranking, not just final yes/no decisions. AUC 0.5 is chance ranking and 1 is perfect.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3589,
+      "endIndex": 3590,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3589,
+      "endIndex": 3590,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3590,
+      "endIndex": 3642,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3590,
+      "endIndex": 3642,
+      "textRun": {
+        "content": "CNN example: TP = 938, TN = 35, FP = 159, FN = 100.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3642,
+      "endIndex": 3680,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3642,
+      "endIndex": 3680,
+      "textRun": {
+        "content": "Accuracy = (938 + 35)/1,232 = 78.98%.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3680,
+      "endIndex": 3737,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3680,
+      "endIndex": 3737,
+      "textRun": {
+        "content": "Balanced accuracy = 0.5 × (938/1,038 + 35/194) = 54.20%.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3737,
+      "endIndex": 3782,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3737,
+      "endIndex": 3782,
+      "textRun": {
+        "content": "Cat F1 = 1,876/(1,876 + 159 + 100) = 0.8787.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3782,
+      "endIndex": 3825,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3782,
+      "endIndex": 3825,
+      "textRun": {
+        "content": "Non-cat F1 = 70/(70 + 159 + 100) = 0.2128.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3825,
+      "endIndex": 3872,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3825,
+      "endIndex": 3872,
+      "textRun": {
+        "content": "Macro F1 = (0.8786885 + 0.2127660)/2 = 0.5457.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3872,
+      "endIndex": 3986,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3872,
+      "endIndex": 3986,
+      "textRun": {
+        "content": "CNN ROC AUC = 0.5846, computed from the saved scores. It cannot be reconstructed from one confusion matrix alone.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3986,
+      "endIndex": 3987,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3986,
+      "endIndex": 3987,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 3987,
+      "endIndex": 4039,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 3987,
+      "endIndex": 4039,
+      "textRun": {
+        "content": "ViT example: TP = 537, TN = 92, FP = 102, FN = 501.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4039,
+      "endIndex": 4212,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4039,
+      "endIndex": 4212,
+      "textRun": {
+        "content": "The always-cat baseline has TP = 1,038, TN = 0, FP = 194, FN = 0. Its high accuracy and cat F1 come from the cat-heavy test set, while balanced accuracy and AUC remain 0.5.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4212,
+      "endIndex": 4213,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4212,
+      "endIndex": 4213,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4213,
+      "endIndex": 4451,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4213,
+      "endIndex": 4451,
+      "textRun": {
+        "content": "Local sources: training/train.py (confusion-matrix metrics), evaluation/metrics.py (tie-aware ROC AUC), and each model's test/predictions.csv. Results are from one small run and do not establish that one architecture is generally better.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4451,
+      "endIndex": 4452,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4451,
+      "endIndex": 4452,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4452,
+      "endIndex": 4490,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4452,
+      "endIndex": 4490,
+      "textRun": {
+        "content": "STANDARD CONFUSION-MATRIX TERMINOLOGY\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4490,
+      "endIndex": 4542,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4490,
+      "endIndex": 4542,
+      "textRun": {
+        "content": "TP = true positive: an actual cat predicted as cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4542,
+      "endIndex": 4602,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4542,
+      "endIndex": 4602,
+      "textRun": {
+        "content": "TN = true negative: an actual non-cat predicted as non-cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4602,
+      "endIndex": 4659,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4602,
+      "endIndex": 4659,
+      "textRun": {
+        "content": "FP = false positive: an actual non-cat predicted as cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4659,
+      "endIndex": 4716,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4659,
+      "endIndex": 4716,
+      "textRun": {
+        "content": "FN = false negative: an actual cat predicted as non-cat.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4716,
+      "endIndex": 4902,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4716,
+      "endIndex": 4902,
+      "textRun": {
+        "content": "“Positive” names the cat class; it does not mean a correct prediction. “True” means the predicted class agrees with the label. These conventional names now appear directly on the slide.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4902,
+      "endIndex": 4903,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4902,
+      "endIndex": 4903,
+      "textRun": {
+        "content": "\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4903,
+      "endIndex": 4951,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4903,
+      "endIndex": 4951,
+      "textRun": {
+        "content": "HOW TO INTERPRET THIS PILOT AND WHAT TO DO NEXT\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 4951,
+      "endIndex": 5311,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 4951,
+      "endIndex": 5311,
+      "textRun": {
+        "content": "A fair-coin classifier independently chooses cat/non-cat with probability 0.5 each. Its expected accuracy is 50% even on this imbalanced set; expected balanced accuracy is also 50%. Scores unrelated to the true labels have expected ROC AUC 0.50. AUC can be read as the fraction of cat/non-cat pairs correctly ordered by cat score, with ties counting one-half.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5311,
+      "endIndex": 5580,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5311,
+      "endIndex": 5580,
+      "textRun": {
+        "content": "CNN balanced accuracy 54.20% and ROC AUC 0.5846 indicate modest discrimination in this particular run. ViT balanced accuracy 49.58% and AUC 0.5268 are near chance. These descriptive results do not establish statistical significance or a general architecture advantage.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5580,
+      "endIndex": 5784,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5580,
+      "endIndex": 5784,
+      "textRun": {
+        "content": "CNN macro F1 is 0.5457 versus ViT 0.4371. Macro F1 gives equal weight to cat and non-cat F1. There is no universal 0.50 random-guess baseline for F1: it depends on label prevalence and the guessing rule.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 5784,
+      "endIndex": 6328,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 5784,
+      "endIndex": 6328,
+      "textRun": {
+        "content": "Accuracy and cat-only F1 can look high because 1,038 of 1,232 test images (84.25%) are cats. Always predicting cat obtains 84.25% accuracy and cat F1 0.9145 despite recognizing no non-cats; balanced accuracy stays at 50%, macro F1 at 0.4573 and constant-score AUC at 0.50. Both models have lower overall accuracy than this majority-label baseline. CNN still has higher balanced accuracy, macro F1 and AUC than that baseline in this run. CNN's non-cat recall is only 35/194 = 18.04%, which shows why its cat F1 0.8787 alone would be misleading.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6328,
+      "endIndex": 6738,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6328,
+      "endIndex": 6738,
+      "textRun": {
+        "content": "Proposed next experiment, not yet run: increase to a fixed shared training subset of 1,000 unique images (500 cats and 500 non-cats); keep existing disjoint validation/test sets; repeat each architecture with three random seeds to check sensitivity to random initialization and training order. A seed is a reproducible setting for these random choices. For each seed use identical image lists for CNN and ViT.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 6738,
+      "endIndex": 7320,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 6738,
+      "endIndex": 7320,
+      "textRun": {
+        "content": "Use validation only to choose epoch and any settings (including a decision threshold if it is later tuned). Freeze each final model before one test evaluation. Report mean and standard deviation across seeds for balanced accuracy, macro F1 and ROC AUC, along with image counts, parameter counts and runtime. Do not choose new settings based on test results. Three seeds give an initial repeatability check, not a definitive population estimate. Existing models have unequal parameter counts, so a broader architecture study should also consider matched capacity or compute budgets.\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7320,
+      "endIndex": 7517,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7320,
+      "endIndex": 7517,
+      "textRun": {
+        "content": "External definitions: https://scikit-learn.org/stable/modules/model_evaluation.html#balanced-accuracy-score ; https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc\n",
+        "style": {}
+      }
+    },
+    {
+      "startIndex": 7517,
+      "endIndex": 7651,
+      "paragraphMarker": {
+        "style": {
+          "indentStart": {
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "unit": "PT"
+          },
+          "direction": "LEFT_TO_RIGHT"
+        }
+      }
+    },
+    {
+      "startIndex": 7517,
+      "endIndex": 7651,
+      "textRun": {
+        "content": "Experiment evidence: runs/cnn_100_images_seed42_20261007/test/metrics.json and runs/vit_100_images_seed42_20261007/test/metrics.json.\n",
+        "style": {}
+      }
+    }
+  ]
+}

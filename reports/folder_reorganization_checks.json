@@ -1,0 +1,62 @@
+{
+  "training_started": false,
+  "test_set_scored": false,
+  "image_inventory": {
+    "train/cat": {
+      "count": 49808,
+      "inventory_sha256": "4d604665481ddf02fa86eddf4b60bd392b89f280085ff9fd6683f6598013469c"
+    },
+    "train/not_cat": {
+      "count": 6166,
+      "inventory_sha256": "8ac3af3165977cee03c5eb541dd982f4d7ec97a02223c37df171d32efadb853e"
+    },
+    "validation/cat": {
+      "count": 350,
+      "inventory_sha256": "39ea70810d797145012a46f1b43c233ba348d4ea52662565f29de188d641089a"
+    },
+    "validation/not_cat": {
+      "count": 66,
+      "inventory_sha256": "620628a105cde46c045314be0287d63098883fb442debfabf431a1cabdc6edda"
+    },
+    "test/cat": {
+      "count": 1038,
+      "inventory_sha256": "6990825e54a489e20379299563c52d3c4279d7152b31a6d344c043ca998b605e"
+    },
+    "test/not_cat": {
+      "count": 194,
+      "inventory_sha256": "789c756d300622c02d76d2fa3af05372f09ca0e81ade15a19b6c9b2ced701e0e"
+    }
+  },
+  "data_root_variants_passed": 4,
+  "validation_loading": {
+    "images": 4,
+    "workers": 2,
+    "shape": [
+      4,
+      3,
+      128,
+      128
+    ]
+  },
+  "models": {
+    "cnn": {
+      "checkpoint_reload": true,
+      "predictions_identical": true,
+      "validation_only_pass": true
+    },
+    "vit": {
+      "checkpoint_reload": true,
+      "predictions_identical": true,
+      "validation_only_pass": true
+    }
+  },
+  "cli_help": [
+    "training.train",
+    "evaluation.evaluate",
+    "inference.predict",
+    "data.prepare_cats",
+    "data.build_cat_sources",
+    "data.recover_cat_public_urls"
+  ],
+  "inference_cli_passed": true
+}

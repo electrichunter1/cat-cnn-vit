@@ -1,0 +1,61 @@
+{
+  "started_at": "2026-09-30T19:35:56.027077+00:00",
+  "updated_at": "2026-09-30T19:35:57.465415+00:00",
+  "state": "complete",
+  "audit_only": true,
+  "source": "https://open-images-dataset.s3.amazonaws.com",
+  "url_metadata": null,
+  "download_provenance": "/Users/maxnguyen/Desktop/Boy/ImageLabels/cat_download_provenance.jsonl",
+  "data_dir": "/Users/maxnguyen/Desktop/Boy/ImageLabels/downloaded_images",
+  "validation": "Pillow verify(), then full load() and RGB conversion; truncated images rejected",
+  "splits": {
+    "validation": {
+      "expected": 350,
+      "existing_valid": 350,
+      "initial_missing": 0,
+      "initial_corrupt": 0,
+      "downloaded": 0,
+      "repaired": 0,
+      "complete": 350,
+      "missing": 0,
+      "corrupt": 0,
+      "unavailable": 0,
+      "failed": 0,
+      "download_bytes": 0,
+      "sources": {},
+      "manifest_verification": {
+        "verified_against": "/Users/maxnguyen/Desktop/Boy/ImageLabels/oidv7-val-annotations-human-imagelabels.csv",
+        "annotation_positive_rows": 350,
+        "annotation_unique_positive_ids": 350,
+        "manifest_sha256": "9706ea1fa2d8d1904c24d2ecee1e214b427529058679a48ce385650666097bd4",
+        "matches_annotations": true
+      }
+    },
+    "test": {
+      "expected": 1038,
+      "existing_valid": 1038,
+      "initial_missing": 0,
+      "initial_corrupt": 0,
+      "downloaded": 0,
+      "repaired": 0,
+      "complete": 1038,
+      "missing": 0,
+      "corrupt": 0,
+      "unavailable": 0,
+      "failed": 0,
+      "download_bytes": 0,
+      "sources": {},
+      "manifest_verification": {
+        "verified_against": "/Users/maxnguyen/Desktop/Boy/ImageLabels/oidv7-test-annotations-human-imagelabels.csv",
+        "annotation_positive_rows": 1038,
+        "annotation_unique_positive_ids": 1038,
+        "manifest_sha256": "a210b9d494c86e3a4457c96838bce9a8a374543bee4fe45725ac6acf012ee9e2",
+        "matches_annotations": true
+      }
+    }
+  },
+  "failures": [],
+  "elapsed_seconds": 1.44,
+  "all_complete": true,
+  "finished_at": "2026-09-30T19:35:57.465412+00:00"
+}

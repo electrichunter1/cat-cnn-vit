@@ -1,0 +1,33 @@
+{
+  "scope": "Only existing draft slides 8–10; user explicitly requests new font and uniform formatting.",
+  "font": "Georgia",
+  "slides": [
+    {
+      "id": "max_20261007_1",
+      "role": "CNN blocks/dense versus QKV attention",
+      "exemplar": "max_20261007_1",
+      "construction": "Reuse cited images and existing title/captions; merge definitions into consistent text groups."
+    },
+    {
+      "id": "max_20261007_2",
+      "role": "Actual batch training and frozen validation/test",
+      "exemplar": "max_20261007_2",
+      "construction": "Reuse data table; add explicitly requested native editable AdamW flow diagram; consolidate validation/test."
+    },
+    {
+      "id": "max_20261007_3",
+      "role": "Unchanged results with standard TP/TN/FP/FN names",
+      "exemplar": "max_20261007_3",
+      "construction": "Restyle existing table and formulas."
+    }
+  ],
+  "removedObjects": [
+    "max_20261007_1_cnn_full",
+    "max_20261007_1_vit_full",
+    "max_20261007_1_parameters",
+    "max_20261007_2_footer",
+    "max_20261007_2_test_label",
+    "max_20261007_2_test"
+  ],
+  "diagram": "Native slide shapes/arrows implementing the user's explicitly requested process diagram."
+}

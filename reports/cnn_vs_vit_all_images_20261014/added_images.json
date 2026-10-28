@@ -1,0 +1,3242 @@
+{
+  "count": 808,
+  "by_class": {
+    "cat": 0,
+    "not_cat": 808
+  },
+  "previous_100000_is_subset": true,
+  "images": [
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0000862a233105cc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0007c9c7dfe08a92.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/003b16bf2ebaf5b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0051d8d56113ab6e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0064b84a571ca90d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/00758421a29f07cf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0077c63aa6ddb223.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/00df498bf80fc33e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01006b1fd83a2f55.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/010105a7920c774b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01118c44bc2015a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01128b38740d9be0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0120ad451b9b376c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0153dfa1f97c0962.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01619ba8f1c4b6d6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01b88590ca89baf5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01bcf83258a75538.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/01d98f9337db32ba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/020dd4d2f4a81b09.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/021836ab5af9f2a1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0237b6a371de5103.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/023a968cb1e0f7f5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0241d0ab6bdc999b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/025038a2ed4b545e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02576387dd49cb5e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/025e99966833be44.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0260585fe7b5d512.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0272c9e30f344774.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/027db105c19d8d4d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/028209116483edf8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/028373ec9e5b211d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/028a60612ea90fe5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02a772fddbb5be0b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02a87f605974e6f1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02bae5459e0add6e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02de6598d7603708.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02ef28ae0e73b0eb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02f392a2239641fa.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02f47bcc16a1cc39.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/02fa26542290542d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0301c2e8214f61b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/031990ba3d0428d9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/031c69d720bd91d8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03312ae49ef1c959.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0335efa9864bda2c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0337ffda6b6451c4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03621d32dd215c8c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03678075fa9025f7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0374fe37b8c821dd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/037e008744adb84c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03913aba21f63eb5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/039ce650799f6ac9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03abb81598223832.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03b48626b6e90bc4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03c8bdc3d3cb329d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03d894b6521ff674.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03e00fd0af723f38.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03ec88065ab2a845.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03fdfbf0899320ab.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/03ff8492d9036bc2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0427a8ef0752bcf9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/042a71c1ef7e73ea.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0435a843251ad44e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0455ce09c49b1029.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0457d33ebf1f2cde.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/04581027c8d0e762.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/046dee16da241637.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/047b2835a0acb8b4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/048aeacd87d7456c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/048c594d10d42f04.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/04989481800340ef.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/04aeebe334bb3812.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/04dfce2b5161a046.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/04fb7d0954f7d833.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/051bf484dd080cbc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05213edc1fe3e040.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0531f2bbdea7fb6f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/053219312ccac3bb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0532e5573a0d0bd7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05332f6c73da1b1e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/053a9e8712d65dcd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/054e019158d58a1d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05673cccc76ac4c6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/057187c4a7b02adf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05725a0102b940e0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0575569d833c6c1a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0578477d343a3acf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05853c2b2a0f6cb9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/059540f62258d8e1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0599e14356ff4979.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05abdbb4d572d198.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05b32cdadd6d3592.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05df9adceb8fa64f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05df9f0b2565da1b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05f1774145261f0f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/05fdbbcfcc39f8e3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06098b2962bf250d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/060cea9bc10b440a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0610fc54b8c1a046.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06176c4366cea51d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0619b5139e0f8397.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/061dacfa98d80666.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06240804c0e995ba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0626e742c7d5b95a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06301e021243f6ee.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0652a3a8626c6e80.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/066d6ad3691448de.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/069ef9f06567982e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06a214e3420d3374.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06a37f0d6cee08eb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06b376e0195e4a3d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06bf41b4146e3c64.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06c2ecf4f1784227.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06c7fa3ea925df9a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/06ee26127e02a830.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/071d469935e7f54a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/072f34613a0e036a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0759dfff3f697fde.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/075bf2319b77ea0c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07786c032dbb46c2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/077b5f4c28ecf926.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/077e916daffeb94e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07805693221645e4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07bb8882c4216aab.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07bd13119fb71931.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07bf3e3b8221d134.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07c91eda847484c9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07d3245809727bcf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/07f45f9bc520d65c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/080afb36a3dc9120.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0836589b1f037164.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/085671be317d69af.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/086947591324936b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0878d2bc3a01290e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/087a28d419f4a7a8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/088734a9baf171bf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0899508e84df4bf9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/08abfbb6d60db270.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/08c69ce3f6b8b929.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/08d92989cf235c3d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/09185e662b7f1503.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0920f13fdadd39fe.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/092172cda7756752.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0925ecf5db6c73e7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/09279e81d877df53.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/093ccaa94142bd1b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/093dd489afa5db0c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0946cc152a74d377.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/09695b7eaa5d19d7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/09c28e7837efded1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a06513a246db978.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a0f4003a38699db.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a3a11e6bdea8ef4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a3f3c3e560b6bde.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a6b4df485d81739.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a77c3bef5ff0a3d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a954f0159a6f3f3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a972b2de30d46a4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a9a7c8a381caed5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a9ab8bc62b5e38a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0a9b4112b0b0e31b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0aaed39131931d66.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ab76bed75db21e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ac2efda9f157920.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ad53bcedad9dfc4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b0141688406ddba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b32bad72228c45e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b3fc77714cf6421.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b4c3c90a2dcddfc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b51993a2182d760.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b635611e3256355.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b695b79fe3e1550.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0b736565aef05948.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ba37bd3a909f084.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bc754ad8dd974a1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bc802949b3e6b99.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bd08ce23f699db8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0be0c5bc80a4fd06.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0be1ce31a5ad06be.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bed85ae70018b19.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bf3e1408e666ea9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0bfce36f60910c8f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c1063f929a47633.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c1b02cf27fb3f39.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c22c354faea4d6f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c248839ca287d4b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c270bd90fc7e38b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c38b7a9bb093913.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c3dc5ed2edb365d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c7be9b83c4a8808.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c8a62b9ad831cee.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0c8eeafd40edd4f0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ca7c3b8c1e8cb71.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0caeef0f9e0c5c55.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0cb2f6a5f622377a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0cd689b1a91d2459.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ce56dc1b9a61943.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ce9333e15a8f452.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0cfd5a5f26d7b835.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d0638c934124035.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d0f5df7b6bcd51e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d4e03f9746e0cf6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d538b09d8c741e1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d5554919f6287ab.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d55d8a452fa077b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d5af05aa54f4e15.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d9319562f58dd43.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0d98e128200a3088.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0dbf906399698992.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e1608d7bc363f41.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e20051a4a90e389.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e32fe144a1a7a60.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e3635c5e74843ed.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e449cdcfe57f516.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e56f35873b47c9c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e6138633d0f90a8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e8025d7e06498eb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e930fb7a3dd1397.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0e939f75de56b9b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0ed54844003ebd08.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0eeeb4bf0b02d4cb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0effaee59eab32b7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f1d0e136413eb1c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f2cf8b867f89bea.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f424ed5e0a7bdb9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f428f97bb75ce1a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f50272780d14758.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f59fd9b7a23dce7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f69fc92af423f44.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f83683945daf5e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f9a04ed67aca1dd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0f9cdcb3b41b1764.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/0fa56853ac35de8f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1009fcb912efa369.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/101cab89bd06da71.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1020c8f3258f2a6d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10595fbeb19bdcd1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/107e401bd2b2dbb5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10b2f4f41cd33f9e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10cd1a28ad9f8392.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10e13d2f3a1a45d5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10ee53b4b7658877.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10f208c6333d0027.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10f9503690264534.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/10ff62ed7720241e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11210052128e6fe3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/112964fdcf7f90e8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1131172ec0391b15.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/114143f9b4a409f7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11434244a53f7e74.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/114ef56d04fbeb06.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1173ad790d9b95b8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/117f2177c11c3e0e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11a29395e998cb6e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11c2b1d3954a2fa1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11c2d0637964ef2f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11c4e2eb3403fd0a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/11df174353b41ae8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/120b98dfe47003da.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/120da22b887a1a6c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1218c549c904a51a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/12233e5b0ba53b37.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/12276b62ad90bc94.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/125bf837ef8fdc5a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/127c6acca9ecb186.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/12861001443c86bf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/12c4f82eaf3f26b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/12e875672a2d11d8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1315bbc1278978da.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/13303407db4aa099.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/133e3a3887887115.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/134e1560d6ae6862.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/138846183eae21ca.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/13a6b779cfa2df92.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/13cb811d5ecddf38.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/13dc19551956cd49.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/141d70d8d5d27448.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/142a438cb27877ba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/143dad4c4fe2bde4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1448b625d1c2375c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/145c4fe2a2a7401a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1472935dd7f5fe4e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/148239bf337bc578.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/148f9333cc6aaf54.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1496ba110edffb4e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/149a984f9425befc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/14a6757311206e8e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/14c0ccc1c1a4008d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/14e71b05affbe30a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/14f75e66e8f3e47b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1511cd98a367af72.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1542656b1976deb9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/155e1c811408b330.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/156b16e12de39c2a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/158a7c67f1bf6f34.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/15a431805b4177dd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/15c030a7911327bb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/16090ecdcfda3dea.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/164fc94086a1acb2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/168ad32dcfbcdda1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1699849c2a85bd60.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/16b999f9d52baaac.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/16f17d74ea7b700e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/16f8cb76be82fc18.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/16f93631c2869bbd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1713f75d77ffc27a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/173c53cc720a9063.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/174f37ac3eab9af4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1762037007d5a758.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/176a4bc8a1830660.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/176ca347d1c46132.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/176daf1e1cea387b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/17ac3b384c63a7e5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/17ba000030700d73.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/17c73ffe1c867054.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/17d21db4146b5853.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1842e31feccc2a96.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1887171c2d71339f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1896897bf54c834b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18a8aec8cdc22e9d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18b1326aa2cf2758.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18b75be6c38234f9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18e35efed9e448b4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18e9f6a9f3bc6b0c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/18fdcc53823307e5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1903c8c83d2ff7b4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/190f97f86b2618a9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1923c16fdec4a639.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/198e745125044c7a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/19e1128958e8efc9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/19e2c8a9bb96d1de.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/19f30c83f2fa2add.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a0d5dd1f76e8067.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a1a0dd8f28b6aea.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a24a2bd543ffac3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a50c3187b657570.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a5df6c994bb4c27.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a71008616fd80ef.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1a8f6106c746b85a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1acf13c348bb7d31.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1ad5b9e18bb3f61b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1b22e2880ebc91c9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c44184148c3440c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c5415a0b238b353.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c5bca5ba1435e91.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c6250f2fbefdc17.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c6ec63f2c6d6112.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1c9b76d9b2426d7c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1d13361db39989a0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1d446094e135d7fc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1d8025270abbd228.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1d977cff2ff80a6d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1db36c776611ca09.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1db7afa8585c6fba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1dccf3a5f05b97d3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1df5620728e4d758.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1e2b57b40a5b0331.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1e3a57af6b8bb6b0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1e53276b5b095b04.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1e55a691ef7c4c07.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1f2f00fd7d9acea9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1f41900dbcaa4187.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1f9834066e436752.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1fb7b968aa6ee519.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1fc0d62eb992d5b8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/1fc3639bbe062093.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/202f533e78ecf441.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/206bd629e1f9c11d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/20cc65cc47d33eb2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2107fdf59c0c94ce.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2122f09322016e7b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/214e3649ef4d8f86.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/214fb0e2abec0b31.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2161570e2f6c27b1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2165fe2fdd83e4e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/218d44f734236614.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/219513185d31c262.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/21ea99c521dc1199.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/222b1ca90e19f26f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/225c5516e849e810.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/225fe615a51e0485.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/22ac1ecd37ee0bdb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/22b184208bc39275.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/22bb4d4d96466477.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/22d1b60768e9f95b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/22e5d31a1e099588.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/230ba793e705cb48.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2312e3cfd1d79d06.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2358df8f9d10044e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/23850493cba0bc4d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/23abb077e4473c64.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/23d489ddc46ec512.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/23f7c050f8736b95.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/23f89310b7cc700c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2420b1b1b6c7239c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2421b13eeaab3154.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/245d7f94d9f1bc40.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/24a036439881bd01.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/24cba41d4a2ef49e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/25277aca94239116.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/25661cb61c49e739.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/25669f62e123bbbb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/257a15ec083fb2c5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2592d7fed26c49af.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/25aebad397a590a4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/261e042b6aba2cf1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/265cbd1c2d487420.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/26b89d8e1c3fb47c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/26f19d33860b750d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/274946677c1c23d8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/27572ee68690e657.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/27587d20153cac2a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/279368d8aba8a603.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/27c11b2b60cd1087.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/27c279135a3ae1d0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/28147537df7e227b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/287d82c9d0f57774.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/28ebe0ed65055eaf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/28fe8928d2f24d4d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2949047852327ae4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/299248d787cc6ba4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2a0b83410fa9d391.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2a1e14faadf1c82b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2a33b9eff75c54d5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2a5e31202d8930ba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ab3c2f359b4b822.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2b0e4266c095f581.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2b48fded1c1eaacc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ba5e2b0fc7f659a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2c9b80fecc4c1fdb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2c9f46cf07511efa.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ca308bfa968253b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2cbd5aefd2f46912.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ccf1444bce8dc14.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2d60c22c8e6aa2a5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2db9617d632b5d57.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2e5bee3b22b45c51.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2e5e3a35c2578d43.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2e9289375579c96c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ec7d8174e13496d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2ec9fd118e91dec5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2f5fab49527ab0bb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2f62fb560957684c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/2fe248f41082a9a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/306a735b1f2fd8aa.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/30ca681d15a72326.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/310406d28fbbc655.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/317860bf515abe8f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/31b7f03b8bb41b5b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/31d39943c7a7735f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/31dcdb8f1198b3e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/31dfdfc6d9bf15b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/32030d3dba743fca.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/320b5c3f3d1fc4d7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/322b961b0a9dd898.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/327178b5057a9b22.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3284ec07f0cf219b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/32b4f676ad7039f2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/32ed06f13aeee198.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/332b2bcd78af1dc4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/336bb8a57b8517a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/33b222479d2bf475.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/33e5873490bd4247.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/34a7b0df204d475f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/35d71def7ee9c920.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/35d85081ceaa7775.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/35ee8582c70fb153.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3674a277fd46824e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/377fe7531441c52d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/37acbb138ab768e6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/37b3477a582dab4d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/37fb5e672f33516a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/37fc8fa2319e5a65.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3841ce08212e1eca.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/387830d9612f3e85.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/38bf0bb3a409f37c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/38c6e62f6b159f30.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/38eb8fa8d80e4dcf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/394549127157ef5c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3964b2fb74878a5d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/39bc96cb1da963ff.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/39d03d292c82a748.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/39eab0d0be2d0086.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/39ff36b0719f9467.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3a9ef75fc45482cd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3ab93400cc13ee2f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3ad8750c14220cb9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3b187abc31db26ba.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3b24b2f522bb2e34.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3b5448eb6d205d6b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3b8d9077f16d1cc1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3bf0e7b2daf8a067.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3bf5a586bf3efdd5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3bf9928af70f9bb0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3c221b73659db877.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3c47a3af21d79823.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3cf998e4550bd1b9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3d3e77089c063dc2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3d69c519ca17125f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3da7c6651e91e072.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3db633091a4f34c5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3e0b1ee5d8c2c753.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3e6a1bfcdfd419ab.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3ef6bfe9d6cb8375.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3f88c8a817209ac0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/3fee67408ae70284.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/403859d3bfe281ee.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/408a255774cb9853.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/40c3b2473d65d7ca.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/41914ea7b801d3bc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/41fe6ac62e6a4713.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4214f845e90254a5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/432bd882619421ae.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/433f0111ebe15d33.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/43f7991625d2a2cd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4485c8a6009f67f0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/448da4cd6ef870db.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4572cf17285ce338.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/457afabd7bbf5c3e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/45e860e7ccb50ada.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/463564c2c0153a87.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/478a697a5926d905.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/47b3ec4132e11790.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/488957531fed7585.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/48ba61fd80b30105.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/48eeda0ced0fdc2c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/48f9cf86bb1d5684.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/494b73ec6e3c9003.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/494e09134b34bf5a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/49fd2ba8d3128e27.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4a501de82783db0d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4a6e4bfdf2db9709.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4b0975657f6fe1a9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4b5755b185a324ef.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4c00ab36118ce37b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4c0bd264ef84c3b4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4cb63a51e8c2bf0e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4ce291faa6c63da7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4cf07a1948371977.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4d09985f28951103.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4d83ca840ca81c03.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4d86c08d9a00c03d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4e04ddd67837fbdd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4e82525ab480544f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4f1f8f9a1a207931.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4f332f3e6a1b2a35.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/4ff4b5657e29c74c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5099be738f5a3a99.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/511d251ee1f1193d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/512f514fa8ed71d5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/517b25bf4b442cc5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/525c8b20c3e53a69.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/52ef01d02e1abc07.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/530ceaefe93b49e4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/53143295403d12c8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/533023de60d54499.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/53aa42d40ab55bc1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/54358dd3ce92f1b8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/543b4e2f35030cfb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/54f89f72e9c67d99.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/550f5363b4d0f794.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/55742aac576ab7ce.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/55a5e0197827c821.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5627b4f67df5f7a4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5664558a9e3de12d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/57085a50feb02302.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5774f5a6d73363af.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/57bf32fab41ec1aa.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/58834ffa3bca4c26.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/58e1d2dbe6812cc0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/599838461f14438f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/599f44b5e4312af7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5a794907b734c5e3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5aed5a1e72c6a059.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5b3ad19eff71b0d2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5bb4ddad9a9f2b01.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5bf370dd2b1d7b7e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5c37ff352729d550.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5c658a1a9859ce66.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5c7073a3ae7288f4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5cf49f9e0745a764.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5d02e30c63c17b7b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5e1ecdd12311e709.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5e5d7e6e1e697b54.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5ea88f9ad8037bf8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5eb6c8c7dfce6e7e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5ecac6260260dbd5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5f1e73a24db9179e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5f9b4145dc51853b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/5fefe09ebd1c0db7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/60000281fac524a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/604229e8a6189134.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6047bc60a34d6799.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/604b7dbc21561e6c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6066b76a3db62786.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6144aed165ad9dd5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/61539f01014222b5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/61d45380cbe7f9af.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/62543b802840b935.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/626640b1d84268d7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/631d2b021ff4e6e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/63e396a347e7a6a6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6470a9776aea9594.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/655a094ecbaf2c7a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/65b125b72f807b9a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/65c1d99789c36c94.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/678eb1857ccc0854.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/68193ba96935578e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/685ae12c563b2084.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/68b5efa989de1f25.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/69638c4acf2287bd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/69c017f2d8e9cf60.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6a194085edf7a3f0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6a60ed311000c12c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6af386667739eb00.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6af83a72f969162d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6b1f86d33bf244fa.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6b3b5a8fe961a582.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6b629a93eeac5611.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6b67cb4d4ea53a3c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6c1b4c28f1da04ed.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6dbc2358032098eb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/6fc2adffca686b05.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/701397d0c4451dda.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/70d8538d0a64345e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7154667ecdcc5bca.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/71687278b2184684.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/71a312666b771498.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/71c27fb34c6161a9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/723389463afa6e8a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/72cda21bf4e78928.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/735b5ca65f7110e5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/735ca4f6992805c8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/73c2003484135869.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7483287aa2b95e87.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/74f94dd52d922e2b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/751c659d4f60bdad.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/772e1cb830209f9f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/77f346c5b098b556.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/780e5e881d5b4b9d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/78ae9fab32d4893a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/79ae28dc595e5b45.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7a569bf176f81a20.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7abd9e4e93948541.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7b5da8a0cf4170f1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7c99ca5c84c384b7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7d520cfb8bba954f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7d5419ea06588109.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7d5be6d90f05bf22.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7dbe88bc6af546d7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7e5885d0cea6b88f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7e927c93c1e7db06.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/7f3abc5edbbcc9b7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/80fcf288d6edc65c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/811956bb2b3d5c51.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8187e1bc23426460.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/825f52abff09bd72.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/826b9c9eb90ee116.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/828fe3718eed23e7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8329a5efe53d86e2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/84061f7be973818a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8412661fefeeab8f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/84b69e2676cbad57.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/85487472a9b8dab9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/86251c48c1cdbc9e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/880c35b119c10eb6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/884d8c2c0ab16031.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8852f816b63d1649.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/88850e898f502fef.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/88c4a9de629b031a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/89e8c23a1ed51fb3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8a0c472952fc7e19.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8a4746db81d27f78.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8b7d3ace88f6bae3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8b8d29edaea751a0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8c871f7a29332b1e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8d3cf32d7ff3d44e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8d70c27ea5f64c30.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8dac0590ee46231b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8e5f072189ba590f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8e98a346e80e98f0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8ec4320edb70687c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8ec65b15f666d023.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8ecc4ce6a3a02e19.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8eeabc06ca77a78d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8f0c185d4e2791ce.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8f4b952d51a6e8cb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/8f979143ceb42281.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/919536a1bd7d7883.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/920d257808ed9ef0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/928b16f3d9a1b218.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/92a0240d771d34c7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/92b3968eaff9ce03.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/92e14f9ee63c843d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/93695e6e4afc39f4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/940c4dbc92678809.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/940da4060e5169b0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/942fb0a51b2df304.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/949208ca86699882.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9497a78a6ebb0ca0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/951a8c5558516dea.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/96534cd63bf0434b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/97a2f8c9b27eb491.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/98413fabf08389a6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9927876aac9ff81a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/992a9944f4d83501.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9a59d6e2a2f08fe5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9ab12d131ae4978e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9b3e0415977242e7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9b6167d4723fdf4d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9b7192188527c94e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9c2f441dd6c2f545.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9c5ba644630f17b8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9c62e2b7284f6667.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9c7c4970ade54a2c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9d037d1fd5f77620.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9d0d8b06821010a0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9d35976f39ab699d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/9d4ad985e51a4439.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a03f1bcdb3d34bf3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a06830d61251f851.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a0f5359e282653a1.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a1d418fe26e8e87c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a21f0e39520fab16.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a2341766abc297b8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a26f63e6d0c793fc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a2771bfaab0ecf92.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a344f30af9308091.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a5cee17388503f91.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a5f88054a61fe7a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a60d34834f65d5a4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a65d3f0368cc3479.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/a813b3261571a9f4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ac3bbc53e401f6bd.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ac7950c1b8e39a4b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ace35f3f01975f33.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ad145c1c1d9f7eb5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ad75dcab2ad8f138.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/af613481700e4991.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/afdf76553da66f9b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b1a63c0b41146f30.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b1c10755a9658b1b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b41f74b61ac6b618.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b55bc434dd2a8ec4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b58b95295a554565.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b58f865bd06e18c7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b67ab31d6ffa5eed.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/b7084c9970b80435.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/bbb9846d5740833d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/bcdde85e31592477.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/bcf5dd115756c77e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/be42460ab9d753e8.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/bf097b1baad3a891.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/bfc4655f26fe04d3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c00d0df6109ab4ff.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c069e75b9bf37028.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c1baa0d676026225.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c28b1a661a793c3e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c369a3fb5c910988.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c528aaccbef4e79d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c75de3caabe073bc.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c79161affc246d8a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/c992b0321969bd6e.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ca0a3a0a2dc8a2f2.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ccb8a63a0b0d6476.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ccdebd2318dccd63.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cd533446a053ca4f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cd728506b6093546.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cdb0307618dfd43f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cdd69a3e92979df6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cdd76065d16b8dbb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cddc79f98d61272c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/cf1ef545b8fefe76.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d0bb3b4dc7b3b60f.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d40b382c064d5150.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d66a6fbf5c8996c5.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d686967fdfdce7bb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d6da0c16125a40eb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d71a27ef37f35b97.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d7f467771839937b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d9474dd06f11d00a.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d97480d508b04945.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/d9a5d9d3b20fbe7c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/df55a9ab3ba74073.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e0da95e8e7916d74.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e265a755c50f25fb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e2c5878c0c551720.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e3e45ccaa41e9a37.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e413962faa36faaf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e45a695ee1eaaa86.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e5a0f63f5fadebaf.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e5a3f61ef251d9a6.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e728c59e60dc4ee9.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/e86fe3be8e83188d.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/eaea43a2a6b31779.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ebc48ff3eb93b1d3.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ebe5772f615ab6b4.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ec754184c21f024c.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ec82f5af17819234.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ee7a49b1217c05a7.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/efd4dfe34e60bcfe.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/f16bd6b2aa276a03.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/f1db24de3f8b08cb.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/f4234a780f672a1b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/f7d94e5340726205.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/fd4c9b2a9b22e73b.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/fd4d5b06ac7bbdb0.jpg",
+      "target": 0
+    },
+    {
+      "path": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images/train/not_cat/ffd46229ef5b6754.jpg",
+      "target": 0
+    }
+  ]
+}

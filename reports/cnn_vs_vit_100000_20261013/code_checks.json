@@ -1,0 +1,7 @@
+{
+  "frozen_manifest_unit_tests": 5,
+  "result": "passed",
+  "cli_help_includes_mutually_exclusive_train_manifest_option": true,
+  "syntax_compilation": "passed",
+  "recipe_comparison": "prior_recipe_comparison.json"
+}

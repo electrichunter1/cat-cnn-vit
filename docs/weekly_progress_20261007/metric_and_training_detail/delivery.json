@@ -1,0 +1,38 @@
+{
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "revision": "Rk8JRlATTlA52w",
+  "updated_slides": [
+    8,
+    9,
+    10
+  ],
+  "original_seven_preserved": true,
+  "metrics_and_data_tables_unchanged": true,
+  "source_images_preserved": true,
+  "native_text_and_notes_verified": true,
+  "all_three_slides_visually_checked": true,
+  "formula_verification": [
+    {
+      "model": "cnn",
+      "confusion": [
+        938,
+        35,
+        159,
+        100
+      ],
+      "all_metric_formulas_match": true,
+      "roc_auc_pairwise_verified": 0.584564884889657
+    },
+    {
+      "model": "vit",
+      "confusion": [
+        537,
+        92,
+        102,
+        501
+      ],
+      "all_metric_formulas_match": true,
+      "roc_auc_pairwise_verified": 0.526776314482649
+    }
+  ]
+}

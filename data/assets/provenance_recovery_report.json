@@ -1,0 +1,477 @@
+[
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "102f5ed35ba33b2c",
+    "bytes": 75257,
+    "saved_bytes": 75257,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/2724/4247286347_9376837d43_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c8.staticflickr.com/3/2724/4247286347_9376837d43_z.jpg",
+    "effective_url": "https://live.staticflickr.com/2724/4247286347_9376837d43_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      480,
+      640
+    ],
+    "saved_dimensions": [
+      480,
+      640
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.317289+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.237844+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21c38f929b5dad32",
+    "bytes": 80880,
+    "saved_bytes": 80880,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/7172/6456735623_0f98c34e00_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c3.staticflickr.com/8/7172/6456735623_0f98c34e00_z.jpg",
+    "effective_url": "https://live.staticflickr.com/7172/6456735623_0f98c34e00_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.487196+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.245088+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "1032bb0a316adf16",
+    "bytes": 77817,
+    "saved_bytes": 77817,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/6033/6224760320_3ce7baf62b_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/7/6033/6224760320_3ce7baf62b_z.jpg",
+    "effective_url": "https://live.staticflickr.com/6033/6224760320_3ce7baf62b_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      427
+    ],
+    "saved_dimensions": [
+      640,
+      427
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.380670+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.381707+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21b891de5d6186af",
+    "bytes": 98185,
+    "saved_bytes": 98185,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/3869/14990099979_372eb0fd72_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c7.staticflickr.com/4/3869/14990099979_372eb0fd72_z.jpg",
+    "effective_url": "https://live.staticflickr.com/3869/14990099979_372eb0fd72_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.236900+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.411902+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "102c69f840e02522",
+    "bytes": 104765,
+    "saved_bytes": 104765,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/4153/5086804155_dafcb48fae_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c5.staticflickr.com/5/4153/5086804155_dafcb48fae_z.jpg",
+    "effective_url": "https://live.staticflickr.com/4153/5086804155_dafcb48fae_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      360
+    ],
+    "saved_dimensions": [
+      640,
+      360
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.321770+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.429691+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "1033f8a83682a826",
+    "bytes": 165867,
+    "saved_bytes": 165867,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/3471/3736338289_b481a6c799_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c5.staticflickr.com/4/3471/3736338289_b481a6c799_z.jpg",
+    "effective_url": "https://live.staticflickr.com/3471/3736338289_b481a6c799_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      639,
+      640
+    ],
+    "saved_dimensions": [
+      639,
+      640
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.574909+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.571851+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "1035929a27007f6b",
+    "bytes": 147106,
+    "saved_bytes": 147106,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/166/407620102_b78bef2080_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/1/166/407620102_b78bef2080_z.jpg?zz=1",
+    "effective_url": "https://live.staticflickr.com/166/407620102_b78bef2080_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      568,
+      640
+    ],
+    "saved_dimensions": [
+      568,
+      640
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.591680+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.582995+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21bbd3253050315c",
+    "bytes": 126317,
+    "saved_bytes": 126317,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/362/20142522315_3a7fdfca57_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c6.staticflickr.com/1/362/20142522315_3a7fdfca57_z.jpg",
+    "effective_url": "https://live.staticflickr.com/362/20142522315_3a7fdfca57_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      604
+    ],
+    "saved_dimensions": [
+      640,
+      604
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.321313+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.621469+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21b54fe15a9aee27",
+    "bytes": 63832,
+    "saved_bytes": 63832,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/59/225399372_20b8b95f1f_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c2.staticflickr.com/1/59/225399372_20b8b95f1f_z.jpg?zz=1",
+    "effective_url": "https://live.staticflickr.com/59/225399372_20b8b95f1f_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      639,
+      426
+    ],
+    "saved_dimensions": [
+      639,
+      426
+    ],
+    "downloaded_at": "2026-09-30T19:47:13.985317+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.835759+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21ae77b3d3d6c610",
+    "bytes": 79637,
+    "saved_bytes": 79637,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/158/348390552_dbd608c1a2_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c3.staticflickr.com/1/158/348390552_dbd608c1a2_z.jpg",
+    "effective_url": "https://live.staticflickr.com/158/348390552_dbd608c1a2_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:47:13.972176+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.850849+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21b503ac3d725e30",
+    "bytes": 72371,
+    "saved_bytes": 72371,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/2185/2443092653_41ea864d8b_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c2.staticflickr.com/3/2185/2443092653_41ea864d8b_z.jpg",
+    "effective_url": "https://live.staticflickr.com/2185/2443092653_41ea864d8b_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      427,
+      640
+    ],
+    "saved_dimensions": [
+      427,
+      640
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.123760+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.880987+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21bb2072ac61e310",
+    "bytes": 95872,
+    "saved_bytes": 95872,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/3188/2946514447_83cbabd847_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/4/3188/2946514447_83cbabd847_z.jpg",
+    "effective_url": "https://live.staticflickr.com/3188/2946514447_83cbabd847_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      451
+    ],
+    "saved_dimensions": [
+      640,
+      451
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.273110+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.892287+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21af9b54bdb94130",
+    "bytes": 80368,
+    "saved_bytes": 80368,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/2503/4119368775_13e9956b79_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c5.staticflickr.com/3/2503/4119368775_13e9956b79_z.jpg",
+    "effective_url": "https://live.staticflickr.com/2503/4119368775_13e9956b79_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:47:13.972138+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:56.933456+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "10372c4eced629f1",
+    "bytes": 74711,
+    "saved_bytes": 74711,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/7047/6971962851_c021cc9835_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c5.staticflickr.com/8/7047/6971962851_c021cc9835_z.jpg",
+    "effective_url": "https://live.staticflickr.com/7047/6971962851_c021cc9835_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.593610+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.100028+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21c4b9d8adc0d60e",
+    "bytes": 87932,
+    "saved_bytes": 87932,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/171/388263592_6c42f6f2b6_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c8.staticflickr.com/1/171/388263592_6c42f6f2b6_z.jpg",
+    "effective_url": "https://live.staticflickr.com/171/388263592_6c42f6f2b6_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      427
+    ],
+    "saved_dimensions": [
+      640,
+      427
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.859376+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.159224+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "1029e2d94736f8c2",
+    "bytes": 129581,
+    "saved_bytes": 129581,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/3483/5710578475_e0385fc70a_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/4/3483/5710578475_e0385fc70a_z.jpg",
+    "effective_url": "https://live.staticflickr.com/3483/5710578475_e0385fc70a_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:40:47.338176+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.166643+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21c75af7242a339e",
+    "bytes": 62754,
+    "saved_bytes": 62754,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/2620/3922573949_e7ab186a9f_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c5.staticflickr.com/3/2620/3922573949_e7ab186a9f_z.jpg",
+    "effective_url": "https://live.staticflickr.com/2620/3922573949_e7ab186a9f_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      480
+    ],
+    "saved_dimensions": [
+      640,
+      480
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.855441+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.374289+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21bcb86387819906",
+    "bytes": 116936,
+    "saved_bytes": 116936,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/3754/11088070764_78ea126c20_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/4/3754/11088070764_78ea126c20_z.jpg",
+    "effective_url": "https://live.staticflickr.com/3754/11088070764_78ea126c20_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      582
+    ],
+    "saved_dimensions": [
+      640,
+      582
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.787532+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.386077+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  },
+  {
+    "success": true,
+    "split": "train",
+    "image_id": "21c2f69f22f55e2e",
+    "bytes": 75563,
+    "saved_bytes": 75563,
+    "attempts": 1,
+    "source": "thumbnail",
+    "url": "https://live.staticflickr.com/25/39922637_5aaa73b10d_z.jpg",
+    "transformation": "none; source bytes retained",
+    "metadata_url": "https://c4.staticflickr.com/1/25/39922637_5aaa73b10d_z.jpg",
+    "effective_url": "https://live.staticflickr.com/25/39922637_5aaa73b10d_z.jpg",
+    "original_md5_verified": false,
+    "source_dimensions": [
+      640,
+      443
+    ],
+    "saved_dimensions": [
+      640,
+      443
+    ],
+    "downloaded_at": "2026-09-30T19:47:14.546876+00:00",
+    "provenance_recovered_at": "2026-09-30T19:47:57.387910+00:00",
+    "provenance_recovery": "Exact SHA256 match against re-fetched source bytes after interrupted journal write"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "metric_unit_tests": 6,
+  "source_fingerprints_match": true,
+  "models": {
+    "cnn": {
+      "exact_counts": {
+        "train": 100,
+        "validation": 416,
+        "test": 1232
+      },
+      "matches_pretraining_plan": true,
+      "unique_ids_and_disjoint_splits": true,
+      "pairwise_auc_independently_verified": 0.584564884889657,
+      "direct_confusion_metrics_verified": {
+        "accuracy": 0.7897727272727273,
+        "balanced_accuracy": 0.5420366287269333,
+        "cat_f1": 0.8786885245901639,
+        "macro_f1": 0.5457272410184862,
+        "roc_auc": 0.584564884889657
+      },
+      "selected_epoch": 9
+    },
+    "vit": {
+      "exact_counts": {
+        "train": 100,
+        "validation": 416,
+        "test": 1232
+      },
+      "matches_pretraining_plan": true,
+      "unique_ids_and_disjoint_splits": true,
+      "pairwise_auc_independently_verified": 0.526776314482649,
+      "direct_confusion_metrics_verified": {
+        "accuracy": 0.510551948051948,
+        "balanced_accuracy": 0.49578392229306956,
+        "cat_f1": 0.6404293381037567,
+        "macro_f1": 0.4371142878574692,
+        "roc_auc": 0.526776314482649
+      },
+      "selected_epoch": 7
+    }
+  },
+  "test_used_for_training_or_selection": false,
+  "notes": [
+    "No new downloads or full-dataset training were started.",
+    "AUC independently verified using every positive-negative score pair.",
+    "100 unique training images per model; 1000 image presentations across the full 10-epoch run."
+  ]
+}

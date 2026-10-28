@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "candidate_count": 4927,
+  "sample_size": 20,
+  "source_report_updated_at": "2026-09-30T19:53:56.678204+00:00",
+  "criteria": "currently missing train cats with official thumbnail URL and all attempted public image renditions HTTP404 or410",
+  "ids": [
+    "09e31da1d29dde58",
+    "0a819cdd0256f03e",
+    "0b72d00ca33ccc74",
+    "0c1b69641166cd45",
+    "1bf7a5fa28782a7e",
+    "1deba46e547b03d3",
+    "20a62fc550da6c2e",
+    "239175c7391411a8",
+    "2b990f4731a2e8e4",
+    "3cb9fc4cfe6f4a6e",
+    "43510b4b91d0bbe1",
+    "4457a6d0d1b50447",
+    "4737f7161fd540cf",
+    "4b8020e96a1760d6",
+    "5472956229397cab",
+    "8162f55d5c2e1178",
+    "9b5e9a926b89d457",
+    "a7317b675eb3f752",
+    "ac31d8990f23b597",
+    "b5bf4fbb2fdb108b"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "model": "cnn",
+  "data_root": "/Users/maxnguyen/Desktop/Boy/ImageLabels/downloaded_images",
+  "epochs": 1,
+  "batch_size": 16,
+  "image_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "device": "auto",
+  "num_workers": 2,
+  "seed": 42,
+  "train_per_class": 16,
+  "val_per_class": 8,
+  "output": "runs/smoke_workers",
+  "device_used": "mps",
+  "torch_version": "2.14.1",
+  "parameters": 93730,
+  "class_to_idx": {
+    "not_cat": 0,
+    "cat": 1
+  },
+  "class_weights": [
+    1.0,
+    1.0
+  ],
+  "train": {
+    "split": "train",
+    "data_root": "/Users/maxnguyen/Desktop/Boy/ImageLabels/downloaded_images",
+    "total": 32,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 16,
+      "cat": 16
+    },
+    "available_counts": {
+      "not_cat": 6166,
+      "cat": 28208
+    },
+    "missing_counts": {
+      "not_cat": 419869,
+      "cat": 28539
+    },
+    "ignored_files": 0
+  },
+  "validation": {
+    "split": "validation",
+    "data_root": "/Users/maxnguyen/Desktop/Boy/ImageLabels/downloaded_images",
+    "total": 16,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 8,
+      "cat": 8
+    },
+    "available_counts": {
+      "not_cat": 66,
+      "cat": 350
+    },
+    "missing_counts": {
+      "not_cat": 0,
+      "cat": 0
+    },
+    "ignored_files": 0
+  },
+  "train_manifest_sha256": "996b80ee258826fc848e95fc875bf6ce61be64a206968a253d0b525ba428dbbd",
+  "validation_manifest_sha256": "237ae222f051c8d5102c214a8e69755e787a508eb976925a4a227da0b0f900ab"
+}

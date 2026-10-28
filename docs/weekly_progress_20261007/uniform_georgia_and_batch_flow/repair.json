@@ -1,0 +1,214 @@
+{
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "requests": [
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_compute_label",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3208,
+          "scaleY": 0.1016,
+          "translateX": 32,
+          "translateY": 182,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_epoch_label",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.1016,
+          "translateX": 366,
+          "translateY": 182,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_body",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.2413,
+          "translateX": 366,
+          "translateY": 207,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_compute",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3208,
+          "scaleY": 0.1651,
+          "translateX": 32,
+          "translateY": 338,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_timing",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3208,
+          "scaleY": 0.11853333333333332,
+          "translateX": 32,
+          "translateY": 372,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_val_label",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.1016,
+          "translateX": 366,
+          "translateY": 267,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_val",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.43603333333333333,
+          "translateX": 366,
+          "translateY": 291,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_table",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 36,
+          "translateY": 207,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_body",
+        "insertionIndex": 0,
+        "text": "3 × [convolution → BatchNorm → ReLU →\nmax pooling], with 32 → 64 → 128 filters.\nKernel: learned 3 × 3 spatial weights.\nDense = fully connected: each output uses\nall inputs; our final layer gives 2 scores.\n93,730 trainable parameters."
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Georgia",
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          },
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "bold": false,
+          "baselineOffset": "NONE"
+        },
+        "fields": "fontFamily,weightedFontFamily,fontSize,bold,baselineOffset"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_vit_caption",
+        "insertionIndex": 0,
+        "text": "128 × 128 image → 64 patches (16 × 16).\nEach patch yields query Q, key K, value V.\nQ compares with K to set attention weights.\nWeighted sums of V share patch information.\nAttention = softmax(QKT / √dk) V.\n900,482 trainable parameters."
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Georgia",
+          "weightedFontFamily": {
+            "fontFamily": "Georgia",
+            "weight": 400
+          },
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          },
+          "bold": false,
+          "baselineOffset": "NONE"
+        },
+        "fields": "fontFamily,weightedFontFamily,fontSize,bold,baselineOffset"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 193,
+          "endIndex": 194
+        },
+        "style": {
+          "baselineOffset": "SUPERSCRIPT"
+        },
+        "fields": "baselineOffset"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 199,
+          "endIndex": 200
+        },
+        "style": {
+          "baselineOffset": "SUBSCRIPT"
+        },
+        "fields": "baselineOffset"
+      }
+    }
+  ],
+  "write_control": {
+    "requiredRevisionId": "V4lI4Ou9_UQt7g"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "Restyle existing draft slides 8–10 only in the authorized copy; explicit user request overrides original default styling. Reuse title/body and both tables.",
+  "slides": [
+    {
+      "id": "max_20261007_1",
+      "role": "Architecture comparison",
+      "exemplar": "max_20261007_1",
+      "construction": "Edit existing title and body; add original source diagrams and native labels."
+    },
+    {
+      "id": "max_20261007_2",
+      "role": "Experiment design",
+      "exemplar": "max_20261007_2",
+      "construction": "Reuse table; arrange stage explanations beside it."
+    },
+    {
+      "id": "max_20261007_3",
+      "role": "Results and interpretation",
+      "exemplar": "max_20261007_3",
+      "construction": "Reuse full six-column editable metrics table; preserve every metric and baseline."
+    }
+  ],
+  "palette": {
+    "navy": "172F43",
+    "teal": "0B7476",
+    "violet": "7057A1",
+    "gray": "50616E",
+    "light": "E9EFF2",
+    "white": "FFFFFF"
+  },
+  "media": [
+    {
+      "id": "max_20261007_1_cnn_image",
+      "url": "/Users/maxnguyen/Desktop/Bruh Moment/docs/weekly_progress_20261007/redesign/cnn-lenet.png",
+      "x": 36,
+      "y": 178,
+      "w": 306,
+      "h": 115.55389830508474,
+      "title": "LeNet reference CNN architecture",
+      "description": "Source: Dive into Deep Learning, https://en.d2l.ai/chapter_convolutional-neural-networks/lenet.html. Reference architecture; our CNN has different layer sizes and outputs."
+    },
+    {
+      "id": "max_20261007_1_vit_image",
+      "url": "https://arxiv.org/html/2010.11929v2/model_scheme.png",
+      "x": 378,
+      "y": 157,
+      "w": 306,
+      "h": 154.49886963074604,
+      "title": "Original Vision Transformer architecture",
+      "description": "Source: Dosovitskiy et al., An Image is Worth 16x16 Words, Figure 1, https://arxiv.org/html/2010.11929v2#S3.F1. Reference architecture; our model uses different dimensions."
+    }
+  ],
+  "verification": "Readback, preservation comparison, local issue checker and native Slides thumbnails. PDF helper unavailable in earlier attempts."
+}

@@ -1,0 +1,7 @@
+{
+  "models/cat_CNN.py": true,
+  "models/cat_ViT.py": true,
+  "training/train.py:run_epoch": true,
+  "data/cat_data.py:build_transform": true,
+  "training/train.py:make_model": true
+}

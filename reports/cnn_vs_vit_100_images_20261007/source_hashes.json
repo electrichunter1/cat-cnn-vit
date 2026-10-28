@@ -1,0 +1,12 @@
+{
+  "data/cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+  "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+  "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+  "training/train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+  "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+  "evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+  "evaluation/compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+  "evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+  "requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+  "requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a"
+}

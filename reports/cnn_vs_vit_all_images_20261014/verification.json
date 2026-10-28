@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "new_completed_runs": 2,
+  "completed_runs_including_prior_sizes": 10,
+  "new_training_epochs": 20,
+  "unique_training_images": 100808,
+  "all_usable_downloaded_training_images": true,
+  "old_100000_images_included": true,
+  "added_images": 808,
+  "added_by_class": {
+    "cat": 0,
+    "not_cat": 808
+  },
+  "identical_images_within_each_size": true,
+  "original_validation_and_test_preserved": true,
+  "source_unchanged_during_training": true,
+  "test_metrics_recomputed": true,
+  "independent_pairwise_auc_verified": true,
+  "checkpoint_selection_uses_validation_only": true
+}

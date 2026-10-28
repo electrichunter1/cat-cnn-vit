@@ -1,0 +1,23 @@
+{
+  "target": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "source_revision": "rLEviXtnlBwziA",
+  "source_render": "renders/before/presentation.pdf",
+  "slides": [
+    {
+      "id": "max_20261007_2",
+      "narrative_role": "Explain data, batch updates, epochs, validation and test for the latest experiment",
+      "exemplar": "max_20261007_2",
+      "method": "edit existing objects",
+      "media": "Keep all native flow boxes, arrows and table; update content and local geometry for fit"
+    },
+    {
+      "id": "max_20261007_3",
+      "narrative_role": "Replace the old evaluation with current measured metrics, formulas, interpretation and next steps",
+      "exemplar": "max_20261007_3",
+      "method": "edit existing objects",
+      "media": "Keep existing native metric table and formula text boxes"
+    }
+  ],
+  "preserve": "Slides 1–8, all slide IDs/order, Georgia typography, colors, formulas and AI acknowledgement",
+  "notes": "Replace obsolete speaker notes with current explanations and all-size metric history"
+}

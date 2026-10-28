@@ -1,0 +1,63 @@
+[
+  {
+    "duplicateObject": {
+      "objectId": "max_20261007_2",
+      "objectIds": {
+        "max_20261007_2": "max_20261014_1",
+        "max_20261007_2_title": "max_20261014_1_title",
+        "max_20261007_2_body": "max_20261014_1_body",
+        "max_20261007_2_table": "max_20261014_1_table",
+        "max_20261007_2_subtitle": "max_20261014_1_subtitle",
+        "max_20261007_2_compute_label": "max_20261014_1_compute_label",
+        "max_20261007_2_compute": "max_20261014_1_compute",
+        "max_20261007_2_timing": "max_20261014_1_timing",
+        "max_20261007_2_train_label": "max_20261014_1_train_label",
+        "max_20261007_2_val_label": "max_20261014_1_val_label",
+        "max_20261007_2_val": "max_20261014_1_val",
+        "max_20261007_2_flow_predict": "max_20261014_1_flow_predict",
+        "max_20261007_2_flow_arrow_0": "max_20261014_1_flow_arrow_0",
+        "max_20261007_2_flow_loss": "max_20261014_1_flow_loss",
+        "max_20261007_2_flow_arrow_1": "max_20261014_1_flow_arrow_1",
+        "max_20261007_2_flow_backprop": "max_20261014_1_flow_backprop",
+        "max_20261007_2_flow_arrow_2": "max_20261014_1_flow_arrow_2",
+        "max_20261007_2_flow_adamw": "max_20261014_1_flow_adamw",
+        "max_20261007_2_flow_arrow_3": "max_20261014_1_flow_arrow_3",
+        "max_20261007_2_flow_new_weights": "max_20261014_1_flow_new_weights",
+        "max_20261007_2_update_note": "max_20261014_1_update_note",
+        "max_20261007_2_epoch_label": "max_20261014_1_epoch_label"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "max_20261007_3",
+      "objectIds": {
+        "max_20261007_3": "max_20261014_2",
+        "max_20261007_3_title": "max_20261014_2_title",
+        "max_20261007_3_body": "max_20261014_2_body",
+        "max_20261007_3_table": "max_20261014_2_table",
+        "max_20261007_3_subtitle": "max_20261014_2_subtitle",
+        "max_20261007_3_baseline": "max_20261014_2_baseline",
+        "max_20261007_3_footer": "max_20261014_2_footer",
+        "max_20261007_3_formulas_right": "max_20261014_2_formulas_right",
+        "max_20261007_3_next": "max_20261014_2_next"
+      }
+    }
+  },
+  {
+    "duplicateObject": {
+      "objectId": "max_20261007_3",
+      "objectIds": {
+        "max_20261007_3": "max_20261014_3",
+        "max_20261007_3_title": "max_20261014_3_title",
+        "max_20261007_3_body": "max_20261014_3_body",
+        "max_20261007_3_table": "max_20261014_3_table",
+        "max_20261007_3_subtitle": "max_20261014_3_subtitle",
+        "max_20261007_3_baseline": "max_20261014_3_baseline",
+        "max_20261007_3_footer": "max_20261014_3_footer",
+        "max_20261007_3_formulas_right": "max_20261014_3_formulas_right",
+        "max_20261007_3_next": "max_20261014_3_next"
+      }
+    }
+  }
+]

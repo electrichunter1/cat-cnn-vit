@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+    "title": "FYS 54I — Max Nguyen weekly progress drafts — October 7, 2026",
+    "revisionId": "V4lI4Ou9_UQt7g",
+    "slideCount": 10
+  },
+  "snapshotSha256": "2972f1963a95761181d1b2aa498c7add2323a84c192c4d7aa319581df5b954c5",
+  "summary": {
+    "totalIssues": 1,
+    "reportedIssues": 1,
+    "truncated": false,
+    "bySeverity": {
+      "warning": 1
+    },
+    "byCode": {
+      "LITERAL_BULLET_CHARACTER": 1
+    }
+  },
+  "issues": [
+    {
+      "id": "LITERAL_BULLET_CHARACTER:max_20261007_1:max_20261007_1_body:shape:36",
+      "code": "LITERAL_BULLET_CHARACTER",
+      "severity": "warning",
+      "slideId": "max_20261007_1",
+      "slideIndex": 7,
+      "objectId": "max_20261007_1_body",
+      "surface": "shape",
+      "range": {
+        "startIndex": 36,
+        "endIndex": 80
+      },
+      "message": "A paragraph begins with a typed bullet character instead of native list formatting.",
+      "remediation": "Use a native bullet unless this character is an intentional template-native decorative element.",
+      "evidence": {
+        "marker": "→",
+        "textPreview": "→ max pooling], with 32 → 64 → 128 filters."
+      }
+    }
+  ]
+}

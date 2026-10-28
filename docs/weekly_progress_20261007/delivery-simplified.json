@@ -1,0 +1,19 @@
+{
+  "copy_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "revision_id": "KoExkhdyYP70wg",
+  "slides_updated": [
+    8,
+    9,
+    10
+  ],
+  "other_slides_unchanged": true,
+  "text_and_notes_match_prepared_content": true,
+  "visual_review": "All three updated native Slides previews inspected; no overflow or overlap.",
+  "changes": [
+    "Epochs explained as practice rounds",
+    "Parameters explained as adjustable settings",
+    "Technical scores moved to speaker notes",
+    "Results rounded and labeled in plain language"
+  ],
+  "original_presentation_edited": false
+}

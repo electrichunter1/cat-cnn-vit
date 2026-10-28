@@ -1,0 +1,42 @@
+{
+  "train": {
+    "76c1e49cd7569d6e": {
+      "image_url": "https://live.staticflickr.com/181/480451787_ee8a532501.jpg",
+      "oembed_thumbnail_url": "https://live.staticflickr.com/181/480451787_ee8a532501_q.jpg",
+      "width": 500,
+      "height": 333,
+      "original_landing_url": "https://www.flickr.com/photos/oscaralexander/480451787",
+      "oembed_endpoint": "https://www.flickr.com/services/oembed/?format=json&url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Foscaralexander%2F480451787&maxwidth=640&maxheight=640",
+      "retrieved_at": "2026-09-30T19:45:02.256246+00:00",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "verification": {
+        "format": "JPEG",
+        "size": [
+          500,
+          333
+        ],
+        "bytes": 70669,
+        "sha256": "b94e3a13b453bccc2ddfcddba120c24ef6c2c76c2c50d5b1c995a4dffad88f87"
+      }
+    },
+    "b51d9a7e56ea6f48": {
+      "image_url": "https://live.staticflickr.com/2564/4183562380_e4fbd85965.jpg",
+      "oembed_thumbnail_url": "https://live.staticflickr.com/2564/4183562380_e4fbd85965_q.jpg",
+      "width": 320,
+      "height": 480,
+      "original_landing_url": "https://www.flickr.com/photos/davidberkowitz/4183562380",
+      "oembed_endpoint": "https://www.flickr.com/services/oembed/?format=json&url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fdavidberkowitz%2F4183562380&maxwidth=640&maxheight=640",
+      "retrieved_at": "2026-09-30T19:45:03.264999+00:00",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "verification": {
+        "format": "JPEG",
+        "size": [
+          320,
+          480
+        ],
+        "bytes": 42717,
+        "sha256": "3ac755c99a372ddeb2fd2e98979fae843de30b2e1a2ca0ca9eb6d55546327123"
+      }
+    }
+  }
+}

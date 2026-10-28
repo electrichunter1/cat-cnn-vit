@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.DS_Store
+data/assets/downloaded_images/
+*.part
+*.log
+data/assets/.prepare_cats.lock
+
+# Machine-local runtimes, large upstream annotations, and download caches.
+work/
+tmp/
+.venv*/
+*.part
+.env
+.env.*
+data/assets/oidv7-*-annotations-human-imagelabels.csv
+reports/cnn_vs_vit_100000_20261013/not_cat_original_urls.json
+reports/cnn_vs_vit_100000_20261013/not_cat_download_attempts.jsonl
+reports/cnn_vs_vit_100000_20261013/not_cat_new_downloads.jsonl
+# Generated editor API snapshots are local build intermediates.
+docs/**/raw-*.json
+docs/**/before.json
+docs/**/after.json
+docs/**/final.json
+docs/**/requests.json

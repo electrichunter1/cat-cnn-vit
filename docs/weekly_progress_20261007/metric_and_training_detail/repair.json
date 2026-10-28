@@ -1,0 +1,158 @@
+{
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "write_control": {
+    "requiredRevisionId": "5xYKY-BIMtIHzw"
+  },
+  "requests": [
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_parameters",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.777066666666667,
+          "scaleY": 0.09313333333333333,
+          "translateX": 32,
+          "translateY": 363,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_source",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.777066666666667,
+          "scaleY": 0.07196666666666666,
+          "translateX": 32,
+          "translateY": 381,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_footer",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.2869333333333333,
+          "scaleY": 0.0762,
+          "translateX": 32,
+          "translateY": 380,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_body",
+        "insertionIndex": 0,
+        "text": "Predict → cross-entropy loss (error) →\nbackpropagation → AdamW weight update.\nNo gradient boosting was used.\n1 epoch = one pass: 5 batches of 20 images.\n10 epochs = 50 updates, 1,000 presentations\nof the same 100 unique images."
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "bold": false,
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 13.5,
+            "unit": "PT"
+          },
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019607843137255,
+                "green": 0.1843137254901961,
+                "blue": 0.2627450980392157
+              }
+            }
+          }
+        },
+        "fields": "bold,fontFamily,fontSize,foregroundColor"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 57,
+          "endIndex": 62
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 78,
+          "endIndex": 98
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 109,
+          "endIndex": 116
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 165,
+          "endIndex": 175
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 209,
+          "endIndex": 226
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    }
+  ]
+}

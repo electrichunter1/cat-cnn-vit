@@ -1,0 +1,196 @@
+{
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "requests": [
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_body",
+        "insertionIndex": 0,
+        "text": "3 convolution blocks learn local features.\n93,730 trainable parameters"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 15.5,
+            "unit": "PT"
+          },
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019607843137255,
+                "green": 0.1843137254901961,
+                "blue": 0.2627450980392157
+              }
+            }
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,foregroundColor,bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 43,
+          "endIndex": 49
+        },
+        "style": {
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.043137254901960784,
+                "green": 0.4549019607843137,
+                "blue": 0.4627450980392157
+              }
+            }
+          }
+        },
+        "fields": "bold,foregroundColor"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_vit_caption",
+        "insertionIndex": 0,
+        "text": "Attention relates 64 image patches.\n900,482 trainable parameters"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 15.5,
+            "unit": "PT"
+          },
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.09019607843137255,
+                "green": 0.1843137254901961,
+                "blue": 0.2627450980392157
+              }
+            }
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,foregroundColor,bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 36,
+          "endIndex": 43
+        },
+        "style": {
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "rgbColor": {
+                "red": 0.4392156862745098,
+                "green": 0.3411764705882353,
+                "blue": 0.6313725490196078
+              }
+            }
+          }
+        },
+        "fields": "bold,foregroundColor"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          0
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 101,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          1
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 64,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          2
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 75,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          3
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 60,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    }
+  ],
+  "write_control": {
+    "requiredRevisionId": "A2E401zdPpEVkQ"
+  }
+}

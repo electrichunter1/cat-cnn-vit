@@ -1,0 +1,118 @@
+[
+  {
+    "stage": "cnn_100000_train",
+    "seconds": 1396.000693957998,
+    "completed_at": "2026-10-14T00:13:14.819255-04:00",
+    "command": [
+      "/Users/maxnguyen/Desktop/Bruh Moment/.venv/bin/python",
+      "-m",
+      "training.train",
+      "--model",
+      "cnn",
+      "--train-manifest",
+      "/Users/maxnguyen/Desktop/Bruh Moment/reports/cnn_vs_vit_100000_20261013/train_manifest.csv",
+      "--epochs",
+      "10",
+      "--batch-size",
+      "20",
+      "--image-size",
+      "128",
+      "--lr",
+      "0.0003",
+      "--weight-decay",
+      "0.0001",
+      "--seed",
+      "42",
+      "--device",
+      "mps",
+      "--num-workers",
+      "2",
+      "--output",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/cnn_100000_images_seed42_20261013"
+    ]
+  },
+  {
+    "stage": "vit_100000_train",
+    "seconds": 1391.993942000001,
+    "completed_at": "2026-10-14T00:36:26.877815-04:00",
+    "command": [
+      "/Users/maxnguyen/Desktop/Bruh Moment/.venv/bin/python",
+      "-m",
+      "training.train",
+      "--model",
+      "vit",
+      "--train-manifest",
+      "/Users/maxnguyen/Desktop/Bruh Moment/reports/cnn_vs_vit_100000_20261013/train_manifest.csv",
+      "--epochs",
+      "10",
+      "--batch-size",
+      "20",
+      "--image-size",
+      "128",
+      "--lr",
+      "0.0003",
+      "--weight-decay",
+      "0.0001",
+      "--seed",
+      "42",
+      "--device",
+      "mps",
+      "--num-workers",
+      "2",
+      "--output",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/vit_100000_images_seed42_20261013"
+    ]
+  },
+  {
+    "stage": "cnn_100000_test",
+    "seconds": 6.811362249998638,
+    "completed_at": "2026-10-14T00:36:33.690995-04:00",
+    "command": [
+      "/Users/maxnguyen/Desktop/Bruh Moment/.venv/bin/python",
+      "-m",
+      "evaluation.evaluate",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/cnn_100000_images_seed42_20261013/best.pt",
+      "--split",
+      "test",
+      "--batch-size",
+      "64",
+      "--device",
+      "mps",
+      "--output",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/cnn_100000_images_seed42_20261013/test"
+    ]
+  },
+  {
+    "stage": "vit_100000_test",
+    "seconds": 6.343781834002584,
+    "completed_at": "2026-10-14T00:36:40.035558-04:00",
+    "command": [
+      "/Users/maxnguyen/Desktop/Bruh Moment/.venv/bin/python",
+      "-m",
+      "evaluation.evaluate",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/vit_100000_images_seed42_20261013/best.pt",
+      "--split",
+      "test",
+      "--batch-size",
+      "64",
+      "--device",
+      "mps",
+      "--output",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/vit_100000_images_seed42_20261013/test"
+    ]
+  },
+  {
+    "stage": "comparison_100000",
+    "seconds": 1.036629999998695,
+    "completed_at": "2026-10-14T00:36:41.072976-04:00",
+    "command": [
+      "/Users/maxnguyen/Desktop/Bruh Moment/.venv/bin/python",
+      "-m",
+      "evaluation.compare",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/cnn_100000_images_seed42_20261013",
+      "/Users/maxnguyen/Desktop/Bruh Moment/runs/vit_100000_images_seed42_20261013",
+      "--output",
+      "/Users/maxnguyen/Desktop/Bruh Moment/reports/cnn_vs_vit_100000_20261013/comparison_100000"
+    ]
+  }
+]

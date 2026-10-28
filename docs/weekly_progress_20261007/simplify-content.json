@@ -1,0 +1,39 @@
+{
+  "titles": [
+    "Max Nguyen: teaching a computer to spot cats",
+    "Max Nguyen: how the programs practiced",
+    "Max Nguyen: what the first test showed"
+  ],
+  "bodies": [
+    "THIS WEEK\nI used Codex to build two programs that learn to spot cats.\n\nTWO WAYS TO LOOK AT A PHOTO\nCNN: learns small patterns and combines them into larger shapes.\nViT: splits a photo into squares and learns how they relate.\n\nWHAT ARE PARAMETERS?\nNumbers the program adjusts while learning, like tiny dials.\nCNN has about 94,000 of these settings. ViT has about 900,000.",
+    "1 EPOCH = one practice round through all 100 photos.\n10 EPOCHS = 10 rounds with the same photos.\nProgress checks help choose which saved version to keep.\nFinal test photos never take part in training.",
+    "WHY 84%? Most test photos contain a cat, so that guess often works.\nWith equal weight for both groups, results are close to guessing.\nNEXT: learn from more photos and try pictures I take myself."
+  ],
+  "notes": [
+    "I used Codex as a coding helper to build two programs that learn to tell cat photos from other photos. I also organized the project and added comments so I can follow the code.\n\nCNN means convolutional neural network. It learns small visual patterns, such as edges and textures, then combines them into more complex patterns. ViT means Vision Transformer. It divides a photo into small squares and learns relationships among those squares. Both start with random settings and learn from our examples, rather than using an already trained model.\n\nA parameter is a number the program changes during learning. Think of many tiny adjustable dials that affect its answers. CNN has 93,730 and ViT has 900,482. Their different sizes are another reason this small experiment cannot settle which approach is better in general.\n\nThe saved programs can give a cat or non-cat answer for a new photo. That step is called inference: using what the program has already learned. I have not yet demonstrated this on my own new photo.\n\nSource: models/cat_CNN.py, models/cat_ViT.py, inference/predict.py, and the October 7 comparison report.",
+    "The two programs practiced on exactly the same 100 photos: 50 cats and 50 other photos. An epoch is one full practice round through these 100 photos. I ran 10 rounds, so each original photo appeared once per round. That makes 1,000 presentations but still only 100 different training photos. Small flips and color changes provide some variation.\n\nA batch is a group of photos processed together. Here, a batch contains 20 photos. After each batch the program compares its answers with the labels and changes its settings. Five batches finish one practice round. Ten rounds give 50 updates.\n\nThe 416 progress-check photos are called the validation set. They help choose which saved version to keep. A checkpoint simply means a saved version of the program's learned settings. The CNN's selected version came from round 9, and the ViT's from round 7.\n\nThe final test uses 1,232 separate photos that never train the models. Both programs take this same test. Training and progress checks took about four minutes per program on my Mac. The final test took about five seconds per program.\n\nSource: reports/cnn_vs_vit_100_images_20261007/plan.json and comparison/comparison.json.",
+    "The first results are weak. CNN labeled about 79% of the test photos correctly, and ViT about 51%. But 84% of these test photos contain a cat. A program that always answers cat would therefore get about 84% correct without learning to recognize anything.\n\nTo account for this, the last column gives the two groups equal importance. We calculate the fraction of cats found correctly and the fraction of other photos rejected correctly, then average them. This is called balanced accuracy. It is about 54% for CNN, 50% for ViT, and 50% for always answering cat. Random guessing also averages 50% on this measure. All visible percentages are rounded to whole numbers.\n\nThe CNN did better than the ViT in this particular run, but 100 practice photos and one random selection are too little evidence to decide which type of model is generally better. Next I want to use more training photos, repeat the comparison with different random choices, and try photos I take myself. These are plans, not completed experiments.\n\nExtra metrics if asked: F1 combines how many real cats a model finds with how often its cat predictions are correct. Cat F1 was 0.8787 for CNN and 0.6404 for ViT. Macro F1 gives each group equal weight when averaging their F1 scores: 0.5457 and 0.4371. ROC AUC asks whether real cats tend to receive higher cat scores than other photos. It was 0.5846 for CNN and 0.5268 for ViT, with 0.5 meaning chance ranking. Exact overall accuracy was 78.98% and 51.06%, and balanced accuracy was 54.20% and 49.58%.\n\nSource: reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json and each run's test/predictions.csv."
+  ],
+  "results": [
+    [
+      "Program",
+      "Correct answers\n(overall)",
+      "Cats and other photos\ncount equally"
+    ],
+    [
+      "CNN",
+      "79%",
+      "54%"
+    ],
+    [
+      "ViT",
+      "51%",
+      "50%"
+    ],
+    [
+      "Always answer cat",
+      "84%",
+      "50%"
+    ]
+  ]
+}

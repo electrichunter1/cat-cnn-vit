@@ -1,0 +1,28 @@
+{
+  "copy_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "copy_url": "https://docs.google.com/presentation/d/1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ/edit#slide=id.max_20261007_1",
+  "original_slide_count": 7,
+  "copy_slide_count": 10,
+  "new_slide_numbers": [
+    8,
+    9,
+    10
+  ],
+  "new_slide_ids": [
+    "max_20261007_1",
+    "max_20261007_2",
+    "max_20261007_3"
+  ],
+  "original_copy_slides_unchanged": true,
+  "speaker_notes_verified": true,
+  "native_tables": 2,
+  "visual_review": "All seven source slides and all three new slides inspected using native Google Slides previews. No layout defects found.",
+  "issue_checker_findings": 0,
+  "sources": [
+    "reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json",
+    "models/cat_CNN.py",
+    "models/cat_ViT.py",
+    "inference/predict.py"
+  ],
+  "export_note": "PDF helper could not materialize exported bytes; native previews supplied visual QA."
+}

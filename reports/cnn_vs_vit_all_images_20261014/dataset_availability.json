@@ -1,0 +1,72 @@
+{
+  "audited_at": "2026-10-14T18:11:56.522399-04:00",
+  "splits": {
+    "train": {
+      "split": "train",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 100808,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 51000,
+        "cat": 49808
+      },
+      "available_counts": {
+        "not_cat": 51000,
+        "cat": 49808
+      },
+      "missing_counts": {
+        "not_cat": 375035,
+        "cat": 6939
+      },
+      "ignored_files": 0
+    },
+    "validation": {
+      "split": "validation",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 416,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "available_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    },
+    "test": {
+      "split": "test",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 1232,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "available_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    }
+  },
+  "note": "Counts of downloaded manifest-listed images, before experiment selection"
+}

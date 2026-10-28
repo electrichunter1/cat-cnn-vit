@@ -1,0 +1,15 @@
+{
+  "reviewed_at": "2026-10-14T19:39:35.521410-04:00",
+  "visual_review": {
+    "files": [
+      "previous_vs_all.png",
+      "learning_curves.png"
+    ],
+    "observations": "Rendered charts inspected: readable labels, no visible clipping or overlap, metrics consistent with saved results, selected-epoch markers match checkpoints."
+  },
+  "file_sha256": {
+    "previous_vs_all.png": "fe977368fbc112f5e8041977adf96439f6e985f64776c31f15f99359da1ab041",
+    "learning_curves.png": "3ecf20b56e15d87018b4e843fac8a940a5065a08c4a623b247eb16637580d29c",
+    "REPORT.md": "ca1750cf5519e71ede2c051dbf89c5f2b22ae68a879de3422b5293a08a7bc813"
+  }
+}

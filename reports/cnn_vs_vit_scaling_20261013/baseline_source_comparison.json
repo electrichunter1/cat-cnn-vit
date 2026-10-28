@@ -1,0 +1,10 @@
+{
+  "data/cat_data.py": true,
+  "models/cat_CNN.py": true,
+  "models/cat_ViT.py": true,
+  "training/train.py": true,
+  "evaluation/metrics.py": true,
+  "evaluation/evaluate.py": true,
+  "evaluation/compare.py": true,
+  "evaluation/test_metrics.py": true
+}

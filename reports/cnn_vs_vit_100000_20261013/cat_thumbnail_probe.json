@@ -1,0 +1,1221 @@
+[
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "de8ba0c87dd49a85",
+    "path": "data/assets/downloaded_images/train/cat/de8ba0c87dd49a85.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/8648/16002631714_b820a5e01a_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/8648/16002631714_b820a5e01a_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/8648/16002631714_b820a5e01a_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/8648/16002631714_b820a5e01a_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "bdc9db5e76638545",
+    "path": "data/assets/downloaded_images/train/cat/bdc9db5e76638545.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7528/16014492486_34a1769208_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7528/16014492486_34a1769208_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7528/16014492486_34a1769208_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7528/16014492486_34a1769208_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "83ee9ed4a47c95a0",
+    "path": "data/assets/downloaded_images/train/cat/83ee9ed4a47c95a0.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3046/2685709059_e29c74071e_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3046/2685709059_e29c74071e_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3046/2685709059_e29c74071e_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3046/2685709059_e29c74071e_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "aad83c970fc7f290",
+    "path": "data/assets/downloaded_images/train/cat/aad83c970fc7f290.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/78/206996108_a3c7ecb62f_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/78/206996108_a3c7ecb62f_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/78/206996108_a3c7ecb62f_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/78/206996108_a3c7ecb62f_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "53176bb467192594",
+    "path": "data/assets/downloaded_images/train/cat/53176bb467192594.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3355/3508053027_717c471942_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3355/3508053027_717c471942_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3355/3508053027_717c471942_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3355/3508053027_717c471942_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "cef92d34993581a4",
+    "path": "data/assets/downloaded_images/train/cat/cef92d34993581a4.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/1310/1366362237_5f9cdf941b_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/1310/1366362237_5f9cdf941b_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/1310/1366362237_5f9cdf941b_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/1310/1366362237_5f9cdf941b_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "e2df729fa2f618ff",
+    "path": "data/assets/downloaded_images/train/cat/e2df729fa2f618ff.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/2745/4123194610_94a639da43_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/2745/4123194610_94a639da43_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/2745/4123194610_94a639da43_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/2745/4123194610_94a639da43_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "9e79f15bc34021e1",
+    "path": "data/assets/downloaded_images/train/cat/9e79f15bc34021e1.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/97/249339896_93d1dc9b4c_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/97/249339896_93d1dc9b4c_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/97/249339896_93d1dc9b4c_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/97/249339896_93d1dc9b4c_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "e663be2d5345d06d",
+    "path": "data/assets/downloaded_images/train/cat/e663be2d5345d06d.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7038/6817265700_96ea98104f_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7038/6817265700_96ea98104f_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7038/6817265700_96ea98104f_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7038/6817265700_96ea98104f_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "c35ffe93585a1c66",
+    "path": "data/assets/downloaded_images/train/cat/c35ffe93585a1c66.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7293/10438107143_8287266f78_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7293/10438107143_8287266f78_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7293/10438107143_8287266f78_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7293/10438107143_8287266f78_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "5ce8eb4d0b8f2933",
+    "path": "data/assets/downloaded_images/train/cat/5ce8eb4d0b8f2933.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7131/8169604005_6d6d884a7d_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7131/8169604005_6d6d884a7d_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7131/8169604005_6d6d884a7d_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7131/8169604005_6d6d884a7d_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "613e5d71b2a70c65",
+    "path": "data/assets/downloaded_images/train/cat/613e5d71b2a70c65.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/4003/4663758149_0e947bd693_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/4003/4663758149_0e947bd693_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/4003/4663758149_0e947bd693_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/4003/4663758149_0e947bd693_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "c6db80380bdcdff1",
+    "path": "data/assets/downloaded_images/train/cat/c6db80380bdcdff1.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/8255/8663372527_53170002a7_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/8255/8663372527_53170002a7_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/8255/8663372527_53170002a7_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/8255/8663372527_53170002a7_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "09800117abfa8446",
+    "path": "data/assets/downloaded_images/train/cat/09800117abfa8446.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/5629/21079009904_e96dd6b328_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/5629/21079009904_e96dd6b328_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/5629/21079009904_e96dd6b328_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/5629/21079009904_e96dd6b328_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "ce4c75609649f1e6",
+    "path": "data/assets/downloaded_images/train/cat/ce4c75609649f1e6.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/2676/4189343933_03ef401af9_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/2676/4189343933_03ef401af9_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/2676/4189343933_03ef401af9_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/2676/4189343933_03ef401af9_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "0b72d00ca33ccc74",
+    "path": "data/assets/downloaded_images/train/cat/0b72d00ca33ccc74.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3742/11568801885_94ff119ef3_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3742/11568801885_94ff119ef3_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3742/11568801885_94ff119ef3_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3742/11568801885_94ff119ef3_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "8490e9aca3209b61",
+    "path": "data/assets/downloaded_images/train/cat/8490e9aca3209b61.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3554/3463101907_8e9cdfc25c_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3554/3463101907_8e9cdfc25c_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3554/3463101907_8e9cdfc25c_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3554/3463101907_8e9cdfc25c_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "43c83c3741413c1f",
+    "path": "data/assets/downloaded_images/train/cat/43c83c3741413c1f.jpg",
+    "sources": [],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "4c9f922ee7fe65a5",
+    "path": "data/assets/downloaded_images/train/cat/4c9f922ee7fe65a5.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/555/20022328276_b553aaa63b_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/555/20022328276_b553aaa63b_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/555/20022328276_b553aaa63b_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/555/20022328276_b553aaa63b_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "afa2aedfef160d2c",
+    "path": "data/assets/downloaded_images/train/cat/afa2aedfef160d2c.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3018/2605003817_e68fc9c4fa_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3018/2605003817_e68fc9c4fa_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3018/2605003817_e68fc9c4fa_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3018/2605003817_e68fc9c4fa_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "65b3e448c4848ddf",
+    "path": "data/assets/downloaded_images/train/cat/65b3e448c4848ddf.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3385/3551530373_ea270b5db5_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3385/3551530373_ea270b5db5_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3385/3551530373_ea270b5db5_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3385/3551530373_ea270b5db5_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "fde67618879305d1",
+    "path": "data/assets/downloaded_images/train/cat/fde67618879305d1.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7393/11815638225_f861d3c968_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7393/11815638225_f861d3c968_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7393/11815638225_f861d3c968_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7393/11815638225_f861d3c968_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "8bf1d16b7fefe79c",
+    "path": "data/assets/downloaded_images/train/cat/8bf1d16b7fefe79c.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3662/3522575793_5cc2a3a3f2_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3662/3522575793_5cc2a3a3f2_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3662/3522575793_5cc2a3a3f2_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3662/3522575793_5cc2a3a3f2_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "603248a094f47eb2",
+    "path": "data/assets/downloaded_images/train/cat/603248a094f47eb2.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/8103/8460433873_10246140d6_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/8103/8460433873_10246140d6_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/8103/8460433873_10246140d6_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/8103/8460433873_10246140d6_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "a56d1f4c934dcb67",
+    "path": "data/assets/downloaded_images/train/cat/a56d1f4c934dcb67.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/8222/8256702094_1f43b23cc6_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/8222/8256702094_1f43b23cc6_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/8222/8256702094_1f43b23cc6_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/8222/8256702094_1f43b23cc6_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "3d36d3fc27b461f6",
+    "path": "data/assets/downloaded_images/train/cat/3d36d3fc27b461f6.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3613/3508881994_159bfe13a5_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3613/3508881994_159bfe13a5_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3613/3508881994_159bfe13a5_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3613/3508881994_159bfe13a5_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "8f4282f11430f2a3",
+    "path": "data/assets/downloaded_images/train/cat/8f4282f11430f2a3.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3226/3102515583_871c74aaaa_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3226/3102515583_871c74aaaa_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3226/3102515583_871c74aaaa_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3226/3102515583_871c74aaaa_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "9746cca355ea5782",
+    "path": "data/assets/downloaded_images/train/cat/9746cca355ea5782.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3046/4568556902_315694fec0_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3046/4568556902_315694fec0_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3046/4568556902_315694fec0_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3046/4568556902_315694fec0_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "10eff36e88004146",
+    "path": "data/assets/downloaded_images/train/cat/10eff36e88004146.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/3729/10838162403_6844400bc6_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/3729/10838162403_6844400bc6_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/3729/10838162403_6844400bc6_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/3729/10838162403_6844400bc6_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "11e8756204ad4460",
+    "path": "data/assets/downloaded_images/train/cat/11e8756204ad4460.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/7378/12082038564_16bfe6a51e_z.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/7378/12082038564_16bfe6a51e_n.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/7378/12082038564_16bfe6a51e_m.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/7378/12082038564_16bfe6a51e_t.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "f3d4a6e3ce348a14",
+    "path": "data/assets/downloaded_images/train/cat/f3d4a6e3ce348a14.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/5064/5893439622_72a8807577_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/5064/5893439622_72a8807577_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/5064/5893439622_72a8807577_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/5064/5893439622_72a8807577_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "821edc77ab3658c2",
+    "path": "data/assets/downloaded_images/train/cat/821edc77ab3658c2.jpg",
+    "sources": [
+      {
+        "source": "thumbnail",
+        "url": "https://live.staticflickr.com/4043/4488189493_2687928c73_z.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_n",
+        "url": "https://live.staticflickr.com/4043/4488189493_2687928c73_n.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_m",
+        "url": "https://live.staticflickr.com/4043/4488189493_2687928c73_m.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "thumbnail_t",
+        "url": "https://live.staticflickr.com/4043/4488189493_2687928c73_t.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": true,
+    "unavailable": false,
+    "error": "Original/CVDF fallback deferred"
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "split": "test",
+  "images": 1232,
+  "loss": 0.5539326954197574,
+  "accuracy": 0.7297077922077922,
+  "balanced_accuracy": 0.567164253222891,
+  "cat_precision": 0.8652849740932642,
+  "cat_recall": 0.8044315992292871,
+  "not_cat_recall": 0.32989690721649484,
+  "cat_f1": 0.8337493759360959,
+  "not_cat_f1": 0.27765726681127983,
+  "macro_f1": 0.5557033213736878,
+  "confusion_matrix": [
+    [
+      64,
+      130
+    ],
+    [
+      203,
+      835
+    ]
+  ],
+  "roc_auc": 0.6160290407802474,
+  "checkpoint": "/Users/maxnguyen/Desktop/Bruh Moment/runs/vit_all_100808_images_seed42_20261014/best.pt",
+  "checkpoint_epoch": 5,
+  "model": "vit",
+  "device": "mps",
+  "batch_size": 64,
+  "evaluation_seconds": 5.520235791998857,
+  "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
+  "dataset": {
+    "split": "test",
+    "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+    "total": 1232,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 194,
+      "cat": 1038
+    },
+    "available_counts": {
+      "not_cat": 194,
+      "cat": 1038
+    },
+    "missing_counts": {
+      "not_cat": 0,
+      "cat": 0
+    },
+    "ignored_files": 0
+  },
+  "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",
+  "confusion_matrix_order": {
+    "rows": [
+      "not_cat",
+      "cat"
+    ],
+    "columns": [
+      "not_cat",
+      "cat"
+    ]
+  },
+  "manifest_sha256": "6b93a204ee65b2651872d9adeefa66cc837e27893f29a8619794e74fc0c342bd"
+}

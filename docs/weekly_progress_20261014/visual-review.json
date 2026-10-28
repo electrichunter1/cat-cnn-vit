@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "final_revision": "OJDO_lUM47N4og",
+  "render": "renders/repaired/presentation.pdf",
+  "page_count": 13,
+  "new_week_slides": [
+    11,
+    12,
+    13
+  ],
+  "restoration": "Pages 1–10 are pixel-identical to the original prior-week PDF; original text and speaker notes also verified.",
+  "visual_review": "All pages inspected in contact sheet; new slides inspected at full size. One repair pass fixed table overlap and caption spacing. All other pages were pixel-identical after repair.",
+  "checks": [
+    "All eight metric rows match saved scaling_results.csv",
+    "Four image counts and per-model update counts checked",
+    "Full chart visible with correct aspect ratio",
+    "No text clipping or overlap on new slides",
+    "AI assistance note preserved"
+  ],
+  "repair_passes": 1
+}

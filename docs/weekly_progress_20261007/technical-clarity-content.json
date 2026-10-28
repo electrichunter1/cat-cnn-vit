@@ -1,0 +1,77 @@
+{
+  "titles": [
+    "Max Nguyen: CNN and ViT image classifiers",
+    "Max Nguyen: training and evaluation",
+    "Max Nguyen: results from 100 training images"
+  ],
+  "bodies": [
+    "BUILT WITH CODEX\nUsed PyTorch to implement two models that classify images as cat or non-cat.\nBoth start with random weights and learn from labeled images.\n\nCNN (convolutional neural network)\nCombines local features, such as edges and textures, across layers.\nViT (Vision Transformer)\nSplits each image into 64 patches (small squares).\nAttention weighs the relationships between patches.\n\nParameters are numerical weights adjusted during training.\nCNN: 93,730 parameters. ViT: 900,482.\nCode: organized and commented data, training, evaluation and inference.",
+    "TRAIN: 10 epochs = 10 full passes through the same 100 images.\nBATCH SIZE 20: update weights after each group of 20 images.\nVALIDATE: select a checkpoint (saved weights) using separate images.\nTEST: evaluate both selected models on all 1,232 held-out images.\nBoth models use the same images, preprocessing and training settings.",
+    "Accuracy is % correct. Balanced accuracy gives each class equal weight.\nCat F1 balances misses and false alarms. Macro F1 averages each class’s F1.\nROC AUC measures whether real cats receive higher cat scores than non-cats.\nAUC: 0.5 = chance, 1 = perfect. 84% of the test images are cats.\nNext: larger training subsets and repeated runs. This result is preliminary."
+  ],
+  "dataRows": [
+    [
+      "Split",
+      "Cats",
+      "Non-cats",
+      "Total"
+    ],
+    [
+      "Training",
+      "50",
+      "50",
+      "100"
+    ],
+    [
+      "Validation",
+      "350",
+      "66",
+      "416"
+    ],
+    [
+      "Test",
+      "1,038",
+      "194",
+      "1,232"
+    ]
+  ],
+  "resultRows": [
+    [
+      "Model",
+      "Accuracy",
+      "Balanced\naccuracy",
+      "Cat F1",
+      "Macro F1",
+      "ROC AUC"
+    ],
+    [
+      "CNN",
+      "78.98%",
+      "54.20%",
+      "0.8787",
+      "0.5457",
+      "0.5846"
+    ],
+    [
+      "ViT",
+      "51.06%",
+      "49.58%",
+      "0.6404",
+      "0.4371",
+      "0.5268"
+    ],
+    [
+      "Always cat",
+      "84.25%",
+      "50.00%",
+      "0.9145",
+      "0.4573",
+      "0.5000"
+    ]
+  ],
+  "notes": [
+    "WHAT I COMPLETED\nUsed Codex to implement a convolutional neural network (CNN) and a Vision Transformer (ViT) in PyTorch, a library for building and training neural networks. I organized and commented the project so data preparation, model definitions, training, evaluation, and inference have separate files. The pipeline saves model weights, exact image lists, and a prediction for each test image. Both models have now completed a controlled training run.\n\nHOW THE ARCHITECTURES DIFFER\nThe CNN uses three convolution blocks. A convolution applies a learned filter across small neighborhoods of pixels, allowing later layers to combine local features into more complex patterns. The ViT divides each 128 by 128 RGB image into 64 patches of 16 by 16 pixels. It represents each patch numerically and uses four transformer blocks. Self-attention assigns weights to information from other patches, helping each patch's representation incorporate context from the image.\n\nPARAMETERS\nParameters are the numerical weights and biases adjusted during training to reduce prediction error. CNN has 93,730 trainable parameters and ViT has 900,482. Neither uses pretrained weights. Each starts from random values. The ViT has about 9.6 times as many parameters, so this comparison changes both the architecture and model capacity.\n\nINFERENCE\nInference means applying saved model weights to a new image without further learning. The script accepts a JPEG or PNG and returns cat/non-cat scores. A score is not a guarantee that the prediction is right. I have not yet demonstrated the models on my own new photograph.\n\nSources: models/cat_CNN.py, models/cat_ViT.py, training/train.py, inference/predict.py, and reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json.",
+    "DATA AND COMPARISON DESIGN\nBoth models use exactly the same 100 unique training images: 50 cats and 50 explicitly labeled non-cats. The local collection contains 57,622 labeled images, but this first experiment uses a small subset to limit compute. There are still 6,939 expected training cat images missing from the download, so the full collection is not complete. Validation contains 416 images and test contains 1,232. We preserve the official splits and keep their image IDs separate.\n\nEPOCHS AND BATCHES\nOne epoch is one complete pass through the selected training set. Ten epochs process the same 100 images ten times, giving 1,000 image presentations per full run. This does not increase the number of unique training images. A batch is a group processed together. With a batch size of 20, the model computes its error and updates its weights after each group of 20 images. There are five updates per epoch and 50 per full run. Random flips and small color changes apply only during training.\n\nVALIDATION AND TESTING\nValidation checks predictions without updating model weights. It chooses the checkpoint with the highest validation balanced accuracy. A checkpoint is a saved set of weights. CNN selected epoch 9 and ViT selected epoch 7. The held-out test set measures the chosen checkpoints after selection. Test images do not train the models or choose their checkpoints.\n\nSHARED SETTINGS AND COMPUTE\nBoth models receive the same image lists, resizing to 128 by 128 pixels, normalization, augmentation policy, AdamW optimizer, learning rate 0.0003, weight decay 0.0001, and seed 42. A seed makes random choices reproducible. Training plus validation took about 3 minutes 50 seconds per model on an Apple M4 Max using MPS. Testing all 1,232 images took 5.2 seconds for CNN and 5.4 seconds for ViT. Timing includes data loading and metric calculation and excludes initial setup and checkpoint writes.\n\nSources: reports/cnn_vs_vit_100_images_20261007/plan.json, the run config.json files, history.jsonl files, and saved image manifests.",
+    "HOW TO READ THE METRICS\nAccuracy is the fraction of all predictions that are correct. Balanced accuracy calculates recall separately for each class and averages the two results. Cat recall is the fraction of real cats identified as cats. Non-cat recall is the fraction of non-cats correctly rejected. Equal weighting prevents the larger cat group from dominating this measure.\n\nFor cat predictions, precision asks: of the images called cat, how many really contain a cat? Recall asks: of the real cat images, how many did the model find? Cat F1 is the harmonic mean of precision and recall, so a high F1 requires both few missed cats and few false cat predictions. Macro F1 computes F1 for each class and averages the two scores equally. In this table, cat is the positive class.\n\nROC AUC assesses scores rather than just the final class decision. It is the probability that a randomly selected real cat receives a higher cat score than a randomly selected non-cat, with ties receiving half credit. AUC of 0.5 is chance ranking and 1.0 is perfect ranking. Accuracy and F1 here use the larger of the model's two output scores to choose the class.\n\nRESULTS AND LIMITATIONS\nCNN performed better than ViT on these metrics in this particular run. However, 1,038 of 1,232 test images are cats, or 84.25%. Always predicting cat therefore obtains 84.25% accuracy and cat F1 of 0.9145 while identifying zero non-cats. Its balanced accuracy and AUC are only 0.5. This explains why raw accuracy and cat F1 alone are misleading here. CNN identified 938 cats and 35 non-cats correctly. ViT identified 537 cats and 92 non-cats correctly.\n\nThe result is preliminary: only 100 unique training images, one seed, and different parameter counts. A shared training recipe may also suit the two architectures differently. The next experiments would use larger fixed training subsets and repeated runs with different seeds. Those experiments have not started. I also plan to try my own photos as a qualitative demonstration. Further tuning should use validation, with a fresh final holdout before making stronger claims after repeated comparisons.\n\nSources: reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json and each run's test/predictions.csv."
+  ]
+}

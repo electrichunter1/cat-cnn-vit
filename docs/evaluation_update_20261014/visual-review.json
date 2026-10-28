@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "render": "renders/after/presentation.pdf",
+  "pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "review_method": "Full-deck contact sheet plus full-size review of edited slides 9 and 10",
+  "findings": "No clipped text, table overflow or overlap on edited slides. Updated metric values and training counts match saved experiment artifacts. Existing slides 1\u20138 preserved.",
+  "repair_passes": 0
+}

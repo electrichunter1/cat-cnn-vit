@@ -1,0 +1,73 @@
+{
+  "model": "cnn",
+  "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+  "epochs": 10,
+  "batch_size": 20,
+  "image_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "device": "mps",
+  "num_workers": 2,
+  "seed": 42,
+  "train_per_class": null,
+  "train_manifest": "/Users/maxnguyen/Desktop/Bruh Moment/reports/cnn_vs_vit_100000_20261013/train_manifest.csv",
+  "val_per_class": null,
+  "output": "/Users/maxnguyen/Desktop/Bruh Moment/runs/cnn_100000_images_seed42_20261013",
+  "device_used": "mps",
+  "torch_version": "2.14.1",
+  "parameters": 93730,
+  "class_to_idx": {
+    "not_cat": 0,
+    "cat": 1
+  },
+  "class_weights": [
+    0.996174693107605,
+    1.003854751586914
+  ],
+  "train": {
+    "split": "train",
+    "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+    "total": 100000,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 50192,
+      "cat": 49808
+    },
+    "available_counts": {
+      "not_cat": 51000,
+      "cat": 49808
+    },
+    "missing_counts": {
+      "not_cat": 375035,
+      "cat": 6939
+    },
+    "ignored_files": 0
+  },
+  "validation": {
+    "split": "validation",
+    "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+    "total": 416,
+    "class_to_idx": {
+      "not_cat": 0,
+      "cat": 1
+    },
+    "class_counts": {
+      "not_cat": 66,
+      "cat": 350
+    },
+    "available_counts": {
+      "not_cat": 66,
+      "cat": 350
+    },
+    "missing_counts": {
+      "not_cat": 0,
+      "cat": 0
+    },
+    "ignored_files": 0
+  },
+  "train_manifest_sha256": "2ce7d8e6221ef85b75f74fb7fc06ed4ce717bb01633ea5eb4e16454ae66ccb80",
+  "validation_manifest_sha256": "5e6cb89ec51dbe2984a843478d103d8adbb4665cba031f2dd5d3c2cfde6eea65"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "image_id": "27a883960efbb867",
+    "landing_url": "https://www.flickr.com/photos/aheram/5179688",
+    "endpoint": "https://www.flickr.com/services/oembed/?format=json&url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Faheram%2F5179688&maxwidth=640&maxheight=640",
+    "elapsed": 0.33,
+    "returncode": 0,
+    "body": "<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>404 Not Found</h1>\n<p>Couldn&apos;t find the specified resource (1).</p>\n</body></html>\n",
+    "http_status": 404,
+    "response_headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "date": "Wed, 30 Sep 2026 19:44:13 GMT"
+    }
+  },
+  {
+    "image_id": "76c1e49cd7569d6e",
+    "landing_url": "https://www.flickr.com/photos/oscaralexander/480451787",
+    "endpoint": "https://www.flickr.com/services/oembed/?format=json&url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Foscaralexander%2F480451787&maxwidth=640&maxheight=640",
+    "elapsed": 0.35,
+    "returncode": 0,
+    "body": "{\"type\":\"photo\",\"flickr_type\":\"photo\",\"title\":\"Camp\",\"author_name\":\"oscar alexander\",\"author_url\":\"https:\\/\\/www.flickr.com\\/photos\\/oscaralexander\\/\",\"width\":500,\"height\":333,\"url\":\"https:\\/\\/live.staticflickr.com\\/181\\/480451787_ee8a532501.jpg\",\"web_page\":\"https:\\/\\/www.flickr.com\\/photos\\/oscaralexander\\/480451787\\/\",\"thumbnail_url\":\"https:\\/\\/live.staticflickr.com\\/181\\/480451787_ee8a532501_q.jpg\",\"thumbnail_width\":150,\"thumbnail_height\":150,\"web_page_short_url\":\"http:\\/\\/flic.kr\\/p\\/Jsrzv\",\"license\":\"CC BY 2.0\",\"license_url\":\"https:\\/\\/creativecommons.org\\/licenses\\/by\\/2.0\\/\",\"license_id\":\"4\",\"html\":\"\\u003Ca data-flickr-embed=\\u0022true\\u0022 href=\\u0022https:\\/\\/www.flickr.com\\/photos\\/oscaralexander\\/480451787\\/\\u0022 title=\\u0022Camp by oscar alexander, on Flickr\\u0022\\u003E\\u003Cimg src=\\u0022https:\\/\\/live.staticflickr.com\\/181\\/480451787_ee8a532501.jpg\\u0022 width=\\u0022500\\u0022 height=\\u0022333\\u0022 alt=\\u0022Camp\\u0022\\u003E\\u003C\\/a\\u003E\\u003Cscript async src=\\u0022https:\\/\\/embedr.flickr.com\\/assets\\/client-code.js\\u0022 charset=\\u0022utf-8\\u0022\\u003E\\u003C\\/script\\u003E\",\"version\":\"1.0\",\"cache_age\":3600,\"provider_name\":\"Flickr\",\"provider_url\":\"https:\\/\\/www.flickr.com\\/\"}\n",
+    "http_status": 200,
+    "response_headers": {
+      "content-type": "application/json",
+      "date": "Wed, 30 Sep 2026 19:44:16 GMT"
+    },
+    "image_verification": {
+      "format": "JPEG",
+      "size": [
+        500,
+        333
+      ],
+      "bytes": 70669,
+      "sha256": "b94e3a13b453bccc2ddfcddba120c24ef6c2c76c2c50d5b1c995a4dffad88f87"
+    }
+  },
+  {
+    "image_id": "b51d9a7e56ea6f48",
+    "landing_url": "https://www.flickr.com/photos/davidberkowitz/4183562380",
+    "endpoint": "https://www.flickr.com/services/oembed/?format=json&url=https%3A%2F%2Fwww.flickr.com%2Fphotos%2Fdavidberkowitz%2F4183562380&maxwidth=640&maxheight=640",
+    "elapsed": 0.32,
+    "returncode": 0,
+    "body": "{\"type\":\"photo\",\"flickr_type\":\"photo\",\"title\":\"Cat Paint Screen Shot\",\"author_name\":\"David Berkowitz\",\"author_url\":\"https:\\/\\/www.flickr.com\\/photos\\/davidberkowitz\\/\",\"width\":320,\"height\":480,\"url\":\"https:\\/\\/live.staticflickr.com\\/2564\\/4183562380_e4fbd85965.jpg\",\"web_page\":\"https:\\/\\/www.flickr.com\\/photos\\/davidberkowitz\\/4183562380\\/\",\"thumbnail_url\":\"https:\\/\\/live.staticflickr.com\\/2564\\/4183562380_e4fbd85965_q.jpg\",\"thumbnail_width\":150,\"thumbnail_height\":150,\"web_page_short_url\":\"http:\\/\\/flic.kr\\/p\\/7nFRkS\",\"license\":\"CC BY 2.0\",\"license_url\":\"https:\\/\\/creativecommons.org\\/licenses\\/by\\/2.0\\/\",\"license_id\":\"4\",\"html\":\"\\u003Ca data-flickr-embed=\\u0022true\\u0022 href=\\u0022https:\\/\\/www.flickr.com\\/photos\\/davidberkowitz\\/4183562380\\/\\u0022 title=\\u0022Cat Paint Screen Shot by David Berkowitz, on Flickr\\u0022\\u003E\\u003Cimg src=\\u0022https:\\/\\/live.staticflickr.com\\/2564\\/4183562380_e4fbd85965.jpg\\u0022 width=\\u0022320\\u0022 height=\\u0022480\\u0022 alt=\\u0022Cat Paint Screen Shot\\u0022\\u003E\\u003C\\/a\\u003E\\u003Cscript async src=\\u0022https:\\/\\/embedr.flickr.com\\/assets\\/client-code.js\\u0022 charset=\\u0022utf-8\\u0022\\u003E\\u003C\\/script\\u003E\",\"version\":\"1.0\",\"cache_age\":3600,\"provider_name\":\"Flickr\",\"provider_url\":\"https:\\/\\/www.flickr.com\\/\"}\n",
+    "http_status": 200,
+    "response_headers": {
+      "content-type": "application/json",
+      "date": "Wed, 30 Sep 2026 19:44:18 GMT"
+    },
+    "image_verification": {
+      "format": "JPEG",
+      "size": [
+        320,
+        480
+      ],
+      "bytes": 42717,
+      "sha256": "3ac755c99a372ddeb2fd2e98979fae843de30b2e1a2ca0ca9eb6d55546327123"
+    }
+  }
+]

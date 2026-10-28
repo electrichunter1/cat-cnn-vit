@@ -1,0 +1,202 @@
+[
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "de8ba0c87dd49a85",
+    "path": "data/assets/downloaded_images/train/cat/de8ba0c87dd49a85.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/8648/16002631714_d9b4d67c3b_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/de8ba0c87dd49a85.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "bdc9db5e76638545",
+    "path": "data/assets/downloaded_images/train/cat/bdc9db5e76638545.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/7528/16014492486_dab438ac86_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/bdc9db5e76638545.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "83ee9ed4a47c95a0",
+    "path": "data/assets/downloaded_images/train/cat/83ee9ed4a47c95a0.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/3046/2685709059_17d595b63b_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/83ee9ed4a47c95a0.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "aad83c970fc7f290",
+    "path": "data/assets/downloaded_images/train/cat/aad83c970fc7f290.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/78/206996108_a3c7ecb62f_o.jpg",
+        "http_status": 410,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 410; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/aad83c970fc7f290.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "53176bb467192594",
+    "path": "data/assets/downloaded_images/train/cat/53176bb467192594.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/3355/3508053027_116448c204_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/53176bb467192594.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "cef92d34993581a4",
+    "path": "data/assets/downloaded_images/train/cat/cef92d34993581a4.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/1310/1366362237_1963a3288e_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/cef92d34993581a4.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "e2df729fa2f618ff",
+    "path": "data/assets/downloaded_images/train/cat/e2df729fa2f618ff.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/2745/4123194610_9676fab6bc_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/e2df729fa2f618ff.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  },
+  {
+    "success": false,
+    "split": "train",
+    "image_id": "9e79f15bc34021e1",
+    "path": "data/assets/downloaded_images/train/cat/9e79f15bc34021e1.jpg",
+    "sources": [
+      {
+        "source": "original",
+        "url": "https://live.staticflickr.com/97/249339896_93d1dc9b4c_o.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      },
+      {
+        "source": "cvdf",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/9e79f15bc34021e1.jpg",
+        "http_status": 404,
+        "attempts": 1,
+        "error": "DownloadError: HTTP 404; curl exit 0: "
+      }
+    ],
+    "deferred": false,
+    "unavailable": true,
+    "error": "All sources failed"
+  }
+]

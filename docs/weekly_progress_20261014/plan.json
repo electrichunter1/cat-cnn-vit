@@ -1,0 +1,33 @@
+{
+  "week": "2026-10-14",
+  "restore_slides": [
+    "max_20261007_2",
+    "max_20261007_3"
+  ],
+  "source_revision": "a9YmuwDbSIdNhw",
+  "new_slides": [
+    {
+      "id": "max_20261014_1",
+      "role": "New-week experiment design and exact image/update counts",
+      "exemplar": "max_20261007_2",
+      "method": "duplicate native exemplar",
+      "media": "Keep/relabel 4 flow cards and native table; delete obsolete arrows and fifth card"
+    },
+    {
+      "id": "max_20261014_2",
+      "role": "Performance versus dataset size",
+      "exemplar": "max_20261007_3",
+      "method": "duplicate native exemplar",
+      "media": "Replace table region with full uncropped 656:232 scientific chart; delete redundant formula boxes"
+    },
+    {
+      "id": "max_20261014_3",
+      "role": "All-size metrics, interpretation and next steps",
+      "exemplar": "max_20261007_3",
+      "method": "duplicate native exemplar",
+      "media": "Expand native results table; delete redundant formula boxes"
+    }
+  ],
+  "image": "/Users/maxnguyen/Desktop/Bruh Moment/docs/weekly_progress_20261014/scaling-chart.png",
+  "preserve": "All original slide IDs and order; restore prior-week content and notes; Georgia/color system retained"
+}

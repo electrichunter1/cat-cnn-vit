@@ -1,0 +1,27 @@
+{
+  "scope": "Three isolated remaining original URLs; shared Retry-After cooldown respected; no exhaustive original retry",
+  "results": [
+    {
+      "image_id": "0007649637851596",
+      "http_status": 429,
+      "error": "HTTP 429; curl exit 0: ",
+      "url": "https://live.staticflickr.com/4013/4268771837_516859c232_o.jpg",
+      "checked_at": "2026-09-30T20:06:52.299116+00:00"
+    },
+    {
+      "image_id": "003832eb5e19e66f",
+      "http_status": 429,
+      "error": "HTTP 429; curl exit 0: ",
+      "url": "https://live.staticflickr.com/3097/2910435359_043ebc7b6b_o.jpg",
+      "checked_at": "2026-09-30T20:07:22.441225+00:00"
+    },
+    {
+      "image_id": "003dd878ea9781f6",
+      "http_status": 429,
+      "error": "HTTP 429; curl exit 0: ",
+      "url": "https://live.staticflickr.com/5550/9042948802_f3099d1d38_o.jpg",
+      "checked_at": "2026-09-30T20:07:52.572058+00:00"
+    }
+  ],
+  "complete": true
+}

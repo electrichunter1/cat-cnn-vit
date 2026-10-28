@@ -1,0 +1,29 @@
+{
+  "presentationId": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "revisionId": "pVhYq83_IYU0qg",
+  "slides": 10,
+  "slideOrderUnchanged": true,
+  "originalSevenUnchanged": true,
+  "textMismatches": [],
+  "deletedAbsent": true,
+  "tableValuesUnchanged": true,
+  "nativeFonts": [
+    "Georgia"
+  ],
+  "referenceImages": [
+    {
+      "id": "max_20261007_1_cnn_image",
+      "preserved": true
+    },
+    {
+      "id": "max_20261007_1_vit_image",
+      "preserved": true
+    }
+  ],
+  "visualQA": "Slides 8, 9 and 10 inspected via native 1600x900 Google Slides thumbnails. One consolidated repair pass fixed a missing glyph and clipped footer. Repaired slides 8 and 9 inspected again; no clipping or overlap.",
+  "slidesEdited": [
+    8,
+    9,
+    10
+  ]
+}

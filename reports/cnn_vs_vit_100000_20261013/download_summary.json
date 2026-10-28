@@ -1,0 +1,13 @@
+{
+  "new_unique_non_cat_images": 44834,
+  "initial_non_cat_images": 6166,
+  "final_non_cat_images": 51000,
+  "sources": {
+    "thumbnail": 44834
+  },
+  "saved_bytes": 4246033144,
+  "all_success_records_have_downloaded_files": true,
+  "training_cat_count": 49808,
+  "new_cat_images_recovered": 0,
+  "full_image_integrity_audit": "image_audit.json"
+}

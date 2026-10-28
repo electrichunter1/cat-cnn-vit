@@ -1,0 +1,44 @@
+{
+  "source_presentation_id": "15DNiEtKPlZYME8mbBu7bS6XWgnjVQf1MrGwzZhRnCxo",
+  "copy_presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "source_slide_count": 7,
+  "final_slide_count": 10,
+  "source_deck_action": "read only",
+  "existing_copy_slides_action": "preserve all seven",
+  "render_fallback": "PDF export did not materialize locally; native thumbnail previews inspected instead",
+  "slides": [
+    {
+      "id": "max_20261007_1",
+      "role": "Weekly implementation progress and architecture comparison",
+      "exemplar": "h487717a13f8e5c7a_0_10",
+      "layout": "p4",
+      "method": "duplicate exemplar",
+      "title_placeholder": "keep and replace text",
+      "body_placeholder": "keep and replace text",
+      "media_slots": [],
+      "style": "White background, Arial 28 pt title and 18 pt body, inherited theme colors"
+    },
+    {
+      "id": "max_20261007_2",
+      "role": "Training design and exact train/validation/test counts",
+      "exemplar": "h487717a13f8e5c7a_0_10",
+      "layout": "p4",
+      "method": "duplicate exemplar",
+      "title_placeholder": "keep and replace text",
+      "body_placeholder": "keep and replace text",
+      "media_slots": [],
+      "style": "White background, Arial 28 pt title and 18 pt body, inherited theme colors"
+    },
+    {
+      "id": "max_20261007_3",
+      "role": "Measured results, class imbalance, limitations and next steps",
+      "exemplar": "h487717a13f8e5c7a_0_10",
+      "layout": "p4",
+      "method": "duplicate exemplar",
+      "title_placeholder": "keep and replace text",
+      "body_placeholder": "keep and replace text",
+      "media_slots": [],
+      "style": "White background, Arial 28 pt title and 18 pt body, inherited theme colors"
+    }
+  ]
+}

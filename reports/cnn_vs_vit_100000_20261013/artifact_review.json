@@ -1,0 +1,18 @@
+{
+  "plots_visually_checked": [
+    "test_metrics_by_dataset_size.png",
+    "learning_curves.png"
+  ],
+  "plot_labels_readable": true,
+  "report_counts_match_plan": true,
+  "artifact_sha256": {
+    "REPORT.md": "90af455f0320445723e3eacc4b284a128ebe095901f95a833db8a5af501a8ab5",
+    "scaling_results.csv": "f6a0fc550a5effcabbb49850ebeff702c4665cb54e491d973e86fe60f3c0155b",
+    "scaling_results.json": "79ed52411cf578293ca26e60bb89c07e01b71c903476d15b3447df77eb620fff",
+    "test_metrics_by_dataset_size.png": "33cc9d23458dd430a845ed79cabd632bdcfa40a3310c061c08b88c53b4f31ef4",
+    "test_metrics_by_dataset_size.svg": "a5769a01491723ec066577b706591681f23158d7a7467ff82c80f5b260ae0f87",
+    "learning_curves.png": "5ebbd2eef4de118370c5e63870723c66121020a802936639b559c282d9ed9882",
+    "learning_curves.svg": "28c14fdf86ffc2cd3136c0b42511b8c63f70f85c464984eb7fec8452d8797106",
+    "verification.json": "96f5940fdb929fdb694d7e070fbf47f3064d98c6327770f36a104ec87f5918f8"
+  }
+}

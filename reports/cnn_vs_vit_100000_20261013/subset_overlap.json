@@ -1,0 +1,26 @@
+{
+  "100": {
+    "earlier_training_images": 100,
+    "also_in_100000": 100,
+    "overlap_by_class": {
+      "not_cat": 50,
+      "cat": 50
+    }
+  },
+  "1000": {
+    "earlier_training_images": 1000,
+    "also_in_100000": 997,
+    "overlap_by_class": {
+      "not_cat": 497,
+      "cat": 500
+    }
+  },
+  "10000": {
+    "earlier_training_images": 10000,
+    "also_in_100000": 9923,
+    "overlap_by_class": {
+      "not_cat": 4923,
+      "cat": 5000
+    }
+  }
+}

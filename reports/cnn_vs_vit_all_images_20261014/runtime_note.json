@@ -1,0 +1,6 @@
+{
+  "observed_at": "2026-10-14T19:03:29.646401-04:00",
+  "event": "macOS sleep interrupted ViT epoch 5",
+  "evidence": "pmset log showed repeated Maintenance Sleep and DarkWake events between 18:46 and 19:02 EDT on 2026-10-14. The training process and data workers remained alive and were running after wake. No thermal warning was recorded.",
+  "runtime_interpretation": "Reported per-epoch seconds are process timers; wall-clock completion includes the sleep interruption and can be longer."
+}

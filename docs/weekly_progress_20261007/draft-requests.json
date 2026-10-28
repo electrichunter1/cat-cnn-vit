@@ -1,0 +1,3179 @@
+{
+  "presentation_id": "1dKHXRsTwhK8JDLHtMz8vhNaPxgs81p4qa0fnF4aVymQ",
+  "write_control": {
+    "requiredRevisionId": "QOF_L_BcWu34eg"
+  },
+  "requests": [
+    {
+      "duplicateObject": {
+        "objectId": "h487717a13f8e5c7a_0_10",
+        "objectIds": {
+          "h487717a13f8e5c7a_0_10": "max_20261007_1",
+          "h487717a13f8e5c7a_0_11": "max_20261007_1_title",
+          "h487717a13f8e5c7a_0_12": "max_20261007_1_body"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "h487717a13f8e5c7a_0_10",
+        "objectIds": {
+          "h487717a13f8e5c7a_0_10": "max_20261007_2",
+          "h487717a13f8e5c7a_0_11": "max_20261007_2_title",
+          "h487717a13f8e5c7a_0_12": "max_20261007_2_body"
+        }
+      }
+    },
+    {
+      "duplicateObject": {
+        "objectId": "h487717a13f8e5c7a_0_10",
+        "objectIds": {
+          "h487717a13f8e5c7a_0_10": "max_20261007_3",
+          "h487717a13f8e5c7a_0_11": "max_20261007_3_title",
+          "h487717a13f8e5c7a_0_12": "max_20261007_3_body"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_title",
+        "insertionIndex": 0,
+        "text": "Max Nguyen: cat image classifiers"
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_1_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 28,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_1_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_1_body",
+        "insertionIndex": 0,
+        "text": "BUILT WITH CODEX\nTwo PyTorch models for cat vs. non-cat, trained from scratch.\n\nMODELS\nCNN: local filters (93,730 parameters)\nViT: patches + attention (900,482 parameters)\n\nCODE + INFERENCE\nOrganized and commented files by stage.\nSaved models can classify a new photograph."
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 16
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 80,
+          "endIndex": 86
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 173,
+          "endIndex": 189
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_2_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_title",
+        "insertionIndex": 0,
+        "text": "Max Nguyen: 100-image experiment"
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_2_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 28,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_body",
+        "insertionIndex": 0,
+        "text": "TRAIN: 10 epochs, batches of 20, same images and seed\n1 epoch = one pass through all 100 training images.\nVALIDATE: choose the best checkpoint for each model.\nTEST: score both on all 1,232 separate test images."
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 6
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 106,
+          "endIndex": 115
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 159,
+          "endIndex": 164
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_3_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_title",
+        "insertionIndex": 0,
+        "text": "Max Nguyen: results and next steps"
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_3_title",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 28,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_title",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_body",
+        "insertionIndex": 0,
+        "text": "PROBLEM: 84% of test images are cats. Accuracy can mislead.\nBoth models are near chance on balanced accuracy.\nNEXT: larger subsets, repeated seeds, and my own photos."
+      }
+    },
+    {
+      "deleteParagraphBullets": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false
+        },
+        "fields": "fontFamily,fontSize,bold"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "lineSpacing": 110,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 2,
+            "unit": "PT"
+          },
+          "indentStart": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentEnd": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "indentFirstLine": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "lineSpacing,spaceAbove,spaceBelow,indentStart,indentEnd,indentFirstLine"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 8
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_body",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 110,
+          "endIndex": 115
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "createTable": {
+        "objectId": "max_20261007_2_table",
+        "rows": 4,
+        "columns": 4,
+        "elementProperties": {
+          "pageObjectId": "max_20261007_2",
+          "size": {
+            "width": {
+              "magnitude": 660,
+              "unit": "PT"
+            },
+            "height": {
+              "magnitude": 145,
+              "unit": "PT"
+            }
+          },
+          "transform": {
+            "scaleX": 1,
+            "scaleY": 1,
+            "translateX": 30,
+            "translateY": 99,
+            "unit": "PT"
+          }
+        }
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          0
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 240,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          1
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 140,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          2
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 140,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_2_table",
+        "columnIndices": [
+          3
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 140,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableRowProperties": {
+        "objectId": "max_20261007_2_table",
+        "tableRowProperties": {
+          "minRowHeight": {
+            "magnitude": 36.25,
+            "unit": "PT"
+          }
+        },
+        "fields": "minRowHeight"
+      }
+    },
+    {
+      "updateTableCellProperties": {
+        "objectId": "max_20261007_2_table",
+        "tableCellProperties": {
+          "contentAlignment": "MIDDLE"
+        },
+        "fields": "contentAlignment"
+      }
+    },
+    {
+      "updateTableCellProperties": {
+        "objectId": "max_20261007_2_table",
+        "tableRange": {
+          "location": {
+            "rowIndex": 0,
+            "columnIndex": 0
+          },
+          "rowSpan": 1,
+          "columnSpan": 4
+        },
+        "tableCellProperties": {
+          "tableCellBackgroundFill": {
+            "solidFill": {
+              "color": {
+                "rgbColor": {
+                  "red": 0.94,
+                  "green": 0.94,
+                  "blue": 0.94
+                }
+              },
+              "alpha": 1
+            }
+          }
+        },
+        "fields": "tableCellBackgroundFill"
+      }
+    },
+    {
+      "updateTableBorderProperties": {
+        "objectId": "max_20261007_2_table",
+        "borderPosition": "ALL",
+        "tableBorderProperties": {
+          "tableBorderFill": {
+            "solidFill": {
+              "color": {
+                "rgbColor": {
+                  "red": 0.8,
+                  "green": 0.8,
+                  "blue": 0.8
+                }
+              },
+              "alpha": 1
+            }
+          },
+          "weight": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          },
+          "dashStyle": "SOLID"
+        },
+        "fields": "tableBorderFill,weight,dashStyle"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "text": "Split",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "text": "Cats",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "text": "Non-cats",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "text": "Total",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "text": "Training",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "text": "50",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "text": "50",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "text": "100",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "text": "Validation",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "text": "350",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "text": "66",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "text": "416",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "text": "Test",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "text": "1,038",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "text": "194",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "text": "1,232",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_2_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_2_body",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.8402000000001197,
+          "scaleY": 0.47413333333333335,
+          "translateX": 24.5433070866,
+          "translateY": 263,
+          "unit": "PT"
+        }
+      }
+    },
+    {
+      "createTable": {
+        "objectId": "max_20261007_3_table",
+        "rows": 4,
+        "columns": 5,
+        "elementProperties": {
+          "pageObjectId": "max_20261007_3",
+          "size": {
+            "width": {
+              "magnitude": 660,
+              "unit": "PT"
+            },
+            "height": {
+              "magnitude": 157,
+              "unit": "PT"
+            }
+          },
+          "transform": {
+            "scaleX": 1,
+            "scaleY": 1,
+            "translateX": 30,
+            "translateY": 99,
+            "unit": "PT"
+          }
+        }
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_3_table",
+        "columnIndices": [
+          0
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 170,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_3_table",
+        "columnIndices": [
+          1
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 120,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_3_table",
+        "columnIndices": [
+          2
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 130,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_3_table",
+        "columnIndices": [
+          3
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 120,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableColumnProperties": {
+        "objectId": "max_20261007_3_table",
+        "columnIndices": [
+          4
+        ],
+        "tableColumnProperties": {
+          "columnWidth": {
+            "magnitude": 120,
+            "unit": "PT"
+          }
+        },
+        "fields": "columnWidth"
+      }
+    },
+    {
+      "updateTableRowProperties": {
+        "objectId": "max_20261007_3_table",
+        "tableRowProperties": {
+          "minRowHeight": {
+            "magnitude": 39.25,
+            "unit": "PT"
+          }
+        },
+        "fields": "minRowHeight"
+      }
+    },
+    {
+      "updateTableCellProperties": {
+        "objectId": "max_20261007_3_table",
+        "tableCellProperties": {
+          "contentAlignment": "MIDDLE"
+        },
+        "fields": "contentAlignment"
+      }
+    },
+    {
+      "updateTableCellProperties": {
+        "objectId": "max_20261007_3_table",
+        "tableRange": {
+          "location": {
+            "rowIndex": 0,
+            "columnIndex": 0
+          },
+          "rowSpan": 1,
+          "columnSpan": 5
+        },
+        "tableCellProperties": {
+          "tableCellBackgroundFill": {
+            "solidFill": {
+              "color": {
+                "rgbColor": {
+                  "red": 0.94,
+                  "green": 0.94,
+                  "blue": 0.94
+                }
+              },
+              "alpha": 1
+            }
+          }
+        },
+        "fields": "tableCellBackgroundFill"
+      }
+    },
+    {
+      "updateTableBorderProperties": {
+        "objectId": "max_20261007_3_table",
+        "borderPosition": "ALL",
+        "tableBorderProperties": {
+          "tableBorderFill": {
+            "solidFill": {
+              "color": {
+                "rgbColor": {
+                  "red": 0.8,
+                  "green": 0.8,
+                  "blue": 0.8
+                }
+              },
+              "alpha": 1
+            }
+          },
+          "weight": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          },
+          "dashStyle": "SOLID"
+        },
+        "fields": "tableBorderFill,weight,dashStyle"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "text": "Model",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "text": "Accuracy",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "text": "Balanced\naccuracy",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "text": "Macro F1",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 4
+        },
+        "text": "ROC AUC",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": true,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "text": "CNN",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "text": "78.98%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "text": "54.20%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "text": "0.546",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 4
+        },
+        "text": "0.585",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "text": "ViT",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "text": "51.06%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "text": "49.58%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "text": "0.437",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 4
+        },
+        "text": "0.527",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "text": "Always cat",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "START",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "text": "84.25%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "text": "50.00%",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "text": "0.457",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 4
+        },
+        "text": "0.500",
+        "insertionIndex": 0
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontFamily": "Arial",
+          "fontSize": {
+            "magnitude": 18,
+            "unit": "PT"
+          },
+          "bold": false,
+          "foregroundColor": {
+            "opaqueColor": {
+              "themeColor": "DARK2"
+            }
+          }
+        },
+        "fields": "fontFamily,fontSize,bold,foregroundColor"
+      }
+    },
+    {
+      "updateParagraphStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "alignment": "CENTER",
+          "lineSpacing": 100,
+          "spaceAbove": {
+            "magnitude": 0,
+            "unit": "PT"
+          },
+          "spaceBelow": {
+            "magnitude": 0,
+            "unit": "PT"
+          }
+        },
+        "fields": "alignment,lineSpacing,spaceAbove,spaceBelow"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_3_body",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.8402000000001197,
+          "scaleY": 0.42333333333333334,
+          "translateX": 24.5433070866,
+          "translateY": 277,
+          "unit": "PT"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "texts": {
+    "max_20261007_1_title": "CNN vs. Vision Transformer",
+    "max_20261007_1_subtitle": "Built two PyTorch models to classify images as cat or non-cat.",
+    "max_20261007_1_cnn_label": "CNN",
+    "max_20261007_1_cnn_full": "Convolutional neural network",
+    "max_20261007_1_vit_label": "ViT",
+    "max_20261007_1_vit_full": "Vision Transformer",
+    "max_20261007_1_body": "3 convolution blocks learn local features.\n93,730 trainable parameters",
+    "max_20261007_1_vit_caption": "Attention relates 64 image patches.\n900,482 trainable parameters",
+    "max_20261007_1_parameters": "Parameters are numerical weights adjusted during training.",
+    "max_20261007_1_source": "Max Nguyen  |  Reference diagrams: D2L / Dosovitskiy et al. Our layer sizes differ.",
+    "max_20261007_2_title": "How the comparison was run",
+    "max_20261007_2_subtitle": "100 unique training images per model; identical splits and training settings.",
+    "max_20261007_2_compute_label": "COMPUTE",
+    "max_20261007_2_compute": "≈ 3m 50s per model",
+    "max_20261007_2_timing": "Training + validation on Apple M4 Max.\nTesting: 5.2 s CNN / 5.4 s ViT.",
+    "max_20261007_2_train_label": "TRAIN",
+    "max_20261007_2_body": "10 epochs = 10 full passes through the\n100 images. Batch size 20 means weights\nupdate after each group of 20 images.",
+    "max_20261007_2_val_label": "VALIDATE",
+    "max_20261007_2_val": "Choose a checkpoint (saved weights)\nusing separate validation images.",
+    "max_20261007_2_test_label": "TEST",
+    "max_20261007_2_test": "Evaluate both chosen models on images\nnot used for training or model selection.",
+    "max_20261007_2_footer": "Code organized and commented by stage: data, training, evaluation and inference.",
+    "max_20261007_3_title": "Results on 1,232 unseen images",
+    "max_20261007_3_subtitle": "CNN led this small run; both models started from random weights.",
+    "max_20261007_3_body": "Accuracy: % correct. Balanced accuracy gives each class equal weight.\nCat F1 balances misses and false alarms. Macro F1 averages both classes.\nROC AUC measures how well scores rank cats above non-cats.\nAUC: 0.5 = chance; 1 = perfect.",
+    "max_20261007_3_baseline": "84% of test images are cats: “always cat” gets 84.25% accuracy.",
+    "max_20261007_3_footer": "Preliminary: one seed, different model sizes. Next: more training images and repeated runs."
+  },
+  "tables": {
+    "max_20261007_2_table": [
+      [
+        "Split",
+        "Cats",
+        "Non-cats",
+        "Total"
+      ],
+      [
+        "Training",
+        "50",
+        "50",
+        "100"
+      ],
+      [
+        "Validation",
+        "350",
+        "66",
+        "416"
+      ],
+      [
+        "Test",
+        "1,038",
+        "194",
+        "1,232"
+      ]
+    ],
+    "max_20261007_3_table": [
+      [
+        "Model",
+        "Accuracy",
+        "Balanced\naccuracy",
+        "Cat F1",
+        "Macro F1",
+        "ROC AUC"
+      ],
+      [
+        "CNN",
+        "78.98%",
+        "54.20%",
+        "0.8787",
+        "0.5457",
+        "0.5846"
+      ],
+      [
+        "ViT",
+        "51.06%",
+        "49.58%",
+        "0.6404",
+        "0.4371",
+        "0.5268"
+      ],
+      [
+        "Always cat",
+        "84.25%",
+        "50.00%",
+        "0.9145",
+        "0.4573",
+        "0.5000"
+      ]
+    ]
+  },
+  "images": [
+    {
+      "id": "max_20261007_1_cnn_image",
+      "url": "/Users/maxnguyen/Desktop/Bruh Moment/docs/weekly_progress_20261007/redesign/cnn-lenet.png",
+      "x": 36,
+      "y": 178,
+      "w": 306,
+      "h": 115.55389830508474,
+      "title": "LeNet reference CNN architecture",
+      "description": "Source: Dive into Deep Learning, https://en.d2l.ai/chapter_convolutional-neural-networks/lenet.html. Reference architecture; our CNN has different layer sizes and outputs."
+    },
+    {
+      "id": "max_20261007_1_vit_image",
+      "url": "https://arxiv.org/html/2010.11929v2/model_scheme.png",
+      "x": 378,
+      "y": 157,
+      "w": 306,
+      "h": 154.49886963074604,
+      "title": "Original Vision Transformer architecture",
+      "description": "Source: Dosovitskiy et al., An Image is Worth 16x16 Words, Figure 1, https://arxiv.org/html/2010.11929v2#S3.F1. Reference architecture; our model uses different dimensions."
+    }
+  ],
+  "note": {
+    "id": "SLIDES_API220106816_1",
+    "text": "WHAT I COMPLETED\nUsed Codex to implement a convolutional neural network (CNN) and a Vision Transformer (ViT) in PyTorch, a library for building and training neural networks. I organized and commented the project so data preparation, model definitions, training, evaluation, and inference have separate files. The pipeline saves model weights, exact image lists, and a prediction for each test image. Both models have now completed a controlled training run.\n\nHOW THE ARCHITECTURES DIFFER\nThe CNN uses three convolution blocks. A convolution applies a learned filter across small neighborhoods of pixels, allowing later layers to combine local features into more complex patterns. The ViT divides each 128 by 128 RGB image into 64 patches of 16 by 16 pixels. It represents each patch numerically and uses four transformer blocks. Self-attention assigns weights to information from other patches, helping each patch's representation incorporate context from the image.\n\nPARAMETERS\nParameters are the numerical weights and biases adjusted during training to reduce prediction error. CNN has 93,730 trainable parameters and ViT has 900,482. Neither uses pretrained weights. Each starts from random values. The ViT has about 9.6 times as many parameters, so this comparison changes both the architecture and model capacity.\n\nINFERENCE\nInference means applying saved model weights to a new image without further learning. The script accepts a JPEG or PNG and returns cat/non-cat scores. A score is not a guarantee that the prediction is right. I have not yet demonstrated the models on my own new photograph.\n\nSources: models/cat_CNN.py, models/cat_ViT.py, training/train.py, inference/predict.py, and reports/cnn_vs_vit_100_images_20261007/comparison/comparison.json.\n\nDIAGRAM SOURCES\nCNN: Dive into Deep Learning, Figure 7.6.1, https://en.d2l.ai/chapter_convolutional-neural-networks/lenet.html ; original SVG https://en.d2l.ai/_images/lenet.svg .\nViT: Dosovitskiy et al., An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, Figure 1, https://arxiv.org/html/2010.11929v2#S3.F1 .\nBoth images are reference diagrams reproduced without cropping. LeNet is an illustrative CNN, not the exact network implemented here. The original ViT figure likewise shows the general design rather than our chosen dimensions."
+  }
+}

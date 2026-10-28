@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "completed_runs_including_baseline": 6,
+  "new_runs": 4,
+  "new_training_epochs": 40,
+  "identical_manifests_within_each_size": true,
+  "same_validation_and_test_as_100_image_baseline": true,
+  "source_unchanged": true,
+  "test_metrics_recomputed_from_predictions": true,
+  "auc_independently_checked_by_all_pairs": true,
+  "checkpoints_selected_by_validation_only": true
+}

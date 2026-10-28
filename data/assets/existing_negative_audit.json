@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-09-30T19:31:07.060541+00:00",
+  "scope": "All existing not_cat files only; no new negative examples downloaded",
+  "splits": {
+    "train": {
+      "existing": 6166,
+      "valid": 6166,
+      "corrupt": 0,
+      "repaired": 0,
+      "outside_manifest": []
+    },
+    "validation": {
+      "existing": 66,
+      "valid": 66,
+      "corrupt": 0,
+      "repaired": 0,
+      "outside_manifest": []
+    },
+    "test": {
+      "existing": 194,
+      "valid": 194,
+      "corrupt": 0,
+      "repaired": 0,
+      "outside_manifest": []
+    }
+  },
+  "failures": [],
+  "finished_at": "2026-09-30T19:31:24.125210+00:00"
+}

@@ -1,0 +1,622 @@
+[
+  [
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_cnn_image",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 38.364583333333336,
+          "scaleY": 38.36458333333333,
+          "translateX": 558800,
+          "translateY": 1358900,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_vit_image",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 84.22004521477015,
+          "scaleY": 84.22004521477015,
+          "translateX": 5321300,
+          "translateY": 1346200,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_body",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3208,
+          "scaleY": 0.5249333333333334,
+          "translateX": 406400,
+          "translateY": 2794000,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_body",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_vit_caption",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.5249333333333334,
+          "translateX": 4648200,
+          "translateY": 2794000,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_vit_caption",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 12.5,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_decision",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.777066666666667,
+          "scaleY": 0.1524,
+          "translateX": 406400,
+          "translateY": 4381500,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_source",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.777066666666667,
+          "scaleY": 0.08466666666666667,
+          "translateX": 406400,
+          "translateY": 4838700,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_1_source",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 9.5,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 0,
+          "columnIndex": 2
+        },
+        "insertionIndex": 0,
+        "text": "Balanced acc."
+      }
+    },
+    {
+      "updateTableRowProperties": {
+        "objectId": "max_20261007_3_table",
+        "rowIndices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "tableRowProperties": {
+          "minRowHeight": {
+            "magnitude": 26,
+            "unit": "PT"
+          }
+        },
+        "fields": "minRowHeight"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 1,
+          "columnIndex": 5
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 2,
+          "columnIndex": 5
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 0
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 1
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 2
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 3
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 4
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_table",
+        "cellLocation": {
+          "rowIndex": 3,
+          "columnIndex": 5
+        },
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "fontSize": {
+            "magnitude": 13,
+            "unit": "PT"
+          }
+        },
+        "fields": "fontSize"
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_3_body",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3716,
+          "scaleY": 0.28363333333333335,
+          "translateX": 406400,
+          "translateY": 2819400,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_3_formulas_right",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 1.3631333333333333,
+          "scaleY": 0.28363333333333335,
+          "translateX": 4648200,
+          "translateY": 2819400,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_3_footer",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 2.777066666666667,
+          "scaleY": 0.1016,
+          "translateX": 406400,
+          "translateY": 4826000,
+          "unit": "EMU"
+        }
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "max_20261007_3_next",
+        "textRange": {
+          "type": "ALL"
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "max_20261007_3_next",
+        "insertionIndex": 0,
+        "text": "Next: 1,000 training images (500/class), repeated with 3 different random starts.\nChoose settings on validation; report the average and variation of test metrics."
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_next",
+        "textRange": {
+          "type": "ALL"
+        },
+        "style": {
+          "bold": false
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "updateTextStyle": {
+        "objectId": "max_20261007_3_next",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 0,
+          "endIndex": 5
+        },
+        "style": {
+          "bold": true
+        },
+        "fields": "bold"
+      }
+    },
+    {
+      "deleteText": {
+        "objectId": "SLIDES_API220106816_3",
+        "textRange": {
+          "type": "FIXED_RANGE",
+          "startIndex": 9045,
+          "endIndex": 9102
+        }
+      }
+    },
+    {
+      "insertText": {
+        "objectId": "SLIDES_API220106816_3",
+        "insertionIndex": 9045,
+        "text": "One image use is one input example processed during training."
+      }
+    }
+  ],
+  [
+    {
+      "updatePageElementTransform": {
+        "objectId": "max_20261007_1_vit_image",
+        "applyMode": "ABSOLUTE",
+        "transform": {
+          "scaleX": 76.56367746797287,
+          "scaleY": 76.56367746797288,
+          "translateX": 5448300,
+          "translateY": 1473200,
+          "unit": "EMU"
+        }
+      }
+    }
+  ]
+]

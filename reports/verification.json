@@ -1,0 +1,181 @@
+{
+  "torch": "2.14.1",
+  "torchvision": "0.29.1",
+  "model_checks": {
+    "cnn_cpu": {
+      "parameters": 93730,
+      "logits_shape": [
+        4,
+        2
+      ],
+      "weighted_loss_finite": true,
+      "all_gradients_finite_and_nonzero": true
+    },
+    "vit_cpu": {
+      "parameters": 900482,
+      "logits_shape": [
+        4,
+        2
+      ],
+      "weighted_loss_finite": true,
+      "all_gradients_finite_and_nonzero": true
+    },
+    "cnn_mps": {
+      "parameters": 93730,
+      "logits_shape": [
+        4,
+        2
+      ],
+      "weighted_loss_finite": true,
+      "all_gradients_finite_and_nonzero": true
+    },
+    "vit_mps": {
+      "parameters": 900482,
+      "logits_shape": [
+        4,
+        2
+      ],
+      "weighted_loss_finite": true,
+      "all_gradients_finite_and_nonzero": true
+    }
+  },
+  "identical_smoke_train_and_validation_manifests": true,
+  "real_image_training_smoke": {
+    "cnn": {
+      "epoch": 1,
+      "seconds": 8.345226540986914,
+      "train": {
+        "loss": 0.7121012285351753,
+        "accuracy": 0.50390625,
+        "balanced_accuracy": 0.50390625,
+        "cat_precision": 0.5032679738562091,
+        "cat_recall": 0.6015625,
+        "not_cat_recall": 0.40625,
+        "cat_f1": 0.5480427046263345,
+        "confusion_matrix": [
+          [
+            52,
+            76
+          ],
+          [
+            51,
+            77
+          ]
+        ]
+      },
+      "validation": {
+        "loss": 0.6816840767860413,
+        "accuracy": 0.578125,
+        "balanced_accuracy": 0.578125,
+        "cat_precision": 0.5423728813559322,
+        "cat_recall": 1.0,
+        "not_cat_recall": 0.15625,
+        "cat_f1": 0.7032967032967034,
+        "confusion_matrix": [
+          [
+            5,
+            27
+          ],
+          [
+            0,
+            32
+          ]
+        ]
+      }
+    },
+    "vit": {
+      "epoch": 1,
+      "seconds": 3.3650604999857023,
+      "train": {
+        "loss": 0.9186312779784203,
+        "accuracy": 0.51953125,
+        "balanced_accuracy": 0.51953125,
+        "cat_precision": 0.5185185185185185,
+        "cat_recall": 0.546875,
+        "not_cat_recall": 0.4921875,
+        "cat_f1": 0.532319391634981,
+        "confusion_matrix": [
+          [
+            63,
+            65
+          ],
+          [
+            58,
+            70
+          ]
+        ]
+      },
+      "validation": {
+        "loss": 0.8508090972900391,
+        "accuracy": 0.484375,
+        "balanced_accuracy": 0.484375,
+        "cat_precision": 0.46153846153846156,
+        "cat_recall": 0.1875,
+        "not_cat_recall": 0.78125,
+        "cat_f1": 0.26666666666666666,
+        "confusion_matrix": [
+          [
+            25,
+            7
+          ],
+          [
+            26,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "checkpoint_reload_and_predict_cli": "passed for both models",
+  "full_training_performed": false,
+  "test_set_scored": false,
+  "default_macos_data_workers_check": {
+    "num_workers": 2,
+    "passed": true,
+    "train_images": 32,
+    "validation_images": 16,
+    "checkpoint_reload": "passed",
+    "history": {
+      "epoch": 1,
+      "seconds": 18.62866212503286,
+      "train": {
+        "loss": 0.716862678527832,
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "cat_precision": 0.4444444444444444,
+        "cat_recall": 0.5,
+        "not_cat_recall": 0.375,
+        "cat_f1": 0.47058823529411764,
+        "confusion_matrix": [
+          [
+            6,
+            10
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      "validation": {
+        "loss": 0.6711296439170837,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.75,
+        "cat_precision": 0.7,
+        "cat_recall": 0.875,
+        "not_cat_recall": 0.625,
+        "cat_f1": 0.7777777777777778,
+        "confusion_matrix": [
+          [
+            5,
+            3
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      }
+    }
+  }
+}

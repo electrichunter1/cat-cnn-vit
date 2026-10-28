@@ -1,0 +1,138 @@
+{
+  "created_at": "2026-10-13T21:07:26.438520-04:00",
+  "status": "fixed before training and test scoring",
+  "training_sizes": [
+    1000,
+    10000
+  ],
+  "models": [
+    "cnn",
+    "vit"
+  ],
+  "epochs": 10,
+  "batch_size": 20,
+  "evaluation_batch_size": 64,
+  "seed": 42,
+  "image_size": 128,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "num_workers": 2,
+  "device": "mps",
+  "optimizer": "AdamW",
+  "initialization": "Each run starts from random weights; no continuation or pretraining",
+  "checkpoint_selection": "highest validation balanced accuracy; earliest tie",
+  "test_policy": "Same 1,232 test images; evaluate selected checkpoint once; no test tuning",
+  "decision_rule": "argmax([not_cat, cat]); exact ties choose not_cat",
+  "datasets": {
+    "train_1000": {
+      "split": "train",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 1000,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 500,
+        "cat": 500
+      },
+      "available_counts": {
+        "not_cat": 6166,
+        "cat": 49808
+      },
+      "missing_counts": {
+        "not_cat": 419869,
+        "cat": 6939
+      },
+      "ignored_files": 0
+    },
+    "train_10000": {
+      "split": "train",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 10000,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 5000,
+        "cat": 5000
+      },
+      "available_counts": {
+        "not_cat": 6166,
+        "cat": 49808
+      },
+      "missing_counts": {
+        "not_cat": 419869,
+        "cat": 6939
+      },
+      "ignored_files": 0
+    },
+    "validation": {
+      "split": "validation",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 416,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "available_counts": {
+        "not_cat": 66,
+        "cat": 350
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    },
+    "test": {
+      "split": "test",
+      "data_root": "/Users/maxnguyen/Desktop/Bruh Moment/data/assets/downloaded_images",
+      "total": 1232,
+      "class_to_idx": {
+        "not_cat": 0,
+        "cat": 1
+      },
+      "class_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "available_counts": {
+        "not_cat": 194,
+        "cat": 1038
+      },
+      "missing_counts": {
+        "not_cat": 0,
+        "cat": 0
+      },
+      "ignored_files": 0
+    }
+  },
+  "manifest_sha256": {
+    "train_1000": "94c4a9783d89f73f92db925a81065c207ac3e6856f0ed16e3dce3f7a2f1ec912",
+    "train_10000": "17a8cd5b3818e177f07a8b871116d141b44d5c7b5151e701c8351234954e032b",
+    "validation": "5e6cb89ec51dbe2984a843478d103d8adbb4665cba031f2dd5d3c2cfde6eea65",
+    "test": "6b93a204ee65b2651872d9adeefa66cc837e27893f29a8619794e74fc0c342bd"
+  },
+  "torch_version": "2.14.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "unique_selected_files_decoded": 11654,
+  "cross_split_exact_file_duplicates": 0,
+  "within_split_exact_duplicate_groups": 0,
+  "train_1000_10000_id_overlap": 994,
+  "subset_method": "Existing seeded per-class random.sample; selections at different sizes need not be nested",
+  "full_run_image_uses": {
+    "1000": 10000,
+    "10000": 100000
+  },
+  "full_run_optimizer_updates": {
+    "1000": 500,
+    "10000": 5000
+  }
+}
