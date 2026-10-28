@@ -6,18 +6,40 @@ from pathlib import Path
 import pickle
 import tempfile
 import unittest
+from unittest.mock import patch
 import numpy as np
 from PIL import Image
 import torch
 from torch.nn import functional as F
 from data.cat_data import build_transform
 from data.imagenet128 import CAT_CLASSES, CachedImages, FullCoverageBatches, decode_rgb, freeze_indices, unique_candidates
-from training.imagenet_scale import preprocess_batch, weighted_example_loss, probability_metrics, schedule, make_optimizer, train_epoch, make_loader, assert_cuda_execution, load_protocol, checkpoint
+from training.imagenet_scale import preprocess_batch, weighted_example_loss, probability_metrics, schedule, make_optimizer, train_epoch, make_loader, assert_cuda_execution, load_protocol, checkpoint, evaluate
 from training.train import make_model, load_checkpoint
 from data.imagenet128_source import REVISION
 
 
 class ImageNetScaleTests(unittest.TestCase):
+    def test_balanced_validation_loss_is_unweighted_cross_entropy(self):
+        class Fixed(torch.nn.Module):
+            def forward(self, images):
+                return images.new_tensor([[1., 0.], [1., 0.]])
+        images = torch.zeros(2, 3, 128, 128, dtype=torch.uint8)
+        targets = torch.tensor([0, 1])
+        loader = torch.utils.data.DataLoader(torch.utils.data.TensorDataset(
+            images, targets, torch.tensor([10, 20])), batch_size=2)
+        # Isolate the metric arithmetic; real CUDA enforcement has its own test.
+        with patch("training.imagenet_scale.assert_cuda_execution"):
+            result, predictions = evaluate(Fixed(), loader, torch.device("cpu"))
+        expected = F.cross_entropy(torch.tensor([[1., 0.], [1., 0.]]), targets)
+        self.assertAlmostEqual(result["loss"], float(expected), places=7)
+        self.assertEqual(result["images"], 2)
+        np.testing.assert_array_equal(predictions["row"], [10, 20])
+
+    def test_cuda_assertions_reject_cpu_model_inputs(self):
+        with self.assertRaisesRegex(RuntimeError, "must execute on Windows CUDA"):
+            assert_cuda_execution(make_model("cnn"), torch.zeros(1, 3, 128, 128),
+                                  torch.zeros(1, dtype=torch.long))
+
     def test_checkpoint_metadata_reloads_with_weights_only_and_inference_loader(self):
         model = make_model("cnn").eval()
         # This is the real TorchVersion object, not a synthetic plain string.
