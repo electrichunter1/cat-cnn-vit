@@ -1,0 +1,13 @@
+{
+  "archive_parts": 9,
+  "archive_bytes": 13609062112,
+  "photographs_verified": 102456,
+  "split_counts": {
+    "train": 100808,
+    "validation": 416,
+    "test": 1232
+  },
+  "comparison": "Every JPG SHA-256 read from the serialized archive matches the October14 fully decoded image audit",
+  "fresh_full_decode": false,
+  "all_parts_sha256_verified": true
+}

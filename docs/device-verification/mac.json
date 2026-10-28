@@ -1,0 +1,29 @@
+{
+  "device": "Mac",
+  "verified_date": "2026-10-28",
+  "timezone": "America/New_York",
+  "repository": "electrichunter1/cat-cnn-vit",
+  "checkout": "/Users/maxnguyen/Developer/cat-cnn-vit",
+  "aliases": [
+    "/Users/maxnguyen/Desktop/Boy",
+    "/Users/maxnguyen/Desktop/Bruh Moment"
+  ],
+  "desktop_version": "3.6.6",
+  "desktop_account": "electrichunter1",
+  "private_repository": true,
+  "runtime": {
+    "python": "3.14.6",
+    "torch": "2.14.1",
+    "mps_available": true
+  },
+  "test_suite": {
+    "executed": 33,
+    "passed": 33,
+    "skipped": 0
+  },
+  "saved_model_evaluation": "Both checkpoints exactly reproduced all1232 stored test probabilities on MPS",
+  "archive_photographs_sha256_verified": 102456,
+  "archive_parts": 9,
+  "tested_commit": "65b6147bea45009acd562fd61d48f29e8137619c",
+  "original_project_snapshot_preserved": true
+}
