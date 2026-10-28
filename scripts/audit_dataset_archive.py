@@ -4,37 +4,75 @@ import argparse
 import hashlib
 import io
 import json
+import sys
 import tarfile
-from scripts.restore_dataset import JoinedParts, ROOT, digest
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.restore_dataset import JoinedParts, ROOT, safe_member_path, verified_parts
+
+
+def audit_archive(folder, historical_path):
+    manifest, parts = verified_parts(folder)
+    historical = json.loads(Path(historical_path).read_text(encoding="utf-8"))
+    expected = {}
+    for record in historical["files"]:
+        name = record["path"].replace("\\", "/").split("/downloaded_images/", 1)[1]
+        if name in expected:
+            raise ValueError(f"Repeated historical image: {name}")
+        expected[name] = record["sha256"]
+    if len(expected) != manifest["jpg_count"]:
+        raise ValueError("Historical image count and archive manifest differ")
+    seen, members = set(), set()
+    counts = {split: 0 for split in ("train", "validation", "test")}
+    prefix = "data/assets/downloaded_images/"
+    with JoinedParts(parts) as joined, io.BufferedReader(joined) as stream:
+        with tarfile.open(fileobj=stream, mode="r|gz") as archive:
+            for member in archive:
+                name = safe_member_path(member).as_posix()
+                if member.isdir():
+                    continue
+                key = name.casefold()
+                if key in members:
+                    raise ValueError(f"Repeated or case-aliased archive member: {name}")
+                members.add(key)
+                if not name.startswith(prefix) or not name.endswith(".jpg"):
+                    continue
+                image = name[len(prefix):]
+                if image not in expected or image in seen:
+                    raise ValueError(f"Unexpected or repeated photograph: {image}")
+                with archive.extractfile(member) as handle:
+                    actual = hashlib.file_digest(handle, "sha256").hexdigest()
+                if actual != expected[image]:
+                    raise ValueError(f"Photograph SHA-256 differs from historical evidence: {image}")
+                split = image.split("/", 1)[0]
+                if split not in counts:
+                    raise ValueError(f"Unexpected photograph split: {split}")
+                seen.add(image)
+                counts[split] += 1
+    if seen != set(expected):
+        raise ValueError(f"Archive contains {len(seen)} of {len(expected)} expected photographs")
+    return {
+        "archive_parts": len(parts), "archive_bytes": sum(p.stat().st_size for p in parts),
+        "photographs_verified": len(seen), "split_counts": counts,
+        "comparison": "Every JPG SHA-256 read from the serialized archive matches the October14 fully decoded image audit",
+        "fresh_full_decode": False, "all_parts_sha256_verified": True,
+    }
 
 
 def main():
- parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('archive_dir',type=Path)
- args=parser.parse_args()
- manifest=json.loads((args.archive_dir/'dataset-archive.json').read_text())
- parts=[]
- for r in manifest['parts']:
-  p=args.archive_dir/r['name']
-  assert p.stat().st_size==r['bytes'] and digest(p)==r['sha256'],p.name
-  parts.append(p)
- historical=json.loads((ROOT/'reports/cnn_vs_vit_all_images_20261014/image_audit.json').read_text())
- expected={r['path'].replace('\\','/').split('/downloaded_images/',1)[1]:r['sha256'] for r in historical['files']}
- seen=set();counts={s:0 for s in ['train','validation','test']}
- prefix='data/assets/downloaded_images/'
- with JoinedParts(parts) as joined,io.BufferedReader(joined) as stream,tarfile.open(fileobj=stream,mode='r|gz') as archive:
-  for m in archive:
-   if not m.isfile() or not m.name.startswith(prefix) or not m.name.endswith('.jpg'):continue
-   name=m.name[len(prefix):]
-   assert name in expected and name not in seen,name
-   with archive.extractfile(m) as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
-   assert actual==expected[name],name
-   seen.add(name);counts[name.split('/')[0]]+=1
- assert seen==set(expected),(len(seen),len(expected))
- result={'archive_parts':len(parts),'archive_bytes':sum(p.stat().st_size for p in parts),'photographs_verified':len(seen),'split_counts':counts,'comparison':'Every JPG SHA-256 read from the serialized archive matches the October14 fully decoded image audit','fresh_full_decode':False,'all_parts_sha256_verified':True}
- out=ROOT/'reports/interpretability_20261028/archive_verification.json'
- out.write_text(json.dumps(result,indent=2)+'\n')
- print(json.dumps(result,indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive_dir", type=Path)
+    parser.add_argument("--historical-audit", type=Path,
+                        default=ROOT / "reports/cnn_vs_vit_all_images_20261014/image_audit.json")
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / "reports/interpretability_20261028/archive_verification.json")
+    args = parser.parse_args()
+    result = audit_archive(args.archive_dir, args.historical_audit)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
 
 
-if __name__=='__main__':main()
+if __name__ == "__main__":
+    main()

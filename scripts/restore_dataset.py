@@ -11,6 +11,7 @@ import io
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import subprocess
 import tarfile
@@ -26,6 +27,63 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+def verified_parts(folder, *, verbose=False):
+    """Validate the release manifest and part hashes before reading the tar."""
+    folder = Path(folder)
+    manifest = json.loads((folder / "dataset-archive.json").read_text(encoding="utf-8"))
+    if manifest["repository"] != REPO or manifest["release"] != TAG:
+        raise ValueError("Archive manifest identifies a different dataset")
+    if type(manifest.get("jpg_count")) is not int or manifest["jpg_count"] < 0:
+        raise ValueError("Archive manifest must record a nonnegative JPG count")
+    records = manifest.get("parts")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Archive manifest must list at least one part")
+    parts, seen = [], set()
+    for record in records:
+        name = record["name"]
+        # Use one portable filename grammar, including when verifying on macOS.
+        if not isinstance(name, str) or not re.fullmatch(r"dataset\.tar\.gz\.part-[a-z]+", name):
+            raise ValueError("Unsafe archive part name")
+        if name in seen:
+            raise ValueError(f"Repeated archive part: {name}")
+        seen.add(name)
+        if (type(record.get("bytes")) is not int or record["bytes"] < 1
+                or not isinstance(record.get("sha256"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", record["sha256"])):
+            raise ValueError(f"Invalid size or SHA-256 in archive manifest: {name}")
+        path = folder / name
+        if path.stat().st_size != record["bytes"] or digest(path) != record["sha256"]:
+            raise ValueError(f"Archive part failed verification: {name}; remove it and retry download")
+        parts.append(path)
+        if verbose:
+            print(f"Verified {name}", flush=True)
+    total = sum(record["bytes"] for record in records)
+    if "total_archive_bytes" in manifest and manifest["total_archive_bytes"] != total:
+        raise ValueError("Archive part sizes do not match total_archive_bytes")
+    return manifest, parts
+
+
+def safe_member_path(member):
+    """Accept only portable regular files/directories beneath data/assets."""
+    raw = member.name
+    path = PurePosixPath(raw)
+    # Backslashes, drive/ADS colons and Windows device/alias filenames must be
+    # rejected on every OS, rather than changing meaning after a Windows clone.
+    reserved = {"CON", "PRN", "AUX", "NUL"}
+    reserved.update(f"{prefix}{n}" for prefix in ("COM", "LPT") for n in range(1, 10))
+    if ("\\" in raw or "\x00" in raw or ".." in path.parts
+            or any(":" in part or part.endswith((".", " "))
+                   or part.split(".", 1)[0].upper() in reserved for part in path.parts)):
+        raise ValueError(f"Unsafe member: {raw}")
+    if not (member.isdir() or member.isfile()):
+        raise ValueError(f"Unexpected member type: {raw}")
+    if path == PurePosixPath("data") and member.isdir():
+        return path
+    if path.parts[:2] != ("data", "assets"):
+        raise ValueError(f"Unsafe member: {raw}")
+    return path
+
+
 class JoinedParts(io.RawIOBase):
     def __init__(self, paths):
         self.paths = iter(paths)
@@ -35,6 +93,10 @@ class JoinedParts(io.RawIOBase):
         return True
 
     def readinto(self, buffer):
+        if self.closed:
+            raise ValueError("I/O operation on closed archive parts")
+        if not len(buffer):
+            return 0
         while True:
             if self.current is None:
                 try:
@@ -70,19 +132,7 @@ def main():
     if args.download:
         subprocess.run(["gh", "release", "download", TAG, "--repo", REPO,
                         "--dir", str(folder), "--skip-existing"], check=True, env=env)
-    manifest = json.loads((folder / "dataset-archive.json").read_text())
-    if manifest["repository"] != REPO or manifest["release"] != TAG:
-        raise ValueError("Archive manifest identifies a different dataset")
-    parts = []
-    for record in manifest["parts"]:
-        name = record["name"]
-        if Path(name).name != name or not name.startswith("dataset.tar.gz.part-"):
-            raise ValueError("Unsafe archive part name")
-        path = folder / name
-        if path.stat().st_size != record["bytes"] or digest(path) != record["sha256"]:
-            raise ValueError(f"Archive part failed verification: {name}; remove it and retry download")
-        parts.append(path)
-        print(f"Verified {name}", flush=True)
+    manifest, parts = verified_parts(folder, verbose=True)
     if args.verify_only:
         print("All archive parts match the recorded SHA-256 hashes.")
         return
@@ -90,34 +140,58 @@ def main():
     # Python's data filter and our prefix/type checks reject path traversal/links.
     with tempfile.TemporaryDirectory(prefix="dataset-restore-", dir=folder) as tmp:
         stage = Path(tmp)
+        seen = {}
         with JoinedParts(parts) as joined, io.BufferedReader(joined) as stream:
             with tarfile.open(fileobj=stream, mode="r|gz") as archive:
                 for member in archive:
-                    p = PurePosixPath(member.name)
+                    p = safe_member_path(member)
                     if p == PurePosixPath("data") and member.isdir():
                         continue
-                    if p.parts[:2] != ("data", "assets") or ".." in p.parts:
-                        raise ValueError(f"Unsafe member: {member.name}")
-                    if not (member.isdir() or member.isfile()):
-                        raise ValueError(f"Unexpected member type: {member.name}")
+                    key = p.as_posix().casefold()
+                    if key in seen:
+                        if seen[key] == (p.as_posix(), True) and member.isdir():
+                            continue
+                        raise ValueError(f"Repeated or case-aliased archive member: {member.name}")
+                    seen[key] = (p.as_posix(), member.isdir())
                     archive.extract(member, stage, filter="data")
         files = sorted(p for p in (stage / "data/assets").rglob("*") if p.is_file())
+        image_root = Path("data/assets/downloaded_images")
+        expected = {p.relative_to(stage / image_root).as_posix().casefold()
+                    for p in files if p.is_relative_to(stage / image_root) and p.suffix.lower() == ".jpg"}
+        if len(expected) != manifest["jpg_count"]:
+            raise ValueError(f"Archive JPG count {len(expected)} differs from frozen {manifest['jpg_count']}")
+        existing = {p.relative_to(ROOT / image_root).as_posix().casefold()
+                    for p in (ROOT / image_root).rglob("*") if p.is_file() and p.suffix.lower() == ".jpg"}
+        if existing - expected:
+            raise ValueError("Existing JPG files outside the frozen archive are preserved; use a clean checkout to restore")
         for source in files:
             target = ROOT / source.relative_to(stage)
             if not target.resolve().is_relative_to(ROOT.resolve()):
                 raise ValueError(f"Destination escapes the checkout: {target}")
             if target.is_symlink():
                 raise ValueError(f"Refusing to replace a symbolic link: {target}")
-            if target.exists() and digest(target) != digest(source):
+            if target.exists() and (not target.is_file() or digest(target) != digest(source)):
                 raise ValueError(f"Existing file differs; preserved without overwrite: {target}")
         added = 0
         for source in files:
             target = ROOT / source.relative_to(stage)
-            if not target.exists():
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(str(source), target)
-                added += 1
-    count = len(list((ROOT / "data/assets/downloaded_images").rglob("*.jpg")))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                destination = target.open("xb")
+            except FileExistsError:
+                if not target.is_file() or target.is_symlink() or digest(target) != digest(source):
+                    raise ValueError(f"Existing file differs; preserved without overwrite: {target}")
+                continue
+            try:
+                with destination, source.open("rb") as incoming:
+                    shutil.copyfileobj(incoming, destination, length=1024 * 1024)
+            except BaseException:
+                target.unlink(missing_ok=True)
+                raise
+            source.unlink()  # Only the disposable staged copy; archive parts remain intact.
+            added += 1
+    count = sum(p.is_file() and p.suffix.lower() == ".jpg"
+                for p in (ROOT / "data/assets/downloaded_images").rglob("*"))
     if count != manifest["jpg_count"]:
         raise ValueError(f"Restored JPG count {count} differs from frozen {manifest['jpg_count']}")
     print(f"Restored {added} missing files; {count:,} JPG images available.")
