@@ -48,7 +48,7 @@ def verify(path, entry):
     return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() == entry["oid"]
 
 
-def download_one(folder, entry):
+def download_one(folder, entry, *, dataset=DATASET, revision=REVISION):
     target = folder / entry["path"]
     target.parent.mkdir(parents=True, exist_ok=True)
     if target.exists():
@@ -58,7 +58,7 @@ def download_one(folder, entry):
         temporary = target.with_name(target.name + ".part")
         for attempt in range(3):
             try:
-                url = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/{entry['path']}?download=true"
+                url = f"https://huggingface.co/datasets/{dataset}/resolve/{revision}/{entry['path']}?download=true"
                 with urllib.request.urlopen(url, timeout=60) as response, temporary.open("wb") as output:
                     while chunk := response.read(1024 * 1024):
                         output.write(chunk)

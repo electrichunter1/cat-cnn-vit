@@ -1,0 +1,99 @@
+{
+  "approved_for_full_training": false,
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "seed": 42,
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "models": [
+    "cnn",
+    "vit"
+  ],
+  "input_size": 128,
+  "cat_classes": [
+    281,
+    282,
+    283,
+    284,
+    285
+  ],
+  "label_scope": "Five domestic-cat primary classes vs other primary classes; not verified cat absence",
+  "source_preprocessing": "Original full photographs, EXIF orientation, RGB, whole-image aspect-preserving bilinear resize plus mean-RGB padding to128. No crop.",
+  "batch_size": 256,
+  "epochs": 10,
+  "minimum_optimizer_steps": 500,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "precision": "bf16",
+  "workers": 4,
+  "persistent_workers": true,
+  "loss": "mean of per-example cross entropy times fixed N/(2*class_count); no per-batch weight renormalization",
+  "augmentation": "GPU horizontal flip p=.5; brightness/contrast/saturation factors U(.9,1.1), batch-shared random operation order; fixed independent augmentation generator",
+  "checkpoint_selection": "Ten predeclared ceil(k*max_epochs/10) balanced-validation looks, earliest tie; epoch10 extra diagnostic excluded unless already scheduled.",
+  "validation": "200 unique training cats per breed plus 1000 training non-cats, reserved first",
+  "test": "Official 50000 validation rows retained, including reported duplicate correlation; headline all 250 cat rows plus 250 seeded negative rows; unlabeled test ignored",
+  "counts": {
+    "1000": {
+      "unique_images": 1000,
+      "cat": 5,
+      "not_cat": 995,
+      "by_cat_class": {
+        "281": 1,
+        "282": 1,
+        "283": 1,
+        "284": 1,
+        "285": 1
+      }
+    },
+    "10000": {
+      "unique_images": 10000,
+      "cat": 50,
+      "not_cat": 9950,
+      "by_cat_class": {
+        "281": 10,
+        "282": 10,
+        "283": 10,
+        "284": 10,
+        "285": 10
+      }
+    },
+    "100000": {
+      "unique_images": 100000,
+      "cat": 500,
+      "not_cat": 99500,
+      "by_cat_class": {
+        "281": 100,
+        "282": 100,
+        "283": 100,
+        "284": 100,
+        "285": 100
+      }
+    },
+    "1000000": {
+      "unique_images": 1000000,
+      "cat": 5000,
+      "not_cat": 995000,
+      "by_cat_class": {
+        "281": 1000,
+        "282": 1000,
+        "283": 1000,
+        "284": 1000,
+        "285": 1000
+      }
+    }
+  },
+  "approved_train_sizes": [],
+  "approval_scope": "Root coordination GO after checkpoint serialization regression, repeated real CUDA/AMP smokes, and complete frozen membership audit; all eight Windows GPU runs authorized.",
+  "optimizer_implementation": "fused capturable AdamW; parameter/input/gradient/optimizer tensors asserted CUDA",
+  "input_preprocessing": "letterbox",
+  "data_audits": "Pending complete download, every-image decode/hash, source-ID equivalence and frozen membership checks.",
+  "purpose": "Matched-photo preprocessing comparison where prior memberships pass new full-frame uniqueness/disjointness. No model architecture, loss, optimizer, augmentation or exposure-budget changes proposed yet.",
+  "comparison_limit": "Padding, image scale, framing and interpolation differ from provider center-crop/Lanczos. This is a preprocessing comparison; no claim that cropping alone caused a score difference.",
+  "training_gate": "Wait for coordinator/source/training/GPU reviewers and actual-data bounded CUDA measurements. User already authorizes corrected million-image rerun; no new user approval required."
+}

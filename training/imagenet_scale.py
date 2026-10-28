@@ -24,7 +24,8 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 from data.cat_data import NORMALIZE_MEAN, NORMALIZE_STD
 from data.imagenet128 import CachedImages, FullCoverageBatches, CAT_CLASSES, SIZES
-from data.imagenet128_source import DEFAULT_DATA, REVISION, sha256
+from data.imagenet128_source import DEFAULT_DATA, DATASET, REVISION, sha256
+from data.imagenet_fullframe_source import DATASET as FULL_DATASET, REVISION as FULL_REVISION
 from evaluation.metrics import binary_roc_auc
 from training.train import make_model, classification_metrics
 
@@ -247,14 +248,22 @@ def real_amp_check(model, images, targets, weights, device, channels_last=False)
 
 def load_protocol(path, data, require_approval):
     protocol = json.loads(Path(path).read_text())
-    if protocol.get("revision") != REVISION or protocol.get("cat_classes") != list(CAT_CLASSES):
+    source = (protocol.get("dataset", DATASET), protocol.get("revision"))
+    if source not in ((DATASET, REVISION), (FULL_DATASET, FULL_REVISION)) or protocol.get("cat_classes") != list(CAT_CLASSES):
         raise ValueError("Protocol source or class mapping differs")
+    full_frame = source == (FULL_DATASET, FULL_REVISION)
+    if full_frame != (protocol.get("input_preprocessing") == "letterbox"):
+        raise ValueError("Full-frame training requires original-source letterbox data; a cropped mirror cannot be relabeled full-frame")
     if require_approval and protocol.get("approved_for_full_training") is not True:
         raise ValueError("Full training awaits root review and explicit protocol confirmation")
     for field, filename in (("cache_audit_sha256", "cache-audit.json"), ("identity_audit_sha256", "identity-audit.json"), ("indices_sha256", "frozen-indices.npz")):
         if sha256(data / "cache" / filename) != protocol[field]:
             raise ValueError(f"Protocol provenance changed: {filename}")
     audit = json.loads((data / "cache/cache-audit.json").read_text())
+    if full_frame and (audit.get("dataset") != FULL_DATASET or audit.get("revision") != FULL_REVISION
+                       or audit.get("input_preprocessing") != "letterbox"
+                       or not all(s.get("every_source_box_is_entire_oriented_photograph") for s in audit["splits"].values())):
+        raise ValueError("Full-frame source/pixel audit is missing or inconsistent")
     for split in audit["splits"].values():
         for record in split["cache_files"]:
             cached = data / record["path"]
@@ -277,6 +286,8 @@ def checkpoint(model, name, epoch, config, optimizer=None):
     result = {"model_config": {"name": name, "image_size": 128},
               "model_state_dict": {key: value.detach().cpu() for key, value in model.state_dict().items()},
               "epoch": epoch, "class_to_idx": {"not_cat": 0, "cat": 1}, "training_config": metadata}
+    if metadata.get("protocol", {}).get("input_preprocessing") == "letterbox":
+        result["preprocessing"] = "letterbox"
     if optimizer is not None:
         result["optimizer_state_dict"] = optimizer.state_dict()
         result["torch_rng_state"] = torch.get_rng_state()

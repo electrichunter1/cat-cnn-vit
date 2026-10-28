@@ -20,6 +20,7 @@ from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms
 from torchvision.transforms import InterpolationMode
+from data.full_frame import FullFrameResize
 
 
 # These integers also name the two output columns of either model. Keeping the
@@ -121,13 +122,16 @@ class CatDataset(Dataset):
 
 # --- DATA: turn a photograph into the model's numeric input ---
 
-def build_transform(image_size=128, training=False):
+def build_transform(image_size=128, training=False, preprocessing="stretch"):
     """Share identical resize/normalization between datasets and prediction."""
     if not isinstance(image_size, int) or image_size <= 0:
         raise ValueError("image_size must be a positive integer")
-    # Resize the whole photograph to a square; this can stretch its aspect ratio.
-    # The classifier sees the scene, not a cat bounding-box crop.
-    operations = [transforms.Resize((image_size, image_size), interpolation=InterpolationMode.BILINEAR)]
+    if preprocessing not in ("stretch", "letterbox"):
+        raise ValueError("preprocessing must be letterbox or historical stretch")
+    # New training uses letterbox. Explicit stretch remains available to replay
+    # old checkpoints exactly; neither operation crops the source photograph.
+    operations = ([FullFrameResize(image_size)] if preprocessing == "letterbox" else
+                  [transforms.Resize((image_size, image_size), interpolation=InterpolationMode.BILINEAR)])
     if training:
         # Random variations teach tolerance to flips and small lighting changes.
         # Validation/test/prediction omit these so their inputs stay repeatable.
@@ -138,12 +142,14 @@ def build_transform(image_size=128, training=False):
     # For these RGB images, ToTensor maps pixels from 0..255 into 0..1, then
     # Normalize applies (channel_value - mean) / standard_deviation.
     operations.extend([transforms.ToTensor(), transforms.Normalize(NORMALIZE_MEAN, NORMALIZE_STD)])
-    return transforms.Compose(operations)
+    result = transforms.Compose(operations)
+    result.preprocessing = preprocessing
+    return result
 
 
 # --- DATA: assemble a split without moving images between splits ---
 
-def build_dataset(data_root, split, image_size=128, limit_per_class=None, seed=42):
+def build_dataset(data_root, split, image_size=128, limit_per_class=None, seed=42, preprocessing="stretch"):
     """Build one official split, optionally selecting a seeded subset per class.
 
     ``data_root`` accepts the project root, data, assets, or downloaded_images.
@@ -195,7 +201,7 @@ def build_dataset(data_root, split, image_size=128, limit_per_class=None, seed=4
         warnings.warn(f"Ignored {ignored_count} JPG files absent from the manifests in {split}", stacklevel=2)
 
     return CatDataset(
-        samples, build_transform(image_size, training=split == "train"), split, image_root,
+        samples, build_transform(image_size, training=split == "train", preprocessing=preprocessing), split, image_root,
         available_counts, missing_counts, ignored_count,
     )
 
@@ -206,6 +212,7 @@ def dataset_summary(dataset):
     """Return JSON-serializable counts distinguishing loaded and missing files."""
     return {
         "split": dataset.split,
+        "preprocessing": getattr(dataset.transform, "preprocessing", "stretch"),
         "data_root": dataset.data_root,
         "total": len(dataset),
         "class_to_idx": dataset.class_to_idx.copy(),

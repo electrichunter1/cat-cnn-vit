@@ -16,6 +16,7 @@ import time
 from torch.utils.data import DataLoader
 
 from data.cat_data import build_dataset, dataset_summary, select_manifest
+from data.full_frame import checkpoint_preprocessing
 from training.train import ROOT, choose_device, load_checkpoint, run_epoch, write_manifest
 
 
@@ -42,7 +43,9 @@ def main():
     # Use the input size the weights were trained with. This rebuilds the chosen
     # split from files available NOW. --manifest restricts it to a frozen list;
     # without that flag the historical/default behavior uses all available files.
-    dataset = build_dataset(args.data_root, args.split, checkpoint["model_config"]["image_size"])
+    preprocessing = checkpoint_preprocessing(checkpoint)
+    dataset = build_dataset(args.data_root, args.split, checkpoint["model_config"]["image_size"],
+                            preprocessing=preprocessing)
     if args.manifest is not None:
         dataset = select_manifest(dataset, args.manifest)
     # A swapped label map would make correct scores appear to predict the wrong class.
@@ -58,7 +61,7 @@ def main():
     seconds = time.monotonic() - start
     result = {"split": args.split, "images": len(dataset), **metrics,
               "checkpoint": str(args.checkpoint.resolve()), "checkpoint_epoch": checkpoint["epoch"],
-              "model": checkpoint["model_config"]["name"], "device": str(device),
+              "model": checkpoint["model_config"]["name"], "device": str(device), "preprocessing": preprocessing,
               "batch_size": args.batch_size, "evaluation_seconds": seconds,
               "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
               "dataset": dataset_summary(dataset),

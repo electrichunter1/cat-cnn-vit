@@ -182,6 +182,8 @@ def main():
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--image-size", type=int, default=128)
+    parser.add_argument("--preprocessing", choices=("letterbox", "stretch"), default="letterbox",
+                        help="Fit whole image with aspect-preserving padding; stretch is for historical replay.")
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--device", choices=("auto", "cpu", "mps", "cuda"), default="auto")
@@ -208,11 +210,13 @@ def main():
     device = choose_device(args.device)
 
     # DATA: separate official splits; batches are prepared by their own loaders.
-    train_data = build_dataset(args.data_root, "train", args.image_size, args.train_per_class, args.seed)
+    train_data = build_dataset(args.data_root, "train", args.image_size, args.train_per_class, args.seed,
+                               preprocessing=args.preprocessing)
     if args.train_manifest is not None:
         train_data = select_manifest(train_data, args.train_manifest)
     # Validation guides model selection; the test split is kept outside this loop.
-    val_data = build_dataset(args.data_root, "validation", args.image_size, args.val_per_class, args.seed)
+    val_data = build_dataset(args.data_root, "validation", args.image_size, args.val_per_class, args.seed,
+                             preprocessing=args.preprocessing)
     generator = torch.Generator().manual_seed(args.seed)
     # Dataset chooses/loads one example; DataLoader batches examples. Workers
     # prepare images in parallel, while the selected device runs the model.
@@ -270,6 +274,7 @@ def main():
         # Save enough to evaluate/predict later. Optimizer and random-generator
         # states are not saved, so this is not an exact training-resume checkpoint.
         checkpoint = {"model_config": {"name": args.model, "image_size": args.image_size},
+                      "preprocessing": args.preprocessing,
                       "model_state_dict": model.state_dict(), "epoch": epoch,
                       "class_to_idx": train_data.class_to_idx, "metrics": record,
                       "training_config": config}

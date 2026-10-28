@@ -14,6 +14,7 @@ from PIL import Image
 import torch
 
 from data.cat_data import build_transform
+from data.full_frame import checkpoint_preprocessing
 from training.train import choose_device, load_checkpoint
 
 
@@ -29,7 +30,9 @@ def main():
 
     # DATA: prepare one photograph with the saved model's expected image size.
     # Match training's resize/normalization, with random augmentation switched off.
-    transform = build_transform(checkpoint["model_config"]["image_size"], training=False)
+    preprocessing = checkpoint_preprocessing(checkpoint)
+    transform = build_transform(checkpoint["model_config"]["image_size"], training=False,
+                                preprocessing=preprocessing)
     with Image.open(args.image) as image:
         # unsqueeze adds a batch dimension: [3, H, W] -> [1, 3, H, W]. Even a
         # single-photo prediction must have the same input layout as training.
@@ -38,10 +41,13 @@ def main():
     with torch.inference_mode():
         # Softmax turns two raw scores into values summing to 1. This does not
         # establish their reliability: an untested model can be confidently wrong.
-        probabilities = model(tensor).softmax(1)[0].cpu().tolist()
+        logits = model(tensor)
+        predicted_index = int(logits.argmax(1)[0])
+        probabilities = logits.softmax(1)[0].cpu().tolist()
     # OUTPUT: recover each score's label, then choose the label with the higher score.
     scores = {label: probabilities[index] for label, index in checkpoint["class_to_idx"].items()}
-    print(json.dumps({"prediction": max(scores, key=scores.get), "scores": scores,
+    predicted_label = next(label for label, index in checkpoint["class_to_idx"].items() if index == predicted_index)
+    print(json.dumps({"prediction": predicted_label, "scores": scores, "preprocessing": preprocessing,
                       "note": "Softmax scores are not calibrated confidence estimates."}, indent=2))
 
 
