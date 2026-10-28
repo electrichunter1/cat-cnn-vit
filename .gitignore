@@ -23,3 +23,5 @@ docs/**/before.json
 docs/**/after.json
 docs/**/final.json
 docs/**/requests.json
+
+.venv
