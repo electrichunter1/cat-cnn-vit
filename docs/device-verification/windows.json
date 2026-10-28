@@ -1,0 +1,109 @@
+{
+  "verified_at_utc": "2026-10-28T20:10:31.051706+00:00",
+  "device": "BUZZPC",
+  "os": "Windows x86_64",
+  "tested_commit": "a70b7d4fa32ed56ba666c5d341bb4067d19e6a02",
+  "repository": {
+    "url": "https://github.com/electrichunter1/cat-cnn-vit",
+    "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit",
+    "branch": "main",
+    "clone_verified": true,
+    "github_desktop_registered": true
+  },
+  "github_desktop": {
+    "installed": true,
+    "version": "3.6.3",
+    "signed_in_as": "electrichunter1"
+  },
+  "git": {
+    "version": "2.55.0.windows.2",
+    "authenticated_as": "electrichunter1",
+    "credential_helper": "Git Credential Manager",
+    "push_dry_run_passed": true
+  },
+  "github_cli": {
+    "installed_version": "2.103.2",
+    "signed_in": false
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "environment": ".venv/Scripts/python.exe",
+    "torch": "2.14.1+cu132",
+    "torchvision": "0.29.1+cu132",
+    "cuda_runtime": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "621.01",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "dependency_check_passed": true,
+    "analysis_requirements_installed": true
+  },
+  "unit_tests": {
+    "command": ".venv/Scripts/python.exe -m unittest discover -s evaluation -p test_*.py -v",
+    "collected": 33,
+    "passed": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      {
+        "test": "test_manifest_selection.FrozenManifestTests.test_rejects_an_official_id_symlink_already_present_in_dataset",
+        "reason": "This Windows account cannot create symlinks"
+      }
+    ],
+    "scope": "Native Windows. Symlink-dependent coverage is limited by existing account permissions; no permission settings changed. Synthetic optimizer checks use in-memory copies only."
+  },
+  "saved_checkpoint_checks": {
+    "cnn": {
+      "checkpoint": "runs/cnn_all_100808_images_seed42_20261014/best.pt",
+      "sha256": "ddee125a7ba2faaf0f9147e5a49ea80c662a25812902b00b0afa365db7d6df91",
+      "matches_mac_architecture_audit": true,
+      "reload_and_finite_forward_cpu_cuda": true,
+      "output_shape": [
+        2,
+        2
+      ],
+      "maximum_cpu_cuda_absolute_difference": 2.980232238769531e-07,
+      "weights_and_buffers_unchanged": true
+    },
+    "vit": {
+      "checkpoint": "runs/vit_all_100808_images_seed42_20261014/best.pt",
+      "sha256": "aeabd5fd5c008df6bc2dbd5758e0e3df76639df6de74e858c3c6317d6796b067",
+      "matches_mac_architecture_audit": true,
+      "reload_and_finite_forward_cpu_cuda": true,
+      "output_shape": [
+        2,
+        2
+      ],
+      "maximum_cpu_cuda_absolute_difference": 6.085634231567383e-05,
+      "weights_and_buffers_unchanged": true
+    }
+  },
+  "cpu_cuda_comparison": {
+    "precision": {
+      "cuda_matmul": "ieee",
+      "cudnn_convolution": "ieee"
+    },
+    "rtol": 0.001,
+    "atol": 0.0001,
+    "scope": "Two synthetic RGB inputs per checkpoint; no recognition-quality or real-image replay claim."
+  },
+  "historical_integrity": {
+    "files_checked": 75,
+    "checkpoint_files": 26,
+    "manifest_files": 49,
+    "all_match": true,
+    "completed_runs_with_recorded_manifest_hashes_and_prediction_metrics_verified": 10,
+    "latest_models_have_identical_manifest_hashes": true,
+    "latest_manifest_sha256": {
+      "train": "50f84e052a1adc4353c885859e9e3790fb42e7946924490b8cbb1091ba5665e5",
+      "validation": "5e6cb89ec51dbe2984a843478d103d8adbb4665cba031f2dd5d3c2cfde6eea65",
+      "test": "6b93a204ee65b2651872d9adeefa66cc837e27893f29a8619794e74fc0c342bd"
+    }
+  },
+  "experiment_training_run": false,
+  "photos_downloaded": false,
+  "full_image_evaluation_run": false,
+  "dataset_restore": "Prepared tracked script only. Await published dataset-20261028 confirmation and GitHub CLI sign-in before download."
+}
