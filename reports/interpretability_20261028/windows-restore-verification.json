@@ -1,0 +1,8 @@
+{
+  "restored_photos_sha256_verified": 102456,
+  "photo_bytes": 13607697393,
+  "protected_checkpoint_manifest_files_unchanged": 75,
+  "passed": true,
+  "seconds": 405.6399999999994,
+  "scope": "All restored JPG bytes match the frozen October14 audit; no new image decode or model-quality claim"
+}

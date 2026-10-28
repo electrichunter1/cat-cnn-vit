@@ -1,6 +1,15 @@
 {
-  "completed_runs_verified": 6,
+  "completed_runs_verified": 7,
   "runs": {
+    "cnn_1000000_seed42": {
+      "passed": true,
+      "updates": 39070,
+      "selected_epoch": 6,
+      "balanced_accuracy": 0.796,
+      "natural_balanced_accuracy": 0.7966633165829146,
+      "natural_roc_auc": 0.8721460904522613,
+      "seconds": 1061.6935630999942
+    },
     "cnn_100000_seed42": {
       "passed": true,
       "updates": 3910,
