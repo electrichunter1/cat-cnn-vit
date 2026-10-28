@@ -1,0 +1,14 @@
+{
+  "capturedAtUtc": "2026-10-28T22:45:54.301Z",
+  "app": "process:C:\\Users\\maxhu\\AppData\\Local\\GitHubDesktop\\app-3.6.3\\GitHubDesktop.exe",
+  "title": "GitHub Desktop",
+  "screenshotId": "screenshot-0",
+  "width": 996,
+  "height": 688,
+  "mimeType": "image/jpeg",
+  "source": "Original Windows Graphics Capture via sky.get_window_state; no image manipulation",
+  "shownRepository": "cat-cnn-vit",
+  "shownBranch": "main",
+  "shownCommit": "f026f50",
+  "directUserSlideRequest": "User explicitly permits up to 6 slides to avoid condensing, and requests GitHub integration with a real screenshot."
+}
