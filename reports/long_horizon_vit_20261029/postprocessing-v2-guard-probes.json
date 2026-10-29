@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "replay_source_sha256": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+  "test_count": 13,
+  "tests": [
+    "analysis_before_replay_initializes_only_hash_matching_original_snapshots",
+    "analysis_after_replay_uses_same_immutable_dependencies_and_accepts_legitimate_extensions",
+    "modified_original_ledger_prefix_rejected",
+    "modified_original_trace_prefix_rejected",
+    "changed_immutable_snapshot_rejected_without_overwrite",
+    "malformed_live_trace_suffix_rejected",
+    "incomplete_quality_gate_precedes_copy_or_score_access",
+    "final_budget_exact_cap_accepted_overcap_and_nan_rejected",
+    "all_exact96_producer_artifacts_bound_including_nonselected_and_last",
+    "missing_nonselected_manifest_entry_rejected",
+    "post_interval_nonselected_fullstate_mutation_rejected",
+    "ack_last_checkpoint_join_rejected_even_when_ack_file_hash_updated",
+    "replay_imports_shared_resolver_and_requires_its_source_in_review_gate"
+  ],
+  "actual_scores_models_GPU_or_training_data_read": false,
+  "scope": "AST-extracted guards with tiny JSON/byte fixtures in removed temporary directories. No actual training output opened or mutable training file altered."
+}

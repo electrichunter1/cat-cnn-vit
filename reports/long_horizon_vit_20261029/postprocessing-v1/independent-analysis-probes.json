@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "analysis_source_sha256": "850b24272d7b8a10795b691493d81c2345e6fc4f2618f84df8c380d7a08876f9",
+  "analysis_plan_sha256": "679b9732ebb3dc18adec7c8fe6d8e8453aa521fbadcd1ebe290ae0f71c71f7e1",
+  "actual_quality_scores_read": false,
+  "Torch_model_GPU_or_image_cache_calls": false,
+  "synthetic_rows": 20,
+  "bootstrap_repeats": 2000,
+  "bootstrap_cells": 30,
+  "contrasts": 13,
+  "bootstrap_max_abs_error": 4.440892098500626e-16,
+  "checks": [
+    "three_exhaustive_pairwise_AUC_and_step_AP_tie_cases_plus_recorded_metric_rejection",
+    "all2000_shared_seven_stratum_30cell_draws_and13_actual_contrast_CIs_match_direct_sampled_BA",
+    "valid_rawproof_accepted_six_typed_or_semantic_mutations_rejected",
+    "exact12inventory_accepts_and_empty_partial_duplicate_rejects",
+    "save_new_preserves_existing_different_artifacts"
+  ],
+  "scope": "Imported only reviewed pure-CPU analysis module; loaded approved metric/sampler/scheduler AST definitions, synthetic arrays and temporaryJSON only. Never ran plan/run or opened actual run predictions."
+}

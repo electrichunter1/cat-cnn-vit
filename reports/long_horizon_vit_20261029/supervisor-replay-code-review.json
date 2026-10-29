@@ -1,0 +1,85 @@
+{
+  "schema": "long_horizon_supervisor_selected_replay_code_review_v2",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "replay_code_go": true,
+  "actual_replay_go": false,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9"
+  },
+  "scope": "Independent read-only review of the new replay producer and its integration with the unchanged frozen driver/session. Reviewer ran only AST-extracted guards on synthetic NumPy arrays. No actual study score, checkpoint or prediction was read; no model construction/forward, GPU call, actual replay or executable edit occurred.",
+  "producer_checks": [
+    "Preflight requires complete quality and exact12canonical family/size/seed configs before opening any result/prediction. Two distinct source-bound replay-code approvals, gate/ready/training-complete/quality-envelope hashes and four source hashes must agree.",
+    "Every selected result must be a fresh raw300epoch run with the exact config/input/source/step provenance. Forty ordered look/history metrics reconstruct strict-greater earliest-tie selection; best.pt and its exact selected prediction/look SHA are joined to that result.",
+    "Selected checkpoint loading verifies exact config, inputs, selected epoch, raw weight kind and recorded metrics; every floating tensor must be finite float32 before strict state loading into the frozen factory.",
+    "Original and fresh arrays must have canonical integer5996-row IDs/targets/source labels, finite float32[5996,2] logits, finite float32scores, raw argmax predictions and softmax linkage. Actual forward assertions precede new softmax/argmax; exactly93positive64-row batches plus one44-row batch are required.",
+    "Fresh logits/scores must agree within1e-6 and raw decisions must agree exactly. A failed cell retains its false receipt and the attempt fails without a complete envelope; no threshold or new quality metric is computed.",
+    "Results, selected checkpoints/predictions/looks, immutable config/history/acknowledgements, source/label metadata, gates/reviews and source bytes are frozen before and after the producer interval. The existing session additionally rechecks all frozen data/cache/source bytes around GPU work.",
+    "A producer publication lock plus the unchanged four shared GPU locks permit one writer. Attempt directories cannot be reused, interrupted partials are retained, and completed child attempts block duplicate GPU execution even if top-level publication was interrupted.",
+    "Only a complete twelve-entry successful envelope is published. Fresh output and receipt hashes are rechecked before publication; all original training ledger/trace snapshots and post-replay accounting snapshots are linked.",
+    "V2binds the full exact96-file producer manifest and strengthened last-ack/last-checkpoint joins; all nonselected artifacts are protected across the replay interval."
+  ],
+  "accounting_and_resource_review": [
+    "Replay uses the frozen session deadline and cumulative43200second ledger, so actual replay time is charged to the same authorized budget and the original4writer-lock policy remains intact.",
+    "Completed training ledger/trace are durably snapshotted before the first replay. Existing snapshots must match complete.json, while current live ledger sessions and trace must retain the original exact prefix. Retries after failure retain original training snapshots and append new session accounting.",
+    "Twelve5996-row FP32passes require1128batches. Prior measured evaluation timing alone predicts about22.35seconds for six checkpoints per family, plus model loading, cache loading, serialization/hash/setup. This is an extrapolation; after training ends, root must check actual remaining budget before authorizing execution.",
+    "This code review is not actual-runtime approval. If little budget remains after training, the session fails closed at its remaining deadline and must not be presented as a completed twelve-checkpoint replay.",
+    "Full96-file manifest protection increases CPU hashIO beyond the V1selected-only producer. Root must include this CPU/setup overhead in the final remaining-budget check; the old~22second evaluation-only projection is not a total-runtime estimate."
+  ],
+  "independent_synthetic_guards": {
+    "AST_only": true,
+    "Torch_model_GPU_or_actual_score_calls": false,
+    "accepted": "Identity logits/arrays and raw-logit tie selecting class0.",
+    "rejected_cases": 13,
+    "covered": "NaN/positiveInf/negativeInf in logits or scores; wrong float64 logits/scores; noninteger or reordered IDs; wrong targets/source labels; decisions inconsistent with raw argmax.",
+    "numeric_comparison": "A.001raw-logit perturbation fails the1e-6comparison; exact identity passes."
+  },
+  "downstream_integration_condition": {
+    "resolved_in_this_review": true,
+    "resolution": "The exact reviewed V2analyzer implements the shared snapshot resolver and binds immutable training-history paths; original completed training hashes remain valid before or after legitimate replay. Both code approvals include analyzer4d45fced as the fifth source.",
+    "remaining_condition": "Actual twelve-run completion, remaining-budget/source readiness, exact gate bindings and final numerical/interpretation audits remain required; no actual-runtime or actual-result GO is provided."
+  },
+  "remaining_actual_gates": [
+    "All twelve quality trajectories and their immutable completed envelope must exist.",
+    "Second independent replay-code approval and the exact source/result/checkpoint gate must be published.",
+    "Actual remaining-budget/memory/source readiness must be checked after training; no actual-runtime GO is supplied by this receipt.",
+    "The independent CPU all480-output audit must recompute metric-based earliest-best selection before final result approval; producer preflight itself uses hash-bound look/history metrics, not an independent all40raw-metric recomputation.",
+    "Actual fresh CUDA replay and both independent final numerical/interpretation reviews remain required."
+  ],
+  "material_producer_findings_remaining": [],
+  "decision": "V2producer-code GO for exactly twelve selected raw checkpoints; the downstream snapshot-consumer issue is resolved. Actual execution still requires all twelve completed trajectories, second current source-bound code approval and actual remaining-budget/source readiness.",
+  "prior_review_archive": "postprocessing-v1/supervisor-replay-code-review.json",
+  "prior_review_sha256": "49fa46f0647e40f4ec8b46b1e0af22fef06446fbf1ad10d2107b01f32b1f83b4",
+  "current_guard_review": [
+    "Verified original completed quality SHA before any snapshot creation. Original snapshots are atomically copied only when live bytes exactly match complete.json, then reused by exact SHA.",
+    "Verified current ledger retains original session prefix, finite nonnegative elapsed values, summed spent value and a finite spent total within43200; current trace retains original exact byte prefix and valid increasing timestamp records.",
+    "Both analyzer and replay import/use the same pureCPU resolver. Analyzer binds only immutable snapshot paths; it no longer depends on mutable live ledger/trace paths. This resolves the V1integration issue before/after legitimate replay.",
+    "New replay preflight requires the exact96producer-file manifest per each of12runs and binds all files across its interval, including nonselected predictions and fullstate/model milestones, last.pt and last-ack. Acknowledgement/checkpoint/history/source/provenance joins are checked.",
+    "The final updated replay ledger must be finite and<=43200 immediately before complete envelopes can be created. Exact-cap acceptance and nonfinite/overcap rejection were independently tested.",
+    "Replay source approvals now require the imported analyzer/resolver as a fifth source binding; all original frozen training-source bytes, protocol and ready remain unchanged."
+  ],
+  "current_guard_bindings": {
+    "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "replay_source_sha256": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+    "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+    "revision_receipt_sha256": "061a3dac4205afbf1ceb826f4645602fd130add5ca93947f10634c7db0136e4e",
+    "guard_probes_sha256": "769c71f08ea572085e787fcaa9494bddf447e18ad79735a55fbfdd373dd4b684"
+  },
+  "independent_v2_delta_checks": {
+    "actual_quality_scores_models_GPU_access": false,
+    "scientific_rules_unchanged": true,
+    "checks": [
+      "Original-hash snapshots initialize successfully.",
+      "Legitimate replay ledger/trace extensions return the exact same immutable dependency paths/hashes.",
+      "Modified training ledger prefix, modified trace prefix, altered immutable snapshot, overcap ledger and incomplete trace suffix each fail closed.",
+      "Exact96artifact-name manifest was independently generated and checked.",
+      "Final ledger at exactly43200passes; values above43200andNaNfail."
+    ],
+    "method": "AST-extracted delta helpers and tiny temporary JSON/byte fixtures, removed after use; no actual quality run/output was opened."
+  }
+}

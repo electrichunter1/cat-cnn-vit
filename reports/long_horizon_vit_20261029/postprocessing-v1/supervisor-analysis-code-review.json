@@ -1,0 +1,66 @@
+{
+  "schema": "long_horizon_supervisor_analysis_code_review_v1",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "analysis_code_go": true,
+  "actual_result_go": false,
+  "analysis_source_sha256": "850b24272d7b8a10795b691493d81c2345e6fc4f2618f84df8c380d7a08876f9",
+  "analysis_plan_sha256": "679b9732ebb3dc18adec7c8fe6d8e8453aa521fbadcd1ebe290ae0f71c71f7e1",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "metric_reference_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "selfchecks_sha256": "1d885957a52a0ccbe1fb5a3d3d032183007c3b4d9ec4b32787d7bd259f245f5d",
+  "scope": "Read-only independent code, statistical-design and CPU-resource review. No actual long-study score/result/history/prediction file was read, no actual-study analysis was run, and no model construction/forward or GPU call occurred. Reviewer wrote only this review receipt.",
+  "cohort_and_artifact_checks": [
+    "The run command refuses score access before a complete twelve-run quality envelope exists. Initial absence/failure reporting uses presence flags rather than score tables.",
+    "The exact12 canonical family/size/seed configurations and immutable source/protocol/ready envelope are required. Every trajectory must have300epochs, full prescribed updates/presentations, raw weights and scratch status.",
+    "Each result requires the exact artifact inventory:40prediction NPZs,40look receipts, five model and five full-state milestones, immutable inputs/config, complete history, best/last checkpoint and acknowledgement. Every listed SHA is checked and unacknowledged scientific partials are rejected.",
+    "The inherited frozen sampler and scheduler are loaded through AST only. Per-size/seed full300-epoch training orders are reconstructed and matched against both families histories, covering all3600 recorded epoch-order digests and658800updates.",
+    "All480canonical prediction sets must have5996shared IDs/targets/source labels, finite float32[5996,2] raw logits, raw argmax decisions, valid probability linkage and exactly94typed CUDA batches (93x64+44).",
+    "Independent metric reference plus supplementary confusion/accuracy/AP/stable CE is recomputed against saved look and history metrics, with exact earliest-strict-best reconstruction and all five consecutive trailing-three windows.",
+    "Any per-run audit failure prevents all score tables/plots; dependency hashes are rechecked across the producer interval before results are emitted. The CPU analyzer does not parse tensor checkpoints; final independent training review and separate CUDA replay retain that responsibility."
+  ],
+  "statistical_checks": [
+    "There are30primary cells:2families x3sample sizes x5milestones. Per-photo correctness is averaged over three fixed epochs and two fixed seeds before linear balanced-accuracy weighting. This equals mean per-seed/per-epoch metrics and does not threshold an ensemble.",
+    "The2000replicate bootstrap samples each of seven fixed source strata at its observed count, sharing the same photo multiplicities across every family/size/epoch/seed. Positive/negative class weighting remains .5 per class; all dependence between the fitted models is preserved.",
+    "All13prelisted contrasts are differences within those shared draws: four adjacent-N endpoint contrasts, six epoch20-to300 contrasts and three endpoint DeiT-minus-EfficientNet contrasts. The direction of each contrast and both seed deltas are explicit.",
+    "Intervals are pointwise percentile intervals conditional on the two fixed seeds, fitted models, one training draw and reused tuning mixture. They do not estimate seed-population uncertainty, independence from HPO, deployment performance or multiplicity-adjusted significance.",
+    "Best-of40 statistics remain secondary; fixed trailing-three means are primary. Old20-versus-new300 comparisons are qualified as recipe/schedule-plus-duration, and within300milestones describe one fixed schedule. Family recipes/compute and data/updates remain confounded."
+  ],
+  "independent_synthetic_checks": {
+    "actual_quality_scores_read": false,
+    "method": "AST-extracted only bootstrap_primary; synthetic seven-stratum labels and30cells with explicit2seed x3epoch binary correctness votes.",
+    "point_identity": "Verified balanced accuracy of mean fractional correctness equals the mean of the six individual model/epoch BA metrics.",
+    "paired_draw_identity": "Independently regenerated all sampled photo IDs for40small synthetic replicates and recomputed BA directly from chosen IDs. Shared draws and a nontrivial paired contrast matched to3.3306690738754696e-16 maximum error.",
+    "full_shape_benchmark": {
+      "photos": 5996,
+      "cells": 30,
+      "replicates": 2000,
+      "elapsed_s": 0.375,
+      "draw_shape": [
+        2000,
+        30
+      ],
+      "finite": true,
+      "largest_bootstrap_temporary_array_bytes": 3069952,
+      "primary_values_bytes": 1439040
+    },
+    "existing_selfchecks": "Read the separate12-check synthetic receipt, bound to the exact reviewed analyzer SHA; no actual quality score access or GPU/model calls reported."
+  },
+  "resource_assessment": {
+    "GPU_required": false,
+    "image_cache_load_required": false,
+    "bootstrap_memory": "The main sampled multiplicity array is about3.1MB at64replicates, primary values about1.44MB, and full draws about0.48MB. Actual imports, histories, per-look arrays and hash buffers add ordinary CPU memory; no image tensor/cache loading occurs.",
+    "CPU_work": "The bootstrap was .375s on full-shape synthetic data. Sampler reconstruction,480small NPZ loads,3600history checks and severalGB of checkpoint hashing dominate additional audit time. This is practical on Windows CPU without touching the live GPU writer.",
+    "hashing_scope": "The analyzer rechecks frozen executable/metadata/checkpoint dependencies and all run artifacts; it explicitly skips the7GBimage cache, whose immutable provenance and post-training integrity remain the training/session gates responsibility."
+  },
+  "registration_note": "The executable analysis plan records that it was registered after quality training began. Its primary windows, sampling and general paired-comparison scope implement the already frozen training protocol. This is transparent exploratory analysis, not a claim that a new blinded preregistration preceded all training outcomes.",
+  "remaining_actual_gates": [
+    "Wait for all twelve full trajectories before invoking actual score analysis.",
+    "Run the analyzer only against the exact reviewed source/plan and complete unchanged artifact envelope.",
+    "Perform independent actual-result numerical/interpretation checks and inspect actual final plots before reporting model-quality conclusions.",
+    "Keep subsequent selected-checkpoint CUDA replay logs and any added compute receipts separate from completed immutable quality ledger/telemetry hashes, or publish explicit snapshots/joins; do not invalidate the completed envelope."
+  ],
+  "material_findings_remaining": [],
+  "decision": "Code GO for the reviewed CPU analyzer after all twelve runs complete. This is not an actual-result approval and authorizes no additional training, model selection, new data or test access."
+}

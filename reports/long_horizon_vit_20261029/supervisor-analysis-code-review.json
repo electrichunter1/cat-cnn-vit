@@ -1,0 +1,105 @@
+{
+  "schema": "long_horizon_supervisor_analysis_code_review_v2",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "analysis_code_go": true,
+  "actual_result_go": false,
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "metric_reference_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "scope": "Read-only independent code, statistical-design and CPU-resource review. No actual long-study score/result/history/prediction file was read, no actual-study analysis was run, and no model construction/forward or GPU call occurred. Reviewer wrote only this review receipt.",
+  "cohort_and_artifact_checks": [
+    "The run command refuses score access before a complete twelve-run quality envelope exists. Initial absence/failure reporting uses presence flags rather than score tables.",
+    "The exact12 canonical family/size/seed configurations and immutable source/protocol/ready envelope are required. Every trajectory must have300epochs, full prescribed updates/presentations, raw weights and scratch status.",
+    "Each result requires the exact artifact inventory:40prediction NPZs,40look receipts, five model and five full-state milestones, immutable inputs/config, complete history, best/last checkpoint and acknowledgement. Every listed SHA is checked and unacknowledged scientific partials are rejected.",
+    "The inherited frozen sampler and scheduler are loaded through AST only. Per-size/seed full300-epoch training orders are reconstructed and matched against both families histories, covering all3600 recorded epoch-order digests and658800updates.",
+    "All480canonical prediction sets must have5996shared IDs/targets/source labels, finite float32[5996,2] raw logits, raw argmax decisions, valid probability linkage and exactly94typed CUDA batches (93x64+44).",
+    "Independent metric reference plus supplementary confusion/accuracy/AP/stable CE is recomputed against saved look and history metrics, with exact earliest-strict-best reconstruction and all five consecutive trailing-three windows.",
+    "Any per-run audit failure prevents all score tables/plots; dependency hashes are rechecked across the producer interval before results are emitted. The CPU analyzer does not parse tensor checkpoints; final independent training review and separate CUDA replay retain that responsibility.",
+    "V2immutable training history dependencies remain valid after legitimate replay appends; live files are checked as prefixes but never bound as original analysis inputs."
+  ],
+  "statistical_checks": [
+    "There are30primary cells:2families x3sample sizes x5milestones. Per-photo correctness is averaged over three fixed epochs and two fixed seeds before linear balanced-accuracy weighting. This equals mean per-seed/per-epoch metrics and does not threshold an ensemble.",
+    "The2000replicate bootstrap samples each of seven fixed source strata at its observed count, sharing the same photo multiplicities across every family/size/epoch/seed. Positive/negative class weighting remains .5 per class; all dependence between the fitted models is preserved.",
+    "All13prelisted contrasts are differences within those shared draws: four adjacent-N endpoint contrasts, six epoch20-to300 contrasts and three endpoint DeiT-minus-EfficientNet contrasts. The direction of each contrast and both seed deltas are explicit.",
+    "Intervals are pointwise percentile intervals conditional on the two fixed seeds, fitted models, one training draw and reused tuning mixture. They do not estimate seed-population uncertainty, independence from HPO, deployment performance or multiplicity-adjusted significance.",
+    "Best-of40 statistics remain secondary; fixed trailing-three means are primary. Old20-versus-new300 comparisons are qualified as recipe/schedule-plus-duration, and within300milestones describe one fixed schedule. Family recipes/compute and data/updates remain confounded."
+  ],
+  "independent_synthetic_checks": {
+    "actual_quality_scores_read": false,
+    "method": "AST-extracted only bootstrap_primary; synthetic seven-stratum labels and30cells with explicit2seed x3epoch binary correctness votes.",
+    "point_identity": "Verified balanced accuracy of mean fractional correctness equals the mean of the six individual model/epoch BA metrics.",
+    "paired_draw_identity": "Independently regenerated all sampled photo IDs for40small synthetic replicates and recomputed BA directly from chosen IDs. Shared draws and a nontrivial paired contrast matched to3.3306690738754696e-16 maximum error.",
+    "full_shape_benchmark": {
+      "photos": 5996,
+      "cells": 30,
+      "replicates": 2000,
+      "elapsed_s": 0.375,
+      "draw_shape": [
+        2000,
+        30
+      ],
+      "finite": true,
+      "largest_bootstrap_temporary_array_bytes": 3069952,
+      "primary_values_bytes": 1439040
+    },
+    "existing_selfchecks": "Read the separate12-check synthetic receipt, bound to the exact reviewed analyzer SHA; no actual quality score access or GPU/model calls reported."
+  },
+  "resource_assessment": {
+    "GPU_required": false,
+    "image_cache_load_required": false,
+    "bootstrap_memory": "The main sampled multiplicity array is about3.1MB at64replicates, primary values about1.44MB, and full draws about0.48MB. Actual imports, histories, per-look arrays and hash buffers add ordinary CPU memory; no image tensor/cache loading occurs.",
+    "CPU_work": "The bootstrap was .375s on full-shape synthetic data. Sampler reconstruction,480small NPZ loads,3600history checks and severalGB of checkpoint hashing dominate additional audit time. This is practical on Windows CPU without touching the live GPU writer.",
+    "hashing_scope": "The analyzer rechecks frozen executable/metadata/checkpoint dependencies and all run artifacts; it explicitly skips the7GBimage cache, whose immutable provenance and post-training integrity remain the training/session gates responsibility."
+  },
+  "registration_note": "V1source/plan/reviews are preserved. V2records the prior registrationSHA/time and explicitly verifies unchanged scientific fields; only provenance/postprocessing guards changed after training began. This is transparent exploratory reused-tuning analysis, not a new blinded preregistration.",
+  "remaining_actual_gates": [
+    "Wait for all twelve full trajectories before actual score analysis.",
+    "Use exactly the current reviewed V2analyzer/plan and complete unchanged artifact envelope with verified immutable training snapshots.",
+    "Perform independent actual-result numerical/interpretation audits and inspect actual final plots.",
+    "Actual CUDA replay remains separately gated on completed quality, two code approvals, exact five-source/result bindings and remaining cumulative budget."
+  ],
+  "material_findings_remaining": [],
+  "decision": "V2code GO for the CPU analyzer after all twelve trajectories complete; the replay/analysis immutable-history integration condition is resolved. This is not actual-result approval or permission for new training/selection/test access.",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9"
+  },
+  "prior_review_archive": "postprocessing-v1/supervisor-analysis-code-review.json",
+  "prior_review_sha256": "75ed883e213c2f6303f958e1deb17c7d169f256098cbc80aa26aa97e094cdb92",
+  "current_guard_review": [
+    "Verified original completed quality SHA before any snapshot creation. Original snapshots are atomically copied only when live bytes exactly match complete.json, then reused by exact SHA.",
+    "Verified current ledger retains original session prefix, finite nonnegative elapsed values, summed spent value and a finite spent total within43200; current trace retains original exact byte prefix and valid increasing timestamp records.",
+    "Both analyzer and replay import/use the same pureCPU resolver. Analyzer binds only immutable snapshot paths; it no longer depends on mutable live ledger/trace paths. This resolves the V1integration issue before/after legitimate replay.",
+    "New replay preflight requires the exact96producer-file manifest per each of12runs and binds all files across its interval, including nonselected predictions and fullstate/model milestones, last.pt and last-ack. Acknowledgement/checkpoint/history/source/provenance joins are checked.",
+    "The final updated replay ledger must be finite and<=43200 immediately before complete envelopes can be created. Exact-cap acceptance and nonfinite/overcap rejection were independently tested.",
+    "Replay source approvals now require the imported analyzer/resolver as a fifth source binding; all original frozen training-source bytes, protocol and ready remain unchanged."
+  ],
+  "current_guard_bindings": {
+    "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "replay_source_sha256": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+    "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+    "revision_receipt_sha256": "061a3dac4205afbf1ceb826f4645602fd130add5ca93947f10634c7db0136e4e",
+    "guard_probes_sha256": "769c71f08ea572085e787fcaa9494bddf447e18ad79735a55fbfdd373dd4b684"
+  },
+  "independent_v2_delta_checks": {
+    "actual_quality_scores_models_GPU_access": false,
+    "scientific_rules_unchanged": true,
+    "checks": [
+      "Original-hash snapshots initialize successfully.",
+      "Legitimate replay ledger/trace extensions return the exact same immutable dependency paths/hashes.",
+      "Modified training ledger prefix, modified trace prefix, altered immutable snapshot, overcap ledger and incomplete trace suffix each fail closed.",
+      "Exact96artifact-name manifest was independently generated and checked.",
+      "Final ledger at exactly43200passes; values above43200andNaNfail."
+    ],
+    "method": "AST-extracted delta helpers and tiny temporary JSON/byte fixtures, removed after use; no actual quality run/output was opened."
+  },
+  "downstream_training_history_integration_resolved": true,
+  "inherited_statistical_selfchecks_sha256": "1d885957a52a0ccbe1fb5a3d3d032183007c3b4d9ec4b32787d7bd259f245f5d",
+  "inherited_statistical_selfchecks_note": "The original12synthetic statistical/helper checks refer to preservedV1source. This boundedV2review independently verified identical ASTs for bootstrap,metric,proof/helper andplot functions plus identical scientific plan fields; new provenance guards have separate13-check and independent fixture evidence."
+}

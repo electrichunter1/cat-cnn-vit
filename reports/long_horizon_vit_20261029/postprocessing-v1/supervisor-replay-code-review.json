@@ -1,0 +1,55 @@
+{
+  "schema": "long_horizon_supervisor_selected_replay_code_review_v1",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "replay_code_go": true,
+  "actual_replay_go": false,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "replay_selected.py": "0aa76b85cef2c6e5cb6b41cbd2e30eb8c7a1c81dc68ef36acd061379d16f9ea6"
+  },
+  "scope": "Independent read-only review of the new replay producer and its integration with the unchanged frozen driver/session. Reviewer ran only AST-extracted guards on synthetic NumPy arrays. No actual study score, checkpoint or prediction was read; no model construction/forward, GPU call, actual replay or executable edit occurred.",
+  "producer_checks": [
+    "Preflight requires complete quality and exact12canonical family/size/seed configs before opening any result/prediction. Two distinct source-bound replay-code approvals, gate/ready/training-complete/quality-envelope hashes and four source hashes must agree.",
+    "Every selected result must be a fresh raw300epoch run with the exact config/input/source/step provenance. Forty ordered look/history metrics reconstruct strict-greater earliest-tie selection; best.pt and its exact selected prediction/look SHA are joined to that result.",
+    "Selected checkpoint loading verifies exact config, inputs, selected epoch, raw weight kind and recorded metrics; every floating tensor must be finite float32 before strict state loading into the frozen factory.",
+    "Original and fresh arrays must have canonical integer5996-row IDs/targets/source labels, finite float32[5996,2] logits, finite float32scores, raw argmax predictions and softmax linkage. Actual forward assertions precede new softmax/argmax; exactly93positive64-row batches plus one44-row batch are required.",
+    "Fresh logits/scores must agree within1e-6 and raw decisions must agree exactly. A failed cell retains its false receipt and the attempt fails without a complete envelope; no threshold or new quality metric is computed.",
+    "Results, selected checkpoints/predictions/looks, immutable config/history/acknowledgements, source/label metadata, gates/reviews and source bytes are frozen before and after the producer interval. The existing session additionally rechecks all frozen data/cache/source bytes around GPU work.",
+    "A producer publication lock plus the unchanged four shared GPU locks permit one writer. Attempt directories cannot be reused, interrupted partials are retained, and completed child attempts block duplicate GPU execution even if top-level publication was interrupted.",
+    "Only a complete twelve-entry successful envelope is published. Fresh output and receipt hashes are rechecked before publication; all original training ledger/trace snapshots and post-replay accounting snapshots are linked."
+  ],
+  "accounting_and_resource_review": [
+    "Replay uses the frozen session deadline and cumulative43200second ledger, so actual replay time is charged to the same authorized budget and the original4writer-lock policy remains intact.",
+    "Completed training ledger/trace are durably snapshotted before the first replay. Existing snapshots must match complete.json, while current live ledger sessions and trace must retain the original exact prefix. Retries after failure retain original training snapshots and append new session accounting.",
+    "Twelve5996-row FP32passes require1128batches. Prior measured evaluation timing alone predicts about22.35seconds for six checkpoints per family, plus model loading, cache loading, serialization/hash/setup. This is an extrapolation; after training ends, root must check actual remaining budget before authorizing execution.",
+    "This code review is not actual-runtime approval. If little budget remains after training, the session fails closed at its remaining deadline and must not be presented as a completed twelve-checkpoint replay."
+  ],
+  "independent_synthetic_guards": {
+    "AST_only": true,
+    "Torch_model_GPU_or_actual_score_calls": false,
+    "accepted": "Identity logits/arrays and raw-logit tie selecting class0.",
+    "rejected_cases": 13,
+    "covered": "NaN/positiveInf/negativeInf in logits or scores; wrong float64 logits/scores; noninteger or reordered IDs; wrong targets/source labels; decisions inconsistent with raw argmax.",
+    "numeric_comparison": "A.001raw-logit perturbation fails the1e-6comparison; exact identity passes."
+  },
+  "downstream_integration_condition": {
+    "resolved_in_this_review": false,
+    "finding": "The previously reviewed analyzer850b2427still compares complete.json to live budget/trace paths and binds those mutable paths. Replay intentionally appends to them, so the analyzer would fail after replay or retain changed live dependency paths if run before it.",
+    "agreed_resolution": "Root has instructed the author to publish a new analysis version/plan while preserving v1source/plan/reviews. The new consumer must resolve verified immutable training snapshots, create them only from original complete-hash-matching live files if absent, and verify any later live ledger/trace is a legitimate prefix extension. Analysis dependencies must bind immutable snapshot paths.",
+    "condition": "Complete a separate review of that consumer delta before actual replay/final analysis publication. Producer code approval here does not waive this integration condition or authorize editing any live training source."
+  },
+  "remaining_actual_gates": [
+    "All twelve quality trajectories and their immutable completed envelope must exist.",
+    "Second independent replay-code approval and the exact source/result/checkpoint gate must be published.",
+    "Snapshot-aware analysis-consumer change must pass independent review without changing the live frozen training files.",
+    "Actual remaining-budget/memory/source readiness must be checked after training; no actual-runtime GO is supplied by this receipt.",
+    "The independent CPU all480-output audit must recompute metric-based earliest-best selection before final result approval; producer preflight itself uses hash-bound look/history metrics, not an independent all40raw-metric recomputation.",
+    "Actual fresh CUDA replay and both independent final numerical/interpretation reviews remain required."
+  ],
+  "material_producer_findings_remaining": [],
+  "decision": "Producer-code GO for exactly the frozen twelve selected raw checkpoints, conditional on the explicit downstream snapshot-consumer fix and future actual gates. No new training, selection, test/confirmation access or healthy completed replay restart is authorized."
+}

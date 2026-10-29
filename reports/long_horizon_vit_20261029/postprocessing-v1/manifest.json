@@ -1,0 +1,12 @@
+{
+  "preserved_files_sha256": {
+    "analyze_long.py": "850b24272d7b8a10795b691493d81c2345e6fc4f2618f84df8c380d7a08876f9",
+    "replay_selected.py": "0aa76b85cef2c6e5cb6b41cbd2e30eb8c7a1c81dc68ef36acd061379d16f9ea6",
+    "analysis-plan.json": "679b9732ebb3dc18adec7c8fe6d8e8453aa521fbadcd1ebe290ae0f71c71f7e1",
+    "analysis-selfchecks.json": "1d885957a52a0ccbe1fb5a3d3d032183007c3b4d9ec4b32787d7bd259f245f5d",
+    "analysis-code-review.json": "e45158e215103abe09258c42a59d543fa6dd0e75be9c9b4b065ee5d79184c84e",
+    "supervisor-analysis-code-review.json": "75ed883e213c2f6303f958e1deb17c7d169f256098cbc80aa26aa97e094cdb92",
+    "independent-analysis-probes.json": "b2e4f39893a6d101858dbf46fc40d5ac08cee387eb868b4ee9050ea507784bb9"
+  },
+  "scope": "Postprocessingv1 sources/plan/reviews; no training input or result changed."
+}

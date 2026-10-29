@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "analysis_source_sha256": "850b24272d7b8a10795b691493d81c2345e6fc4f2618f84df8c380d7a08876f9",
+  "metric_reference_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "tests": [
+    "frozen_metric_SHA_and_AST_only_no_torch_helpers",
+    "perfect_metrics_confusion_AP_AUC_and_compare",
+    "tied_scores_rawargmax_class0_and_tieaware_AUC_AP",
+    "wrong_recorded_metric_fails_closed",
+    "seven_strata_2000_draws_constant_correctness_exact",
+    "deterministic_shared_draws_identical_paired_delta_zero_complements_sum1",
+    "fractional_epoch_seed_correctness_is_not_thresholded_as_an_ensemble",
+    "raw_proof_true_typed94batch5996row_contract_and_six_failures",
+    "frozen_sampler_odd63_coverage_and_deterministic_reconstruction",
+    "AST_extracted_fixed300_schedule_boundaries",
+    "save_new_idempotent_exact_and_rejects_different_existing_artifact",
+    "both_requested_figures_render_PNG_PDF_synthetic_only"
+  ],
+  "test_count": 12,
+  "actual_quality_scores_read": false,
+  "Torch_model_GPU_or_image_cache_calls": false,
+  "scope": "Synthetic arrays, AST-only frozen CPU helpers and temporary synthetic plots; no study score file opened. Temporary outputs removed."
+}
