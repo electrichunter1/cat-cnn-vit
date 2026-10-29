@@ -1,0 +1,47 @@
+{
+  "checked_at_utc": "2026-10-29T03:05:17.347044+00:00",
+  "schema_version": "fullframe_quality_progress_v1",
+  "passed": false,
+  "complete": false,
+  "completed_quality_runs": 2,
+  "expected_quality_runs": 8,
+  "runs": [
+    {
+      "model": "cnn",
+      "size": 1000,
+      "output": "runs/imagenet_fullframe_scale_20261028/cnn_1000_seed42",
+      "optimizer_updates": 500,
+      "selected_epoch": 13,
+      "artifact_sha256": {
+        "best.pt": "0a3646ef86d1a99ad34ca53af6a28add84ca955606ce6a546437feb7e4b410a5",
+        "config.json": "d79c0e34f6de358354928646080067dc92b83193c410b9d68d8d90611802744a",
+        "epoch10-diagnostic.pt": "d3eade83cfd840abaeb5b2ee828a4bad1225df92e2d3c500af81ded34027b967",
+        "gpu-telemetry.jsonl": "4f89815fba7f273647d3c57c3f656fa7c52f57e6e5edb252fc55bb20e2f580ed",
+        "history.jsonl": "9033cbc9029fc3a474c14473711172b0df8cda50dbc115fdb6e3f761952fc9fa",
+        "last.pt": "dcb03eb142b9c6e531969ce9b76eca3a32b7fada8f632a849bc4b1d47112af8f",
+        "result.json": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d",
+        "test-predictions.csv": "920669d72e29ddd93ea742fe689d3b2fb1ef99fc30a52d90b2f333d15807d7bd",
+        "test-predictions.npz": "69b881e38db21cac6898e2652008f3e900dbf4e7ec4bff44fa815a2b36134fe8"
+      }
+    },
+    {
+      "model": "vit",
+      "size": 1000,
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000_seed42",
+      "optimizer_updates": 500,
+      "selected_epoch": 25,
+      "artifact_sha256": {
+        "best.pt": "264571b40d141c404663745b9196cfcce2dc94019db80e25e5d46263f44ddde6",
+        "config.json": "e13997527db92abc603d52cbdae9486319d0cc90d03db647bba752cd7679b2b8",
+        "epoch10-diagnostic.pt": "db9a9003da61e771e59c500e64ee5e3b85fd946a891fb33949e01bfd8cc466f1",
+        "gpu-telemetry.jsonl": "8b2b9914f16cc19ce2b9077e0f3f28aeb5e6839e241e9801eccf65660bdfb216",
+        "history.jsonl": "334358566e167d96b3df2a2b46958c960cf1697be5e138c450efc42d4c7b376c",
+        "last.pt": "31a14953402b20e2e02f1c29b277035e8819b2f9a797e8e8a65b9c023a02d555",
+        "result.json": "415339677eda56dc63bb52f2ea24a0cb4e490bc3154c398aa1909016876021bf",
+        "test-predictions.csv": "225351808584ed4748d59ec8703e01ec47de4738b44453d71adb15ec22a33fed",
+        "test-predictions.npz": "96c63f65b40251228a59262288b57c12a5390b17242ab9048fb71b6c25bf9f6e"
+      }
+    }
+  ],
+  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim."
+}

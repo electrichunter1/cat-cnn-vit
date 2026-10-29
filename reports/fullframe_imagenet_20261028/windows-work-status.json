@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:03:15.880410+00:00",
+  "checked_at_utc": "2026-10-29T03:05:17.347044+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -23,8 +23,8 @@
       "rows": 50000
     }
   },
-  "quality_training_started": false,
-  "corrected_quality_runs_completed": 0,
+  "quality_training_started": true,
+  "corrected_quality_runs_completed": 2,
   "preparation_review": {
     "status": "GO for preparation only",
     "reviewers": [
@@ -186,7 +186,7 @@
     ],
     "scheduling": "After all conditions pass, no additional coordinator scheduling round or human permission is needed. If any condition fails, do not launch.",
     "planned_prelaunch_receipt": "reports/fullframe_imagenet_20261028/prelaunch-go.json",
-    "actual_data_and_runtime_reviews": "All exact gates passed: complete actual data and two independent actual-runtime reviews. Approved protocol and prelaunch GO prepared for commit/push before quality launch.",
+    "actual_data_and_runtime_reviews": "Both independent actual-data and actual-runtime reviews passed; approved protocol and prelaunch GO committed/pushed348bd9f before serial8job quality launch.",
     "final_results_and_slides": "Mac coordinator independently verifies final artifacts/results and owns Slides."
   },
   "actual_data_validation": {
@@ -199,11 +199,26 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "approved_pending_commit_and_launch",
+    "stage": "running",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
     "planned_run_root": "runs/imagenet_fullframe_scale_20261028",
-    "runtime_workers": 2
+    "runtime_workers": 2,
+    "queue_pid": 49072,
+    "launch_attestation": "quality-launch-attestation.json",
+    "live_state": "work/fullframe-quality-queue-state.json",
+    "live_log": "work/fullframe-quality-queue.log",
+    "error_log": "work/fullframe-quality-queue.error.log",
+    "initial_current_job": {
+      "model": "vit",
+      "size": 1000,
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000_seed42",
+      "epochs": 125,
+      "optimizer_steps": 500,
+      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000 --output runs/imagenet_fullframe_scale_20261028/vit_1000_seed42"
+    },
+    "expected_minutes_from_launch": "35-45 estimate, excluding post-run replay/matrix/maps/reviews",
+    "completed_run_artifacts": "quality-progress.json"
   }
 }

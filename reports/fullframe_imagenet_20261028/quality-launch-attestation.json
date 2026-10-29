@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-10-29T03:04:47.809148+00:00",
+  "quality_training_started": true,
+  "host": "BuzzPC",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "queue_pid": 49072,
+  "prelaunch_commit": "348bd9f01fed38508c538a5162cf24d6f29dadb9",
+  "prelaunch_go_sha256": "e0b5e657f9adef207be87985f3089dab44973dc8aeda1dc8b6080c4daa1475e9",
+  "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+  "first_quality_job": {
+    "model": "cnn",
+    "size": 1000,
+    "recorded_source_commit": "348bd9f01fed38508c538a5162cf24d6f29dadb9",
+    "last_recorded_epoch_at_snapshot": 125,
+    "optimizer_updates_completed_at_snapshot": 500,
+    "all_epoch_coverage_complete": true,
+    "observed_gpu_percent_max": 97
+  },
+  "million_image_quality_jobs_started_at_snapshot": false,
+  "queue_state": {
+    "stage": "running",
+    "updated_at_utc": "2026-10-29T03:04:24.4176929Z",
+    "current_job": {
+      "model": "vit",
+      "size": 1000,
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000_seed42",
+      "epochs": 125,
+      "optimizer_steps": 500,
+      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000 --output runs/imagenet_fullframe_scale_20261028/vit_1000_seed42"
+    },
+    "detail": "Fresh quality training; prior outputs are preserved."
+  },
+  "scope": "Actual quality queue started after both independent actual-data and runtime reviews and pushed prelaunch GO. Final quality claims remain subject to all-row replay and final audits; no settings change after any quality scoring."
+}
