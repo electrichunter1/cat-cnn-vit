@@ -6,7 +6,8 @@
     "All8 quality result.json files durable and queue stopped after complete",
     "Same frozen132 executable bytes as prelaunch; approved protocol unchanged",
     "No concurrent GPU workload or data audit writer",
-    "Preserve all existing outputs; commands refuse overwrites"
+    "Executor must reject EVERY pre-existing stage output before invoking any command, including strict verifier output which can otherwise overwrite; stop on every nonzero process exit",
+    "Before explanations: matrix ready-for-review.json must have passed=true, complete=true, ready_for_review=true and exact eight cells, with matrix/certificate/checkpoint/CSV reference hashes rechecked"
   ],
   "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
   "fixed_explanation_indices_sha256": "d084dbd4abdf16157a838865b71272ed6a2aba0b6aa13fa42af38aa27db3bafd",
@@ -26,7 +27,16 @@
         "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
         "--workers",
         "2"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
+        "schema_version": "prediction_replay_v1",
+        "passed": true,
+        "complete": true,
+        "runs_count": 8,
+        "finite_fp32_raw_batches_per_run": 196
+      }
     },
     {
       "name": "strict_eight_run_verification",
@@ -43,7 +53,15 @@
         "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
         "--output",
         "reports/fullframe_imagenet_20261028/eight-run-verification.json"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/eight-run-verification.json",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/eight-run-verification.json",
+        "passed": true,
+        "complete": true,
+        "completed_runs_verified": 8,
+        "expected_runs": 8
+      }
     },
     {
       "name": "paired_matrix",
@@ -60,7 +78,17 @@
         "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix",
         "--workers",
         "2"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/ready-for-review.json",
+        "schema_version": "paired_preprocessing_ready_for_review_v1",
+        "passed": true,
+        "complete": true,
+        "ready_for_review": true,
+        "cells_count": 8,
+        "selected_checkpoint_hashes_join_both_strict_certificates": true
+      }
     },
     {
       "name": "explanations_trained-crop_tested-crop",
@@ -93,7 +121,26 @@
         "tanh",
         "--threads",
         "4"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
     },
     {
       "name": "explanations_trained-crop_tested-full_frame",
@@ -129,7 +176,26 @@
         "--source-dimensions",
         "data/external/imagenet_fullframe/cache/validation-source-dimensions.npy",
         "--allow-cross-preprocessing"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
     },
     {
       "name": "explanations_trained-full_frame_tested-crop",
@@ -163,7 +229,26 @@
         "--threads",
         "4",
         "--allow-cross-preprocessing"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
     },
     {
       "name": "explanations_trained-full_frame_tested-full_frame",
@@ -198,7 +283,26 @@
         "4",
         "--source-dimensions",
         "data/external/imagenet_fullframe/cache/validation-source-dimensions.npy"
-      ]
+      ],
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
     }
   ],
   "after_producers": "Two independent actual-result/map audits, exact selected-checkpointSHA joins, genuine GitHub screenshot, hash-bound ready-for-slides receipt. Mac owns finalSlides and both-computer artifact verification."

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:14:34.601206+00:00",
+  "checked_at_utc": "2026-10-29T03:22:38.327130+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -228,7 +228,7 @@
       "optimizer_steps": 39070,
       "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 1000000 --output runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42"
     },
-    "latest_recorded_epoch_count": 2,
+    "latest_recorded_epoch_count": 8,
     "million_image_cnn_started": true,
     "million_start_attestation": "million-training-start-attestation.json"
   },
@@ -240,5 +240,6 @@
     "completed_runs_reviewed": 6,
     "complete_eight_run_audit": false,
     "actual_all_row_replay_pending": true
-  }
+  },
+  "postrun_plan_review": "CLI paths checked; explicit executor no-overwrite/stop-on-failure and matrix-ready/hash join guards added to plan. No code changed; actual postrun producer execution awaits all8 completed jobs."
 }
