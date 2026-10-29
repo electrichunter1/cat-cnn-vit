@@ -1,0 +1,246 @@
+{
+  "schema_version": "independent_subset_metrics_controller_review_v1",
+  "created_at_utc": "2026-10-29T16:45:46.354712+00:00",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "metrics_controller_go": true,
+  "scope": "Static source review and tiny synthetic CPU/AST fixtures only. Actual function bodies were extracted without importing experiment, torch, torchvision or model modules. No classifier/model forward, GPU call, training, actual outcome selection, cache/data/source/deck edits or launch. Only this review JSON was written; temporary fixture files were removed.",
+  "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+  "protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+  "source_bindings_sha256": {
+    "experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47"
+  },
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+  "prior_actual_data_review_sha256": "7af0131c4cb41e2cc43ae4cc645465eea1756c1c1c106a99e59c07fbba5a2d07",
+  "actual_runtime_profile_reviewed": false,
+  "requires_separate_runtime_budget_and_supervisor_go": true,
+  "quality_training_go": null,
+  "confirmation_release_go": false,
+  "verdict": "No remaining material blocker found in the final metric, fidelity, resume and controller/split-access paths within this review scope. This is a metrics/controller GO, conditional on the separate runtime-budget/source-freeze/sole-writer approval and a later independent confirmation release.",
+  "current_protocol": {
+    "initial_architecture_LR_screen": "All eight architectures x identical LR[1e-4,3e-4,1e-3],24 configurations at128/bilinear,seed42,10 epochs with common20epoch horizon.",
+    "architecture_promotion": "Highest last-three-epoch mean BA then corresponding mean AUC, fewer parameters and lexical name within protected CNN/ViT groups. Same10epoch fidelity; no fuzzy0.005 tolerance.",
+    "preprocessing": "Each protected architecture uses its selected LR for the full128/224 x bilinear/bicubic matrix at10epochs; selected cell extends to20. The existing128/bilinear screen result is preserved at10 even after a20epoch extension.",
+    "seeds_and_controls": "Optimized finalist configurations reuse seed42 and add fresh123 at20epochs. Prospective original CNN32 and ViT128 controls use128/bilinear,LR3e-4,seeds42/123,20epochs; exact existing configs may be reused.",
+    "primary_choice": "Before confirmation, rank finalists AND baseline controls by mean across seeds of their20epoch last-three-mean BA, mean AUC, parameters and declared remaining tie keys. A baseline may win. Selected-best-checkpoint metrics are reported separately.",
+    "checkpoint_selection": "Every epoch within the requested fidelity is eligible; maximum raw-argmax tuning BA, exact ties earliest. This differs from the historical million-run10-look protocol and must not be described as matching that historical selection budget.",
+    "thresholds": "For each unique final selected checkpoint, freeze the largest score cutoff giving>=80% tuning cat recall, with score>=cutoff and complete ties included. No confirmation-derived cutoff.",
+    "final_inventory": "At most8 unique final checkpoint paths:2optimized pipelines+2baseline controls x2seeds, deduplicated only when exact config/checkpoint paths coincide; roles retained. Confirmation remains closed pending separate release."
+  },
+  "closed_material_findings": [
+    {
+      "id": "P1_exact_fidelity_substitution",
+      "status": "closed",
+      "original_trigger": "After promoting a run to20epochs, restarting the driver could request10 but receive latest20epoch result, contaminating screen/preprocessing comparisons.",
+      "closure": "run now checks exact result-eNNNN first, requires matching trained_epochs/config identity and validates immutable checkpoint, prediction and per-fidelity history hashes. Missing exact receipt with a latest result at>=requested fidelity fails closed.",
+      "references": [
+        "experiment.py:197-212",
+        "experiment.py:260-266",
+        "driver.py:38-49"
+      ]
+    },
+    {
+      "id": "P2_unacknowledged_resume_artifacts",
+      "status": "closed",
+      "original_trigger": "An interruption between best/history writes and last checkpoint acknowledgement could leave future history/best state accepted on retry.",
+      "closure": "Resume requires epochs exactly1..last_epoch, exact acknowledged history/best file SHAs and earliest tied selected epoch/value agreement. last checkpoint is written to partial then renamed. Inconsistent state fails closed instead of silently retrying with corrupted provenance.",
+      "references": [
+        "experiment.py:217-226",
+        "experiment.py:245-253"
+      ]
+    },
+    {
+      "id": "prospective_equal_LR_budget",
+      "status": "closed_by_before_scoring_design_amendment",
+      "closure": "All8architectures now receive the same3LR screen before architecture selection. The old optional post-preprocessing LR stage is removed. Preprocessing retains the chosen architecture LR; interactions are not exhausted.",
+      "references": [
+        "driver.py:38-49",
+        "search-protocol.json:phases"
+      ]
+    },
+    {
+      "id": "promotion_vs_checkpoint_statistic",
+      "status": "closed",
+      "closure": "promotion_score is mean of last3completed tuning BA/AUC with exact epochIDs; tune remains the selected best-checkpoint metrics. Driver ranks by promotion_score and preserves both fields in ledger/final summaries.",
+      "references": [
+        "experiment.py:263-264",
+        "driver.py:15-17",
+        "driver.py:24-26",
+        "driver.py:55-60"
+      ]
+    },
+    {
+      "id": "baseline_primary_eligibility",
+      "status": "closed",
+      "closure": "Primary ranking includes finalists+baseline controls before confirmation, so an original baseline may legitimately win; no forced architecture-improvement claim.",
+      "references": [
+        "driver.py:56-60",
+        "driver.py:72"
+      ]
+    }
+  ],
+  "cpu_fixture_results": [
+    {
+      "name": "independent_tie_aware_metrics",
+      "passed": true,
+      "valid_cases": 214,
+      "details": "Quantized scores across n4/11/37; compare actual rank_metrics AUC to independent all-positive-negative pairwise wins+half-ties, AP to direct unique-cutoff cumulative precision/recall increments, BA to independently computed class-specific correctness. All within1e-12. These fixtures ran on the unchanged rank_metrics function before final run/controller-only edits.",
+      "references": [
+        "experiment.py:110-126"
+      ]
+    },
+    {
+      "name": "confirmation_access_guard",
+      "passed": true,
+      "details": "Actual Data constructor called with include_confirm=True raises at its first statement before file/tensor access. Static default search/profile paths use train+tune IDs only.",
+      "references": [
+        "experiment.py:128-143"
+      ]
+    },
+    {
+      "name": "exact_fidelity_cache_guards",
+      "passed": true,
+      "probes": 5,
+      "details": [
+        "Exacte10 selected even when latest result ise20",
+        "Missinge10 with latere20 rejected",
+        "Modified immutable selected checkpoint rejected",
+        "Modified immutable tuning predictions rejected",
+        "Modified per-fidelity history rejected"
+      ],
+      "references": [
+        "experiment.py:200-210"
+      ]
+    },
+    {
+      "name": "acknowledged_resume_guards",
+      "passed": true,
+      "probes": 7,
+      "details": [
+        "Contiguous acknowledged history and earliest tied best accepted",
+        "History ahead of last checkpoint rejected",
+        "Noncontiguous history rejected",
+        "Later tied best checkpoint rejected",
+        "Wrong best metric value rejected",
+        "Changed best file SHA rejected",
+        "Changed history SHA rejected"
+      ],
+      "execution": "Extracted actual guard statements; fake torch.load returned tiny metadata dict only, no tensors/models loaded.",
+      "references": [
+        "experiment.py:220-225"
+      ]
+    },
+    {
+      "name": "last_three_promotion_expression",
+      "passed": true,
+      "details": "Actual promotion expression on synthetic history selected epochs8,9,10 and returned BA0.8/AUC0.6, separate from the single-epoch maximumBA0.9.",
+      "references": [
+        "experiment.py:263"
+      ]
+    },
+    {
+      "name": "actual_final_controller_orchestration",
+      "passed": true,
+      "scenarios": [
+        {
+          "name": "distinct_finalists_controls",
+          "initial_and_restart_pass": true,
+          "synthetic_dispatches": 80,
+          "unique_frozen_checkpoints": 8
+        },
+        {
+          "name": "finalists_equal_exact_controls",
+          "initial_and_restart_pass": true,
+          "synthetic_dispatches": 80,
+          "unique_frozen_checkpoints": 4,
+          "roles_preserved": [
+            "finalist",
+            "baseline"
+          ]
+        },
+        {
+          "name": "original_baseline_wins",
+          "initial_and_restart_pass": true,
+          "synthetic_dispatches": 80,
+          "unique_frozen_checkpoints": 8,
+          "primary": "cnn32/128/bilinear/lr3e-4"
+        }
+      ],
+      "details": "Executed actual configuration/choose/trial/main functions against a tiny CPU fake run producer; all stage selections stayed at10epochs, all24architecture-LR anchors and6factorial variants occurred per pass, two fresh finalist seeds and four baseline-seed dispatches occurred per pass, selected-checkpoint BA was deliberately inverted relative to promotion BA to prove promotion governs choice. Frozen paths were unique, all80%-recall cutoffs matched complete-tie rule, and confirmation_opened stayed false. Includes initial and restarted controller passes; no real training was dispatched.",
+      "references": [
+        "driver.py:34-74"
+      ]
+    },
+    {
+      "name": "score_cutoff_ties",
+      "passed": true,
+      "cases": 3,
+      "details": "Actual threshold expression tested on tied and untied positive scores. Selected cutoff reaches>=80% recall and no larger observed score cutoff does; all ties retained.",
+      "references": [
+        "driver.py:64-68"
+      ]
+    }
+  ],
+  "static_path_assessment": [
+    {
+      "path": "metric formulas",
+      "assessment": "AUC groups identical scores and uses trapezoidal ROC integration, giving proper half credit for ties. AP uses recall increments times precision at complete score groups, not trapezoidal PR area. Binary confusion, recall, specificity, precision and pooled actual-mixture BA are correct for valid evaluator output.",
+      "references": [
+        "experiment.py:110-126"
+      ]
+    },
+    {
+      "path": "raw decisions and FP32 evaluation",
+      "assessment": "Evaluation requires2float32 finite raw logits per input; decisions come from raw-logit argmax and scores from softmax. Rounded score0.5 does not overwrite raw decisions. Tune predictions store logits, targets, scores, decisions, primary labels and exact source row IDs.",
+      "references": [
+        "experiment.py:160-175"
+      ]
+    },
+    {
+      "path": "fresh fold indexing and confirmation sealing",
+      "assessment": "Data forms the union of new train+tune only and uses source-ID lookup for pixels/labels. Confirmation inclusion raises; driver never requests it. The image arrays physically also contain sealed/quarantined rows, so the guarded membership selection remains important. Metadata inspection is allowed for data audit, not outcome selection.",
+      "references": [
+        "experiment.py:128-143",
+        "driver.py:64-74"
+      ]
+    },
+    {
+      "path": "class weighting",
+      "assessment": "Actual train counts yield fixed N/(2*classcount) weights, applied once to unreduced CE and then ordinary per-example mean. FullCoverageBatches visits every training row once per epoch. No historical199weight ratio is reused and no replacement oversampling is introduced.",
+      "references": [
+        "experiment.py:215-216",
+        "experiment.py:232-243"
+      ]
+    },
+    {
+      "path": "continuation state",
+      "assessment": "Config identity excludes target epochs and includes20epoch horizon. Continuation restores model, optimizer, global RNGs and augmentation RNG, while epoch sampler and LR formula continue at acknowledged epoch. Requested-fidelity best checkpoint/prediction/history/results remain separate snapshots. GPU bitwise equivalence was not tested in this review.",
+      "references": [
+        "experiment.py:211-236",
+        "experiment.py:260-266"
+      ]
+    },
+    {
+      "path": "tie rules",
+      "assessment": "Checkpoint improvement uses strict>, so equal BA keeps earlier epoch; resume independently checks earliest tied history winner. Configuration/final mean ties have explicit deterministic secondary keys, with no fuzzy equivalence band. Tiny gaps remain noisy observations.",
+      "references": [
+        "experiment.py:222-224",
+        "experiment.py:245-248",
+        "driver.py:15-17",
+        "driver.py:60"
+      ]
+    }
+  ],
+  "remaining_execution_conditions_and_limits": [
+    "Runtime profile and cumulative7200s admission/reserves, sole-GPU-writer lock, CUDA device/numerical gates and quality-go frozen-file inventory require the separate supervisor/runtime approval. This reviewer did not execute or validate actual GPU performance.",
+    "Before confirmation release, independently verify the actual completed trial inventory/histories/configs, immutable checkpoint/prediction/history SHAs, all-seed membership, recalculated promotion statistics, selected earliest maxima, saved source-ID order and per-checkpoint80%-recall cutoffs. This static/CPU GO does not certify future actual result files.",
+    "The final release is deliberately unavailable in Data. A separate guarded confirmation evaluator must join every frozen checkpoint/threshold to actual data and report all prelisted unique checkpoints; do not open confirmation through the search class.",
+    "Final mean tuning scores remain selection-biased: seed42 influenced HPO and both seeds are used to choose primary. Confirmation is the prospective evaluation; it must not pick a different winner, seed, preprocessing setting or threshold.",
+    "Primary pipeline selection uses last3-mean metrics, whereas evaluated checkpoint is maximum-BA epoch. Preserve both statistics and the exact rule in all reports; do not call the promotion statistic the selected-checkpoint score.",
+    "Actual negative-mixture weights and sampled prevalence differ between tune/confirmation/historical/Kaggle conditions. Report fractions versus percentages and percentage-point differences correctly; AP/precision need prevalence and subgroup-mixture disclosure. Five primary cat classes are not verified any-visible-cat labels.",
+    "The 450-cat confirmation pool limits recall and paired-difference precision. Conservative pHash screening does not prove complete near-duplicate independence. No guaranteed improvement, global-best architecture or100%certainty claim follows from this plan."
+  ]
+}

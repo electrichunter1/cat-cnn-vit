@@ -1,0 +1,323 @@
+{
+  "schema_version": "independent_subset_preprocessing_review_v1",
+  "created_at_utc": "2026-10-29T16:33:18.861444+00:00",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "data_and_preprocessing_design_go": true,
+  "actual_data_audit_passed": true,
+  "training_execution_reviewed": false,
+  "quality_training_go": null,
+  "confirmation_release_go": false,
+  "scope": "Independent design, frozen metadata, full four-cache checksums, source-ID/label/hash joins and dedup verification only. No classifier forward, training, GPU work, source/data/deck modification or launch. Only this review JSON was written. Root is sole implementation/GPU writer.",
+  "limits": "This clears the actual data/preprocessing design with the documented pre-outcome amendments. It does not clear runner/resume/numerical/runtime/cap guards or release confirmation. No 100% certainty of improvement, global optimality, semantic-label correctness or complete near-duplicate independence is possible from these checks.",
+  "git_head_at_review": "bb1e5f1db02090cb92e5948e25e998c92a27770b",
+  "bindings": {
+    "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "data_ready_files_independently_full_rehashed": {
+      "folds.npz": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+      "selected-ids.npy": "800e62aac98d0c45df8362744dd72215fba541677de7b2df950fe41078cc5e61",
+      "selected-source-labels.npy": "c8c111f7e2d553fabe70594a7e854c75a956a8b15265c578e9522f53be9a7e85",
+      "phash64.npy": "ffbe6b9b090db9ea5b8e83425c8b4f03b7d5d37a9bc050255722f780fd5ef728",
+      "quarantine.json": "3588935db0c4c022ac75bfdcbc350db87a778e52ed6ac587e2684486102b71b8",
+      "cache\\128-bicubic.npy": "8ad108da9e8d02cf7117a8bac3ef5edebaa24e98fe9cbdf9177766c7b68529b8",
+      "cache\\128-bilinear.npy": "865f3afb4ea410ecbeed87aa6b4989f607391c93de5f73a9a87ac658cc43fe78",
+      "cache\\224-bicubic.npy": "e53732125506e5095950f8323675148e9e6337536387ee7b2b5a80e6ee5c52b7",
+      "cache\\224-bilinear.npy": "800ef609fee0b25372ad8b87701337760d3ce823552e1193a392e2624dab2b30",
+      "fold-manifest.csv": "41af20c2ba419064b54eb04cb7a1dfab4d97f70e6ef8afed9389b9ad9586183a"
+    },
+    "producer_prepare_sha256": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2",
+    "pilot_exclusion_code_sha256": "9fa79730585494452794671715594b4f787a553e7f43917debbabed9edc38087",
+    "pilot_exclusion_receipt_sha256": "9ebcb5adb720f26cabc2b15b938af24ca46c49326285d515fa6d19d03f29049e",
+    "supervisor_plan_sha256_at_review": "ca414418f9da41bd72a6909b137f5fc6f0047d8bee6fd41b58958ddc6619476c",
+    "selection_sha256": "a218f2807f97cb8100d36a1df3c2a6b10dedddffed0dd1ecd208ef3fb27afa44",
+    "source_dataset": "benjamin-paine/imagenet-1k",
+    "source_revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+    "source_tree_sha256": "e697e40c5732186c8fa1b2ed43f55699088c3d5d395004cfbc4367ebc6665fe1",
+    "historical_cache_audit_sha256": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1",
+    "historical_identity_audit_sha256": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+    "source_metadata_sha256": {
+      "train-labels.npy": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+      "train-source-sha256.npy": "857b824caa7d27737a1df247f716f4d9265318bc1c1231e2209f956610f9d2fc",
+      "train-pixel-sha256.npy": "79f238cde5b78ee4b6aaa7d579e1ef1e77e7cca7f133963495bab8cdbb37a9ce",
+      "train-source-identities.npy": "ca33ee4d5e5bd2ee9c8f80407176f252d7ea08a3149fe25fd3e30918b1e6264f",
+      "train-source-dimensions.npy": "fc7d588f2c19598c0f06143ca3465ce7e8100906d888a9f8d0b2c291fc0bbb71",
+      "frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+    },
+    "pilot_manifest_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\benchmark-51200\\source-manifest.csv",
+    "pilot_manifest_sha256": "87b02bb3422abad86834bb13bbb27db579845579663b180df96d32bd9c103528"
+  },
+  "actual_fold_counts": {
+    "train": {
+      "total": 19994,
+      "cats": 3997,
+      "dogs": 7997,
+      "other_negatives": 8000,
+      "cat_class_counts": {
+        "281": 800,
+        "282": 799,
+        "283": 800,
+        "284": 799,
+        "285": 799
+      },
+      "sampled_cat_prevalence": 0.19990997299189756,
+      "dog_fraction_of_negatives": 0.4999062324185785
+    },
+    "tune": {
+      "total": 5996,
+      "cats": 1997,
+      "dogs": 1999,
+      "other_negatives": 2000,
+      "cat_class_counts": {
+        "281": 398,
+        "282": 400,
+        "283": 400,
+        "284": 400,
+        "285": 399
+      },
+      "sampled_cat_prevalence": 0.33305537024683124,
+      "dog_fraction_of_negatives": 0.49987496874218557
+    },
+    "confirm": {
+      "total": 19985,
+      "cats": 450,
+      "dogs": 9998,
+      "other_negatives": 9537,
+      "cat_class_counts": {
+        "281": 89,
+        "282": 83,
+        "283": 96,
+        "284": 89,
+        "285": 93
+      },
+      "sampled_cat_prevalence": 0.022516887665749313,
+      "dog_fraction_of_negatives": 0.5117993345277707
+    }
+  },
+  "eligible_pool_independent_recalculation": {
+    "method": "Intersect representative source-RGB-hash and 128px cached-RGB-hash unique_candidates, each excluding official-validation exact hashes and conflicting binary-label hash groups. Metadata only; no official-validation model scoring.",
+    "eligible_total": 1274412,
+    "cats": 6474,
+    "dogs": 146857,
+    "other_negatives": 1121081,
+    "eligible_cat_class_counts": {
+      "281": 1294,
+      "282": 1287,
+      "283": 1300,
+      "284": 1296,
+      "285": 1297
+    },
+    "unused_by_old_quality_train_and_internal_reserve": {
+      "total": 272412,
+      "cats": 474,
+      "dogs": 31404,
+      "other_negatives": 240534
+    },
+    "references": [
+      "data/imagenet128.py:144-160",
+      "scripts/prepare_fullframe_imagenet.py:67-89",
+      "work/subset-search-20261029/prepare.py:28-59"
+    ]
+  },
+  "independent_actual_checks": [
+    {
+      "check": "Full data-ready file hashes",
+      "passed": true,
+      "details": "All 10 files matched byte SHA256, including all four complete 128/224 bilinear/bicubic image arrays, final folds, selected IDs/labels, pHash, quarantine and source manifest. Final data-ready hash unchanged across the audit. Hashing plus metadata audit took 6.704 seconds; disk reads finished before this report."
+    },
+    {
+      "check": "Fold uniqueness and exact source membership",
+      "passed": true,
+      "details": "45,975 final selected rows are within the 46,474 prepared source IDs; IDs are unique within/across folds. Original source SHA, 128px cached-pixel SHA and exact filename are unique across all final folds. selected-source-labels exactly equal canonical source labels indexed by selected-ids."
+    },
+    {
+      "check": "Official split exact separation",
+      "passed": true,
+      "details": "For every final fold, source-RGB and 128px-pixel SHA sets have zero intersection with official-validation hashes. This uses metadata only and does not imply all perceptual duplicates have been eliminated."
+    },
+    {
+      "check": "Complete source manifest join",
+      "passed": true,
+      "details": "Every final CSV row, in order, matches split, canonical source row, exact source filename, primary label, binary label and canonical source-RGB SHA; no missing/extra/substituted rows."
+    },
+    {
+      "check": "Prepared shard coverage",
+      "passed": true,
+      "details": "All 310 original training shard paths/SHA references and selected-row counts in producer receipt exactly match train-audit offsets and selected IDs. The producer rehashed and decoded each selected original. This reviewer did not repeat a new 153GB raw-corpus scan or decode every original."
+    },
+    {
+      "check": "Exact pHash quarantine",
+      "passed": true,
+      "details": "Independently enumerated all possible cross-fold pairs within Hamming<=4 using five disjoint chunks of the recorded 64-bit pHash values, then verified actual Hamming distance. Exactly six pairs and twelve rows match quarantine.json. Every quarantined row is absent from final folds. This verifies the chosen screen, not its sensitivity to every type of near duplicate."
+    },
+    {
+      "check": "Pilot amendment exactness",
+      "passed": true,
+      "details": "All 51,200 pilot filenames joined canonical train filenames. Final confirmation equals prepilot confirmation minus exactly 487 pilot IDs, with no refill and train/tune order/membership unchanged. Final confirmation has zero old1m, old internal-reserve or pilot ID overlap."
+    },
+    {
+      "check": "Image-array headers",
+      "passed": true,
+      "details": "All four arrays are uint8 [46474,3,size,size], size128 or224 as named. No preexisting 128px image is used as the 224px source in the audited producer."
+    }
+  ],
+  "closed_findings_and_amendments": [
+    {
+      "finding": "Nominal confirmation contained discarded-pilot training images",
+      "closed": true,
+      "observed": "24 cats and463 other negatives, zero dogs, were in benchmark-51200. These were removed before any new model scoring; pHash had already removed2 confirmation dogs. Final confirmation is19,985, not20,474. Cat counts are89/83/96/89/93, not94/87/100/96/97.",
+      "references": [
+        "scripts/prepare_fullframe_benchmark.py:34-74",
+        "work/subset-search-20261029/exclude_pilot.py:9-27"
+      ]
+    },
+    {
+      "finding": "Initial instruction suggested20k tuning negatives; current agreed study has4k nominal tuning negatives",
+      "closed": true,
+      "decision": "Root explicitly clarified with supervisor before scoring: retain nominal2k cats+2k dogs+2k other (6k total), now5,996 after pHash. This is an amended, cheaper pilot design. Do not claim20k tuning negatives or rare-FPR precision unsupported by4k."
+    },
+    {
+      "finding": "Prepared negative train/tune draw differs from original plan paragraph",
+      "closed": true,
+      "decision": "Root and supervisor explicitly accepted drawing new train/tune negatives from all remaining eligible rows after sealing unused confirmation. Historical exposure is disclosed, every candidate is fresh scratch, and new train/tune/final are disjoint. No scientific need to redo healthy caches merely to make all tuning rows historically unused; the plan and report must preserve this amendment.",
+      "actual_exposure": {
+        "train": {
+          "old1m": 16351,
+          "old_reserve": 667,
+          "pilot": 501
+        },
+        "tune": {
+          "old1m": 4959,
+          "old_reserve": 355,
+          "pilot": 159
+        },
+        "confirmation": {
+          "old1m": 0,
+          "old_reserve": 0,
+          "pilot": 0
+        }
+      },
+      "caution": "These categories overlap; never add them as disjoint counts. Historical exposure still limits independence from prior human hypotheses, even though no old weights enter the new models."
+    },
+    {
+      "finding": "Exact50/50 negative-mixture wording after removals",
+      "closed": true,
+      "decision": "Use actual fixed-fold pooled BA as preregistered primary and disclose actual stratum counts. Confirmation negatives are51.1799% dogs after pilot filtering. If reporting an exact50/50 standardized BA, calculate it explicitly as0.5*cat_recall+0.25*dog_specificity+0.25*other_specificity and label it separately. Do not silently equate this with ordinary pooled BA."
+    }
+  ],
+  "preprocessing_design": {
+    "accepted_factorial": [
+      "128-bilinear",
+      "128-bicubic",
+      "224-bilinear",
+      "224-bicubic"
+    ],
+    "exact_contract": "Decode the same pinned original bytes once; EXIF transpose, RGB; aspect-fit with min(size/width,size/height); round scaled sides, clamp1..size, floor centered left/top; resize directly from original with named Pillow kernel; paste on RGB(124,116,104). uint8 then once-only uint8/255 and fixed ImageNet mean/std normalization. Same source IDs across all cells; no cropping or stretching.",
+    "evidence": [
+      "work/subset-search-20261029/prepare.py:65-80",
+      "work/subset-search-20261029/prepare.py:95-109",
+      "data/full_frame.py:7-38",
+      "work/subset-search-20261029/experiment.py:96-106"
+    ],
+    "strong_points": "Producer verifies actual original decoded SHA, filename and primary label against canonical metadata for every selected source, and128-bilinear byte SHA against preserved canonical128 cache. All four output caches are now hash-bound.",
+    "object_scale_and_information": "224 gives1.75x linear canvas extent and3.0625x area, usually retaining more source detail; it cannot recover missing detail in an already small original. Letterboxing preserves the entire photo while reducing useful content extent on the short axis. Neither original dimensions nor primary labels reveal actual cat bounding-box scale. Do not claim larger input or bicubic must improve accuracy.",
+    "observed_nominal_geometry_metadata": {
+      "scope": "46,474 prepared originals before quarantine/pilot removal, metadata only",
+      "median_photo_content_area_fraction_ignoring_rounding": 0.75,
+      "min_photo_content_area_fraction": 0.12333333333333334,
+      "source_max_dimension_below128": 515,
+      "source_max_dimension_below224": 2221,
+      "median_source_max_dimension": 500,
+      "cat_sources_below224": 181
+    },
+    "interpretation_limits": "A resolution change also changes sampling, padding rounding, ViT token/position geometry, compute, and possibly optimizer practicality. A common dataset/seed/augmentation/update budget supports a pipeline comparison; it does not isolate cropping causality or prove a universal architecture ranking. Do not apply ImageNet-pretrained crop defaults.",
+    "future_gate": "Freeze Pillow/runtime versions, exact preprocessing function hashes, augmentation order and four cache SHA values before scoring. Train/evaluate each arm at its own declared resolution; do not change a trained model resolution only at confirmation."
+  },
+  "metric_and_population_contract": {
+    "primary": "Keep preregistered fixed-raw-logit-argmax balanced accuracy on the actual frozen tuning fold:0.5*(TP/P+TN/N). Same IDs/strata and eligible checkpoint looks for every compared candidate. Exact ties keep earliest eligible checkpoint. Do not switch the primary after observing AUROC/AP.",
+    "primary_limits": "BA avoids dominance by positive prevalence, but still depends on the mixture inside the negative class and on the operating boundary. It is not natural precision, calibration or general any-cat detection quality.",
+    "mandatory_secondaries": [
+      "AUROC with tie handling",
+      "noninterpolated AP with actual fold prevalence",
+      "TP/FP/TN/FN and raw-argmax recall/specificity/precision",
+      "five cat primary-class recalls",
+      "dog and other-negative FPRs",
+      "exact50/50 negative-standardized BA if used",
+      "runtime/peak memory, source/checkpoint/CSV hashes, all seeds/failures"
+    ],
+    "units": "Store fractions0..1. Multiply by100 only for displayed percent. A difference0.01 is1 percentage point, not1% relative improvement. AP must not use trapezoidal PR integration.",
+    "prevalence": "Actual train prevalence19.9910%, tune33.3055%, confirmation2.25169%; historical ImageNet primary-cat test prevalence0.5%; balanced cats-vs-dogs50%. Observed precision/AP across these populations are not directly comparable.",
+    "projection": "Any transported PPV uses pi*TPR/(pi*TPR+(1-pi)*FPR) with explicit target prior AND negative-mixture weights. Conditional shift assumptions must be stated. Such PPV is a projection, never an observed deployment result or proof softmax is calibrated.",
+    "threshold": "A tuning-selected largest score cutoff achieving at least80% tuning recall is defensible if ties/score precision are specified, then checkpoint/threshold are frozen before confirmation. Report actual confirmation recall/FPR/precision without threshold refit. The diagnostic best-precision envelope is descriptive and must not choose a threshold from confirmation."
+  },
+  "sample_size_and_power": {
+    "confirmation_cats": 450,
+    "recall_example": "If360/450 cats are correct (80%), ordinary independent-image Wilson95% interval is approximately[76.0573%,83.4349%], normal-approximation half-width3.6957percentage points. This is illustrative prospective uncertainty, not a model outcome.",
+    "nominal474_example": "At474 cats, recall around80% has normal-approximation95% half-width3.601percentage points. The actual450-cat pool is the correct denominator now.",
+    "breed_power": "Only83..96 confirmation cats per primary class after exclusions. Breed estimates have substantially wider intervals; do not infer precise breed superiority or reliable1\u20132pp effects.",
+    "zero_fp_one_sided95_upper_rate_examples": {
+      "1999": 0.0014974930811076925,
+      "2000": 0.0014967448951882512,
+      "3999": 0.0007488398278796549,
+      "9537": 0.00031406750737561495,
+      "9998": 0.00029958826845588593,
+      "19535": 0.00015334029098823532
+    },
+    "fpr_limits": "At zeroFP, roughly2k tune negatives per stratum still allow an upper95% FPR near0.15%; roughly4k pooled near0.075%. About19,535 confirmation negatives give zero-FP upper95% pooled FPR about0.0153%. Pooled rates do not bound each negative subgroup; arbitrary tiny deployment-FPR guarantees are unavailable.",
+    "comparison_inference": "Use paired stratified bootstrap on exactly the same photo IDs for pipeline differences; report seed variability separately. If known near-duplicate components remain within a fold, cluster them for uncertainty where practical. Selection on many tune configurations creates winner optimism; sealed confirmation estimates the frozen winner once. It must not select a new winner/seed/threshold."
+  },
+  "training_mixture_claim_limits": {
+    "unique_training_count": 19994,
+    "actual_balanced_ce_weights_if_following_plan": {
+      "noncat": 0.6249296743139339,
+      "cat": 2.5011258443832873
+    },
+    "nominal_balanced_ce_objective_mass": {
+      "cat": 0.5,
+      "dog": 0.25,
+      "other": 0.25
+    },
+    "interpretation": "A deliberately cat/dog-enriched20k study is valid for comparing these scratch pipelines on common frozen folds. It changes positive coverage, negative mixture, weighting, updates and optimization difficulty from the historical1m study. Improvements cannot be attributed to architecture or preprocessing alone by comparing new20k against old1m.",
+    "necessary_controls": "Retain original CNN/ViT scratch baselines on exactly the same new folds and128-bilinear pipeline. Capacity/resolution/HPO results need common resource/checkpoint-look budgets and declared seed replications. Report actual unique IDs separately from repeated/augmented presentations. Never reuse historic199-ratio weights on this enriched sample.",
+    "not_supported": "No global architecture optimum, no guarantee the subset winner scales to1m, no causal proof that preprocessing was the sole old limitation, and noKaggle-equivalent task claim."
+  },
+  "dedup_and_confirmation_gates": [
+    "Exact source filename/RGB/pixel checks and the documented pHash64 Hamming<=4 screen pass. pHash has false positives/negatives and is not invariant to all crops, flips, overlays or recompression. Say conservative screen, never proof that all near duplicates are absent.",
+    "Confirmation is unused by the audited quality-training/internal-reserve/hardware-pilot ID inventories; no assurance is made about every undocumented historical external use or semantic-related images.",
+    "No outcome-dependent replacement or refill. Current pilot removal exceeds1% in cats by design and is an explicit before-scoring amendment, distinct from the automatic pHash quarantine<1% rule.",
+    "Search must not load confirmation tensors or metrics. Only a separate guarded release after finalist settings/checkpoint SHA/threshold/aggregation freeze may score them. Loading metadata for data audits is permitted.",
+    "Primary labels281..285 define positives. Other-label images are not verified cat-absent annotations. Pretrained ImageNet reference models have seen these training-source confirmation photos and belong to a separate exposure condition.",
+    "Original132 scientific executable sources, million-image data/history/results and deck remain preserved. This subset experiment needs its own versioned receipts and must not rewrite the original1m unique-photo history."
+  ],
+  "primary_sources": [
+    {
+      "title": "Fixing the train-test resolution discrepancy (Touvron etal.)",
+      "url": "https://arxiv.org/abs/1906.06423",
+      "supports": "Training/evaluation object-scale discrepancies can matter. Motivation to test matched scale, not proof224 or bicubic wins here."
+    },
+    {
+      "title": "Pillow ImageOps official reference",
+      "url": "https://pillow.readthedocs.io/en/stable/reference/ImageOps.html",
+      "supports": "Aspect-preserving contain/pad, centering and EXIF orientation semantics. Our explicit rounding contract remains the actual experiment definition."
+    },
+    {
+      "title": "Do We Train on Test Data? Purging CIFAR of Near-Duplicates (Barz,Denzler)",
+      "url": "https://arxiv.org/abs/1902.00423",
+      "supports": "Near duplicates can bias generalization comparisons; exact byte hashes alone do not address them. No numerical effect from CIFAR is transferred to this study."
+    },
+    {
+      "title": "scikit-learn balanced_accuracy_score official reference",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html",
+      "supports": "Balanced accuracy averages class recall; binary formula matches cat recall/noncat specificity."
+    },
+    {
+      "title": "scikit-learn average_precision_score official reference",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html",
+      "supports": "AP is recall-increment-weighted precision, not trapezoidal PR area."
+    },
+    {
+      "title": "NIST exact binomial confidence limits",
+      "url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm",
+      "supports": "Use count-based binomial limits for rare/zero errors; normal symmetric intervals can mislead with few failures."
+    }
+  ]
+}

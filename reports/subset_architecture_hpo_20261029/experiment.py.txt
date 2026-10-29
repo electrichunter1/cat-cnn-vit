@@ -1,0 +1,272 @@
+"""Bounded scratch-model study; no access to the old official test set."""
+import sys, os, json, math, time, random, hashlib, platform, subprocess, gc, shutil
+from pathlib import Path
+W=Path(__file__).resolve().parent; ROOT=W.parents[1]; sys.path.insert(0,str(ROOT))
+os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
+import numpy as np
+import torch
+from contextlib import contextmanager
+from torch import nn
+from torch.nn import functional as F
+from torchvision.models import efficientnet_b0
+from torchvision.models.resnet import BasicBlock
+from models.cat_CNN import CatCNN
+from models.cat_ViT import CatViT
+from models.execution import execution_policy, EXACT_GELU
+from data.imagenet128 import FullCoverageBatches
+from prepare import sha, save
+from training.imagenet_scale import keep_windows_awake, GPUMonitor
+
+ARCHES=['cnn32','cnn64','cnn128','resnet18_half','vit128','vit256','convstem_vit128','efficientnet_b0']
+
+DEADLINE=None
+
+@contextmanager
+def writer_session(mode):
+    global DEADLINE
+    lock=W/'gpu-writer.lock'
+    fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    os.write(fd,json.dumps({'pid':os.getpid(),'mode':mode,'time':time.time()}).encode()); os.close(fd)
+    ledger_path=W/'budget-ledger.json'
+    ledger=json.loads(ledger_path.read_text()) if ledger_path.exists() else {'cap_s':7200.,'spent_s':0.,'jobs':[]}
+    assert ledger['spent_s']<ledger['cap_s']
+    DEADLINE=time.monotonic()+ledger['cap_s']-ledger['spent_s']
+    start=time.monotonic(); code_sha=sha(__file__); monitor=GPUMonitor(W)
+    try:
+        with keep_windows_awake(): yield
+        assert sha(__file__)==code_sha,'Running executable changed'
+    finally:
+        telemetry=monitor.close(); elapsed=time.monotonic()-start
+        ledger['spent_s']+=elapsed; ledger['jobs'].append({'mode':mode,'elapsed_s':elapsed,'code_sha256':code_sha,'gpu_telemetry':telemetry,'time':time.time()}); save(ledger_path,ledger)
+        DEADLINE=None; lock.unlink()
+
+def check_deadline():
+    if DEADLINE is not None and time.monotonic()>=DEADLINE: raise TimeoutError('Hard two-hour cumulative GPU-process wall budget exhausted')
+
+def quality_gate(config):
+    assert DEADLINE is not None,'A sole-writer budgeted session is required'
+    go=json.loads((W/'quality-go.json').read_text())
+    assert go['approved'] is True and go['source_sha256']==sha(__file__) and go['data_ready_sha256']==sha(W/'data-ready.json')
+    assert len(go['independent_review_paths'])>=2
+    for path,digest in go['frozen_files'].items(): assert sha(ROOT/path)==digest,path
+    assert config['architecture'] in ARCHES and config['size'] in [128,224] and config['interpolation'] in ['bilinear','bicubic']
+    assert config['seed'] in [42,123,2026] and config['lr'] in [1e-4,3e-4,1e-3]
+    assert config['epochs']<=config['horizon'] and config['horizon']==go['horizon']
+    assert Path(config['name']).name==config['name'] and config['name'] not in ['.','..']
+    check_deadline()
+
+class WideCNN(nn.Module):
+    def __init__(self,width):
+        super().__init__(); blocks=[]; previous=3
+        for c in [width,width*2,width*4]:
+            blocks.extend([nn.Conv2d(previous,c,3,padding=1,bias=False),nn.BatchNorm2d(c),nn.ReLU(inplace=True),nn.MaxPool2d(2)]); previous=c
+        self.features=nn.Sequential(*blocks)
+        self.classifier=nn.Sequential(nn.AdaptiveAvgPool2d(1),nn.Flatten(),nn.Dropout(.1),nn.Linear(width*4,2))
+    def forward(self,x): return self.classifier(self.features(x))
+
+class HalfResnet18(nn.Module):
+    def __init__(self):
+        super().__init__(); self.conv1=nn.Conv2d(3,32,7,2,3,bias=False); self.bn1=nn.BatchNorm2d(32); self.relu=nn.ReLU(inplace=True); self.maxpool=nn.MaxPool2d(3,2,1)
+        stages=[]; previous=32
+        for index,c in enumerate([32,64,128,256]):
+            stride=1 if index==0 else 2
+            down=None if stride==1 and previous==c else nn.Sequential(nn.Conv2d(previous,c,1,stride,bias=False),nn.BatchNorm2d(c))
+            stages.append(nn.Sequential(BasicBlock(previous,c,stride,down),BasicBlock(c,c)))
+            previous=c
+        self.stages=nn.Sequential(*stages); self.pool=nn.AdaptiveAvgPool2d(1); self.fc=nn.Linear(256,2)
+        for m in self.modules():
+            if isinstance(m,nn.Conv2d): nn.init.kaiming_normal_(m.weight,mode='fan_out',nonlinearity='relu')
+            elif isinstance(m,nn.BatchNorm2d): nn.init.ones_(m.weight); nn.init.zeros_(m.bias)
+    def forward(self,x):
+        x=self.maxpool(self.relu(self.bn1(self.conv1(x))))
+        return self.fc(self.pool(self.stages(x)).flatten(1))
+
+def model_for(arch,size):
+    if arch.startswith('cnn'): return CatCNN() if arch=='cnn32' else WideCNN(int(arch[3:]))
+    if arch=='resnet18_half': return HalfResnet18()
+    if arch=='efficientnet_b0':
+        model=efficientnet_b0(weights=None,num_classes=2)
+        model.classifier[1]=nn.Linear(1280,2)
+        return model
+    if arch in ['vit128','vit256','convstem_vit128']:
+        d=256 if arch=='vit256' else 128
+        model=CatViT(image_size=size,embed_dim=d,num_heads=d//32)
+        if arch=='convstem_vit128':
+            layers=[]; previous=3
+            for c in [16,32,64,128]:
+                layers.extend([nn.Conv2d(previous,c,3,2,1,bias=False),nn.BatchNorm2d(c),nn.ReLU(inplace=True)]); previous=c
+            model.patch_embedding=nn.Sequential(*layers)
+        return model
+    raise ValueError(arch)
+
+def seed_all(seed):
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    torch.set_num_threads(8)
+
+def require_gpu():
+    assert platform.system()=='Windows' and torch.cuda.is_available(),'Windows CUDA required'
+    assert '5070 Ti' in torch.cuda.get_device_name(0)
+
+def rank_metrics(y,s,p,classes):
+    assert y.ndim==s.ndim==p.ndim==1 and len(y)==len(s)==len(p)
+    assert np.isfinite(s).all() and np.isin(y,[0,1]).all()
+    positive=y==1; negative=~positive
+    tp=int(((p==1)&positive).sum()); fp=int(((p==1)&negative).sum()); tn=int(((p==0)&negative).sum()); fn=int(((p==0)&positive).sum())
+    recall=tp/(tp+fn); tnr=tn/(tn+fp)
+    order=np.argsort(-s,kind='stable'); yy=y[order]; ss=s[order]
+    ends=np.r_[np.flatnonzero(ss[1:]!=ss[:-1]),len(ss)-1]; cum=np.cumsum(yy)[ends]; totals=ends+1; fpc=totals-cum
+    tpr=cum/positive.sum(); fpr=fpc/negative.sum()
+    auc=float(np.trapezoid(np.r_[0.,tpr],np.r_[0.,fpr]))
+    ap=float(np.sum(np.diff(np.r_[0.,tpr])*cum/totals))
+    dogs=(classes>=151)&(classes<=268); other=negative&~dogs
+    out={'balanced_accuracy':(recall+tnr)/2,'roc_auc':auc,'average_precision':ap,'accuracy':(tp+tn)/len(y),'recall':recall,'specificity':tnr,'precision':tp/max(tp+fp,1),'tp':tp,'fp':fp,'tn':tn,'fn':fn,'images':len(y),'positive_prevalence':float(positive.mean()),'dog_false_positive_rate':float((p[dogs]==1).mean()) if dogs.any() else None,'other_false_positive_rate':float((p[other]==1).mean()) if other.any() else None}
+    for floor in [.5,.8,.9]:
+        allowed=tpr>=floor
+        out[f'best_precision_at_recall_ge_{floor}']=float(np.max((cum/totals)[allowed])) if allowed.any() else None
+    return out
+
+class Data:
+    def __init__(self,size,interp,include_confirm=False):
+        if include_confirm: raise RuntimeError('Confirmation requires separate frozen release/evaluation')
+        self.ids=np.load(W/'selected-ids.npy'); folds=np.load(W/'folds.npz')
+        self.fold_ids={k:folds[k] for k in ['train','tune']+(['confirm'] if include_confirm else [])}
+        union=np.unique(np.concatenate(list(self.fold_ids.values())))
+        loc=np.searchsorted(self.ids,union)
+        classes=np.load(W/'selected-source-labels.npy',mmap_mode='r')[loc]
+        source=np.load(W/'cache'/f'{size}-{interp}.npy',mmap_mode='r')
+        pixels=np.array(source[loc],copy=True); self.images=torch.from_numpy(pixels).to('cuda'); del pixels,source
+        self.labels=torch.tensor(np.isin(classes,range(281,286)).astype(np.int64),device='cuda')
+        self.fold_loc={k:np.searchsorted(union,v) for k,v in self.fold_ids.items()}
+        self.class_by_fold={k:classes[np.searchsorted(union,v)] for k,v in self.fold_ids.items()}
+        self.y_by_fold={k:np.isin(v,range(281,286)).astype(np.int64) for k,v in self.class_by_fold.items()}
+        self.mean=torch.tensor([.485,.456,.406],device='cuda')[None,:,None,None]; self.std=torch.tensor([.229,.224,.225],device='cuda')[None,:,None,None]
+        self.size=size
+    def x(self,loc,training=False,generator=None):
+        index=torch.as_tensor(loc,device='cuda',dtype=torch.int64)
+        x=self.images[index].float().div_(255)
+        if training:
+            assert generator is not None
+            r=torch.rand((len(x),4),device='cuda',generator=generator)
+            x=torch.where((r[:,0]<.5)[:,None,None,None],x.flip(-1),x)
+            for op in torch.randperm(3,device='cuda',generator=generator).tolist():
+                factor=(.9+.2*r[:,op+1])[:,None,None,None]
+                if op==0: x=(x*factor).clamp_(0,1)
+                else:
+                    gray=(x*x.new_tensor([.2989,.587,.114])[None,:,None,None]).sum(1,keepdim=True)
+                    baseline=gray.mean((-2,-1),keepdim=True) if op==1 else gray
+                    x=(factor*x+(1-factor)*baseline).clamp_(0,1)
+        return ((x-self.mean)/self.std).contiguous(memory_format=torch.channels_last),self.labels[index]
+
+@torch.inference_mode()
+def evaluate(model,data,fold,batch,output=None,locations=None):
+    model.eval(); logits=[]; targets=[]; loc=data.fold_loc[fold] if locations is None else locations
+    for begin in range(0,len(loc),batch):
+        x,y=data.x(loc[begin:begin+batch]); z=model(x)
+        assert z.shape==(len(y),2) and z.dtype==torch.float32 and torch.isfinite(z).all(),'Invalid FP32 raw logits'
+        logits.append(z.cpu().numpy()); targets.append(y.cpu().numpy())
+    z=np.concatenate(logits); y=np.concatenate(targets); s=torch.from_numpy(z).softmax(1)[:,1].numpy(); p=z.argmax(1)
+    if locations is None: classes=data.class_by_fold[fold]
+    else:
+        lookup={int(v):c for v,c in zip(data.fold_loc[fold],data.class_by_fold[fold])}; classes=np.array([lookup[int(v)] for v in loc])
+    metrics=rank_metrics(y,s,p,classes); metrics['cross_entropy']=float(F.cross_entropy(torch.from_numpy(z),torch.from_numpy(y)))
+    if output:
+        by_loc={int(v):int(row) for v,row in zip(data.fold_loc[fold],data.fold_ids[fold])}
+        np.savez(output,logits=z,targets=y,scores=s,predictions=p,source_labels=classes,raw_ids=data.fold_ids[fold] if locations is None else np.array([by_loc[int(v)] for v in loc],dtype=np.int64))
+    return metrics
+
+def runtime_profile():
+    require_gpu(); seed_all(11); receipt=[]; aug=torch.Generator(device='cuda').manual_seed(11)
+    for size in [128,224]:
+      t=time.monotonic(); data=Data(size,'bilinear'); load_s=time.monotonic()-t; train_rows=len(data.fold_loc['train'])
+      for arch in ARCHES:
+        seed_all(11); model=model_for(arch,size).cuda().to(memory_format=torch.channels_last); model.train(); opt=torch.optim.AdamW(model.parameters(),lr=3e-4,fused=True)
+        torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); timings=[]
+        for i in range(25):
+            check_deadline()
+            t=time.monotonic(); loc=data.fold_loc['train'][i*64:(i+1)*64]; x,y=data.x(loc,True,aug); opt.zero_grad(set_to_none=True)
+            with torch.autocast('cuda',dtype=torch.bfloat16): z=model(x); loss=F.cross_entropy(z.float(),y)
+            assert torch.isfinite(loss); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True); opt.step(); torch.cuda.synchronize()
+            if i>=5: timings.append(time.monotonic()-t)
+        t=time.monotonic(); evaluate(model,data,'tune',64); torch.cuda.synchronize(); val_s=time.monotonic()-t
+        record={'architecture':arch,'parameters':sum(p.numel() for p in model.parameters()),'batch':64,'size':size,'training_step_s':float(np.mean(timings)),'estimated_epoch_train_s':float(np.mean(timings))*math.ceil(len(data.fold_loc['train'])/64),'full_tune_eval_s':val_s,'dataset_load_s':load_s,'peak_allocated_bytes':torch.cuda.max_memory_allocated(),'discarded_profile_weights':True}
+        receipt.append(record); print(json.dumps(record),flush=True)
+        del opt,model,x,y,z,loss; gc.collect(); torch.cuda.empty_cache()
+      del data; gc.collect(); torch.cuda.empty_cache()
+    save(W/'runtime-profile.json',{'gpu':torch.cuda.get_device_name(0),'torch':torch.__version__,'rows_train':train_rows,'trials':receipt,'source_sha256':sha(__file__),'official_test_access':False})
+
+def run(config):
+    quality_gate(config)
+    require_gpu(); key=config['name']; out=W/'runs'/key; out.mkdir(parents=True,exist_ok=True)
+    requested_result=out/f'result-e{config["epochs"]:04d}.json'
+    if requested_result.exists():
+        prior=json.load(open(requested_result))
+        if prior['trained_epochs']==config['epochs']:
+            assert {k:v for k,v in prior['config'].items() if k!='epochs'}=={k:v for k,v in config.items() if k!='epochs'}
+            assert sha(out/prior['checkpoint_path'])==prior['checkpoint_sha256']
+            assert sha(out/prior['selected_tune_path'])==prior['selected_tune_sha256']
+            assert sha(out/prior['history_path'])==prior['history_sha256']
+            print('Exact-fidelity complete, preserving',key,config['epochs'],flush=True); return prior
+    if (out/'result.json').exists():
+        assert json.load(open(out/'result.json'))['trained_epochs']<config['epochs'],'Missing exact-fidelity artifact; refuse substituting a larger budget'
+    assert config['batch']==64 and config['horizon'] in [20,30]
+    config_hash=hashlib.sha256(json.dumps({k:v for k,v in config.items() if k!='epochs'},sort_keys=True).encode()).hexdigest()
+    seed_all(config['seed']); data=Data(config['size'],config['interpolation']); model=model_for(config['architecture'],config['size']).cuda().to(memory_format=torch.channels_last)
+    opt=torch.optim.AdamW(model.parameters(),lr=config['lr'],weight_decay=1e-4,fused=True)
+    count=np.bincount(data.y_by_fold['train'],minlength=2); weights=torch.tensor(len(data.y_by_fold['train'])/(2*count),dtype=torch.float32,device='cuda')
+    sampler=FullCoverageBatches(data.y_by_fold['train'],64,seed=config['seed']); history=[]; start_epoch=0; best=-1.; elapsed=0.
+    if (out/'last.pt').exists():
+        ck=torch.load(out/'last.pt',map_location='cuda',weights_only=False); assert ck['config_hash']==config_hash
+        model.load_state_dict(ck['model']); opt.load_state_dict(ck['optimizer']); start_epoch=ck['epoch']; best=ck['best']; elapsed=ck['elapsed_s']; history=[json.loads(x) for x in (out/'history.jsonl').read_text().splitlines()]
+        assert [h['epoch'] for h in history]==list(range(1,start_epoch+1)),'Unacknowledged/noncontiguous epoch history; fail closed'
+        assert sha(out/'history.jsonl')==ck['history_sha256'] and sha(out/'best.pt')==ck['best_checkpoint_sha256'],'Artifact writes ahead of last acknowledged checkpoint; fail closed'
+        selected=max(history,key=lambda h:h['tune']['balanced_accuracy'])
+        selected_ck=torch.load(out/'best.pt',map_location='cpu',weights_only=False)
+        assert best==selected['tune']['balanced_accuracy']==selected_ck['tune_metrics']['balanced_accuracy'] and selected_ck['epoch']==selected['epoch'],'Best checkpoint/earliest-tie mismatch'
+        del selected_ck
+        torch.set_rng_state(ck['torch_rng'].cpu()); torch.cuda.set_rng_state(ck['cuda_rng'].cpu()); np.random.set_state(ck['numpy_rng']); random.setstate(ck['python_rng'])
+    save(out/'config.json',{'config':config,'config_hash':config_hash,'experiment_source_sha256':sha(__file__),'data_ready_sha256':sha(W/'data-ready.json'),'folds_sha256':sha(W/'folds.npz'),'params':sum(p.numel() for p in model.parameters()),'scratch':True})
+    aug=torch.Generator(device='cuda').manual_seed(config['seed']+100000)
+    if start_epoch: aug.set_state(ck['augmentation_rng'].cpu())
+    t0=time.monotonic(); telemetry=[]
+    for epoch in range(start_epoch,config['epochs']):
+        model.train(); sampler.set_epoch(epoch); visited=[]; numerator=0.; steps=0; norms=[]; t=time.monotonic()
+        for batch in sampler:
+            check_deadline()
+            progress=epoch+steps/len(sampler)
+            factor=.1+.9*progress/2 if progress<2 else .1+.9*.5*(1+math.cos(math.pi*(progress-2)/(config['horizon']-2)))
+            for group in opt.param_groups: group['lr']=config['lr']*factor
+            x,y=data.x(data.fold_loc['train'][batch],True,aug); opt.zero_grad(set_to_none=True)
+            with torch.autocast('cuda',dtype=torch.bfloat16): z=model(x); loss=(F.cross_entropy(z.float(),y,reduction='none')*weights[y]).mean()
+            assert z.shape==(len(y),2) and torch.isfinite(z).all() and torch.isfinite(loss)
+            loss.backward(); norm=torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True); opt.step()
+            numerator+=float(loss.detach())*len(y); norms.append(float(norm)); steps+=1; visited.extend(batch)
+        assert len(visited)==len(data.fold_loc['train']) and len(set(visited))==len(visited)
+        torch.cuda.synchronize(); train_s=time.monotonic()-t
+        val=evaluate(model,data,'tune',64,output=out/'latest-tune.npz'); improved=val['balanced_accuracy']>best
+        if improved:
+            best=val['balanced_accuracy']; torch.save({'model':model.state_dict(),'config':config,'epoch':epoch+1,'tune_metrics':val,'experiment_source_sha256':sha(__file__)},out/'best.pt')
+            (out/'latest-tune.npz').replace(out/'best-tune.npz')
+        current={'epoch':epoch+1,'weighted_train_loss':numerator/len(visited),'gradient_norm_mean':float(np.mean(norms)),'gradient_norm_max':float(np.max(norms)),'clipped_batch_fraction':float(np.mean(np.array(norms)>1.)),'tune':val,'new_best':improved,'train_s':train_s,'elapsed_s':elapsed+time.monotonic()-t0,'steps':steps,'lr':opt.param_groups[0]['lr'],'cuda_allocated':torch.cuda.memory_allocated()}
+        history.append(current)
+        with (out/'history.jsonl').open('a',encoding='utf-8') as f: f.write(json.dumps(current,allow_nan=False)+'\n')
+        torch.save({'model':model.state_dict(),'optimizer':opt.state_dict(),'epoch':epoch+1,'best':best,'config_hash':config_hash,'elapsed_s':current['elapsed_s'],'torch_rng':torch.get_rng_state(),'cuda_rng':torch.cuda.get_rng_state(),'augmentation_rng':aug.get_state(),'numpy_rng':np.random.get_state(),'python_rng':random.getstate(),'history_sha256':sha(out/'history.jsonl'),'best_checkpoint_sha256':sha(out/'best.pt')},out/'last.partial.pt')
+        (out/'last.partial.pt').replace(out/'last.pt')
+        print(key,'epoch',epoch+1,'BA',round(val['balanced_accuracy'],5),'AUC',round(val['roc_auc'],5),'seconds',round(current['elapsed_s']),flush=True)
+        save(W/'active-status.json',{'job':key,'epoch':epoch+1,'target':config['epochs'],'tune':val,'elapsed_s':current['elapsed_s'],'time':time.time()})
+    ck=torch.load(out/'best.pt',map_location='cuda',weights_only=False); model.load_state_dict(ck['model'])
+    val=evaluate(model,data,'tune',64,output=out/'selected-tune.npz')
+    audit_rng=np.random.default_rng(103); locations=data.fold_loc['train'][audit_rng.permutation(len(data.fold_loc['train']))[:2000]]
+    fit=evaluate(model,data,'train',64,locations=locations,output=out/'endpoint-train-audit.npz')
+    selected_name=f'best-e{config["epochs"]:04d}.pt'; tune_name=f'selected-tune-e{config["epochs"]:04d}.npz'; history_name=f'history-e{config["epochs"]:04d}.jsonl'
+    shutil.copyfile(out/'best.pt',out/selected_name); shutil.copyfile(out/'selected-tune.npz',out/tune_name)
+    shutil.copyfile(out/'history.jsonl',out/history_name)
+    promotion={'balanced_accuracy':float(np.mean([h['tune']['balanced_accuracy'] for h in history[-3:]])),'roc_auc':float(np.mean([h['tune']['roc_auc'] for h in history[-3:]])),'epochs':[h['epoch'] for h in history[-3:]],'definition':'Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics.'}
+    result={'config':config,'trained_epochs':config['epochs'],'params':sum(p.numel() for p in model.parameters()),'selected_epoch':ck['epoch'],'promotion_score':promotion,'tune':val,'endpoint_train_audit':fit,'elapsed_s':elapsed+time.monotonic()-t0,'checkpoint_path':selected_name,'checkpoint_sha256':sha(out/selected_name),'source_sha256':sha(__file__),'history_path':history_name,'history_sha256':sha(out/history_name),'selected_tune_path':tune_name,'selected_tune_sha256':sha(out/tune_name),'official_test_access':False,'cuda_gpu':torch.cuda.get_device_name(0)}
+    save(out/f'result-e{config["epochs"]:04d}.json',result)
+    save(out/'result.json',result); del model,opt,data; gc.collect(); torch.cuda.empty_cache(); return result
+
+if __name__=='__main__':
+    with writer_session(sys.argv[1]), execution_policy(EXACT_GELU):
+        if sys.argv[1]=='profile': runtime_profile()
+        elif sys.argv[1]=='run': run(json.loads(Path(sys.argv[2]).read_text()))
+        else: raise ValueError('Unknown command')

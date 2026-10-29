@@ -1,0 +1,44 @@
+{
+  "method": "original-photo pHash64 DCT, Hamming<=4 across folds; both members excluded before outcome access",
+  "pairs": [
+    [
+      214340,
+      214362
+    ],
+    [
+      206245,
+      269603
+    ],
+    [
+      295536,
+      296925
+    ],
+    [
+      359776,
+      361007
+    ],
+    [
+      359770,
+      364956
+    ],
+    [
+      363402,
+      365172
+    ]
+  ],
+  "quarantined_ids": [
+    206245,
+    214340,
+    214362,
+    269603,
+    295536,
+    296925,
+    359770,
+    359776,
+    361007,
+    363402,
+    364956,
+    365172
+  ],
+  "limitation": "Conservative perceptual screen, not proof all semantic/near duplicates are absent."
+}

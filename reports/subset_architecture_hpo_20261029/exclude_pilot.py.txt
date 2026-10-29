@@ -1,0 +1,37 @@
+"""Pre-outcome amendment: remove discarded hardware-pilot IDs from confirmation."""
+from prepare import *
+import csv, shutil
+
+def main():
+    assert (W/'data-ready.json').exists()
+    assert not (W/'runs').exists(),'No amendment after scoring'
+    assert not (W/'pilot-exclusion.json').exists(),'Already amended'
+    pilot=SRC/'benchmark-51200/source-manifest.csv'
+    names=np.load(C/'train-source-identities.npy',mmap_mode='r')
+    with pilot.open(encoding='utf-8-sig',newline='') as f: old={r['source_identity'].encode() for r in csv.DictReader(f)}
+    assert len(old)==51200
+    pilot_ids=np.flatnonzero(np.isin(names,list(old)))
+    assert len(pilot_ids)==51200
+    folds=dict(np.load(W/'folds.npz')); before=folds['confirm'].copy()
+    removed=np.intersect1d(before,pilot_ids); folds['confirm']=before[~np.isin(before,pilot_ids)]
+    historical=np.load(C/'frozen-indices.npz'); seen=np.union1d(historical['train_1000000'],historical['validation'])
+    assert not np.intersect1d(folds['confirm'],seen).size
+    assert not np.intersect1d(folds['confirm'],pilot_ids).size
+    labels=np.load(C/'train-labels.npy',mmap_mode='r')
+    shutil.copyfile(W/'folds.npz',W/'folds.prepilot.npz')
+    shutil.copyfile(W/'data-ready.json',W/'data-ready.prepilot.json')
+    np.savez(W/'folds.npz',**folds)
+    counts={k:{'total':len(v),'cats':int(np.isin(labels[v],range(281,286)).sum()),'dogs':int(((labels[v]>=151)&(labels[v]<=268)).sum()),'other':int((~np.isin(labels[v],range(281,286))&~((labels[v]>=151)&(labels[v]<=268))).sum()),'per_cat_class':{str(c):int((labels[v]==c).sum()) for c in range(281,286)}} for k,v in folds.items()}
+    save(W/'pilot-exclusion.json',{'amended_before_any_profile_or_model_scoring':True,'source_code_sha256':sha(__file__),'pilot_manifest_sha256':sha(pilot),'old_data_ready_sha256':sha(W/'data-ready.prepilot.json'),'old_folds_sha256':sha(W/'folds.prepilot.npz'),'removed_confirm_ids':removed.tolist(),'removed_cats':int(np.isin(labels[removed],range(281,286)).sum()),'removed_negatives':int((~np.isin(labels[removed],range(281,286))).sum()),'no_refill':True,'fold_counts':counts,'new_folds_sha256':sha(W/'folds.npz')})
+    ready=json.load(open(W/'data-ready.json',encoding='utf-8')); ready['files']['folds.npz']=sha(W/'folds.npz'); ready['fold_counts']=counts; ready['pilot_exclusion_sha256']=sha(W/'pilot-exclusion.json'); ready['confirmation_has_zero_old_quality_train_reserve_or_hardware_pilot_id_overlap']=True
+    save(W/'data-ready.json',ready)
+    # Human-inspectable local source/label/split manifest, including sealed rows.
+    source=np.load(C/'train-source-sha256.npy',mmap_mode='r')
+    with (W/'fold-manifest.csv').open('w',newline='',encoding='utf-8') as f:
+        wr=csv.writer(f); wr.writerow(['split','source_row','source_identity','source_label','binary_label','source_sha256'])
+        for split,rows in folds.items():
+            for row in rows: wr.writerow([split,int(row),names[row].decode(),int(labels[row]),int(281<=labels[row]<=285),source[row].tobytes().hex()])
+    ready['files']['fold-manifest.csv']=sha(W/'fold-manifest.csv'); save(W/'data-ready.json',ready)
+    print(json.dumps(counts),flush=True)
+
+if __name__=='__main__': main()

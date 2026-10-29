@@ -1,0 +1,144 @@
+"""Separate subset experiment. Original scientific files are never modified."""
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import hashlib, io, json, struct, time
+from concurrent.futures import ThreadPoolExecutor
+import numpy as np
+from PIL import Image, ImageOps
+from data.imagenet128 import unique_candidates
+from data.full_frame import letterbox_geometry, FILL_RGB
+
+W = Path(__file__).resolve().parent
+SRC = ROOT/'data/external/imagenet_fullframe'
+C = SRC/'cache'
+SEED = 20261029
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(8*1024*1024),b''): h.update(b)
+    return h.hexdigest()
+
+def save(path, value):
+    p=Path(path); p.parent.mkdir(parents=True,exist_ok=True)
+    q=p.with_suffix(p.suffix+'.tmp'); q.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8'); q.replace(p)
+
+def freeze():
+    if (W/'folds.npz').exists(): raise RuntimeError('Folds already frozen')
+    labels=np.load(C/'train-labels.npy',mmap_mode='r')
+    pix=np.load(C/'train-pixel-sha256.npy',mmap_mode='r')
+    candidates, audit=unique_candidates(labels,pix,np.load(C/'validation-pixel-sha256.npy',mmap_mode='r'))
+    source=np.load(C/'train-source-sha256.npy',mmap_mode='r')
+    candidates2,audit2=unique_candidates(labels,source,np.load(C/'validation-source-sha256.npy',mmap_mode='r'))
+    candidates=np.intersect1d(candidates,candidates2)
+    old=np.load(C/'frozen-indices.npz')
+    exposed=np.union1d(old['train_1000000'],old['validation'])
+    rng=np.random.default_rng(SEED)
+    train=[]; tune=[]; confirm=[]
+    for cls in range(281,286):
+        pool=candidates[labels[candidates]==cls]
+        used=rng.permutation(np.intersect1d(pool,exposed))
+        assert len(used)==1200, (cls,len(used))
+        train.extend(used[:800]); tune.extend(used[800:]); confirm.extend(np.setdiff1d(pool,exposed))
+    for dog in (True,False):
+        neg=candidates[~np.isin(labels[candidates],range(281,286))]
+        dogs=(labels[neg]>=151)&(labels[neg]<=268)
+        neg=neg[dogs==dog]
+        unused=rng.permutation(np.setdiff1d(neg,exposed))
+        assert len(unused)>=10000
+        held=unused[:10000]; confirm.extend(held)
+        pool=rng.permutation(np.setdiff1d(neg,held))
+        train.extend(pool[:8000]); tune.extend(pool[8000:10000])
+    folds={k:rng.permutation(np.array(v,dtype=np.int64)) for k,v in [('train',train),('tune',tune),('confirm',confirm)]}
+    assert len(np.unique(np.concatenate(list(folds.values()))))==sum(map(len,folds.values()))
+    np.savez(W/'folds.nominal.npz',**folds)
+    ids=np.sort(np.concatenate(list(folds.values())))
+    np.save(W/'selected-ids.npy',ids)
+    save(W/'selection.json',{'seed':SEED,'pixel_audit':audit,'source_audit':audit2,'nominal_counts':{k:len(v) for k,v in folds.items()},'prior_exposure':'Only confirm IDs are disjoint from prior training/internal reserve. All new models start from scratch. Official validation metadata used only to exclude duplicates, never scored.','source_metadata_sha256':{n:sha(C/n) for n in ['train-labels.npy','train-pixel-sha256.npy','train-source-sha256.npy','train-source-identities.npy','frozen-indices.npz']}})
+    return ids
+
+N=np.arange(32)
+DCT=np.cos(np.pi*(2*N[None,:]+1)*N[:,None]/64).astype(np.float32)
+
+def decode(record):
+    raw,label,row=record
+    with Image.open(io.BytesIO(raw['bytes'])) as opened:
+        im=ImageOps.exif_transpose(opened).convert('RGB')
+        a=np.asarray(im,dtype=np.uint8).transpose(2,0,1)
+        original_sha=hashlib.sha256(struct.pack('<II',*im.size)+a.tobytes()).digest()
+        small=np.asarray(im.convert('L').resize((32,32),Image.Resampling.LANCZOS),dtype=np.float32)
+        freq=(DCT@small@DCT.T)[:8,:8].copy().ravel(); med=np.median(freq[1:]); bits=freq>med; bits[0]=False
+        phash=sum(int(x)<<i for i,x in enumerate(bits))
+        out={}
+        for size,method in [(128,'bilinear'),(128,'bicubic'),(224,'bilinear'),(224,'bicubic')]:
+            g=letterbox_geometry(*im.size,size)
+            res=im.resize((g['resized_width'],g['resized_height']),Image.Resampling.BILINEAR if method=='bilinear' else Image.Resampling.BICUBIC)
+            canvas=Image.new('RGB',(size,size),FILL_RGB); canvas.paste(res,(g['left'],g['top']))
+            out[f'{size}-{method}']=np.asarray(canvas,dtype=np.uint8).transpose(2,0,1)
+        return row,label,raw['path'],original_sha,phash,out
+
+def prepare():
+    import pyarrow.parquet as pq
+    if (W/'data-ready.json').exists():
+        print('Already complete; preserving caches',flush=True); return
+    ids=freeze() if not (W/'selected-ids.npy').exists() else np.load(W/'selected-ids.npy')
+    W.joinpath('cache').mkdir(exist_ok=True)
+    arrays={key:np.lib.format.open_memmap(W/'cache'/f'{key}.npy',mode='w+',dtype=np.uint8,shape=(len(ids),3,size,size)) for size,method in [(128,'bilinear'),(128,'bicubic'),(224,'bilinear'),(224,'bicubic')] for key in [f'{size}-{method}']}
+    phashes=np.zeros(len(ids),dtype=np.uint64)
+    labels=np.load(C/'train-labels.npy',mmap_mode='r'); source=np.load(C/'train-source-sha256.npy',mmap_mode='r'); names=np.load(C/'train-source-identities.npy',mmap_mode='r')
+    oldpix=np.load(C/'train-pixel-sha256.npy',mmap_mode='r')
+    audit=json.load(open(C/'train-audit.json',encoding='utf-8'))['split']['shards']
+    count=0; start=time.monotonic(); source_receipts=[]
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for sh in audit:
+            lo=sh['global_start']; hi=lo+sh['rows']; chosen=ids[(ids>=lo)&(ids<hi)]
+            if not len(chosen): continue
+            p=SRC/sh['path']; digest=sha(p)
+            assert digest==sh['sha256'],'Original Parquet checksum'
+            table=pq.read_table(p,columns=['image','label']).take(chosen-lo)
+            records=zip(table.column('image').to_pylist(),table.column('label').to_pylist(),chosen.tolist())
+            for row,label,name,original_hash,ph,images in pool.map(decode,records):
+                loc=int(np.searchsorted(ids,row))
+                assert label==labels[row] and name.encode()==names[row]
+                assert original_hash==source[row].tobytes(),'Original pixel SHA'
+                assert hashlib.sha256(images['128-bilinear'].tobytes()).digest()==oldpix[row].tobytes(),'128 input parity'
+                for key in arrays: arrays[key][loc]=images[key]
+                phashes[loc]=ph; count+=1
+            source_receipts.append({'path':sh['path'],'sha256':digest,'selected_rows':len(chosen)})
+            if len(source_receipts)%20==0:
+                for a in arrays.values(): a.flush()
+                save(W/'prepare-progress.json',{'rows':count,'total':len(ids),'elapsed_s':time.monotonic()-start,'last_shard':sh['path']})
+                print('Prepared',count,'/',len(ids),'seconds',round(time.monotonic()-start),flush=True)
+    assert count==len(ids)
+    for a in arrays.values(): a.flush(); a._mmap.close()
+    arrays.clear(); np.save(W/'phash64.npy',phashes)
+    nominal=np.load(W/'folds.nominal.npz'); membership={int(row):fold for fold in nominal.files for row in nominal[fold]}
+    # Pigeonhole: any 64-bit pair differing in <=4 bits shares one of five chunks.
+    buckets={}; quarantine=set(); edges=[]
+    for row,ph in zip(ids.tolist(),phashes.tolist()):
+        possible=set()
+        for part in range(5):
+            offset=13*part; width=12 if part==4 else 13
+            possible.update(buckets.get((part,(ph>>offset)&((1<<width)-1)),()))
+        for other in possible:
+            if membership[other]!=membership[row] and (ph^int(phashes[np.searchsorted(ids,other)])).bit_count()<=4:
+                quarantine.update((row,other)); edges.append([other,row])
+        for part in range(5):
+            offset=13*part; width=12 if part==4 else 13
+            buckets.setdefault((part,(ph>>offset)&((1<<width)-1)),[]).append(row)
+    folds={k:v[~np.isin(v,list(quarantine))] for k,v in nominal.items()}
+    for k,v in folds.items():
+        for group,mask in [('cats',np.isin(labels[nominal[k]],range(281,286))),('dogs',(labels[nominal[k]]>=151)&(labels[nominal[k]]<=268)),('other',~np.isin(labels[nominal[k]],range(281,286))&~((labels[nominal[k]]>=151)&(labels[nominal[k]]<=268)))]:
+            original=nominal[k][mask]; removed=np.isin(original,list(quarantine)).sum()
+            # Pause for review rather than silently weakening a high-removal stratum.
+            if removed/max(len(original),1)>=.01: raise ValueError(f'Near-duplicate quarantine exceeds1%: {k}/{group} {removed}/{len(original)}')
+    np.savez(W/'folds.npz',**folds)
+    save(W/'quarantine.json',{'method':'original-photo pHash64 DCT, Hamming<=4 across folds; both members excluded before outcome access','pairs':edges,'quarantined_ids':sorted(quarantine),'limitation':'Conservative perceptual screen, not proof all semantic/near duplicates are absent.'})
+    counts={k:{'total':len(v),'cats':int(np.isin(labels[v],range(281,286)).sum()),'dogs':int(((labels[v]>=151)&(labels[v]<=268)).sum()),'per_cat_class':{str(c):int((labels[v]==c).sum()) for c in range(281,286)}} for k,v in folds.items()}
+    np.save(W/'selected-source-labels.npy',np.asarray(labels[ids]))
+    save(W/'data-ready.json',{'complete':True,'prepared_rows':count,'fold_counts':counts,'original_sources':source_receipts,'every_selected_original_sha_filename_label_and_128pixel_verified':True,'source_code_sha256':sha(__file__),'official50k_scored':False,'files':{str(p.relative_to(W)):sha(p) for p in [W/'folds.npz',W/'selected-ids.npy',W/'selected-source-labels.npy',W/'phash64.npy',W/'quarantine.json',*sorted((W/'cache').glob('*.npy'))]},'elapsed_s':time.monotonic()-start})
+    print(json.dumps(counts),flush=True)
+
+if __name__=='__main__': prepare()

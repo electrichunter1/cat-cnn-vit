@@ -1,0 +1,320 @@
+{
+  "schema_version": "subset-supervisor-plan-v8-final-frozen-protocol",
+  "created_at_utc": "2026-10-29T16:25:07.145047+00:00",
+  "role": "Independent search supervisor; plan/audit only. Root is sole source/cache/training/GPU writer.",
+  "authorization": "Human explicitly authorized architecture and preprocessing tests on a subset; no new million-photo runs.",
+  "objective": "Find the strongest tested scratch pipeline within a bounded Windows RTX 5070 Ti search. A four-point historical scaling curve does not establish parameter-limited saturation; image mixture, positive count and optimizer exposure also changed.",
+  "certainty": "No guarantee of improvement or global optimality. Report prospective validation and sealed-confirmation evidence, uncertainty, compute and failures.",
+  "historical_artifacts": "Preserve all old runs, memberships, data, receipts, discarded-pilot disclosures and presentation. Do not use historical official ImageNet validation predictions or labels for new selection. Do not alter the historical 132 tracked executable sources.",
+  "data_protocol": {
+    "dataset": "Pinned original ImageNet training source only; binary positive classes 281..285, dogs 151..268, all remaining primary classes other negatives.",
+    "split_seed": 20261029,
+    "model_screen_seed": 42,
+    "final_seeds_full": [
+      42,
+      123,
+      2026
+    ],
+    "final_seeds_compact": [
+      42,
+      123
+    ],
+    "nominal_train": {
+      "cats": 4000,
+      "cats_per_primary_class": 800,
+      "dogs": 8000,
+      "other_negatives": 8000,
+      "total": 20000
+    },
+    "nominal_tune": {
+      "cats": 2000,
+      "cats_per_primary_class": 400,
+      "dogs": 2000,
+      "other_negatives": 2000,
+      "total": 6000
+    },
+    "nominal_confirmation": {
+      "cats": 450,
+      "negatives_total": 19537,
+      "total": 19987,
+      "dogs_other_exact_counts": "Record from actual filtered receipt; total463negative pilot-exposed removals, no refill."
+    },
+    "cat_partition": "The 6,000 historically exposed eligible cats (5,000 old training + 1,000 old internal reserve) are freshly stratified into 4,000 new train and 2,000 new tune. The remaining eligible unused cats are reserved only for confirmation; expected primary-class counts 94,87,100,96,97, subject to exact audit.",
+    "negative_partition": "Before any classifier scoring, draw confirmation10,000dogs and10,000othernegatives only from eligible source rows unused by the old million-training/internal reserve. Then draw new train8,000and tune2,000per negative stratum from all remaining eligible rows, mutually disjoint and disjoint fromconfirmation. Some new tuning negatives may have been old training rows. Every new model starts from scratch; no old weights/checkpoints participate. This is not new-fold leakage. Historical exposure is disclosed; the sealed final confirmation remains unused by old/new training and tuning.",
+    "determinism": "Freeze source row ID, exact original filename, primary and binary label, source SHA256, cached-pixel SHA256, split and stratum for every selected photo before any classifier scoring. Stable source-ID/hash ordering followed by a dedicated seeded RNG; model initialization must not influence splits or data order.",
+    "deduplication": "Start from full-frame exact unique_candidates with official-validation pixel hashes excluded. Require unique source hashes and pixel hashes within/across all new folds; exclude conflicting binary-label hashes. Exact raw filename/row/label linkage must pass.",
+    "near_duplicate_screen": "Compute a documented pHash64 on selected photos before split freeze and screen all cross-fold pairs at Hamming distance <=4. Quarantine BOTH sides of any flagged cross-fold pair without model predictions. This is a conservative screen, not proof of complete semantic/near-duplicate independence.",
+    "quarantine_rule": "Freeze original nominal, post-pilot-exclusion nominal and finalactual per-stratum counts. The487knownpilot-exposure removals are an explicitly preregistered pre-outcome amendment, not part of the1%unexpectedpHash-removal threshold. Additional pHashremoval<1%per affectedstratum is acceptable with exactdisclosure/no outcome-dependentrefill; >=1%requires publishing/finalizing amended data plan beforeclassifier scoring.",
+    "official_holdout": "No official 50,000-photo model scoring, threshold tuning, error inspection or result-based selection in this study. Its metadata hashes may be used solely to exclude source overlap.",
+    "sealed_confirmation": "Search DataLoader/model forward may only fetch train/tune IDs. Shared source/cache files and complete label metadata may be memory-mapped/read for preparation and audit, but no confirmation pixels may be transferred to a classifier or scored duringsearch. A separate guarded confirmation invocation requires all finalist settings/checkpoints/thresholds/report rules frozen and hashed. Record exact permitted ID membership before GPUtransfer; include_confirm=True cannot bypass the seal without a hash-bound release manifest.",
+    "pretraining": "No pretrained weights in the primary experiment. Any later ImageNet-pretrained practical reference is a separate exposure condition: pretraining includes these training-source confirmation photos and cannot be a fair scratch winner.",
+    "label_scope": "This measures five domestic-cat primary labels against other primary labels. Other-label images are not verified cat-absent annotations; do not call this an any-visible-cat detector.",
+    "negative_amendment_reason": "Accepted supervisor review of actualprepare.py before any new qualityscoring. Historical training membership is irrelevant to weights that have not been reused; insisting every new tuningnegative be historicallyunused is unnecessary for this fresh scratch study. Keep exact prior-exposure counts per new fold in the data receipt.",
+    "nominal_confirmation_before_additional_audits": {
+      "cats": 474,
+      "dogs": 10000,
+      "other_negatives": 10000,
+      "total": 20474
+    },
+    "pilot_exposure_amendment": "Independent data reviewer found24nominalconfirmationcats and463nominalconfirmationnegatives previously used in a discarded51,200photo hardwarepilot. Before any classifier profiling or newscoring, remove these487IDs fromconfirmation, without refill. The expectation becomes450cats+19,537negatives=19,987 before pHash quarantine. Pilot weights were discarded; this extra exclusion strengthens the unused-confirmation claim. Retain original nominal selection/source/cache evidence and a separately hash-bound filtering producer/receipt; do not let changed sourcebytes masquerade as the source of a live preparation job.",
+    "actual_after_pilot_and_phash": {
+      "train": {
+        "cats": 3997,
+        "dogs": 7997,
+        "other": 8000,
+        "total": 19994
+      },
+      "tune": {
+        "cats": 1997,
+        "dogs": 1999,
+        "other": 2000,
+        "total": 5996
+      },
+      "confirm": {
+        "cats": 450,
+        "dogs": 9998,
+        "other": 9537,
+        "total": 19985
+      },
+      "status": "Observed data-ready receipt; actual source/cache audit independently pending."
+    }
+  },
+  "preprocessing": {
+    "baseline": "128px whole-photo aspect-fit letterbox, EXIF orientation then RGB, Pillow bilinear, mean RGB padding (124,116,104), once-only ImageNet normalization.",
+    "new_resolution": "224px inputs must be decoded from original photographs, never upscaled from the128px cache. Preserve complete oriented photo; no center crop, random crop, stretch, cutmix, random erasing or content-hiding augmentation.",
+    "interpolation_factor": "For shortlisted architectures, compare the complete 2x2 resolution/interpolation matrix:128/bilinear,128/bicubic,224/bilinear,224/bicubic. If runtime budget forces compact tier, perform128/bilinear versus224/bilinear first and omit bicubic explicitly.",
+    "augmentation": "Shared horizontal flip p=.5 and brightness/contrast/saturation factors .9..1.1, using a dedicated reproducible RNG independent from model initialization. Pad contract and augmentation order are recorded. Do not silently add pretrained default center-crop transforms.",
+    "comparison_limits": "Architecture-changing experiments and128-to224 experiments are pipeline comparisons. Increasing resolution also changes object scale, padding rounding, ViT token count/position shape and runtime; it does not isolate cropping causality."
+  },
+  "models_screened": [
+    {
+      "id": "cnn_w32",
+      "definition": "Original 3-block CNN widths32/64/128, fresh random initialization. Shared-subset baseline."
+    },
+    {
+      "id": "cnn_w64",
+      "definition": "Same depth/kernels/pooling/dropout as baseline; widths64/128/256. Within-family capacity control."
+    },
+    {
+      "id": "cnn_w128",
+      "definition": "Same depth/kernels/pooling/dropout as baseline; widths128/256/512. Within-family capacity control."
+    },
+    {
+      "id": "resnet18_w32",
+      "definition": "Scratch residual topology with BasicBlock, stage widths32/64/128/256 and2blocks/stage,7x7s2+pool stem, binary head. Custom width implementation, not torchvision width_per_group shortcut."
+    },
+    {
+      "id": "vit_d128",
+      "definition": "Original scratch ViT D128,L4,H4,MLP512,patch16 at128. Fresh shared-subset baseline."
+    },
+    {
+      "id": "vit_d256",
+      "definition": "Same ViT depth and patch16, D256,H8,MLP1024. Within-family capacity control; fixed head width32."
+    },
+    {
+      "id": "vit_convstem_d128",
+      "definition": "Four3x3s2 Conv-BN-ReLU stages3->16->32->64->128, same8x8token grid at128; original D128,L4,H4,MLP512 transformer."
+    },
+    {
+      "id": "efficientnet_b0",
+      "definition": "Stock torchvision EfficientNet-B0 weights=None with2-logit head; report intrinsic dropout/normalization and actual parameter count."
+    }
+  ],
+  "common_training_recipe": {
+    "device": "Hard-require Windows CUDA RTX5070Ti; record nvidia-smi GPU activity, process interval, peak memory and source/runtime versions. No CPU fallback.",
+    "batch_size": 64,
+    "all_images_once_per_epoch": true,
+    "optimizer": "AdamW",
+    "base_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "clip_grad_norm": 1.0,
+    "lr_schedule": "Selectedhorizon20fixedatlaunch. First2epochslinearwarmup .1x->1xbaseLR; remaining18cosinedecay1x->.1x. Promotionpreservescontinuoustrajectory, optimizerandRNG. No postpromotionhorizonreset.",
+    "loss": "Binary task implemented as2finite raw logits and class-weighted cross entropy; use actual frozen train counts N/(2*nclass), reduction mean over examples. Nominal weights cat2.5/noncat0.625. Stratified full-coverage batches are allowed but no replacement/resampling within an epoch.",
+    "risk_interpretation": "Nominal class weighting gives cats50% and negatives50% objective mass, with dogs25% and other negatives25%. These are coefficient masses, not measured gradient shares; this differs deliberately from the historic natural negative mixture.",
+    "precision": "BF16 CUDA training if finite numerical checks pass; FP32 finite raw logits for all validation/confirmation metrics. Freeze canonical GELU/attention/FP32 execution semantics and record every override.",
+    "data_order": "Shared per-seed epoch photo order and shared augmentation RNG streams across architecture/config comparisons. Never reseed model RNG to generate batches.",
+    "checkpoint": "Common EVERYepoch tuningselection, exacttiesearliestcheckpoint. Screens10eligiblelooks inbothfull/compact; full30epochruns30looks andcompact20epochruns20looks. Compareconfigs atidenticalfidelity, retainindependentbest-e10andbest-e20/30artifacts. No claimofmatchinghistoricalmillionrun10lookprotocol.",
+    "diagnostics": "Record training loss, gradient norm/clipping rate, finite checks, matched-mode unaugmented train-subset metrics and tuning curves. Distinguish training-mode online loss from frozen eval-mode fit; curves only diagnose, not prove capacity saturation.",
+    "checkpoint_clarification": "This replaces earlier sparse10look proposal beforeanyqualityscoring. Maintain independent best-at-fidelity records and preserve all candidatehistories. Record actuallookcounts; no claimthat this matches historical millionrun ten-look protocol."
+  },
+  "search_phases": [
+    {
+      "phase": "0",
+      "name": "Actual data/source/runtime launch audit",
+      "runs": "Finalfrozenrunner: all8architectures at128and224, batch64,5warm+20timedsynchronizedupdates,full5996rowFP32tuningthroughput. Allprofileweightsdiscarded. Confirm source/pixel/filename/label/dedup/pHash/pilotexclusionandsealed-IDguard. Countallprofileprocesswalltoward7200s.",
+      "selection": "Choose declared protocolbeforeanyqualityscores; independentGOrequired."
+    },
+    {
+      "phase": "A",
+      "name": "Equal architecture-LR multi-fidelity screen",
+      "runs": "ALL8architectures x baseLR1e-4/3e-4/1e-3 at128/bilinear,seed42,10epochs,shared20epochhorizon:24anchors. Noarchitecturepruningbeforeallits3LRtrialscomplete. Fixed3e-4slice remainscleanmatchedrecipewidth/capacitycontrol.",
+      "selection": "Configurationrankingusespreregistered smoothedlast3epochmeanvalidationBAatmatchedfidelity; exacttieshigherlast3meanAUCthenfewerparams/name recommended. Any.005practicaltiebandmustbeexplicitparsimonypreference,notclaimstatisticalequivalence."
+    },
+    {
+      "phase": "B",
+      "name": "Protected family winners to full horizon",
+      "runs": "ExactlyoneCNN-familyandoneViT-familybestarchitecture/LRconfiguration10->20epochs, preservingoptimizer/schedule/RNG.",
+      "selection": "Widthcapacityclaimsremainmatched10epochunlessbothwidthcontrolswereactuallyextended. Protectedslotsarenotglobaloptimization."
+    },
+    {
+      "phase": "C",
+      "name": "Full whole-photo preprocessing factorial",
+      "runs": "Fortwofamilywinners atitsselected128LR,allfour128/224\u00d7bilinear/bicubiccellsatmatched10epochs; reuse128/bilineare10snapshot. Atmost6new10epochruns; winningcellperfamilyextends10->20.",
+      "selection": "Samepreregisteredmatched-fidelityconfigurationselector. Thisleavesresolution\u00d7LRinteractionsunsearched; no post-preprocessingLRfishing."
+    },
+    {
+      "phase": "E",
+      "name": "Fresh-seed replication and matched historical-architecture controls",
+      "runs": "Reuseeachoptimizedsettingfreshscratchseed42trajectory; addfreshseed123for20epochs. MandatoryCNN32andViT128at128/bilinear/LR3e-4eachalsoextendseed42to20andaddfresh123for20. REUSEonlyEXACTmatchingarchitecture,size,interpolation,LR,seed,horizon; samearchitecturenamealoneisinsufficient. Max4additionalbaseline20epochcheckpointcontrols.",
+      "selection": "Freezewhetherprimarytuningchoiceincludesalloptimized+baselinepipelines. Baselinecanoutperformoptimizedsetting; do notsilentlyignoreit. No seedcherry-picking."
+    },
+    {
+      "phase": "F",
+      "name": "Hash-bound sealed confirmation",
+      "runs": "Afterindependentfinalist/checkpoint/threshold/trialledgerreleaseaudit, oneconfirmationbatchforallmax8frozencheckpoints. Newconfirmation19985photos:450cat9998dog9537other. Noarchitecture/LR/preprocessing/thresholdchangesafteropening.",
+      "selection": "Primarywinner/primarypairedcomparisonchosenontuningbeforeconfirmation. Otherpairedcomparisonintervalsdescriptive. Reportallseedsandfrozenrawargmax+recall80threshold,95%pairedstratifiedbootstrap2000resamples,seedspreadseparately."
+    }
+  ],
+  "budget": {
+    "initial_target_active_gpu_seconds": 3600,
+    "hard_max_active_gpu_seconds": 7200,
+    "full_tier_max_new_training_runs": 22,
+    "full_tier_max_phase_executions_including_extensions": 28,
+    "compact_tier_max_new_training_runs": 12,
+    "compact_tier_max_phase_executions_including_extensions": 16,
+    "full_tier_max_total_train_epochs": 420,
+    "compact_tier_max_total_train_epochs": 180,
+    "runtime_admission": "Includealreadyspentprofileprocesswall plus WORSTCASE selection-dependentphasecosts atactual19994train/5996tune counts and15%safety. Forprotectedfamilyphases, use slowestpossibleCNN-family andslowestpossibleViT-family at128/224,notcheapaverage. Admitfullonlyifprojectedcumulative<=7200s;otherwisecompactmandatorybeforequalityscores. Explicitly reservefinalseedreplications+sealedconfirmation. Useperjobdatastartup+epochtraining+fulltuning+endpointaudit/checkpointsavingoverhead; no hiddenprofileexclusion.",
+    "priority": "Do not sacrifice all8architecture/capacity screen or2-seed final confirmation to perform bicubic or LR fishing. Optional LR then bicubic are first omissions when runtime-only prelaunch budgeting requires compact tier.",
+    "runtime_stop": "Before admitting any stage/job, reserve measured time for remaining mandatory finalist replications and confirmation. Stop at hard120active GPUmin; finish current atomic optimizer step, save resumable state and report an incomplete comparison if a material runtime deviation exhausts the cap. Do not inspect confirmation early to salvage a conclusion.",
+    "fair_compute_statement": "Equal epochs/IDs/globalbatch within a comparison; runtime/parameters/MACs differ and are reported. This is a bounded practical search, not exhaustive architecture optimization or equal-FLOP scaling-law proof.",
+    "no_unbounded_fallback": "One GPU writer lock. Nonfinite/OOM trials logged. OOM batch changes must occur in train-only profile before config freeze; do not silently change only one candidate batch after validation.",
+    "selected_tier_max_new_training_runs": 34,
+    "selected_tier_max_phase_executions_including_extensions": 40,
+    "selected_tier_max_total_train_epochs": 440,
+    "selected_tier_confirmation_reserve_s": 360
+  },
+  "metrics_and_uncertainty": {
+    "primary": "Balanced accuracy=(cat recall + noncat specificity)/2 on fixed tuning mixture at raw-logit argmax threshold; pooled negative mixture is50%dogs/50%other in nominal new folds.",
+    "secondary": [
+      "ROC AUC",
+      "average precision with actual sampled prevalence stated",
+      "cat recall by each of5primary classes",
+      "dog FPR",
+      "other-negative FPR",
+      "natural accuracy with actual fold prevalence stated",
+      "per-seed curves and compute"
+    ],
+    "operating_points": "Freeze score thresholds on tuning only: largest threshold achieving at least80% tuning cat recall, with documented tie handling. Report confirmation recall/FPR/precision at this frozen threshold; never retune on confirmation. Report plain raw-argmax alongside.",
+    "prevalence": "Training/tuning/confirmation prevalences differ from historical0.5%primary-cat prevalence and from balanced Kagglecat-vs-dog. Any projected precision uses explicitly stated prior and negative-mixture weights: PPV=pi*TPR/[pi*TPR+(1-pi)*FPR]. Do not present projected precision as observed precision or claim calibrated probabilities.",
+    "population_standardization": "Report cat-vs-dog BA separately and standardized primary-class all-other BA using source dog/other negative group proportions frozen from metadata, alongside the hard-negative50/50 mixture. No test scores determine these weights.",
+    "intervals": "Use paired stratified bootstrap over the SAME confirmation photos (at least2000resamples, seed frozen) for BA/AUC/AP/dogFPR differences and absolute95%intervals. Stratify five cat classes/dogs/other; retain same resampled IDs across models/seeds. Report seed mean/range or SD separately; with2or3seeds do not claim precise seed-population CIs.",
+    "limits": "2,000tuningdogs or20,000confirmationnegatives cannot establish arbitrary tiny FPR guarantees. Report exact binomial uncertainty on counts, especially zeroFP cases. Selected-model uncertainty and limited seed count remain; no100%guarantee.",
+    "historical_comparison_warning": "The new20ksubsethas a deliberatelydifferentpositive/hard-negative mixture andnewfolds. Do not attribute cross-studychangesfromhistoricmillionrunBAtoarchitecture. Architecture/preprocessingclaimscome frommatchednewstudyfolds/budgets; historicalmetricsremainseparate. Widthcapacityclaimsarelimitedtomatched10epochcontrolsunlessmorewereactuallytrained."
+  },
+  "independent_gates": [
+    "Before classifier scoring: supervisor reviews actual split/source/dedup/pHash/quarantine receipt, sealed-cache guard, model shapes/parameter counts, original source preservation, common recipe and budget admission.",
+    "Second independent reviewer checks executable implementation, finite raw-logit path, no test access, split leakage and checkpoint/seed/metric selection. Actual profile receipt must pass independently; code-only review insufficient.",
+    "Before sealed confirmation: hash-bound finalists/settings/checkpoints/validation thresholds + all trial ledger + confirmation guard review. Independent reviewer verifies no confirmation metrics have been read.",
+    "After confirmation: reviewers inspect actual result tables/paired comparisons/uncertainty and representative raw-photo controls; preserve failures and distinguish best tested pipeline from global optimum."
+  ],
+  "evidence_sha256": {
+    "work/architecture-research-20261029/architecture-review.json": "6f0a7657644fce5c9aa7f76fb751bb255fd1f303fc069e610b7ebc7ff9ae683a",
+    "work/architecture-research-20261029/data-mixture-review.json": "595decc8b70baa96838802bf8c9be8c7df4a8b3c393a8c026366122a70eee668",
+    "work/architecture-research-20261029/kaggle-research-review.json": "a47227d111a7369c4715cfbc21c85644cc0bc367343c976afdc85a3f6f03bf95",
+    "reports/model_diagnosis_20261029/data-review.json": "ba1970272d09638514aa858c25fa0e3bb51e2c1adb42908293b73af029d89ba3",
+    "data/external/imagenet_fullframe/cache/identity-audit.json": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+    "reports/fullframe_imagenet_20261028/actual-million-runtime.json": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c"
+  },
+  "updated_at_utc": "2026-10-29T16:45:33.529123+00:00",
+  "hpo_method": {
+    "recommendation": "Use a serial synchronous successive-halving-style resource allocator, informed by Hyperband, for this small conditional candidate space. Architecture, width, resolution, interpolation and optimizer settings are all hyperparameters. This is a documented adaptation, not an exact Hyperband/ASHA/BOHB implementation and carries no inherited optimality guarantee.",
+    "published_basis": [
+      {
+        "paper": "Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization",
+        "url": "https://www.jmlr.org/papers/volume18/16-558/16-558.pdf",
+        "supported": "Hyperband uses successive halving to allocate increasing training resources to promising configurations and combines different exploration/early-stopping brackets. It distinguishes choosing configurations from allocating resources to evaluate them."
+      },
+      {
+        "paper": "A System for Massively Parallel Hyperparameter Tuning (ASHA)",
+        "url": "https://proceedings.mlsys.org/paper_files/paper/2020/file/a06f20b349c6cf09a6b171c71b88bbfc-Paper.pdf",
+        "supported": "ASHA removes synchronization bottlenecks for many parallel workers. The paper also compares serial successive halving. With a single GPU writer, asynchronous multiworker scheduling adds no parallel throughput benefit; serial staged evaluation is appropriate."
+      },
+      {
+        "paper": "BOHB: Robust and Efficient Hyperparameter Optimization at Scale",
+        "url": "https://proceedings.mlr.press/v80/falkner18a.html",
+        "supported": "BOHB combines model-based configuration proposals with Hyperband resource allocation. Its density-model proposals are a valid later option for a larger conditional search; the paper does not guarantee superiority on our eight architectures or small trial budget."
+      }
+    ],
+    "why_not_large_bayesian_search_now": "Inference from our budget: eight mandatory scientific anchors and only two additional LR values per shortlisted architecture leave few observations per conditional family. An elaborate surrogate is unlikely to justify its extra engineering or establish global optimality. If a later authorized search expands to dozens of LR/regularization/augmentation configurations, a maintained TPE/BOHB implementation can propose them while retaining the same sealed evaluation protocol.",
+    "two_questions": "FixedLR3e-4capacityslice answerscontrolledrepresentationquestion. EqualALL8architecture\u00d73LRscreenanswersfairlimitedHPOquestionat128. PreprocessingfourcellsisthensearchedonlyforfamilywinnersatselectedLR. Nojoint96configurationarchitecture\u00d7LR\u00d7resolution\u00d7interpolationoptimumclaim.",
+    "early_ranking_risk": "Lowfidelityrankingscanreverse. All8modelsreceive10epochs;exactoneCNN-familyandoneViT-familypromoteto20/30. Thisquota reducesfamilyeliminationbutdoesnotguaranteethebestwidth/architectureatconvergence. Capacityclaimsarelimitedtomatched10epochresultsunlessbothcontrolsactuallyreachhigherfidelity. No globaloptimality orparameterceilingclaim.",
+    "fidelity": "Use epochs on one fixed20kphoto training subset as the fidelity variable; preserve complete coverage/IDs and schedule horizon. Do not simultaneously reduce positive counts and training horizon as if they were the same resource.",
+    "selection_logging": "Append every configuration, fidelity, parent/resume link, tuning score, promotion reason, failures, walltime and code/config/data hashes to a trial ledger. Freeze tie rules and candidate order before scores. Do not optimize or prune on the sealed confirmation fold."
+  },
+  "selected_runtime_tier": {
+    "name": "equal_8architectures_x3LR_20horizon_10screen_2seeds_with_baselines",
+    "chosen_before_quality_outcomes": true,
+    "horizon": 20,
+    "screen_epochs": 10,
+    "seeds": [
+      42,
+      123
+    ],
+    "architecture_LR_anchors": 24,
+    "initial_LRs": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "initial_input": [
+      128,
+      "bilinear"
+    ],
+    "preprocessing_cells": [
+      [
+        128,
+        "bilinear"
+      ],
+      [
+        128,
+        "bicubic"
+      ],
+      [
+        224,
+        "bilinear"
+      ],
+      [
+        224,
+        "bicubic"
+      ]
+    ],
+    "post_preprocessing_LR_stage": false,
+    "matched_full_horizon_baseline_controls": [
+      "cnn32_128_bilinear_lr0.0003_seed42_and123",
+      "vit128_128_bilinear_lr0.0003_seed42_and123"
+    ],
+    "max_distinct_confirmation_checkpoints": 8,
+    "confirmation_reserve_s": 360,
+    "last_audited_profile_v2_worst_s": 6377.091324964589,
+    "hard_cap_s": 7200,
+    "status": "Finalprospectiveprotocol/source/full16cellprofile independentlyaudited. RootmaypublishhashboundqualityGOthenlaunchsubsetsearch; confirmationrequiresseparaterelease.",
+    "last_audited_final_profile_worst_s": 6389.647899986952
+  },
+  "clarifications_from_claude_independent_consult": {
+    "accepted": "Architecture-specificLRcompatibilityisarealconfound; equal3LRanchorsforall8architecturescorrectsunequalinitialtuningbudget. Independent20epochbaselinespermitfairpairedpipelinecomparisononthenewholdout.",
+    "not_accepted_as_proof": [
+      "HistoricalpositiveswereNOTfixedacrossdatascales:catcountrosewithtrainingN; a4pointcurve cannotproveparameterceiling.",
+      "Cross-entropyonthesamefixedvalidationfold/labelsiscomparableacrossarchitectures,thoughcalibrationandprimaryBAmayrankmodelsdifferently.",
+      "PairedminimumdetectabledifferenceandCIdependonerror/scorediscordance,cats/negativesandseedvariation; no universalMDEfollowsfromNalone."
+    ],
+    "selection_smoothing_limit": "Last3smoothingcanreduceepochspikeinfluencebutdoesnotproveunbiasedranking. DiscloseHPOselectionandretainsealedconfirmation; do notlabela.005metricgapastatisticaltie."
+  },
+  "final_authoritative_protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+  "final_authoritative_source_sha256": {
+    "experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47"
+  },
+  "final_selection_rule": "ALLarchitecture/LR/input/finalseedsettings rankbylast3completedepochmeanBA,exacttiesAUC/params/name. No.005band. CheckpointselectionremainsmaximumBAearliesttie. PrimarytuningchoiceincludesalloptimizedANDoriginalbaselinepipelines; meanseedmetricsareNOTanensemble. Baselinereuseexactfullconfigurationonly."
+}

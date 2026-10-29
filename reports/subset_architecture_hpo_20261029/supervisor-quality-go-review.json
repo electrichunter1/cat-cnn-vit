@@ -1,0 +1,80 @@
+{
+  "schema_version": "independent_supervisor_prospective_quality_go_v2_final24LR",
+  "created_at_utc": "2026-10-29T16:45:33.529123+00:00",
+  "reviewer": "subset_search_supervisor",
+  "approved": true,
+  "quality_training_go": true,
+  "confirmation_release_go": false,
+  "scope": "ProspectiveboundedSUBSETscratchstudy:24architecture/LRanchors,20epochhorizon10epochscreen,full2x2whole-photopreprocessingforprotectedfamilywinners,2seeds42/123,and20epochoriginalCNN32/ViT128controls. No official50kscoring ornewmillionrun. Rootsoleimplementation/GPUwriter.",
+  "bindings": {
+    "experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+    "runtime-profile.json": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+    "data-ready.json": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "folds.npz": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+    "preprocessing-independent-review.json": "7af0131c4cb41e2cc43ae4cc645465eea1756c1c1c106a99e59c07fbba5a2d07",
+    "supervisor-actual-data-metadata-review.json": "1cb025b47160731c6cfad20f38739fe837591fea5e15b8dfa35509ca4df62f7e",
+    "supervisor-plan.json": "77e3ab2a607345d0c7cf8f1fd4b1664e874947778b248f2bd821f085ca1af4a8"
+  },
+  "actual_data_pass": "Independentdatareviewfullfourcachechecksums+ownactualmetadata/source/filename/label/exacthashjoinsverified. Confirmation19985=450cats9998dogs9537otherhaszeropriorquality/reserve/pilotexposure. Train/tunehistoricalexposureisdisclosed; no oldweights.",
+  "source_controller_checks_passed": [
+    "All8architecturesat128and224actuallyWindowsCUDAprofiledatB64with5warm+20timedupdates,full5996rowfiniteFP32tuningforward; weightsdiscarded; finalprofilebindsEXACTcurrent88f8be28source.",
+    "Solewriterlock,cumulative7200sGPUprocesswallledgerincludingALL3profiles,pertrainingbatchdeadline,source/dataqualitygate,deviceGPUtelemetry,andclosedconfirmationDataentrypoint.",
+    "Freshscratchmodels,sharedexactcoveragedataorder,independentaugmentationgenerator,globalclassweightedperexampleCE,continuousfixed20epochwarmup/cosine,finitegradientclippingandFP32rawlogitevaluation.",
+    "All8architecturesreceive3LRchoicesat128beforeselection; fixed3e-4slicecontrolledwidthcomparisonretained. Noadditionalpost-preprocessingLRsearch; interactionsqualified.",
+    "Promotions useLAST3meanBA,exacttiesmeanAUC/params/nameatmatchedfidelity. CheckpointchoiceisBESTBAearliesttie; twocriteriaexplicitlyseparate.",
+    "Exact-fidelitycache+immutablecheckpoint/prediction/history/result snapshots retain10epochcontrolsafter20epochextension. Resumeacknowledgedhistory/bestcheckpointSHAguardsfailclosed.",
+    "Selectedseed42trajectoryreused; fresh123added; originalCNN32andViT128128bilinear3e-4both20epochsandbothseedsaremandatorycontrols. REUSEonlyexactarchitecture/size/interpolation/LR/seed/horizon.",
+    "FinalprimarypipelinechosenontuningfromoptimizedANDbaselinecandidates; baselinemaywin. Frozencheckpointthresholdscomeonlyfromtuning; finalmeanseedmetricsnotensemble.",
+    "No qualityrunsdirectory existed atapproval. Historicaltrackedworkingtreewascleanatpreviousactualread; originalscientificsourceandresultsnotmodifiedbythisstudy."
+  ],
+  "actual_runtime_budget": {
+    "all16_cells_completed": true,
+    "profile_source_matches_current_experiment": true,
+    "max_torch_allocated_bytes": 8992698368,
+    "device_wide_peak_mib": 15577,
+    "all_profile_process_wall_spent_s": 149.875,
+    "strict_cost_rule": "1.15*(incrementalepochs*(actualtrain_epoch+fulltune_epoch+1scheckpoint)+datasetload+3*fulltune+2s). Maxoverall15possibleCNN/ViTfamilypairsandselected128/224resolution;24anchors+6cells+bothseed123+mandatoryoriginalbaselines;add360sconfirmationreserve.",
+    "worst_family_pair": [
+      "cnn128",
+      "vit256"
+    ],
+    "conservative_total_s": 6389.647899986952,
+    "conservative_total_min": 106.4941316664492,
+    "headroom_to7200_s": 810.3521000130477,
+    "phase_budget_s": {
+      "A_24anchors": 2235.282599992957,
+      "B_2extensions": 241.4367499982509,
+      "C_6newcells": 1390.4891499935393,
+      "C_2extensions": 574.5261999976442,
+      "E_2freshseed123": 1109.7591999952158,
+      "original_baseline_extensions_plus123": 328.2790000093453,
+      "all_profiles_already_spent": 149.875,
+      "confirmation8checkpoints_reserve": 360
+    },
+    "limits": "Shortdiscarded-weightunweightedCEprofileisruntimeproxyforweightedqualitytraining. Includes15%marginand1s/epochcheckpointoverhead. NopromisedETAorBF16/FP32trainingparityclaim; actualruntime/VRAMpressuremayvary."
+  },
+  "launch_manifest_requirement": "Rootmustpublishquality-go.jsonbindingthisreceipt+anotherindependentreviewandallcurrentfrozencode/protocol/data-ready/foldhashesbeforecallingrun(). Publishreviewablesourcesnapshotsbeforelaunch. Boundexecutable/protocolmustnotchangeafterlaunch. Runtimecapexhaustionmeansincompletecomparison,notpermissiontoopensealedconfirmationearly.",
+  "confirmation_requirement": "SeparateindependentreleaseGOonlyafterfinalists-frozen.jsonbindsallmax8uniquecheckpoints/thresholds/primarychoice/trialledger. Evaluateeachonce; noretuningafteropening. Reviewnewfinalevaluator/pairedCIproducerbeforeuse.",
+  "resolved_findings": [
+    "Unconditionalcompletecacheandmutableepochconfighashfixed; exactfidelitycannotbereplacedwithlargerbudget.",
+    "Sparsecheckpointrulechangedprospectivelytocommonall-epochselection; lookcountsdisclosedandhistorypreserved.",
+    "Finalprofilesrepeatedonactualstableexecutables; allhistorypreservedandall149.875sprofiletimecountedtowardcap.",
+    "Pilot-exposedconfirmation487IDsremovedwithseparateproducerprovenance/no refill; pHashremovalsretained.",
+    "UnequalinitialLRtuningconfoundresolvedby24anchorarchitecture\u00d7LRscreen; exactsmoothedconfigselectionandbaselineeligibilitypreregistered."
+  ],
+  "limitations": [
+    "No100%improvement/globaloptimumguarantee. Protectedfamilysearchmayomitsecond-bestCNN;10epochcapacitysliceisnotconvergedparameterceilingproof.",
+    "TwoinitializationsdonotprovidepreciseseedpopulationCIs. Seed42influencedHPO; meanvalidationmetricsremainselection-biased. Sealedconfirmationprovidesprospectiveestimate.",
+    "Newhard-negativemixtureandfoldsdifferfromhistoricalmillionstudy; acrossstudyscorechangesarenotarchitecturecausalproof.",
+    "Whole-photopHashscreen/exactdedupdonotproveallsemanticduplicatesorlabelerrorsabsent. Fiveprimarycatclassesarenotverifiedany-visible-catannotations.",
+    "Devicewidepeak~15.5GBincludesotherapplications; noCPUfallbackorunrecordedbatchchange. Preservefailed/incompleteconfigurationsratherthanclaimtheyconvergedworse."
+  ],
+  "passed": true,
+  "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+  "protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+  "runtime_profile_sha256": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229"
+}

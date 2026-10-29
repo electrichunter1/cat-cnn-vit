@@ -1,0 +1,23 @@
+{
+  "consultation": "Actual authorized Claude CLI no-tools independent plan review, claude-fable-5-1; full response retained locally.",
+  "accepted": [
+    "A20k study cannot explain the historical1m scaling plateau causally. Only fixed-recipe/fixed-scale within-family width controls address capacity here.",
+    "Run equal architecture x learning-rate anchors before architecture selection rather than allowing only winners an LR search. Adopted8x3LR factorial at128.",
+    "Use last3epochmeanBA to promote configurations; preserve bestcheckpoint metric as a separate statistic. Tuning numbers remain optimistic.",
+    "Prelist originalCNN32 andViT128 controls at the same20epoch horizon and bothseeds for paired confirmation comparisons.",
+    "Freeze all comparisons/checkpoints and validation thresholds before confirmation; report limited power, seed variability, dog-specificFPR, prevalence and negative-mixture scope.",
+    "The greedy conditional architecture/LR then resolution/interpolation search cannot rule out interactions or guarantee a global optimum.",
+    "Perceptual-hash screening does not establish zero near-duplicate or semantic leakage."
+  ],
+  "qualified_or_rejected": [
+    "Raw-argmax BA is already the unambiguous primary criterion; the frozen80%-recall threshold is secondary. Changing the primary to80%-recall BA is not required to make weightedCE valid.",
+    "Historical positives were5/50/500/5000 across the four dataset scales, not fixed5000 across allpoints. Claude posed this conditionally; do not adopt it as fact.",
+    "Same-data weightedCE is mathematically comparable across architectures. It is not the ranking objective or proof of downstream quality; the claim that it cannot be compared at all is too broad.",
+    "A0.5pp practical tie band would be a parsimony utility decision, not statistical equivalence. Keep exact smoothed-score ordering and report uncertainty instead.",
+    "A fixed universal2-3pp paired minimum detectable difference is unsupported without discordance/correlation assumptions. Report actual predeclared stratified paired intervals and inconclusive differences honestly.",
+    "Potential incidental-cat primary-label mismatch does not prove a numerical irreducible accuracy ceiling; label-scope limitations are disclosed without inventing a ceiling.",
+    "Calling a mean of fresh-seed tuning results unbiased is too strong after configuration selection on the same tuning IDs. The sealed confirmation is the prospective performance estimate."
+  ],
+  "no_quality_outcomes_seen_when_amended": true,
+  "no_guaranteed_improvement_or_global_optimality_claim": true
+}

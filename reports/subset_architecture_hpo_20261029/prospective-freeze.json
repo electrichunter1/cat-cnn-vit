@@ -1,0 +1,30 @@
+{
+  "quality_go_sha256": "3a66e5cdf2cb16fa70730f245a003dd8efd3e871bebeac3dfea204360f54336d",
+  "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+  "no_quality_run_started": true,
+  "historical132_sources_unchanged": true,
+  "files": {
+    "architecture-final-review.json": "46e0be7eb1f2eee7b5b835df45e9190a2fb515e20453e364d85617eb0f4883bd",
+    "budget-ledger.json": "e71b10dba60666d584f2e59cfc6658b7efb18769765f1dca1ba9f88c36b5e78d",
+    "claude-adjudication.json": "27b84c682ff3e43f3945dfeea2769801034c348f4aa7b3569e1f6b4bb8d3720e",
+    "claude-independent-plan-review.json": "93f7f51531cfabde9ce25e4df3a8c239828404e39d62de060b196c79316f50eb",
+    "data-ready.json": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "driver.py.txt": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "exclude_pilot.py.txt": "9fa79730585494452794671715594b4f787a553e7f43917debbabed9edc38087",
+    "experiment.py.txt": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "metrics-controller-review.json": "cb69b753cfb59faf484fb2490d447e9fcb984d44717b0db228bf8a1c0fc0b181",
+    "pilot-exclusion.json": "9ebcb5adb720f26cabc2b15b938af24ca46c49326285d515fa6d19d03f29049e",
+    "prepare.py.txt": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2",
+    "preprocessing-independent-review.json": "7af0131c4cb41e2cc43ae4cc645465eea1756c1c1c106a99e59c07fbba5a2d07",
+    "quality-go.json": "3a66e5cdf2cb16fa70730f245a003dd8efd3e871bebeac3dfea204360f54336d",
+    "quarantine.json": "3588935db0c4c022ac75bfdcbc350db87a778e52ed6ac587e2684486102b71b8",
+    "runtime-profile.json": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+    "runtime-profile.v1.json": "7d1da3d7a4ab518fe283b3dae4e598aa57ae9eb3bc22519e5b963ec0bef62807",
+    "runtime-profile.v2.json": "839d2f08cecd5e17b984de7591cc4b8e0ebcf46f15ec0284b10b30679021d56a",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+    "supervisor-plan.json": "77e3ab2a607345d0c7cf8f1fd4b1664e874947778b248f2bd821f085ca1af4a8",
+    "supervisor-quality-go-review.json": "f273573333faa3f4764748e6c4148c6fe0918eb5286362fa86c13f256bda5e1a"
+  },
+  "source_snapshots": "*.py.txt are exact executable bytes, reviewed and run from ignoredwork; preserves historical executable inventory."
+}

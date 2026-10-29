@@ -1,0 +1,143 @@
+{
+  "schema": "subset_architecture_final_independent_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T16:47:39.151685+00:00",
+  "repository_commit": "bb1e5f1db02090cb92e5948e25e998c92a27770b",
+  "passed": true,
+  "architecture_quality_go": true,
+  "confirmation_release_go": false,
+  "scope": "Final architecture, loss, numerical, seed/resume and search-selection review for exactly the bound prospective subset-search driver/protocol. This receipt supplements, and does not replace, independent actual-data, metrics/controller and cumulative-budget approvals.",
+  "bound_artifact_sha256": {
+    "experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+    "runtime-profile.json": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+    "data-ready.json": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "folds.npz": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+    "selected-ids.npy": "800e62aac98d0c45df8362744dd72215fba541677de7b2df950fe41078cc5e61",
+    "selected-source-labels.npy": "c8c111f7e2d553fabe70594a7e854c75a956a8b15265c578e9522f53be9a7e85"
+  },
+  "direct_source_sha256": {
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+    "work/subset-search-20261029/prepare.py": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2"
+  },
+  "current_runtime_profile": {
+    "cells": 16,
+    "input_sizes": [
+      128,
+      224
+    ],
+    "architectures": 8,
+    "profile_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.14.1+cu132",
+    "rows_train": 19994,
+    "official_test_access": false,
+    "all_parameter_counts_match_independent_static_counts": true,
+    "all_recorded_times_and_memory_finite_positive": true,
+    "batch": 64,
+    "discarded_weights_all_cells": true,
+    "review_kind": "Retained actual-profile receipt audit; no second GPU execution."
+  },
+  "architecture_parameter_counts_128": {
+    "cnn32": 93730,
+    "cnn64": 371778,
+    "cnn128": 1480834,
+    "resnet18_half": 2799394,
+    "vit128": 900482,
+    "vit256": 3373826,
+    "convstem_vit128": 899730,
+    "efficientnet_b0": 4010110
+  },
+  "architecture_findings": [
+    {
+      "check": "Factories and scratch initialization",
+      "passed": true,
+      "evidence": "experiment.py:58-100. Three-block CNN widths32/64/128 keep the same RF22 while varying capacity. Custom half-width ResNet18 has valid stage strides and projection shortcuts. ViTs preserve head-width32; D256 also changes heads4 to8. Conv stem has four3x3 stride2 blocks ending at128 channels, preserving patch-grid/token count. EfficientNet weights=None and the binary head is replaced by fresh fan-in-scaled Linear(1280,2), avoiding the torchvision two-class oversized-head initialization."
+    },
+    {
+      "check": "Common objective and numerics",
+      "passed": true,
+      "evidence": "experiment.py:213-245 and161-175. AdamW LR selected from the same three values for every architecture; weight_decay1e-4, fixed per-example N/(2*classcount) weighted FP32 CE mean after BF16 forward, finite logits/loss and finite clipped gradients before update. Canonical evaluation is FP32 [B,2] and finite before softmax/rawargmax. Root execution context uses EXACT_GELU. No architecture-specific pretrained weights."
+    },
+    {
+      "check": "Fixed-horizon continuation, seed and earliest-tie selection",
+      "passed": true,
+      "evidence": "experiment.py:102-104,197-265. Fixed20-epoch cosine horizon with2-epoch warmup continues through promotion. Resume restores model/optimizer plus Python/NumPy/CPU/CUDA/augmentation RNG; sampler is seed+epoch. Last checkpoint binds history and best checkpoint hashes; contiguous history and earliest max-BA checkpoint must agree. Strict > updates preserve earliest BA ties. Exact10-epoch archived checkpoint/predictions/history are retained when later extended."
+    },
+    {
+      "check": "Fair mandatory LR screen and baseline eligibility",
+      "passed": true,
+      "evidence": "driver.py:34-60. All8x3 LR pairs receive10 epochs at128/bilinear before family choice. Full matched2x2 preprocessing search is restricted to protected CNN/ViT family winners at the selected LR. Both originalCNN32 andViT128 LR3e-4 baselines receive20 epochs for seeds42/123 and can win the final pre-confirmation choice."
+    },
+    {
+      "check": "Promotion distinct from checkpoint selection",
+      "passed": true,
+      "evidence": "experiment.py:263-264; driver.py:15-17,54-60. Architecture/LR and preprocessing promotion uses last3 completed epoch mean BA, then mean AUC/parameter count/name; final pipeline choice uses the mean of those20-epoch scores across both seeds and includes baselines. Selected checkpoint BA is separately exported; no single peak-epoch promotion or cherry-picked seed."
+    },
+    {
+      "check": "Sealed confirmation and threshold release",
+      "passed": true,
+      "evidence": "experiment.py:129-141 rejects include_confirm=True and only stages train+tune pixels. driver.py:62-74 freezes prelisted selected checkpoints and per-checkpoint >=80%-tune-recall thresholds while confirmation_opened remainsFalse. A separate independently reviewed release is required."
+    }
+  ],
+  "cpu_only_verification": {
+    "cuda_visible_devices": "-1",
+    "model_imports_or_construction": false,
+    "classifier_forwards": false,
+    "gpu_jobs": false,
+    "source_edits": false,
+    "pixel_cache_reads": false,
+    "pure_numpy_metric_fixtures_passed": 5,
+    "metric_fixtures": "Perfect/reversed/tied scores, mixed tie group AUC/AP, and rawargmax distinct from probability0.5 ties.",
+    "mocked_driver_pass": true,
+    "mocked_driver_checks": [
+      "24 unique mandatory architecture/LR anchors all10 epochs",
+      "4 baseline seed20-epoch requests",
+      "all final settings have both declared seeds at20 epochs",
+      "original baseline can be primary winner",
+      "confirmation_opened remainsFalse"
+    ],
+    "mock_limit": "The actual driver function definitions were extracted by AST and executed with mocked trials, prediction arrays and in-memory save. This does not validate real quality outcomes or optimizer kernels."
+  },
+  "actual_metadata_recheck": {
+    "ids_sorted_unique": true,
+    "fold_ids_exactly_resolve_into_selected_ids": true,
+    "folds_unique_and_pairwise_disjoint": true,
+    "train": {
+      "total": 19994,
+      "cats": 3997,
+      "dogs": 7997,
+      "other": 8000
+    },
+    "tune": {
+      "total": 5996,
+      "cats": 1997,
+      "dogs": 1999,
+      "other": 2000
+    },
+    "confirm": {
+      "total": 19985,
+      "cats": 450,
+      "dogs": 9998,
+      "other": 9537
+    },
+    "limit": "NPY/NPZ IDs and class-label arrays only; independent data review owns source/pixel hashes, pHash quarantine and past-exposure provenance."
+  },
+  "mandatory_findings": [],
+  "limits_and_reporting_requirements": [
+    "This is a bounded search over scratch recipes, not a converged architecture ranking or global optimum. Same recipe plus equal LR opportunity does not establish family-optimal regularization or training length.",
+    "LR is selected before preprocessing. Architecture-resolution-LR interactions are not fully searched; protected family slots can omit the second-best CNN. The fixed3e-4 slice helps capacity comparison but does not establish a capacity ceiling.",
+    "The actual runtime profile is a warm25-update hardware proxy with first5 updates excluded; its unweighted CE and default AdamW decay differ from the final weighted loss/1e-4 decay. This is not an exact quality-update replay or a guaranteed full-search completion time. Supervisor owns conservative budget enforcement and final reserve.",
+    "Source seed42 participates in HPO. Seed123 is a second initialization check, and mean tuning scores remain selection-biased. No prospective improvement claim before sealed confirmation; no winner/threshold changes after opening.",
+    "Whole-photo aspect fit preserves framing but padding/normalization/augmentation are part of the tested pipeline. Higher resolution with unchanged tinyCNN retains RF22 pixels and does not guarantee stronger context or accuracy.",
+    "Actual train/tune/confirmation class prevalences differ materially from the earlier0.5%-cat benchmark. Do not treat precision/AP/accuracy as directly comparable across these mixtures. Report dog/other false positives, balanced accuracy and uncertainty.",
+    "Cat primary class labels are not verified any-visible-cat annotation.450 confirmation positives limit recall precision. Scores are uncalibrated; tuning precision-recall envelopes are not frozen-threshold final estimates.",
+    "Fresh quality search remains subject to separately signed data/controller/supervisor launch gates. No confirmation release or final scientific result/deck approval is granted by this architecture receipt."
+  ],
+  "decision": "GO for the bound architecture/search implementation within the independently approved data and cumulative-budget gates. No architecture blocker found. Confirmation stays sealed."
+}

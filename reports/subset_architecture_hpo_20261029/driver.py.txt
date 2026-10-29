@@ -1,0 +1,77 @@
+"""Serial, explicitly bounded successive-halving-style architecture/input HPO."""
+from experiment import *
+CNN=[a for a in ARCHES if 'vit' not in a]; VIT=[a for a in ARCHES if 'vit' in a]
+
+def configuration(arch,size=128,interpolation='bilinear',lr=3e-4,seed=42):
+    protocol=json.loads((W/'search-protocol.json').read_text())
+    return {'name':f'{arch}_{size}_{interpolation}_lr{lr:g}_seed{seed}','architecture':arch,'size':size,'interpolation':interpolation,'lr':lr,'seed':seed,'batch':64,'horizon':protocol['horizon'],'epochs':protocol['screen_epochs']}
+
+def cost(cfg,epochs):
+    prof=json.loads((W/'runtime-profile.json').read_text())['trials']
+    p=next(p for p in prof if p['architecture']==cfg['architecture'] and p['size']==cfg['size'])
+    # Explicit per-epoch/checkpoint overhead + load/endpoint reserve, 15% margin.
+    return 1.15*(epochs*(p['estimated_epoch_train_s']+p['full_tune_eval_s']+1.)+p['dataset_load_s']+3*p['full_tune_eval_s']+2.)
+
+def choose(results):
+    # No fuzzy tie bucket. Exact config BA ties -> AUC -> fewer params -> name.
+    return min(results,key=lambda r:(-r['promotion_score']['balanced_accuracy'],-r['promotion_score']['roc_auc'],r['params'],r['config']['name']))
+
+def trial(cfg,epochs,phase,reason):
+    cfg=dict(cfg,epochs=epochs)
+    start=time.monotonic()
+    before=W/'runs'/cfg['name']/'result.json'
+    previous=json.loads(before.read_text())['trained_epochs'] if before.exists() else 0
+    entry={'phase':phase,'reason':reason,'config':cfg,'previous_fidelity':previous,'target_fidelity':epochs,'started_at':time.time(),'source_sha256':sha(W/'experiment.py'),'driver_sha256':sha(__file__),'folds_sha256':sha(W/'folds.npz')}
+    try:
+        result=run(cfg); entry.update(status='complete',result_sha256=sha(W/'runs'/cfg['name']/f'result-e{epochs:04d}.json'),promotion_score=result['promotion_score'],selected_checkpoint_tune=result['tune'])
+    except BaseException as error:
+        entry.update(status='failed',error_type=type(error).__name__,error=str(error)); raise
+    finally:
+        entry['elapsed_s']=time.monotonic()-start
+        with (W/'trial-ledger.jsonl').open('a',encoding='utf-8') as f: f.write(json.dumps(entry,allow_nan=False)+'\n')
+    return result
+
+def main():
+    import experiment as exp
+    protocol=json.loads((W/'search-protocol.json').read_text()); screen=protocol['screen_epochs']; horizon=protocol['horizon']
+    screens=[]
+    for arch in ARCHES:
+        for lr in [1e-4,3e-4,1e-3]: screens.append(trial(configuration(arch,lr=lr),screen,'A','All eight architectures receive the same three LR values before architecture selection; fixed3e-4 capacity-control slice retained'))
+    shortlist=[choose([r for r in screens if r['config']['architecture'] in group]) for group in [CNN,VIT]]
+    save(W/'architecture-screen.json',{'all':screens,'shortlist':[r['config']['name'] for r in shortlist],'selection':'Highest last3-epoch mean BA, then mean AUC, fewer params/name within each protected family at same fidelity. Tiny observed gaps are not significance claims.'})
+    for r in shortlist: trial(r['config'],horizon,'B','Protected family winner given full training horizon')
+    cells=[]
+    for r in shortlist:
+        cfg=r['config']; candidates=[r]
+        variants=[(128,'bicubic'),(224,'bilinear'),(224,'bicubic')] if protocol['bicubic'] else [(224,'bilinear')]
+        for size,interp in variants: candidates.append(trial(configuration(cfg['architecture'],size,interp,cfg['lr']),screen,'C','Matched-fidelity whole-photo resolution/interpolation comparison at architecture-selected LR'))
+        winning=choose(candidates)
+        cells.append(trial(winning['config'],horizon,'C-promote','Best preprocessing cell within family at matched screen fidelity'))
+    recipes=cells
+    finals=[]
+    for r in recipes:
+        group=[r]; cfg=r['config']
+        for seed in protocol['seeds'][1:]: group.append(trial(configuration(cfg['architecture'],cfg['size'],cfg['interpolation'],cfg['lr'],seed),horizon,'E','Fresh additional seed; no seed cherry-picking'))
+        finals.append({'architecture':cfg['architecture'],'size':cfg['size'],'interpolation':cfg['interpolation'],'lr':cfg['lr'],'mean_promotion_ba':float(np.mean([x['promotion_score']['balanced_accuracy'] for x in group])),'mean_promotion_auc':float(np.mean([x['promotion_score']['roc_auc'] for x in group])),'mean_selected_checkpoint_tuning_ba':float(np.mean([x['tune']['balanced_accuracy'] for x in group])),'params':r['params'],'runs':group})
+    baselines=[]
+    for arch in ['cnn32','vit128']:
+        group=[trial(configuration(arch,seed=seed),horizon,'baseline-confirm','Prospective original small-model control, same20epoch data/recipe and bothseeds') for seed in protocol['seeds']]
+        baselines.append({'architecture':arch,'size':128,'interpolation':'bilinear','lr':3e-4,'params':group[0]['params'],'mean_promotion_ba':float(np.mean([x['promotion_score']['balanced_accuracy'] for x in group])),'mean_promotion_auc':float(np.mean([x['promotion_score']['roc_auc'] for x in group])),'mean_selected_checkpoint_tuning_ba':float(np.mean([x['tune']['balanced_accuracy'] for x in group])),'role':'fixed_original_architecture_128bilinear_lr3e-4','runs':group})
+    winner=min(finals+baselines,key=lambda x:(-x['mean_promotion_ba'],-x['mean_promotion_auc'],x['params'],x['architecture'],x['size'],x['interpolation'],x['lr']))
+    frozen=[]
+    for family in finals+baselines:
+        for r in family['runs']:
+            path=W/'runs'/r['config']['name']; scores=np.load(path/r['selected_tune_path'])
+            positives=np.sort(scores['scores'][scores['targets']==1])[::-1]
+            threshold=float(positives[math.ceil(.8*len(positives))-1])
+            role='baseline' if 'role' in family else 'finalist'
+            record={'family':family['architecture'],'roles':[role],'config':r['config'],'checkpoint_path':str((path/r['checkpoint_path']).relative_to(W)),'checkpoint_sha256':r['checkpoint_sha256'],'tune_prediction_path':str((path/r['selected_tune_path']).relative_to(W)),'tune_prediction_sha256':r['selected_tune_sha256'],'threshold_recall80':threshold,'threshold_rule':'Largest score threshold reaching >=80% tuning cat recall with score>=threshold and all ties retained; no holdout tuning.'}
+            prior=next((v for v in frozen if v['checkpoint_path']==record['checkpoint_path']),None)
+            if prior is None: frozen.append(record)
+            else: prior['roles'].append(role)
+    release={'training_search_complete':True,'confirmation_opened':False,'primary_chosen_on_tuning':winner['architecture'],'primary_settings':{k:winner[k] for k in ['architecture','size','interpolation','lr']},'final_families':finals,'baselines':baselines,'frozen_checkpoints':frozen,'source_sha256':sha(W/'experiment.py'),'driver_sha256':sha(__file__),'data_ready_sha256':sha(W/'data-ready.json'),'trial_ledger_sha256':sha(W/'trial-ledger.jsonl'),'protocol_sha256':sha(W/'search-protocol.json'),'confirmation_policy':'Independent review required before separate guarded release; no more architecture/preprocess/LR/threshold changes after opening.'}
+    save(W/'finalists-frozen.json',release)
+    print('Search complete; confirmation remains sealed',flush=True)
+
+if __name__=='__main__':
+    with writer_session('search'),execution_policy(EXACT_GELU): main()
