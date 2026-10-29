@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
+import torch
 from evaluation.replay_imagenet_scale_results import compare_live_predictions
 from evaluation.verify_imagenet_scale_results import EXPECTED_PAIRS, validate_replay_inventory
 from evaluation import replay_imagenet_scale_results as producer
@@ -114,6 +115,55 @@ class FullFrameReplayTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "artifact changed"):
                     producer.finalize_replay(report, folders, snapshot, protocol, producer.sha256(protocol), folder, source, output)
             self.assertFalse(json.loads(output.read_text())["complete"])
+
+
+class ReplayRawLogitGuardTests(unittest.TestCase):
+    class Fixed(torch.nn.Module):
+        def __init__(self, output):
+            super().__init__()
+            self.output = output
+        def forward(self, inputs):
+            return self.output
+
+    def test_infinite_logits_with_finite_probabilities_fail_before_loss(self):
+        raw = torch.tensor([[float("-inf"), 0.], [0., float("-inf")]])
+        targets = torch.tensor([1, 0])
+        self.assertTrue(bool(torch.isfinite(raw.softmax(1)).all()))
+        self.assertEqual(float(torch.nn.functional.cross_entropy(raw, targets)), 0.)
+        model = self.Fixed(raw)
+        with patch("torch.nn.functional.cross_entropy") as loss:
+            with self.assertRaisesRegex(ValueError, "finite before scoring"):
+                with producer.replay_logit_guard(model):
+                    loss(model(torch.zeros(2, 3)), targets)
+            loss.assert_not_called()
+        self.assertFalse(model._forward_hooks)
+
+    def test_nan_infinity_wrong_shape_and_wrong_dtype_cannot_pass(self):
+        for raw in (torch.full((2, 2), float("nan")), torch.full((2, 2), float("inf")),
+                    torch.zeros(2), torch.zeros(2, 1), torch.zeros(2, 3), torch.zeros(1, 2),
+                    torch.zeros(2, 2, dtype=torch.float64), [[0., 1.], [1., 0.]]):
+            model = self.Fixed(raw)
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                with producer.replay_logit_guard(model):
+                    model(torch.zeros(2, 3))
+            self.assertFalse(model._forward_hooks)
+
+    def test_valid_logits_are_unchanged_and_each_batch_is_counted(self):
+        raw = torch.tensor([[0., 1.], [1., 0.]])
+        model = self.Fixed(raw)
+        with producer.replay_logit_guard(model) as validation:
+            self.assertIs(model(torch.zeros(2, 3)), raw)
+            self.assertIs(model(torch.zeros(2, 3)), raw)
+        self.assertEqual(validation["batches_checked"], 2)
+        self.assertTrue(validation["all_finite"])
+        self.assertFalse(model._forward_hooks)
+
+    def test_no_forward_cannot_claim_a_validated_replay(self):
+        model = self.Fixed(torch.zeros(2, 2))
+        with self.assertRaisesRegex(ValueError, "at least one"):
+            with producer.replay_logit_guard(model):
+                pass
+        self.assertFalse(model._forward_hooks)
 
 
 if __name__ == "__main__":

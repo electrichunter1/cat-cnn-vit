@@ -4,6 +4,7 @@ Writes prediction_replay_v1 receipts for the independent strict verifier.
 No training, threshold tuning or partial-run certification is performed.
 """
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -26,6 +27,30 @@ from evaluation.verify_imagenet_scale_results import (
 from models.execution import checkpoint_execution
 from training.imagenet_scale import evaluate, executable_source_receipt, keep_windows_awake, load_protocol, make_loader
 from training.train import load_checkpoint
+
+
+@contextmanager
+def replay_logit_guard(model):
+    """Validate raw outputs before the evaluator can compute loss or scores."""
+    checked = {"batches_checked": 0, "all_finite": False, "dtype": "float32",
+               "shape": "[batch,2]", "validation_point": "before loss, softmax and argmax"}
+
+    def validate(_model, inputs, logits):
+        require(isinstance(logits, torch.Tensor) and logits.dtype == torch.float32,
+                "Replay raw logits must be a float32 tensor")
+        require(bool(inputs) and isinstance(inputs[0], torch.Tensor) and inputs[0].ndim > 0
+                and inputs[0].shape[0] > 0 and logits.shape == (inputs[0].shape[0], 2),
+                "Replay raw logits must have expected [batch,2] shape")
+        require(bool(torch.isfinite(logits).all()), "Replay raw logits must be finite before scoring")
+        checked["batches_checked"] += 1
+        checked["all_finite"] = True
+
+    handle = model.register_forward_hook(validate)
+    try:
+        yield checked
+        require(checked["batches_checked"] > 0, "Replay must validate at least one raw-logit batch")
+    finally:
+        handle.remove()
 
 
 def compare_live_predictions(saved, live, source_labels):
@@ -126,7 +151,7 @@ def main():
                 try:
                     torch.cuda.synchronize()
                     start = time.perf_counter()
-                    with checkpoint_execution(checkpoint):
+                    with checkpoint_execution(checkpoint), replay_logit_guard(model) as logit_validation:
                         _, live = evaluate(model, loader, torch.device("cuda"), channels_last=name == "cnn")
                     torch.cuda.synchronize()
                     seconds = time.perf_counter() - start
@@ -139,6 +164,7 @@ def main():
                           "source_labels_sha256": evidence["cache_sha256"]["validation-labels.npy"],
                           "device": "cuda", "decision_rule": "raw_logit_argmax",
                           "execution_semantics": checkpoint.get("execution_semantics"),
+                          "raw_logit_validation": logit_validation,
                           "evaluation_seconds": seconds, "batch_size": protocol["batch_size"],
                           "workers": args.workers, **compare_live_predictions(saved, live, labels)}
                 require(sha256(checkpoint_path) == checkpoint_hash and sha256(predictions_path) == predictions_hash,

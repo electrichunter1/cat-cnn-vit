@@ -1,22 +1,22 @@
 {
-  "checked_at_utc": "2026-10-29T00:42:59.014552+00:00",
+  "checked_at_utc": "2026-10-29T00:56:46.301805+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_download": {
-    "verified_files": 179,
+    "verified_files": 201,
     "expected_files": 326,
-    "verified_bytes": 85099550398,
+    "verified_bytes": 94848143846,
     "expected_bytes": 153248194711,
-    "verified_parquet_files": 177,
+    "verified_parquet_files": 199,
     "completed": false
   },
   "prepared_prefix": {
     "train": {
-      "verified_prepared_shards": 177,
-      "rows": 731541
+      "verified_prepared_shards": 196,
+      "rows": 810068
     },
     "validation": {
       "verified_prepared_shards": 0,
@@ -38,14 +38,14 @@
     "strict_verifier": "Independent review findings closed: canonical cache binding and exact executable receipt coverage. Actual full-data/run certification still pending.",
     "maps": "Independent actual-letterbox fixture verified pixel-derived photo bounds, filename export, fixed slide order and native/rollout equivalence. Three selection/wording edge cases subsequently fixed.",
     "full_test_suite": {
-      "tests": 130,
-      "passed": 128,
+      "tests": 134,
+      "passed": 132,
       "skipped": 2,
       "skip_scope": "Windows symlink fixtures",
       "actual_cuda_tests_ran": true
     },
     "nonfinite_map_guard": "Independent Mac probe found a synthetic NaN-head acceptance path, not an observed trained-model failure. Fixed explicit finite checks for native/instrumented logits, live scores, all maps/attention, cross-domain scores and strict JSON; independent Windows review passed actual corrupt-head CLI regression. Historical scalar certificates now require finite nonnegative errors within unchanged2e-5 tolerance; tiny modified-metadata regression added.",
-    "full_test_log": "work/fullframe-all-tests-final-published.log"
+    "full_test_log": "work/fullframe-all-tests-raw-logit-final.log"
   },
   "pilot_disclosure": {
     "receipt": "pilot-internal-reserve-disclosure.json",
@@ -77,8 +77,8 @@
     "evaluation/profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
     "evaluation/test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
     "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
-    "evaluation/replay_imagenet_scale_results.py": "af730e8b809a986ba59d8f0f15190fd9a4ad07e1eaa210e2112a5b4924b5fec3",
-    "evaluation/test_fullframe_replay.py": "2e798ac4e0dbf41a5218c6e3148e2363d8e7c54e1d6e1cc2926a02df4cc7c467",
+    "evaluation/replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+    "evaluation/test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
     "evaluation/test_fullframe_result_verification.py": "6debdd44a88920576947efa815d9464a0f271ea8ba48112e1a7e43ba7e71a001"
   },
   "progress_pdf": {
@@ -108,10 +108,12 @@
   "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows.",
   "all_row_replay_code": {
     "module": "evaluation.replay_imagenet_scale_results",
-    "independent_review": "GO on producer/consumer code; seven CPU tests include postflight failure after eight passing entries, earlier run-artifact mutation and partial-envelope rejection. Actual CUDA replay remains pending.",
+    "independent_review": "Focused raw-logit guard GO from independent Windows reviewer;33combinedCPUtests passed, including all11replay tests. Actual CUDA replay remains pending.",
     "schema": "prediction_replay_v1",
     "receipt_completion": "Final consumer requires top-level passed/complete=True and exactly8pairs; six run-artifacts per pair are frozen beforepreflight and rechecked before final publication.",
-    "numerics": "Windows RTX5070Ti FP32 raw-logit argmax; zero decision disagreements; maxscoreerror<=2e-5; all50000official rows in order."
+    "numerics": "Windows RTX5070Ti FP32 raw-logit argmax; zero decision disagreements; maxscoreerror<=2e-5; all50000official rows in order.",
+    "raw_logit_guard": "Every model output is checked as finite float32 [batch,2] by a scoped forward hook before evaluator loss/softmax/argmax. Zero-forward contexts fail; hooks are removed on success or error. Synthetic [-inf,0]/[0,-inf] finite-probability/loss0 bypass now fails before loss.",
+    "raw_logit_validation_scope": "The producer stores batch diagnostics; the current consumer treats that extra field as informational. The reviewed producer guard supplies the actual raw-output check."
   },
   "final_control_requirements": [
     "Old/full input caches must be hash-bound and filename/label correspondence verified for all50000official rows; indices alone are insufficient.",
