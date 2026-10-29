@@ -1,0 +1,21 @@
+{
+  "captured_at_utc": "2026-10-29T03:43:03.028Z",
+  "host": "BuzzPC",
+  "app": "GitHub Desktop",
+  "window": {
+    "app": "process:C:\\Users\\maxhu\\AppData\\Local\\GitHubDesktop\\app-3.6.3\\GitHubDesktop.exe",
+    "id": 1314856,
+    "title": "GitHub Desktop"
+  },
+  "image_path": "C:/Users/maxhu/Documents/GitHub/cat-cnn-vit/reports/fullframe_imagenet_20261028/figures/github-desktop-windows-completed-runs.jpg",
+  "mime_type": "image/jpeg",
+  "width": 996,
+  "height": 688,
+  "bytes": 128958,
+  "sha256": "5f9c53401d3c1c5c01a5527387ef0796d5fe68ad003523ea345437561934e6bc",
+  "visible_commit": "628b78f",
+  "visible_title": "Publish all eight completed full-frame Windows GPU training jobs",
+  "visible_result": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/result.json",
+  "capture_method": "Original unmodified native Windows.Graphics.Capture screenshot via @oai/sky",
+  "scope": "Genuine repository/main/history/result integration screenshot after all8training jobs were committed. It does not certify later all-row replay, maps, final independent reviews or slides."
+}

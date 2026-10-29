@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:40:41.188662+00:00",
+  "checked_at_utc": "2026-10-29T03:44:12.585719+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -263,7 +263,8 @@
     "live_state": "work/fullframe-postrun-state.json",
     "execution_receipt": "postrun-execution-receipt.json",
     "launch_attestation": "postrun-launch-attestation.json",
-    "stage_at_launch": "all_row_cuda_replay"
+    "stage_at_launch": "all_row_cuda_replay",
+    "current_stage": "paired_matrix"
   },
   "eight_run_saved_artifact_review": {
     "path": "eight-run-saved-training-review.json",
@@ -271,5 +272,31 @@
     "passed": true,
     "actual_all_row_replay_pending": true,
     "aggregate_final_GO": false
-  }
+  },
+  "actual_all_row_cuda_replay": {
+    "path": "all-row-cuda-replay.json",
+    "sha256": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "passed": true,
+    "complete": true,
+    "runs": 8,
+    "rows_per_run": 50000,
+    "finite_fp32_raw_batches_per_run": 196,
+    "all_prediction_disagreements": 0,
+    "all_max_score_abs_error": 0.0,
+    "independent_retained_receipt_review": "in progress"
+  },
+  "strict_eight_run_verification": {
+    "path": "eight-run-verification.json",
+    "sha256": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "passed": true,
+    "complete": true,
+    "verified_runs": 8
+  },
+  "final_github_screenshot": {
+    "path": "figures/github-desktop-windows-completed-runs.jpg",
+    "sha256": "5f9c53401d3c1c5c01a5527387ef0796d5fe68ad003523ea345437561934e6bc",
+    "capture_receipt": "figures/github-desktop-windows-completed-runs.capture.json",
+    "scope": "Genuine unmodified Windows GitHubDesktop screenshot of private cat-cnn-vit/main and completed8job commit628b78f, withactualViT1m result.json. Does not itself certify final audits."
+  },
+  "ready_for_slides": false
 }
