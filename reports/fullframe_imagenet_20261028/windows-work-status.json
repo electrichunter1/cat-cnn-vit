@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:44:12.585719+00:00",
+  "checked_at_utc": "2026-10-29T03:48:02.495156+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -283,7 +283,13 @@
     "finite_fp32_raw_batches_per_run": 196,
     "all_prediction_disagreements": 0,
     "all_max_score_abs_error": 0.0,
-    "independent_retained_receipt_review": "in progress"
+    "independent_retained_receipt_review": {
+      "path": "eight-run-live-replay-training-review.json",
+      "sha256": "2d5b867ab02958b71869f9e20b749784d3f189699345c409e1bc249d7ce44e4d",
+      "passed": true,
+      "scope": "Retained actual instrumented CUDA receipts and bound saved artifacts, not a second GPU forward.",
+      "aggregate_final_GO": false
+    }
   },
   "strict_eight_run_verification": {
     "path": "eight-run-verification.json",
