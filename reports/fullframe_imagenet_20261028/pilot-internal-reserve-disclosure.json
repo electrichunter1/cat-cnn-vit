@@ -1,0 +1,474 @@
+{
+  "pilot_images": 51200,
+  "internal_reserve_images": 2000,
+  "overlapping_photo_identities": 76,
+  "official_validation_or_test_shards_used": false,
+  "scope_correction": "The pilot excluded the official validation/test splits, but did not exclude the separate training-derived internal validation reserve. Prior blanket wording 'no validation/test access' was too broad.",
+  "use": "Hardware throughput and numerical parity only; no quality scoring or checkpoint selection. All pilot models/optimizer updates are discarded and quality runs start fresh.",
+  "inference_limit": "This receipt documents overlap, not an independent generalization estimate. Final quality membership and holdout disjointness must still pass the full-cache audit.",
+  "method": "Exact source filename plus source-label join between the pilot manifest and the SHA-verified historical 2000-row internal reserve, reading only filenames/labels from historical training Parquets.",
+  "inputs": {
+    "pilot_manifest_sha256": "87b02bb3422abad86834bb13bbb27db579845579663b180df96d32bd9c103528",
+    "pilot_original_provenance_sha256": "4aadc084fddc189e8f6047c639f7a75f20fe8eed451b697ed4f5f17984ed1dbe",
+    "historical_protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+    "historical_indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+  },
+  "overlaps": [
+    {
+      "source_identity": "n01440764_172_n01440764.JPEG",
+      "reserve_global_index": 434,
+      "source_label": 0,
+      "pilot_row": 434
+    },
+    {
+      "source_identity": "n01440764_7030_n01440764.JPEG",
+      "reserve_global_index": 985,
+      "source_label": 0,
+      "pilot_row": 985
+    },
+    {
+      "source_identity": "n01440764_8771_n01440764.JPEG",
+      "reserve_global_index": 1182,
+      "source_label": 0,
+      "pilot_row": 1182
+    },
+    {
+      "source_identity": "n01443537_1844_n01443537.JPEG",
+      "reserve_global_index": 1818,
+      "source_label": 1,
+      "pilot_row": 1818
+    },
+    {
+      "source_identity": "n01484850_24898_n01484850.JPEG",
+      "reserve_global_index": 3273,
+      "source_label": 2,
+      "pilot_row": 3273
+    },
+    {
+      "source_identity": "n01491361_1836_n01491361.JPEG",
+      "reserve_global_index": 4199,
+      "source_label": 3,
+      "pilot_row": 4199
+    },
+    {
+      "source_identity": "n01494475_2430_n01494475.JPEG",
+      "reserve_global_index": 5752,
+      "source_label": 4,
+      "pilot_row": 5752
+    },
+    {
+      "source_identity": "n01494475_5776_n01494475.JPEG",
+      "reserve_global_index": 6128,
+      "source_label": 4,
+      "pilot_row": 6128
+    },
+    {
+      "source_identity": "n01514668_20591_n01514668.JPEG",
+      "reserve_global_index": 9842,
+      "source_label": 7,
+      "pilot_row": 9842
+    },
+    {
+      "source_identity": "n01514668_5471_n01514668.JPEG",
+      "reserve_global_index": 10270,
+      "source_label": 7,
+      "pilot_row": 10270
+    },
+    {
+      "source_identity": "n01514859_1802_n01514859.JPEG",
+      "reserve_global_index": 10812,
+      "source_label": 8,
+      "pilot_row": 10812
+    },
+    {
+      "source_identity": "n01518878_1089_n01518878.JPEG",
+      "reserve_global_index": 11737,
+      "source_label": 9,
+      "pilot_row": 11737
+    },
+    {
+      "source_identity": "n01530575_10338_n01530575.JPEG",
+      "reserve_global_index": 13129,
+      "source_label": 10,
+      "pilot_row": 13129
+    },
+    {
+      "source_identity": "n01530575_31014_n01530575.JPEG",
+      "reserve_global_index": 13498,
+      "source_label": 10,
+      "pilot_row": 13498
+    },
+    {
+      "source_identity": "n01530575_5_n01530575.JPEG",
+      "reserve_global_index": 13923,
+      "source_label": 10,
+      "pilot_row": 13923
+    },
+    {
+      "source_identity": "n01531178_11645_n01531178.JPEG",
+      "reserve_global_index": 14369,
+      "source_label": 11,
+      "pilot_row": 14369
+    },
+    {
+      "source_identity": "n01531178_11794_n01531178.JPEG",
+      "reserve_global_index": 14375,
+      "source_label": 11,
+      "pilot_row": 14375
+    },
+    {
+      "source_identity": "n01531178_19111_n01531178.JPEG",
+      "reserve_global_index": 14708,
+      "source_label": 11,
+      "pilot_row": 14708
+    },
+    {
+      "source_identity": "n01532829_24090_n01532829.JPEG",
+      "reserve_global_index": 16096,
+      "source_label": 12,
+      "pilot_row": 16096
+    },
+    {
+      "source_identity": "n01532829_9232_n01532829.JPEG",
+      "reserve_global_index": 16877,
+      "source_label": 12,
+      "pilot_row": 16877
+    },
+    {
+      "source_identity": "n01534433_10365_n01534433.JPEG",
+      "reserve_global_index": 16936,
+      "source_label": 13,
+      "pilot_row": 16936
+    },
+    {
+      "source_identity": "n01534433_324_n01534433.JPEG",
+      "reserve_global_index": 17640,
+      "source_label": 13,
+      "pilot_row": 17640
+    },
+    {
+      "source_identity": "n01537544_24004_n01537544.JPEG",
+      "reserve_global_index": 18801,
+      "source_label": 14,
+      "pilot_row": 18801
+    },
+    {
+      "source_identity": "n01537544_4586_n01537544.JPEG",
+      "reserve_global_index": 19095,
+      "source_label": 14,
+      "pilot_row": 19095
+    },
+    {
+      "source_identity": "n01592084_2965_n01592084.JPEG",
+      "reserve_global_index": 25025,
+      "source_label": 19,
+      "pilot_row": 25025
+    },
+    {
+      "source_identity": "n01592084_8218_n01592084.JPEG",
+      "reserve_global_index": 25840,
+      "source_label": 19,
+      "pilot_row": 25840
+    },
+    {
+      "source_identity": "n01601694_13979_n01601694.JPEG",
+      "reserve_global_index": 26343,
+      "source_label": 20,
+      "pilot_row": 26343
+    },
+    {
+      "source_identity": "n01608432_8023_n01608432.JPEG",
+      "reserve_global_index": 28480,
+      "source_label": 21,
+      "pilot_row": 28480
+    },
+    {
+      "source_identity": "n01614925_30096_n01614925.JPEG",
+      "reserve_global_index": 29194,
+      "source_label": 22,
+      "pilot_row": 29194
+    },
+    {
+      "source_identity": "n01622779_1114_n01622779.JPEG",
+      "reserve_global_index": 31239,
+      "source_label": 24,
+      "pilot_row": 31239
+    },
+    {
+      "source_identity": "n01622779_4710_n01622779.JPEG",
+      "reserve_global_index": 32027,
+      "source_label": 24,
+      "pilot_row": 32027
+    },
+    {
+      "source_identity": "n01629819_3334_n01629819.JPEG",
+      "reserve_global_index": 33274,
+      "source_label": 25,
+      "pilot_row": 33274
+    },
+    {
+      "source_identity": "n01629819_8230_n01629819.JPEG",
+      "reserve_global_index": 33658,
+      "source_label": 25,
+      "pilot_row": 33658
+    },
+    {
+      "source_identity": "n01630670_5825_n01630670.JPEG",
+      "reserve_global_index": 34604,
+      "source_label": 26,
+      "pilot_row": 34604
+    },
+    {
+      "source_identity": "n01631663_459_n01631663.JPEG",
+      "reserve_global_index": 35738,
+      "source_label": 27,
+      "pilot_row": 35738
+    },
+    {
+      "source_identity": "n01632458_1201_n01632458.JPEG",
+      "reserve_global_index": 36526,
+      "source_label": 28,
+      "pilot_row": 36526
+    },
+    {
+      "source_identity": "n01632458_1856_n01632458.JPEG",
+      "reserve_global_index": 36699,
+      "source_label": 28,
+      "pilot_row": 36699
+    },
+    {
+      "source_identity": "n01632777_19680_n01632777.JPEG",
+      "reserve_global_index": 38326,
+      "source_label": 29,
+      "pilot_row": 38326
+    },
+    {
+      "source_identity": "n01644373_15530_n01644373.JPEG",
+      "reserve_global_index": 40687,
+      "source_label": 31,
+      "pilot_row": 40687
+    },
+    {
+      "source_identity": "n01644373_2962_n01644373.JPEG",
+      "reserve_global_index": 40932,
+      "source_label": 31,
+      "pilot_row": 40932
+    },
+    {
+      "source_identity": "n01664065_27939_n01664065.JPEG",
+      "reserve_global_index": 43634,
+      "source_label": 33,
+      "pilot_row": 43634
+    },
+    {
+      "source_identity": "n01667114_8118_n01667114.JPEG",
+      "reserve_global_index": 46690,
+      "source_label": 35,
+      "pilot_row": 46690
+    },
+    {
+      "source_identity": "n01667778_5551_n01667778.JPEG",
+      "reserve_global_index": 47682,
+      "source_label": 36,
+      "pilot_row": 47682
+    },
+    {
+      "source_identity": "n02123045_10136_n02123045.JPEG",
+      "reserve_global_index": 359000,
+      "source_label": 281,
+      "pilot_row": 50954
+    },
+    {
+      "source_identity": "n02123045_10203_n02123045.JPEG",
+      "reserve_global_index": 359010,
+      "source_label": 281,
+      "pilot_row": 50964
+    },
+    {
+      "source_identity": "n02123045_10263_n02123045.JPEG",
+      "reserve_global_index": 359020,
+      "source_label": 281,
+      "pilot_row": 50974
+    },
+    {
+      "source_identity": "n02123045_10337_n02123045.JPEG",
+      "reserve_global_index": 359026,
+      "source_label": 281,
+      "pilot_row": 50980
+    },
+    {
+      "source_identity": "n02123045_10431_n02123045.JPEG",
+      "reserve_global_index": 359033,
+      "source_label": 281,
+      "pilot_row": 50987
+    },
+    {
+      "source_identity": "n02123045_10438_n02123045.JPEG",
+      "reserve_global_index": 359035,
+      "source_label": 281,
+      "pilot_row": 50989
+    },
+    {
+      "source_identity": "n02123045_10469_n02123045.JPEG",
+      "reserve_global_index": 359037,
+      "source_label": 281,
+      "pilot_row": 50991
+    },
+    {
+      "source_identity": "n02123045_10502_n02123045.JPEG",
+      "reserve_global_index": 359041,
+      "source_label": 281,
+      "pilot_row": 50995
+    },
+    {
+      "source_identity": "n02123159_1008_n02123159.JPEG",
+      "reserve_global_index": 360291,
+      "source_label": 282,
+      "pilot_row": 50997
+    },
+    {
+      "source_identity": "n02123159_10197_n02123159.JPEG",
+      "reserve_global_index": 360293,
+      "source_label": 282,
+      "pilot_row": 50999
+    },
+    {
+      "source_identity": "n02123159_10292_n02123159.JPEG",
+      "reserve_global_index": 360298,
+      "source_label": 282,
+      "pilot_row": 51004
+    },
+    {
+      "source_identity": "n02123159_1029_n02123159.JPEG",
+      "reserve_global_index": 360299,
+      "source_label": 282,
+      "pilot_row": 51005
+    },
+    {
+      "source_identity": "n02123159_10974_n02123159.JPEG",
+      "reserve_global_index": 360314,
+      "source_label": 282,
+      "pilot_row": 51020
+    },
+    {
+      "source_identity": "n02123159_11084_n02123159.JPEG",
+      "reserve_global_index": 360318,
+      "source_label": 282,
+      "pilot_row": 51024
+    },
+    {
+      "source_identity": "n02123159_1108_n02123159.JPEG",
+      "reserve_global_index": 360319,
+      "source_label": 282,
+      "pilot_row": 51025
+    },
+    {
+      "source_identity": "n02123159_11468_n02123159.JPEG",
+      "reserve_global_index": 360327,
+      "source_label": 282,
+      "pilot_row": 51033
+    },
+    {
+      "source_identity": "n02123159_117_n02123159.JPEG",
+      "reserve_global_index": 360335,
+      "source_label": 282,
+      "pilot_row": 51041
+    },
+    {
+      "source_identity": "n02123159_1183_n02123159.JPEG",
+      "reserve_global_index": 360337,
+      "source_label": 282,
+      "pilot_row": 51043
+    },
+    {
+      "source_identity": "n02123394_10162_n02123394.JPEG",
+      "reserve_global_index": 361597,
+      "source_label": 283,
+      "pilot_row": 51054
+    },
+    {
+      "source_identity": "n02123394_10335_n02123394.JPEG",
+      "reserve_global_index": 361603,
+      "source_label": 283,
+      "pilot_row": 51060
+    },
+    {
+      "source_identity": "n02123394_10349_n02123394.JPEG",
+      "reserve_global_index": 361604,
+      "source_label": 283,
+      "pilot_row": 51061
+    },
+    {
+      "source_identity": "n02123394_1120_n02123394.JPEG",
+      "reserve_global_index": 361632,
+      "source_label": 283,
+      "pilot_row": 51089
+    },
+    {
+      "source_identity": "n02123394_1156_n02123394.JPEG",
+      "reserve_global_index": 361640,
+      "source_label": 283,
+      "pilot_row": 51097
+    },
+    {
+      "source_identity": "n02123597_10199_n02123597.JPEG",
+      "reserve_global_index": 362898,
+      "source_label": 284,
+      "pilot_row": 51106
+    },
+    {
+      "source_identity": "n02123597_10289_n02123597.JPEG",
+      "reserve_global_index": 362906,
+      "source_label": 284,
+      "pilot_row": 51114
+    },
+    {
+      "source_identity": "n02123597_10304_n02123597.JPEG",
+      "reserve_global_index": 362908,
+      "source_label": 284,
+      "pilot_row": 51116
+    },
+    {
+      "source_identity": "n02123597_10417_n02123597.JPEG",
+      "reserve_global_index": 362912,
+      "source_label": 284,
+      "pilot_row": 51120
+    },
+    {
+      "source_identity": "n02123597_10635_n02123597.JPEG",
+      "reserve_global_index": 362929,
+      "source_label": 284,
+      "pilot_row": 51137
+    },
+    {
+      "source_identity": "n02124075_10103_n02124075.JPEG",
+      "reserve_global_index": 364205,
+      "source_label": 285,
+      "pilot_row": 51164
+    },
+    {
+      "source_identity": "n02124075_10131_n02124075.JPEG",
+      "reserve_global_index": 364206,
+      "source_label": 285,
+      "pilot_row": 51165
+    },
+    {
+      "source_identity": "n02124075_10177_n02124075.JPEG",
+      "reserve_global_index": 364214,
+      "source_label": 285,
+      "pilot_row": 51173
+    },
+    {
+      "source_identity": "n02124075_10240_n02124075.JPEG",
+      "reserve_global_index": 364218,
+      "source_label": 285,
+      "pilot_row": 51177
+    },
+    {
+      "source_identity": "n02124075_10491_n02124075.JPEG",
+      "reserve_global_index": 364236,
+      "source_label": 285,
+      "pilot_row": 51195
+    }
+  ]
+}

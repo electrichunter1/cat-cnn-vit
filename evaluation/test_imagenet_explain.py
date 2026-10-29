@@ -15,7 +15,7 @@ from data.cat_data import CLASS_TO_IDX
 from evaluation.imagenet_explain import (CAT_SOURCE_LABELS, SOFTMAX_BOUNDARY_LOWER,
                                          SOFTMAX_BOUNDARY_UPPER, checked_checkpoint,
                                          load_cache, load_predictions, select_indices,
-                                         sha256, tensor_from_cache)
+                                         sha256, tensor_from_cache, fixed_indices)
 from training.train import make_model
 from evaluation.interpret import occlusion, vit_rollout
 from training.imagenet_scale import preprocess_batch
@@ -91,6 +91,22 @@ class ImageNetExplanationTests(unittest.TestCase):
                 np.save(self.labels_path, labels)
                 with self.assertRaisesRegex(ValueError, error):
                     load_cache(self.images_path, self.labels_path)
+
+    def test_fixed_comparison_indices_preserve_order_and_require_paired_coverage(self):
+        rows = {row["index"]: row for row in self.valid_rows()}
+        path = self.root / "fixed.json"
+        path.write_text("[3, 0, 7]")
+        self.assertEqual(fixed_indices({"cnn": rows, "vit": rows}, path), [3, 0, 7])
+        for value in ([], [0, 0], [True], [1.0], [8], {"indices": [1]}):
+            path.write_text(json.dumps(value))
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                fixed_indices({"cnn": rows, "vit": rows}, path)
+        path.write_text("[3, 0, 7]")
+        with self.assertRaisesRegex(ValueError, "exactly the same"):
+            fixed_indices({"cnn": rows, "vit": {0: rows[0]}}, path)
+        path.write_text("[0]")
+        with self.assertRaisesRegex(ValueError, "exactly the same"):
+            fixed_indices({"cnn": rows, "vit": {0: rows[0]}}, path)
 
     def test_predictions_reject_shifted_labels_indices_and_invalid_scores(self):
         self.write_predictions(self.valid_rows())

@@ -71,7 +71,7 @@ def main():
               "nonsquare_source_images": nonsquare, "sources": sources,
               "cache_files": {p.name: {"bytes": p.stat().st_size, "sha256": sha256(p)} for p in cache.glob("*.npy")},
               "manifest_sha256": sha256(output / "source-manifest.csv"),
-              "scope": "Hardware-only pilot from verified original TRAIN shards. No validation/test data, model selection or quality claim. Models/updates used by benchmark are discarded; repeats are presentations of this pilot, not additional unique images."}
+              "scope": "Hardware-only pilot from verified official TRAIN shards. No official validation/test split or quality scoring/checkpoint selection; the pilot can include photos from the separate training-derived internal validation reserve. Models/updates used by benchmark are discarded; repeats are presentations of this pilot, not additional unique images."}
     (output / "provenance.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({"pilot_ready": True, "images": offset, "cats": sum(counts.values()), "nonsquare": nonsquare}), flush=True)
 

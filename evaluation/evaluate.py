@@ -15,10 +15,24 @@ import time
 
 from torch.utils.data import DataLoader
 
-from data.cat_data import build_dataset, dataset_summary, select_manifest
-from data.full_frame import checkpoint_preprocessing
+from data.cat_data import build_dataset, dataset_summary, select_manifest, NORMALIZE_MEAN, NORMALIZE_STD
+from data.full_frame import checkpoint_preprocessing, full_frame_spec
 from training.train import ROOT, choose_device, load_checkpoint, run_epoch, write_manifest
 from models.execution import checkpoint_execution
+
+
+def input_preprocessing_spec(mode, image_size):
+    """Describe the transform actually used, including explicit input controls."""
+    if mode == "letterbox":
+        return full_frame_spec(image_size)
+    if mode != "stretch":
+        raise ValueError("Unsupported raw-input preprocessing")
+    return {"version": "historical_stretch_v1", "mode": mode,
+            "canvas_size": image_size, "resize_interpolation": "torchvision Pillow bilinear",
+            "orientation": "RGB conversion without EXIF transpose", "crop": False,
+            "aspect_ratio_preserved": False,
+            "normalization": {"dtype": "float32", "scale": "uint8/255",
+                              "mean": list(NORMALIZE_MEAN), "std": list(NORMALIZE_STD)}}
 
 
 def main():
@@ -74,7 +88,8 @@ def main():
               "checkpoint_expected_preprocessing": expected_preprocessing,
               "explicit_cross_preprocessing_override": cross_preprocessing,
               "batch_size": args.batch_size, "evaluation_seconds": seconds,
-              "preprocessing_spec": checkpoint.get("preprocessing_spec"),
+              "preprocessing_spec": input_preprocessing_spec(preprocessing, checkpoint["model_config"]["image_size"]),
+              "checkpoint_expected_preprocessing_spec": checkpoint.get("preprocessing_spec"),
               "execution_semantics": checkpoint.get("execution_semantics", "historical default"),
               "timing_scope": "Image loading, transforms, forward passes and metrics; excludes model loading.",
               "dataset": dataset_summary(dataset),

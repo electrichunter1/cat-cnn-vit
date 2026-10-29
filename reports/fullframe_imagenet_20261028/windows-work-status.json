@@ -1,0 +1,82 @@
+{
+  "checked_at_utc": "2026-10-29T00:10:23.303155+00:00",
+  "host": "BuzzPC",
+  "platform": "Windows",
+  "preparation_code_commit": "4c46011",
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "source_download": {
+    "verified_files": 133,
+    "expected_files": 326,
+    "verified_bytes": 63915822161,
+    "expected_bytes": 153248194711,
+    "verified_parquet_files": 131,
+    "completed": false
+  },
+  "prepared_prefix": {
+    "train": {
+      "verified_prepared_shards": 102,
+      "rows": 421566
+    },
+    "validation": {
+      "verified_prepared_shards": 0,
+      "rows": 0
+    }
+  },
+  "quality_training_started": false,
+  "corrected_quality_runs_completed": 0,
+  "preparation_review": {
+    "status": "GO for preparation only",
+    "reviewers": [
+      "fullframe_data_review (implementation and tiny fixtures)",
+      "fullframe_training_review (independent read-only review)",
+      "parent (independent inspection and tests)"
+    ],
+    "one_overlap_writer_running": true
+  },
+  "code_review": {
+    "strict_verifier": "Independent review findings closed: canonical cache binding and exact executable receipt coverage. Actual full-data/run certification still pending.",
+    "maps": "Independent actual-letterbox fixture verified pixel-derived photo bounds, filename export, fixed slide order and native/rollout equivalence. Three selection/wording edge cases subsequently fixed.",
+    "full_test_suite": {
+      "tests": 115,
+      "passed": 113,
+      "skipped": 2,
+      "skip_scope": "Windows symlink fixtures",
+      "actual_cuda_tests_ran": true
+    }
+  },
+  "pilot_disclosure": {
+    "receipt": "pilot-internal-reserve-disclosure.json",
+    "overlap": 76,
+    "cats": 33,
+    "noncats": 43,
+    "official_validation_or_test_split_used": false,
+    "quality_scoring_or_checkpoint_selection": false,
+    "pilot_weights_discarded": true,
+    "prior_timing_receipts_preserved": true,
+    "prior_benchmark_source_receipt_is_historical_not_final_launch_tree": true
+  },
+  "runtime_requirement": "Use only the final frozen train_1000000 IDs for actual-corpus runtime checks; they must exclude internal reserve and official held-out IDs. No pilot weight reuse.",
+  "next_gates": [
+    "Complete pinned original source and both cache splits",
+    "Full filename/label equivalence, unique/disjoint/nested frozen pools and cache rehash review",
+    "Actual randomized million-image cache runtime and CUDA profiling/parity",
+    "Commit concrete approved protocol and clean executable tree",
+    "Eight fresh Windows CUDA quality jobs",
+    "All-row live CUDA replay, strict metrics and paired input controls",
+    "Independent final review and at-most-six-slide final update"
+  ],
+  "reviewed_file_sha256": {
+    "evaluation/verify_imagenet_scale_results.py": "e5fa0135e46f2451dbc282f07db3ec64861ba339ee94d36bc1a61492ad3ac80a",
+    "evaluation/verify_cross_domain_results.py": "f7460399d062719aa28ca063824335643f47c4e61aee5df786f7dbcf7afb7805",
+    "evaluation/imagenet_explain.py": "7b346966a3189391465d5701edb009574a0ef08f644e3d92853677a28e6c9967",
+    "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+    "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f"
+  },
+  "progress_pdf": {
+    "path": "reports/progress_update_20261028/Progress-Update.pdf",
+    "sha256": "7c70e036e09e1a9b7566a2b24d4faaf10cd24b640b040fb48693aa514a001801",
+    "both_computer_hash_match": true,
+    "scope": "Separate historical progress snapshot; corrected quality results remain pending"
+  }
+}

@@ -146,6 +146,19 @@ def select_indices(predictions, count):
     return selected
 
 
+def fixed_indices(predictions, path):
+    """Use one recorded order for paired input/checkpoint comparison figures."""
+    if len({frozenset(rows) for rows in predictions.values()}) != 1:
+        raise ValueError("CNN and ViT prediction files must cover exactly the same cache indices")
+    values = json.loads(Path(path).read_text(encoding="utf-8"))
+    if (not isinstance(values, list) or not values or any(type(i) is not int for i in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("Fixed indices must be a nonempty JSON list of unique integers")
+    if any(set(values) - set(rows) for rows in predictions.values()):
+        raise ValueError("Fixed indices must occur in every supplied prediction CSV")
+    return values
+
+
 def tensor_from_cache(images, indices, device="cpu"):
     # Copy only requested records from read-only memory maps. A uint8 CHW cache
     # avoids an unnecessary second image resize or access to uncropped originals.
@@ -167,13 +180,13 @@ def checked_checkpoint(path, expected_name, device="cpu"):
     return model, checkpoint
 
 
-def figure(pixels, maps, path, caption=None):
+def figure(pixels, maps, path, caption=None, content_rectangle=None):
     """Five equal square panels; slide versions have no baked-in narrative labels."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.colors import TwoSlopeNorm
-    from matplotlib.patches import FancyBboxPatch
+    from matplotlib.patches import FancyBboxPatch, Rectangle
 
     title_space = 0.0 if caption is None else 0.20
     fig = plt.figure(figsize=(16, 3.2 * (1 + title_space)), facecolor="white")
@@ -194,6 +207,15 @@ def figure(pixels, maps, path, caption=None):
         color_image = ax.imshow(maps[name + "_occlusion"], extent=(-.5, 127.5, 127.5, -.5),
                                cmap="RdBu_r", alpha=.7,
                                norm=TwoSlopeNorm(vmin=-limit, vcenter=0, vmax=limit), interpolation="nearest")
+    if content_rectangle is not None:
+        g = content_rectangle
+        if any(g[key] for key in ("left", "top", "right", "bottom")):
+            for ax in axes:
+                ax.add_patch(Rectangle((g["left"] - .5, g["top"] - .5),
+                                       g["resized_width"], g["resized_height"],
+                                       fill=False, edgecolor="cyan", linewidth=1, linestyle="--", zorder=3))
+            axes[0].text(.02, .02, "Cyan: photo bounds", transform=axes[0].transAxes,
+                         fontsize=8, color="black", bbox=dict(facecolor="white", alpha=.85, edgecolor="none"))
     axes[4].add_patch(FancyBboxPatch((.66, .045), .325, .39, transform=axes[4].transAxes,
                                     boxstyle="round,pad=0.008", facecolor="white", edgecolor="none", alpha=.92, zorder=4))
     cax = axes[4].inset_axes([.69, .085, .035, .29])
@@ -291,6 +313,8 @@ def main(argv=None):
     parser.add_argument("--vit-predictions", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="New output directory; existing directories are rejected")
     parser.add_argument("--examples", type=int, default=8)
+    parser.add_argument("--fixed-indices", type=Path,
+                        help="JSON list of unique cache indices, in fixed order, for paired comparison figures")
     parser.add_argument("--score-tolerance", type=float, default=2e-5)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--explanation-device", choices=("cpu", "cuda"), default="cpu")
@@ -320,7 +344,8 @@ def main(argv=None):
     paths = {name: getattr(args, name + "_checkpoint") for name in ("cnn", "vit")}
     prediction_paths = {name: getattr(args, name + "_predictions") for name in paths}
     predictions = {name: load_predictions(path, labels) for name, path in prediction_paths.items()}
-    selected = select_indices(predictions, args.examples)
+    fixed_selection_hash = sha256(args.fixed_indices) if args.fixed_indices else None
+    selected = fixed_indices(predictions, args.fixed_indices) if args.fixed_indices else select_indices(predictions, args.examples)
     explanation_device = choose_device(args.explanation_device)
     loaded = {name: checked_checkpoint(path, name, explanation_device) for name, path in paths.items()}
     models = {name: pair[0] for name, pair in loaded.items()}
@@ -331,6 +356,7 @@ def main(argv=None):
         source_metadata = json.loads(args.source_metadata.read_text(encoding="utf-8"))
     contracts = {name: validate_cache_contract(checkpoints[name], source_metadata, args.allow_cross_preprocessing) for name in paths}
     dimensions = None
+    identities = None
     if any(c["checkpoint_mode"] == "letterbox" for c in contracts.values()) or (source_metadata and source_metadata.get("input_preprocessing") == "letterbox"):
         verify_cache_file(args.images, source_metadata)
         verify_cache_file(args.labels, source_metadata)
@@ -342,6 +368,11 @@ def main(argv=None):
             dimensions = np.load(args.source_dimensions, mmap_mode="r", allow_pickle=False)
             if dimensions.shape != (len(images), 2) or dimensions.dtype.kind not in "iu" or not (dimensions > 0).all():
                 raise ValueError("Invalid full-frame source dimensions")
+            identity_path = args.images.with_name(args.images.name.replace("-images.npy", "-source-identities.npy"))
+            verify_cache_file(identity_path, source_metadata)
+            identities = np.load(identity_path, mmap_mode="r", allow_pickle=False)
+            if identities.shape != (len(images),) or identities.dtype.kind != "S" or (identities == b"").any():
+                raise ValueError("Invalid full-frame source identities")
     for name in paths:
         if checkpoints[name].get("execution_semantics", {}).get("gelu_approximation") == "none" and args.rollout_gelu_approximation != "none":
             raise ValueError("Canonical exact-GELU checkpoint requires exact rollout reconstruction")
@@ -368,6 +399,8 @@ def main(argv=None):
                "input_pixel_sha256": hashlib.sha256(pixels.tobytes()).hexdigest(),
                "rollout_max_logit_abs_error": rollout_error,
                "cnn_gradcam_all_zero": bool(np.max(cam) <= 0)}
+        if identities is not None:
+            row["source_identity"] = identities[index].decode("ascii")
         row["content_rectangle_and_padding"] = letterbox_geometry(*map(int, dimensions[index])) if dimensions is not None else None
         for name in paths:
             with checkpoint_execution(checkpoints[name]):
@@ -405,19 +438,23 @@ def main(argv=None):
         caption = (f"Cache index {index} · source class {int(labels[index])} · binary truth {row['target']} · "
                    f"CNN P(cat) {row['cnn_live_cat_score']:.3f} ({row['cnn_category']}) · "
                    f"ViT {row['vit_live_cat_score']:.3f} ({row['vit_category']})")
-        figure(pixels, maps, output / row["figure"], caption)
+        figure(pixels, maps, output / row["figure"], caption, row["content_rectangle_and_padding"])
         evidence.append(row)
         slide_data[index] = (pixels, maps)
         print(f"Explained cache index {index} ({len(evidence)}/{len(selected)})", flush=True)
     slide_cases = []
-    for wanted in ("FP", "FN"):
-        ranked = sorted(selected, key=lambda index: (
-            -sum(outcome(predictions[name][index]) == wanted for name in paths), index))
-        ranked = [index for index in ranked if index not in [r["index"] for r in slide_cases]] or ranked
-        index = ranked[0]
+    for wanted in ([None] * min(2, len(selected)) if args.fixed_indices else ("FP", "FN")):
+        if args.fixed_indices:
+            index = selected[len(slide_cases) % len(selected)]
+        else:
+            ranked = sorted(selected, key=lambda index: (
+                -sum(outcome(predictions[name][index]) == wanted for name in paths), index))
+            ranked = [index for index in ranked if index not in [r["index"] for r in slide_cases]] or ranked
+            index = ranked[0]
         filename = f"slide_case{len(slide_cases) + 1}.png"
         pixels, maps = slide_data[index]
-        figure(pixels, maps, output / filename)
+        geometry = letterbox_geometry(*map(int, dimensions[index])) if dimensions is not None else None
+        figure(pixels, maps, output / filename, content_rectangle=geometry)
         slide_cases.append({"file": filename, "index": index, "preferred_outcome": wanted,
                             "cnn_category": outcome(predictions["cnn"][index]),
                             "vit_category": outcome(predictions["vit"][index]),
@@ -433,6 +470,8 @@ def main(argv=None):
                                                        source_metadata, args.allow_cross_preprocessing)
     if any(sha256(path) != checkpoint_hashes[name] for name, path in paths.items()):
         raise RuntimeError("A supplied checkpoint changed during explanation")
+    if args.fixed_indices and sha256(args.fixed_indices) != fixed_selection_hash:
+        raise RuntimeError("Fixed comparison index list changed during explanation")
     result = {
         "created_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "device_for_explanations": str(explanation_device), "torch_version": str(torch.__version__),
@@ -441,7 +480,7 @@ def main(argv=None):
                   "shape": list(images.shape), "image_dtype": str(images.dtype), "label_dtype": str(labels.dtype),
                   "comparison_prediction_rows": len(predictions["cnn"]),
                   "source_metadata": source_metadata,
-                  "scope": "Cached 128x128 RGB inputs only; this cache does not contain uncropped original source photographs."},
+                  "scope": "Actual cached 128x128 RGB inputs; full-frame caches retain the entire resized photo with padding. Original full-resolution source files are separate."},
         "binary_task": {"positive_source_classes_zero_based": list(CAT_SOURCE_LABELS),
                         "negative_scope": "Other ImageNet source classes; not independently verified absence of domestic cats in the scene.",
                         "decision_rule": "argmax of raw [not_cat, cat] logits; exact raw-logit ties select not_cat. Stored P(cat)=0.5 can be rounded and does not establish a raw-logit tie.",
@@ -452,7 +491,10 @@ def main(argv=None):
         "prediction_csv_sha256": {name: sha256(path) for name, path in prediction_paths.items()},
         "checkpoint_cache_contracts": contracts,
         "execution_semantics": {name: checkpoints[name].get("execution_semantics", "historical default") for name in paths},
-        "selection": "Ascending cache indices; cover each available CNN/ViT TP,TN,FP,FN outcome, then fill to requested count. Deliberately illustrative, not a prevalence sample.",
+        "selection": ("Explicit fixed cache indices, in supplied order; reuse this list for paired input/checkpoint controls. Illustrative, not a prevalence sample."
+                      if args.fixed_indices else "Ascending cache indices; cover each available CNN/ViT TP,TN,FP,FN outcome, then fill to requested count. Deliberately illustrative, not a prevalence sample."),
+        "fixed_indices_file_sha256": fixed_selection_hash,
+        "selected_cache_indices_in_order": selected,
         "columns_left_to_right": ["cached input", "CNN Grad-CAM", "ViT attention rollout", "CNN signed patch occlusion", "ViT signed patch occlusion"],
         "methods": {"preprocessing": "uint8 RGB /255, then the existing ImageNet mean/std normalization; no extra crop or resize",
                     "gradcam": "Positive Grad-CAM at final CNN feature grid, targeting cat logit minus not_cat logit; per-image scaled for display; negative evidence clipped.",
@@ -461,6 +503,7 @@ def main(argv=None):
                     "rollout_numeric_scope": "Only the instrumented reconstruction selects this GELU formula; original model, checkpoint, test predictions and training are unchanged. Every example must match untouched native forward within the original logit tolerance.",
                     "occlusion": "Replace one of all 64 non-overlapping 16 x 16 patches by fixed normalized zero (mean RGB). Signed original P(cat) minus masked P(cat); red lowers, blue raises cat score. Both models share symmetric scale within each figure.",
                     "probabilities": "Softmax scores are uncalibrated; a visual map is not proof of semantic recognition or a complete causal explanation."},
+        "padding_display": "Dashed cyan rectangle marks resized photo bounds in full-frame figures; outside is fixed padding, not source-image content. Padding responses are not object localization.",
         "equivalence": {"rollout_max_logit_abs_error": max_rollout_error, "rollout_logit_tolerance": 2e-5,
                         "prediction_score_tolerance": args.score_tolerance,
                         "csv_softmax_rounding_boundary": {"lower_inclusive": SOFTMAX_BOUNDARY_LOWER,
@@ -482,10 +525,12 @@ def main(argv=None):
     }
     (output / "methods_and_equivalence.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     lines = ["# Explanations of the cached ImageNet test inputs", "",
-             "This is analysis of saved checkpoints, not a training run. The source cache is already 128 x 128; no uncropped original photograph is shown.", "",
+             "This is analysis of saved checkpoints. Figures show actual cached 128 x 128 inputs. A full-frame cache retains the entire resized photo with padding; original full-resolution files are separate. Cyan dashed rectangles mark photo bounds, with padding outside.", "",
              "Five panels: actual cached input; CNN Grad-CAM of the cat-minus-noncat margin; **class-agnostic** ViT rollout; signed CNN occlusion; signed ViT occlusion.", "",
              "Red occlusion means replacing that 16 x 16 patch by fixed mean RGB lowers P(cat); blue means it raises P(cat). Scores are uncalibrated. Bright attention is not automatically positive cat evidence. Masking can create artifacts.", "",
-             "Domestic-cat source labels 281–285 are positive. Other source labels are class negatives, not verified absence of cats in the scene. The selection intentionally spans successes/failures and is not a representative prevalence sample.", "",
+             ("Domestic-cat source labels 281–285 are positive. Other source labels are class negatives, not verified absence of cats in the scene. "
+              + ("The supplied fixed list controls selection and order." if args.fixed_indices else "The selection intentionally spans available successes/failures.")
+              + " This is not a representative prevalence sample."), "",
              "Decisions use argmax of raw logits; exact raw-logit ties select non-cat. A stored softmax P(cat)=0.5 can be rounded from unequal logits. CSV boundary rows are flagged within two adjacent float32 values of 0.5, and selected saved predictions must match live raw-logit argmax. All-zero CNN Grad-CAM maps are explicitly flagged rather than displayed as meaningful localization.", "",
              "See selected_examples.csv and methods_and_equivalence.json for exact index/source-label/score/provenance checks. Paired NPZs retain actual input pixels, numeric grids and all heads' attention.", "",
              "Slide figures contain five equal square columns with no baked-in narrative labels. Their indices/outcomes are recorded in the JSON; if a requested FP/FN outcome does not exist, that is explicitly recorded.", ""]

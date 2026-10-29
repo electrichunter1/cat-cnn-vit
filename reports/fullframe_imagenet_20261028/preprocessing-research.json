@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-10-29T00:02:53Z",
+  "decision": "Use verified original photos, fit the full oriented image within 128x128 while preserving aspect ratio to integer-pixel rounding, and add fixed mean-RGB padding. Both architectures receive the same pixels in training, validation, test and new inference.",
+  "reason": "The existing basic CNN/ViT comparison uses a fixed 128x128 canvas. Padding retains the whole scene without requiring a different model architecture. This is an experimental design choice, not a claim that padding maximizes classification accuracy.",
+  "limitations": [
+    "Downsampling still loses detail. Extreme aspect ratios use fewer content pixels and more padding.",
+    "Object scale, padding and interpolation differ from the historical cropped source. The corrected numerical execution policy also differs. A score change cannot be attributed only to cropping.",
+    "Native-resolution variable-sequence ViTs are an established alternative, but substituting one would change this basic architecture comparison."
+  ],
+  "primary_sources": [
+    {
+      "title": "Torchvision Resize documentation",
+      "url": "https://docs.pytorch.org/vision/main/generated/torchvision.transforms.v2.Resize.html",
+      "relevance": "Documents integer/long-edge aspect-preserving resizing versus explicitly specified height/width, interpolation and antialiasing behavior."
+    },
+    {
+      "title": "Torchvision transforms source: Resize and Pad",
+      "url": "https://github.com/pytorch/vision/blob/main/torchvision/transforms/transforms.py",
+      "relevance": "Official implementation documents separate resize and constant-padding operations. The project has an explicit, tested full-frame geometry contract rather than applying CenterCrop."
+    },
+    {
+      "title": "Patch n' Pack: NaViT, a Vision Transformer for any Aspect Ratio and Resolution",
+      "url": "https://arxiv.org/abs/2307.06304",
+      "relevance": "Demonstrates a model-level alternative using variable-resolution, variable-aspect-ratio packed sequences. It does not establish superiority of this project's fixed-canvas padding recipe."
+    }
+  ]
+}

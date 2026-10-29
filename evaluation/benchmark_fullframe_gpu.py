@@ -220,7 +220,7 @@ def main():
               "execution_semantics": EXACT_GELU, "pilot_provenance": provenance, "results": [], "numerical_checks": {},
               "cache_sha256_verified_before_timing": cache_verification, "gpu_resident_input_parity": None,
               "configured_workers": args.workers,
-              "scope": f"Warm50 batches; retained timed trials >={args.minimum_seconds}sec and >={args.steps} updates, repeated{args.trials} times. Same51,200 real training-photo pilot repeated for hardware measurements; no quality benchmark, validation/test access or long experiment. Includes preprocessing, transfer, forward/backward, finite guards, optimizer, per-image bookkeeping and final metrics. Steady-state timing excludes setup/preload, which is reported separately."}
+              "scope": f"Warm50 batches; retained timed trials >={args.minimum_seconds}sec and >={args.steps} updates, repeated{args.trials} times. Same51,200 official training-photo pilot repeated for hardware measurements; no official validation/test split, quality scoring/checkpoint selection or long experiment. The separate training-derived internal validation reserve was not excluded from this hardware-only pilot; pilot models are discarded. Includes preprocessing, transfer, forward/backward, finite guards, optimizer, per-image bookkeeping and final metrics. Steady-state timing excludes setup/preload, which is reported separately."}
     def save():
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
