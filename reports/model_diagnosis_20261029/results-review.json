@@ -1,0 +1,1107 @@
+{
+  "schema_version": "model_diagnosis_results_review_v1",
+  "reviewed_at_utc": "2026-10-29T06:46:59.373138+00:00",
+  "reviewer": "independent_results_reviewer",
+  "passed": true,
+  "scope": "Read-only source/loss/evaluation/sampler and saved1mhistory/prediction diagnostic. No model instantiation, training, inference, GPU operation, scientific result edit, source edit, deck edit, threshold selection, calibration fit or held-out retuning.",
+  "code_commit": "99f43bbb3c66aae9a037adb141a27b07673b1c4f",
+  "main_observed_findings": [
+    "The one-million-photo pool contains only 5,000 unique cat-primary photos and 995,000 non-cat-primary photos. Ten epochs supply 50,000 cat presentations, not 50,000 distinct cats.",
+    "Training makes each cat example about 199 times as important as a non-cat example at the same individual cross-entropy value. Intended aggregate class weights are 500,000 versus 500,000. The actual sampler stays proportional and visits all one million IDs exactly once.",
+    "CNN default argmax yields 199 TP, 10,859 FP, 51 FN and 38,891 TN. ViT yields 179 TP, 15,909 FP, 71 FN and 33,841 TN. Rare prevalence makes natural precision 1.80% / 1.11% despite balanced accuracy 78.89% / 69.81%.",
+    "CNN AUC 0.8635 and ViT AUC 0.7592 show ranking above chance. They do not imply reliable high-precision cat decisions or calibrated probabilities. Natural average precision is only 0.0465 / 0.0189, versus the 0.005 prevalence baseline.",
+    "High fixed raw-score cutoffs discard true cats as well as false positives. Raising the cutoff is not a demonstrated complete remedy; precision need not increase monotonically.",
+    "No double weighting, balanced oversampling, double softmax, double normalization, class-map reversal, metric weighting, argmax bug or test-driven checkpoint-selection bug was found in the inspected executed path. This is a bounded audit, not proof that no possible implementation defect exists."
+  ],
+  "observed": {
+    "models": {
+      "cnn": {
+        "observed_class_counts": [
+          995000,
+          5000
+        ],
+        "fixed_class_weights": [
+          0.5025125741958618,
+          100.0
+        ],
+        "weight_ratio_cat_to_noncat": 198.99999549269685,
+        "selected_epoch": 7,
+        "epochs_completed": 10,
+        "optimizer_updates": 39070,
+        "image_presentations": 10000000,
+        "unique_positive_photos": 5000,
+        "positive_presentations": 50000,
+        "source_checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+        "natural50000": {
+          "TN": 38891,
+          "FP": 10859,
+          "FN": 51,
+          "TP": 199,
+          "accuracy": 0.7818,
+          "balanced_accuracy": 0.7888643216080402,
+          "precision": 0.017996020980285767,
+          "cat_recall": 0.796,
+          "FPR": 0.2182713567839196,
+          "specificity": 0.7817286432160804,
+          "cat_F1": 0.03519632118853909,
+          "negative_F1": 0.8769900329229243,
+          "ROC_AUC": 0.8635163819095477,
+          "predicted_cat_count": 11058,
+          "predicted_cat_fraction": 0.22116,
+          "false_discovery_fraction": 0.9820039790197143,
+          "macro_F1": 0.4560931770557317,
+          "average_precision_tie_grouped": 0.04648616495742018,
+          "natural_prior_average_precision_baseline": 0.005
+        },
+        "balanced500_same_cats_subset": {
+          "TN": 191,
+          "FP": 59,
+          "FN": 51,
+          "TP": 199,
+          "accuracy": 0.78,
+          "balanced_accuracy": 0.78,
+          "precision": 0.7713178294573644,
+          "cat_recall": 0.796,
+          "FPR": 0.236,
+          "specificity": 0.764,
+          "cat_F1": 0.7834645669291339,
+          "negative_F1": 0.7764227642276422,
+          "ROC_AUC": 0.851632,
+          "predicted_cat_count": 258,
+          "predicted_cat_fraction": 0.516,
+          "false_discovery_fraction": 0.22868217054263565
+        },
+        "diagnostic_fixed_cutoffs_not_selected": [
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.5,
+            "strict_greater_than": true,
+            "TP": 199,
+            "FP": 10859,
+            "FN": 51,
+            "TN": 38891,
+            "recall": 0.796,
+            "precision": 0.017996020980285767,
+            "FPR": 0.2182713567839196,
+            "predicted_cats": 11058,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.9,
+            "strict_greater_than": true,
+            "TP": 130,
+            "FP": 2927,
+            "FN": 120,
+            "TN": 46823,
+            "recall": 0.52,
+            "precision": 0.042525351651946354,
+            "FPR": 0.05883417085427136,
+            "predicted_cats": 3057,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.99,
+            "strict_greater_than": true,
+            "TP": 49,
+            "FP": 561,
+            "FN": 201,
+            "TN": 49189,
+            "recall": 0.196,
+            "precision": 0.08032786885245902,
+            "FPR": 0.01127638190954774,
+            "predicted_cats": 610,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.995,
+            "strict_greater_than": true,
+            "TP": 25,
+            "FP": 341,
+            "FN": 225,
+            "TN": 49409,
+            "recall": 0.1,
+            "precision": 0.06830601092896176,
+            "FPR": 0.00685427135678392,
+            "predicted_cats": 366,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          }
+        ],
+        "calibration_diagnostics_natural_test": {
+          "true_prevalence": 0.005,
+          "mean_raw_cat_score": 0.2715937637493378,
+          "mean_raw_cat_score_for_cat_labels": 0.7602581818455365,
+          "mean_raw_cat_score_for_noncat_labels": 0.2691381636584021,
+          "Brier_raw_softmax": 0.1608154992722148,
+          "constant_prevalence_Brier": 0.004975,
+          "constant_prevalence_NLL": 0.03147906594716675,
+          "unweighted_NLL_approximately_reconstructed_from_rounded_CSV_scores": 0.5413706224176883,
+          "original_raw_logit_evaluator_NLL": 0.5413708203125,
+          "reliability_bins_descriptive_only": [
+            {
+              "score_range": [
+                0,
+                0.1
+              ],
+              "rows": 21921,
+              "cat_labels": 17,
+              "mean_raw_cat_score": 0.03438535912766769,
+              "empirical_cat_label_fraction": 0.0007755120660553807
+            },
+            {
+              "score_range": [
+                0.1,
+                0.2
+              ],
+              "rows": 7031,
+              "cat_labels": 8,
+              "mean_raw_cat_score": 0.14550225656358265,
+              "empirical_cat_label_fraction": 0.0011378182335371925
+            },
+            {
+              "score_range": [
+                0.2,
+                0.3
+              ],
+              "rows": 4303,
+              "cat_labels": 10,
+              "mean_raw_cat_score": 0.246398306096567,
+              "empirical_cat_label_fraction": 0.0023239600278875203
+            },
+            {
+              "score_range": [
+                0.3,
+                0.4
+              ],
+              "rows": 3117,
+              "cat_labels": 9,
+              "mean_raw_cat_score": 0.34801396489487574,
+              "empirical_cat_label_fraction": 0.0028873917228103944
+            },
+            {
+              "score_range": [
+                0.4,
+                0.5
+              ],
+              "rows": 2570,
+              "cat_labels": 7,
+              "mean_raw_cat_score": 0.4481012579531985,
+              "empirical_cat_label_fraction": 0.002723735408560311
+            },
+            {
+              "score_range": [
+                0.5,
+                0.6
+              ],
+              "rows": 2156,
+              "cat_labels": 7,
+              "mean_raw_cat_score": 0.549279219863145,
+              "empirical_cat_label_fraction": 0.003246753246753247
+            },
+            {
+              "score_range": [
+                0.6,
+                0.7
+              ],
+              "rows": 1927,
+              "cat_labels": 11,
+              "mean_raw_cat_score": 0.6489408497805415,
+              "empirical_cat_label_fraction": 0.005708354955889984
+            },
+            {
+              "score_range": [
+                0.7,
+                0.8
+              ],
+              "rows": 1899,
+              "cat_labels": 20,
+              "mean_raw_cat_score": 0.748389739811954,
+              "empirical_cat_label_fraction": 0.010531858873091101
+            },
+            {
+              "score_range": [
+                0.8,
+                0.9
+              ],
+              "rows": 2019,
+              "cat_labels": 31,
+              "mean_raw_cat_score": 0.8506828325995719,
+              "empirical_cat_label_fraction": 0.015354135710747894
+            },
+            {
+              "score_range": [
+                0.9,
+                0.95
+              ],
+              "rows": 1165,
+              "cat_labels": 22,
+              "mean_raw_cat_score": 0.9261323931391147,
+              "empirical_cat_label_fraction": 0.01888412017167382
+            },
+            {
+              "score_range": [
+                0.95,
+                0.99
+              ],
+              "rows": 1282,
+              "cat_labels": 59,
+              "mean_raw_cat_score": 0.9722403544531597,
+              "empirical_cat_label_fraction": 0.046021840873634944
+            },
+            {
+              "score_range": [
+                0.99,
+                1
+              ],
+              "rows": 610,
+              "cat_labels": 49,
+              "mean_raw_cat_score": 0.9957976206404264,
+              "empirical_cat_label_fraction": 0.08032786885245902
+            }
+          ],
+          "note": "Raw class-weighted scores are not naturally calibrated probabilities. No calibration model was fitted and no transformed scores or new decision rule are adopted."
+        },
+        "score_quantiles_by_label": {
+          "quantiles": [
+            0,
+            0.1,
+            0.25,
+            0.5,
+            0.75,
+            0.9,
+            0.99,
+            1
+          ],
+          "cat": [
+            0.0009292330942116678,
+            0.21039517223834994,
+            0.650958776473999,
+            0.913944810628891,
+            0.9857941567897797,
+            0.9950730979442597,
+            0.9992885559797287,
+            0.9998830556869507
+          ],
+          "noncat": [
+            3.2148216380645245e-12,
+            0.008810205198824406,
+            0.03302464168518782,
+            0.13611990958452225,
+            0.43485885858535767,
+            0.7959812462329864,
+            0.9913619208335877,
+            0.9999978542327881
+          ]
+        },
+        "default_argmax_vs_saved_score_gt_half_disagreements": 0,
+        "selected_internal_validation": {
+          "accuracy": 0.794,
+          "balanced_accuracy": 0.794,
+          "cat_precision": 0.7993890020366599,
+          "cat_recall": 0.785,
+          "not_cat_recall": 0.803,
+          "cat_f1": 0.7921291624621595,
+          "not_cat_f1": 0.7958374628344896,
+          "macro_f1": 0.7939833126483246,
+          "confusion_matrix": [
+            [
+              803,
+              197
+            ],
+            [
+              215,
+              785
+            ]
+          ],
+          "roc_auc": 0.873353,
+          "images": 2000,
+          "cat_count": 1000,
+          "negative_count": 1000,
+          "loss": 0.4823959045410156
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_weighted_CE": 0.617217125,
+            "train_online_augmented_BA": 0.7009984924623116,
+            "train_online_augmented_AUC": 0.7760278426130653,
+            "validation_unweighted_CE_balanced2000": 0.671408447265625,
+            "validation_BA": 0.6985,
+            "validation_AUC": 0.790058,
+            "validation_cat_recall": 0.886,
+            "validation_noncat_recall": 0.511
+          },
+          {
+            "epoch": 2,
+            "train_weighted_CE": 0.5745023125,
+            "train_online_augmented_BA": 0.7382105527638191,
+            "train_online_augmented_AUC": 0.8346264312562814,
+            "validation_unweighted_CE_balanced2000": 0.553009765625,
+            "validation_BA": 0.759,
+            "validation_AUC": 0.845661,
+            "validation_cat_recall": 0.638,
+            "validation_noncat_recall": 0.88
+          },
+          {
+            "epoch": 3,
+            "train_weighted_CE": 0.5690540625,
+            "train_online_augmented_BA": 0.749340703517588,
+            "train_online_augmented_AUC": 0.8498082186934673,
+            "validation_unweighted_CE_balanced2000": 0.506189697265625,
+            "validation_BA": 0.7735000000000001,
+            "validation_AUC": 0.851126,
+            "validation_cat_recall": 0.751,
+            "validation_noncat_recall": 0.796
+          },
+          {
+            "epoch": 4,
+            "train_weighted_CE": 0.563304875,
+            "train_online_augmented_BA": 0.7518165829145729,
+            "train_online_augmented_AUC": 0.857654843718593,
+            "validation_unweighted_CE_balanced2000": 0.5373043823242187,
+            "validation_BA": 0.764,
+            "validation_AUC": 0.853966,
+            "validation_cat_recall": 0.652,
+            "validation_noncat_recall": 0.876
+          },
+          {
+            "epoch": 5,
+            "train_weighted_CE": 0.5611808125,
+            "train_online_augmented_BA": 0.7569778894472362,
+            "train_online_augmented_AUC": 0.8626739911557789,
+            "validation_unweighted_CE_balanced2000": 0.5523501586914062,
+            "validation_BA": 0.76,
+            "validation_AUC": 0.862129,
+            "validation_cat_recall": 0.608,
+            "validation_noncat_recall": 0.912
+          },
+          {
+            "epoch": 6,
+            "train_weighted_CE": 0.5596318125,
+            "train_online_augmented_BA": 0.765659296482412,
+            "train_online_augmented_AUC": 0.86926521959799,
+            "validation_unweighted_CE_balanced2000": 0.682330078125,
+            "validation_BA": 0.7065,
+            "validation_AUC": 0.86628,
+            "validation_cat_recall": 0.451,
+            "validation_noncat_recall": 0.962
+          },
+          {
+            "epoch": 7,
+            "train_weighted_CE": 0.553267625,
+            "train_online_augmented_BA": 0.7675381909547738,
+            "train_online_augmented_AUC": 0.874552603919598,
+            "validation_unweighted_CE_balanced2000": 0.4823959045410156,
+            "validation_BA": 0.794,
+            "validation_AUC": 0.873353,
+            "validation_cat_recall": 0.785,
+            "validation_noncat_recall": 0.803
+          },
+          {
+            "epoch": 8,
+            "train_weighted_CE": 0.555770375,
+            "train_online_augmented_BA": 0.7721969849246231,
+            "train_online_augmented_AUC": 0.8779643607035176,
+            "validation_unweighted_CE_balanced2000": 0.6427869262695313,
+            "validation_BA": 0.7244999999999999,
+            "validation_AUC": 0.8707705,
+            "validation_cat_recall": 0.496,
+            "validation_noncat_recall": 0.953
+          },
+          {
+            "epoch": 9,
+            "train_weighted_CE": 0.561609,
+            "train_online_augmented_BA": 0.769508040201005,
+            "train_online_augmented_AUC": 0.8789195236180904,
+            "validation_unweighted_CE_balanced2000": 0.5892348022460937,
+            "validation_BA": 0.774,
+            "validation_AUC": 0.880088,
+            "validation_cat_recall": 0.602,
+            "validation_noncat_recall": 0.946
+          },
+          {
+            "epoch": 10,
+            "train_weighted_CE": 0.55443,
+            "train_online_augmented_BA": 0.7770502512562814,
+            "train_online_augmented_AUC": 0.8838240614070352,
+            "validation_unweighted_CE_balanced2000": 0.6175048217773438,
+            "validation_BA": 0.749,
+            "validation_AUC": 0.877786,
+            "validation_cat_recall": 0.563,
+            "validation_noncat_recall": 0.935
+          }
+        ],
+        "interpretation": "The saved history is not a fixed final checkpoint measured on clean training images: it uses augmentation/dropout and predictions from the changing model during each epoch.",
+        "existing_actual_CUDA_replay_binding_verified": {
+          "rows": 50000,
+          "FP32_finite_batches": 196,
+          "decision_disagreements": 0,
+          "score_error": 0,
+          "scope": "Existing unchanged receipt; no new GPU replay in this diagnostic."
+        }
+      },
+      "vit": {
+        "observed_class_counts": [
+          995000,
+          5000
+        ],
+        "fixed_class_weights": [
+          0.5025125741958618,
+          100.0
+        ],
+        "weight_ratio_cat_to_noncat": 198.99999549269685,
+        "selected_epoch": 9,
+        "epochs_completed": 10,
+        "optimizer_updates": 39070,
+        "image_presentations": 10000000,
+        "unique_positive_photos": 5000,
+        "positive_presentations": 50000,
+        "source_checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+        "natural50000": {
+          "TN": 33841,
+          "FP": 15909,
+          "FN": 71,
+          "TP": 179,
+          "accuracy": 0.6804,
+          "balanced_accuracy": 0.6981105527638191,
+          "precision": 0.011126305320735953,
+          "cat_recall": 0.716,
+          "FPR": 0.3197788944723618,
+          "specificity": 0.6802211055276381,
+          "cat_F1": 0.02191210674501163,
+          "negative_F1": 0.808993330305276,
+          "ROC_AUC": 0.7592258894472362,
+          "predicted_cat_count": 16088,
+          "predicted_cat_fraction": 0.32176,
+          "false_discovery_fraction": 0.988873694679264,
+          "macro_F1": 0.4154527185251438,
+          "average_precision_tie_grouped": 0.018921463912220843,
+          "natural_prior_average_precision_baseline": 0.005
+        },
+        "balanced500_same_cats_subset": {
+          "TN": 169,
+          "FP": 81,
+          "FN": 71,
+          "TP": 179,
+          "accuracy": 0.696,
+          "balanced_accuracy": 0.696,
+          "precision": 0.6884615384615385,
+          "cat_recall": 0.716,
+          "FPR": 0.324,
+          "specificity": 0.676,
+          "cat_F1": 0.7019607843137254,
+          "negative_F1": 0.689795918367347,
+          "ROC_AUC": 0.748688,
+          "predicted_cat_count": 260,
+          "predicted_cat_fraction": 0.52,
+          "false_discovery_fraction": 0.31153846153846154
+        },
+        "diagnostic_fixed_cutoffs_not_selected": [
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.5,
+            "strict_greater_than": true,
+            "TP": 179,
+            "FP": 15909,
+            "FN": 71,
+            "TN": 33841,
+            "recall": 0.716,
+            "precision": 0.011126305320735953,
+            "FPR": 0.3197788944723618,
+            "predicted_cats": 16088,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.9,
+            "strict_greater_than": true,
+            "TP": 6,
+            "FP": 172,
+            "FN": 244,
+            "TN": 49578,
+            "recall": 0.024,
+            "precision": 0.033707865168539325,
+            "FPR": 0.003457286432160804,
+            "predicted_cats": 178,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.99,
+            "strict_greater_than": true,
+            "TP": 0,
+            "FP": 0,
+            "FN": 250,
+            "TN": 49750,
+            "recall": 0.0,
+            "precision": null,
+            "FPR": 0.0,
+            "predicted_cats": 0,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          },
+          {
+            "score_cutoff_fixed_before_reading_labels": 0.995,
+            "strict_greater_than": true,
+            "TP": 0,
+            "FP": 0,
+            "FN": 250,
+            "TN": 49750,
+            "recall": 0.0,
+            "precision": null,
+            "FPR": 0.0,
+            "predicted_cats": 0,
+            "interpretation": "Descriptive fixed-cutoff diagnostic only. Not selected by test utility and not proposed as a new operating threshold."
+          }
+        ],
+        "calibration_diagnostics_natural_test": {
+          "true_prevalence": 0.005,
+          "mean_raw_cat_score": 0.3768293446610123,
+          "mean_raw_cat_score_for_cat_labels": 0.6369057850539684,
+          "mean_raw_cat_score_for_noncat_labels": 0.375522427875118,
+          "Brier_raw_softmax": 0.21434306980276066,
+          "constant_prevalence_Brier": 0.004975,
+          "constant_prevalence_NLL": 0.03147906594716675,
+          "unweighted_NLL_approximately_reconstructed_from_rounded_CSV_scores": 0.6177074746806038,
+          "original_raw_logit_evaluator_NLL": 0.6177075390625,
+          "reliability_bins_descriptive_only": [
+            {
+              "score_range": [
+                0,
+                0.1
+              ],
+              "rows": 7425,
+              "cat_labels": 3,
+              "mean_raw_cat_score": 0.0738872971965207,
+              "empirical_cat_label_fraction": 0.00040404040404040404
+            },
+            {
+              "score_range": [
+                0.1,
+                0.2
+              ],
+              "rows": 11562,
+              "cat_labels": 23,
+              "mean_raw_cat_score": 0.14541404416452455,
+              "empirical_cat_label_fraction": 0.0019892752119010553
+            },
+            {
+              "score_range": [
+                0.2,
+                0.3
+              ],
+              "rows": 6726,
+              "cat_labels": 22,
+              "mean_raw_cat_score": 0.24669388975641254,
+              "empirical_cat_label_fraction": 0.0032708890871245913
+            },
+            {
+              "score_range": [
+                0.3,
+                0.4
+              ],
+              "rows": 4649,
+              "cat_labels": 12,
+              "mean_raw_cat_score": 0.34737128482810603,
+              "empirical_cat_label_fraction": 0.002581200258120026
+            },
+            {
+              "score_range": [
+                0.4,
+                0.5
+              ],
+              "rows": 3550,
+              "cat_labels": 11,
+              "mean_raw_cat_score": 0.4481945838642792,
+              "empirical_cat_label_fraction": 0.0030985915492957746
+            },
+            {
+              "score_range": [
+                0.5,
+                0.6
+              ],
+              "rows": 3034,
+              "cat_labels": 15,
+              "mean_raw_cat_score": 0.5487299904512117,
+              "empirical_cat_label_fraction": 0.004943968358602505
+            },
+            {
+              "score_range": [
+                0.6,
+                0.7
+              ],
+              "rows": 3084,
+              "cat_labels": 20,
+              "mean_raw_cat_score": 0.651101777409765,
+              "empirical_cat_label_fraction": 0.00648508430609598
+            },
+            {
+              "score_range": [
+                0.7,
+                0.8
+              ],
+              "rows": 4095,
+              "cat_labels": 39,
+              "mean_raw_cat_score": 0.7540020537172627,
+              "empirical_cat_label_fraction": 0.009523809523809525
+            },
+            {
+              "score_range": [
+                0.8,
+                0.9
+              ],
+              "rows": 5697,
+              "cat_labels": 99,
+              "mean_raw_cat_score": 0.8468518953417945,
+              "empirical_cat_label_fraction": 0.017377567140600316
+            },
+            {
+              "score_range": [
+                0.9,
+                0.95
+              ],
+              "rows": 178,
+              "cat_labels": 6,
+              "mean_raw_cat_score": 0.9061548542440607,
+              "empirical_cat_label_fraction": 0.033707865168539325
+            },
+            {
+              "score_range": [
+                0.95,
+                0.99
+              ],
+              "rows": 0,
+              "cat_labels": 0,
+              "mean_raw_cat_score": null,
+              "empirical_cat_label_fraction": null
+            },
+            {
+              "score_range": [
+                0.99,
+                1
+              ],
+              "rows": 0,
+              "cat_labels": 0,
+              "mean_raw_cat_score": null,
+              "empirical_cat_label_fraction": null
+            }
+          ],
+          "note": "Raw class-weighted scores are not naturally calibrated probabilities. No calibration model was fitted and no transformed scores or new decision rule are adopted."
+        },
+        "score_quantiles_by_label": {
+          "quantiles": [
+            0,
+            0.1,
+            0.25,
+            0.5,
+            0.75,
+            0.9,
+            0.99,
+            1
+          ],
+          "cat": [
+            0.07932570576667786,
+            0.19731326997280124,
+            0.4490381255745888,
+            0.7508358955383301,
+            0.8534557223320007,
+            0.8824016690254212,
+            0.9084927898645401,
+            0.9144741892814636
+          ],
+          "noncat": [
+            0.03165166452527046,
+            0.08389444053173066,
+            0.13669150322675705,
+            0.28530190885066986,
+            0.6153892427682877,
+            0.8150484085083007,
+            0.8885679453611375,
+            0.9216246008872986
+          ]
+        },
+        "default_argmax_vs_saved_score_gt_half_disagreements": 0,
+        "selected_internal_validation": {
+          "accuracy": 0.7115,
+          "balanced_accuracy": 0.7115,
+          "cat_precision": 0.709613478691774,
+          "cat_recall": 0.716,
+          "not_cat_recall": 0.707,
+          "cat_f1": 0.7127924340467895,
+          "not_cat_f1": 0.7101958814665997,
+          "macro_f1": 0.7114941577566947,
+          "confusion_matrix": [
+            [
+              707,
+              293
+            ],
+            [
+              284,
+              716
+            ]
+          ],
+          "roc_auc": 0.771636,
+          "images": 2000,
+          "cat_count": 1000,
+          "negative_count": 1000,
+          "loss": 0.5856229248046875
+        },
+        "history": [
+          {
+            "epoch": 1,
+            "train_weighted_CE": 0.7068314375,
+            "train_online_augmented_BA": 0.5824251256281407,
+            "train_online_augmented_AUC": 0.6094989372864321,
+            "validation_unweighted_CE_balanced2000": 0.6631076049804687,
+            "validation_BA": 0.617,
+            "validation_AUC": 0.685279,
+            "validation_cat_recall": 0.449,
+            "validation_noncat_recall": 0.785
+          },
+          {
+            "epoch": 2,
+            "train_weighted_CE": 0.6630983125,
+            "train_online_augmented_BA": 0.6342949748743718,
+            "train_online_augmented_AUC": 0.6804761405025126,
+            "validation_unweighted_CE_balanced2000": 0.6888544311523438,
+            "validation_BA": 0.621,
+            "validation_AUC": 0.714677,
+            "validation_cat_recall": 0.365,
+            "validation_noncat_recall": 0.877
+          },
+          {
+            "epoch": 3,
+            "train_weighted_CE": 0.6502625,
+            "train_online_augmented_BA": 0.6485502512562814,
+            "train_online_augmented_AUC": 0.7052047411055277,
+            "validation_unweighted_CE_balanced2000": 0.6246126098632813,
+            "validation_BA": 0.6675,
+            "validation_AUC": 0.723823,
+            "validation_cat_recall": 0.557,
+            "validation_noncat_recall": 0.778
+          },
+          {
+            "epoch": 4,
+            "train_weighted_CE": 0.6432055,
+            "train_online_augmented_BA": 0.6611507537688442,
+            "train_online_augmented_AUC": 0.7173937563819095,
+            "validation_unweighted_CE_balanced2000": 0.6210872802734375,
+            "validation_BA": 0.6699999999999999,
+            "validation_AUC": 0.738068,
+            "validation_cat_recall": 0.572,
+            "validation_noncat_recall": 0.768
+          },
+          {
+            "epoch": 5,
+            "train_weighted_CE": 0.6356735,
+            "train_online_augmented_BA": 0.6659195979899497,
+            "train_online_augmented_AUC": 0.7294290903517588,
+            "validation_unweighted_CE_balanced2000": 0.6256929931640625,
+            "validation_BA": 0.665,
+            "validation_AUC": 0.748139,
+            "validation_cat_recall": 0.542,
+            "validation_noncat_recall": 0.788
+          },
+          {
+            "epoch": 6,
+            "train_weighted_CE": 0.62679425,
+            "train_online_augmented_BA": 0.6733130653266332,
+            "train_online_augmented_AUC": 0.7403870601005025,
+            "validation_unweighted_CE_balanced2000": 0.6131046752929687,
+            "validation_BA": 0.673,
+            "validation_AUC": 0.755031,
+            "validation_cat_recall": 0.557,
+            "validation_noncat_recall": 0.789
+          },
+          {
+            "epoch": 7,
+            "train_weighted_CE": 0.6274201875,
+            "train_online_augmented_BA": 0.6735135678391959,
+            "train_online_augmented_AUC": 0.7396464973869347,
+            "validation_unweighted_CE_balanced2000": 0.6068023681640625,
+            "validation_BA": 0.6855,
+            "validation_AUC": 0.74888,
+            "validation_cat_recall": 0.663,
+            "validation_noncat_recall": 0.708
+          },
+          {
+            "epoch": 8,
+            "train_weighted_CE": 0.621038,
+            "train_online_augmented_BA": 0.6827095477386935,
+            "train_online_augmented_AUC": 0.754877519798995,
+            "validation_unweighted_CE_balanced2000": 0.6835107421875,
+            "validation_BA": 0.66,
+            "validation_AUC": 0.762883,
+            "validation_cat_recall": 0.449,
+            "validation_noncat_recall": 0.871
+          },
+          {
+            "epoch": 9,
+            "train_weighted_CE": 0.615047625,
+            "train_online_augmented_BA": 0.690405527638191,
+            "train_online_augmented_AUC": 0.7613096012060302,
+            "validation_unweighted_CE_balanced2000": 0.5856229248046875,
+            "validation_BA": 0.7115,
+            "validation_AUC": 0.771636,
+            "validation_cat_recall": 0.716,
+            "validation_noncat_recall": 0.707
+          },
+          {
+            "epoch": 10,
+            "train_weighted_CE": 0.611875125,
+            "train_online_augmented_BA": 0.6916125628140704,
+            "train_online_augmented_AUC": 0.7630530425125628,
+            "validation_unweighted_CE_balanced2000": 0.6140811157226562,
+            "validation_BA": 0.6925,
+            "validation_AUC": 0.766227,
+            "validation_cat_recall": 0.624,
+            "validation_noncat_recall": 0.761
+          }
+        ],
+        "interpretation": "The saved history is not a fixed final checkpoint measured on clean training images: it uses augmentation/dropout and predictions from the changing model during each epoch.",
+        "existing_actual_CUDA_replay_binding_verified": {
+          "rows": 50000,
+          "FP32_finite_batches": 196,
+          "decision_disagreements": 0,
+          "score_error": 0,
+          "scope": "Existing unchanged receipt; no new GPU replay in this diagnostic."
+        }
+      }
+    },
+    "actual_CPU_sampler": {
+      "batches": 3907,
+      "all_logical_IDs_unique_exact_once": true,
+      "positive_presentations": 5000,
+      "negative_presentations": 995000,
+      "batch_size_histogram": {
+        "255": 192,
+        "256": 3715
+      },
+      "positive_per_batch_histogram": {
+        "1": 2814,
+        "2": 1093
+      },
+      "epoch1_source_ID_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "scope": "Actual one-million-target CPU sampler audit only; no images, model forward or GPU operation."
+    },
+    "train_validation_frozen_ID_intersection": 0,
+    "train_unique_IDs": 1000000,
+    "train_cat_fraction": 0.005,
+    "validation_positive_fraction": 0.5,
+    "test_positive_fraction": 0.005,
+    "negative_to_positive_ratio": 199,
+    "always_noncat_baseline": {
+      "accuracy": 0.995,
+      "balanced_accuracy": 0.5,
+      "cat_recall": 0,
+      "cat_F1": 0,
+      "macro_F1": 0.4987468671679198
+    },
+    "fixed_cutoff_policy": "Cutoffs 0.5, 0.9, 0.99 and 0.995 are fixed illustrative round values or a theoretical-prior example, not fitted to labels. No maximizing cutoff or recommended operating threshold is reported.",
+    "default_metrics_recomputed_independently": true,
+    "all_csv_and_npz_predictions_identical": true
+  },
+  "mathematical_inference": {
+    "status": "Assumption-bound population-optimum derivation, not a measured calibration law for these models.",
+    "risk": "For true posterior p=P(Y=cat|X), weighted CE at an ideal population optimum gives q=w1*p/(w1*p+w0*(1-p)).",
+    "weights": {
+      "w0_exact_intended": 0.5025125628140703,
+      "w1_exact_intended": 100.0,
+      "ratio": 199
+    },
+    "odds_relation": "q/(1-q)=199*p/(1-p).",
+    "ideal_default_argmax_equivalence": "At the ideal population optimum, q > 0.5 corresponds to p > 0.005. This aligns with balanced class-error costs rather than naturally calibrated 0.5 probability decisions. It does not enforce a 50% positive-prediction quota.",
+    "inverse_relation_for_explanation_only": "p=q/(199-198*q). Applying this algebra to actual model scores does not establish calibration; no such transformed probabilities are adopted.",
+    "ideal_examples": [
+      {
+        "q": 0.5,
+        "p_if_all_assumptions_hold": 0.005
+      },
+      {
+        "q": 0.9,
+        "p_if_all_assumptions_hold": 0.0432692307692308
+      },
+      {
+        "q": 0.99,
+        "p_if_all_assumptions_hold": 0.33221476510067227
+      }
+    ],
+    "assumptions": [
+      "Expected weighted CE reaches the population optimum with sufficient model capacity/optimization and correct source labels.",
+      "Class-conditional distributions and deployment prevalence match those used in the derivation; finite training, augmentation and shift can break this."
+    ],
+    "prior_precision_formula": "Precision = prevalence*TPR / (prevalence*TPR + (1-prevalence)*FPR). This exactly reproduces the observed natural precision from each saved confusion matrix.",
+    "hypothetical_example_not_model_performance": {
+      "prevalence": 0.005,
+      "TPR": 0.8,
+      "FPR": 0.01,
+      "precision": 0.2867383512544803
+    },
+    "temperature_scaling_limit": "Multiplying both logits by the same positive inverse temperature preserves argmax. Temperature-only calibration therefore cannot by itself remove the current false-positive decisions."
+  },
+  "inferred_contributors_not_proven_causes": [
+    {
+      "inference": "Only5000unique positive photos, strong positive weighting, coarse128px inputs and a restricted five-primary-class label definition limit what the headline1mcount suggests.",
+      "evidence": "Observed counts, protocol and source code; causal contribution of each factor is not isolated."
+    },
+    {
+      "inference": "These small randomly initialized models and short fixed10epoch recipe may underfit or need different optimization/capacity. More training is not proven to help.",
+      "evidence": "ViT train and validation ranking continue improving over much of training; selected validation and test AUC are close, without obvious large generalization collapse. Training metrics have augmentation/dropout and changing weights."
+    },
+    {
+      "inference": "The default decision rule and raw-score calibration explain much of the surprising precision, but imperfect ranking remains a separate limitation.",
+      "evidence": "Observed high-score false positives and low retained recall at fixed diagnostic cutoffs; AUC/AP/reliability summaries."
+    }
+  ],
+  "bug_and_leakage_assessment": {
+    "inspected_path_no_material_loss_eval_metric_bug_found": true,
+    "weights_applied_once": true,
+    "no_positive_oversampling": true,
+    "train_loss_and_validation_loss_not_directly_comparable": "Train loss is globally class-weighted on imbalanced augmented batches; reserve validation loss is unweighted on a50/50set. Online train metrics are not a clean final-checkpoint train evaluation.",
+    "checkpoint_selection": "Actual selected epochs7CNN and9ViT match earliest maximum internal validation balanced accuracy among10predeclared looks. Official test access comes after best-weight selection in source.",
+    "test_leakage_found_in_this_audit": false,
+    "scope_limits": [
+      "Prior actual data review covers exact-pixel/ID separation; near-duplicate leakage was not tested.",
+      "The discarded timing pilot had disclosed internal-reserve overlap, but its weights were discarded and timing settings were not selected by quality/test scores.",
+      "The same official test has now been examined repeatedly for diagnostic/interpretability purposes. It is no longer appropriate as an untouched final test for later task-driven revisions."
+    ]
+  },
+  "what_next_diagnostics_can_establish_without_retuning": [
+    "Saved-score summaries distinguish ranking, operating-point errors and natural-probability calibration. They cannot isolate one architecture or optimization cause or validate a new production threshold.",
+    "Do not replace published argmax results with a test-selected threshold. This report selects no new threshold.",
+    "If a new decision rule is needed, specify error costs or target behavior first, choose it only on designated validation data, and evaluate once on a fresh untouched test. Existing histories contain aggregate validation metrics rather than saved validation logits, so they cannot determine a validation-selected threshold without a separately authorized validation-only inference pass.",
+    "The existing reserve has only 1,000 negatives. A high-precision rare-cat operating point needs a very small false-positive rate, so many more representative validation negatives may be needed.",
+    "Calibrated scores require independent validation of prevalence, model error and shift. Algebraically removing class weights is not proof of actual calibration.",
+    "A separate transfer-learning baseline must preserve the original from-scratch comparison. Pretrained ImageNet models may already have seen this internal reserve, which comes from ImageNet training, and public ImageNet validation is commonly used during model selection. A clean baseline needs documented pretraining overlap and genuinely fresh validation and test data."
+  ],
+  "source_line_evidence": [
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 100,
+      "line_end": 103,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Training loss receives raw float logits, computes unweighted per-example CE, multiplies each by its global class weight exactly once, then averages over examples."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 147,
+      "line_end": 168,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Evaluation uses model.eval and inference_mode; unweighted CE, positive softmax score, raw-logit argmax decisions, then unweighted classification counts."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 111,
+      "line_end": 132,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Input preprocessing divides uint8 once by255, adds augmentation only for training, then applies ImageNet mean/std once."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 233,
+      "line_end": 239,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Training uses FullCoverageBatches; evaluation keeps row order without shuffle."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 362,
+      "line_end": 381,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Disjoint frozen train/reserve IDs are loaded; global weights are N/(2n_class)."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py",
+      "line_start": 408,
+      "line_end": 427,
+      "sha256": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "observed_code": "Ten internal-validation looks use strict improvement for earliest tie; official test is first opened after best weights are loaded."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128.py",
+      "line_start": 163,
+      "line_end": 183,
+      "sha256": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "observed_code": "The seed-frozen reserve has1000cat and1000noncat labels; train selection takes subsequent IDs and retains natural0.5%positive fraction; balanced test500 reuses the same250test cats."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128.py",
+      "line_start": 187,
+      "line_end": 214,
+      "sha256": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "observed_code": "Dataset maps fixed source class IDs281..285 to binary labels, returns the selected original row and unnormalized uint8 image."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128.py",
+      "line_start": 217,
+      "line_end": 251,
+      "sha256": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "observed_code": "Sampler spreads proportional cat counts across batches and exhausts each cat/noncat list exactly once, without replacement or oversampling."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\train.py",
+      "line_start": 62,
+      "line_end": 85,
+      "sha256": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9",
+      "observed_code": "Confusion-derived accuracy, balanced recall, precision and both class F1 formulas do not apply class weights."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\metrics.py",
+      "line_start": 6,
+      "line_end": 34,
+      "sha256": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "observed_code": "AUC uses scores across thresholds with exact equal-score groups and half credit for ties."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_CNN.py",
+      "line_start": 49,
+      "line_end": 106,
+      "sha256": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "observed_code": "Three local convolution/pooling blocks and global average pooling return two raw logits; no pretrained model or softmax is inserted."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_ViT.py",
+      "line_start": 65,
+      "line_end": 110,
+      "sha256": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "observed_code": "The small four-layer patch Transformer and classifier are initialized from scratch."
+    },
+    {
+      "file": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_ViT.py",
+      "line_start": 131,
+      "line_end": 147,
+      "sha256": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "observed_code": "All64patches plus learned summary token are processed; the head returns two raw logits."
+    }
+  ],
+  "artifact_sha256": {
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\config.json": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\history.jsonl": "6b09681fb49ca1a19f2b6e9e9988bb21128fdf2c00ef365b400b1216c2f5fe4e",
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\test-predictions.csv": "ac854aa72f4fab00ee4638a4943be1013f76f73f5f52098a35c910615e2c8d92",
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\test-predictions.npz": "b9fb6096efe20e05c774a02415f581a42d0a30fe4c13339fe5641e8e8ddfd42a",
+    "runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\config.json": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\history.jsonl": "58bf0140af429f240c64bd5d86b039212e58b80f778627e8782f1a81447a7494",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\test-predictions.csv": "92fd0560a4481fdfeaf58d7d515b72da0036446375892961af70093a9d8a650c",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\test-predictions.npz": "765a07f1273e37bcf07e8ca53d1a68cfd95984b35fe6d7d669bd450bd4e3eff7",
+    "runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+    "reports\\fullframe_imagenet_20261028\\approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "reports\\fullframe_imagenet_20261028\\eight-run-verification.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "reports\\fullframe_imagenet_20261028\\all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "reports\\fullframe_imagenet_20261028\\preparation\\actual-data-review-results.json": "9b6e777ebc36d4040fc39f9af44a6c18f3cbad4e7502c1830d5737326c4f76e1",
+    "reports\\fullframe_imagenet_20261028\\preparation\\actual-data-validation.json": "36b3ec899575049d00f75b37f3f8a9997c0fc90cab67f7f827421dbc03046301",
+    "reports\\fullframe_imagenet_20261028\\final-actual-results-review.json": "bba0ccbcb4f6a2b8045193be673c00a2b2dc51a08c2e0f88ae3c18c000557adb"
+  },
+  "primary_references": [
+    {
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+      "use": "Confirms raw-logit CE and class-weight/reduction semantics; project code intentionally uses reduction=none then its own fixed weighted example mean."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "use": "Calibration is separate from accuracy and post-hoc calibration must be fitted/evaluated separately. No calibration method is fitted or claimed effective on this model here."
+    }
+  ],
+  "limits": [
+    "No new GPU/model forward or training was executed. Only small metadata, target arrays, CPU sampler IDs and existing50000-row predictions were read.",
+    "Post-hoc test diagnostics are descriptive. No new scientific score, threshold choice or deployment assurance follows from them.",
+    "Negatives mean other primary source labels, not verified absence of incidental cats.",
+    "The official50000rows include disclosed exact duplicate correlation; count-based summaries do not assume independent duplicate-free observations."
+  ]
+}

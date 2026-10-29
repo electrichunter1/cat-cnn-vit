@@ -1,0 +1,654 @@
+{
+  "schema_version": "model_training_diagnosis_review_v1",
+  "reviewer": "/root/fullframe_training_review",
+  "created_at_utc": "2026-10-29T06:46:57.573188+00:00",
+  "audit_complete": true,
+  "code_commit_at_review": "99f43bbb3c66aae9a037adb141a27b07673b1c4f",
+  "main_point": "The actual models learn, but these are tiny from-scratch baselines on128px full-frame inputs, with only5,000positive photos, a deliberately class-balanced objective and an unproven fixed training schedule. No new correctness bug was established in this bounded audit. Architecture/optimization hypotheses need controlled validation, not a promise that more data or epochs will fix them.",
+  "new_confirmed_correctness_bugs": [],
+  "findings": [
+    {
+      "id": "cnn_context",
+      "classification": "confirmed architecture limit; contribution to errors remains a hypothesis",
+      "finding": "The93,730-parameter CNN has only three3x3convolutions, each followed by2x2pooling. At eval, each final spatial feature has22x22input receptive field and stride8, before16x16locations are averaged and mapped linearly to two logits. It uses the whole input, but the final decision is an additive average of local pattern responses rather than a deep global-shape representation.",
+      "exact_receptive_field_sequence": [
+        1,
+        3,
+        4,
+        8,
+        10,
+        18,
+        22
+      ],
+      "decision_structure": "cat-minus-not-cat margin = bias + sum_c delta_weight[c] * mean_over_16x16(final_feature[c]). BatchNorm uses fixed running statistics at inference; training BatchNorm couples batch/spatial statistics.",
+      "caution": "Global average pooling alone is not a bug; pooling very shallow22x22features limits the context that can be combined before averaging. Do not describe this as a center crop or the CNN seeing only22x22pixels.",
+      "source_refs": [
+        {
+          "path": "models/cat_CNN.py",
+          "line": 50,
+          "end_line": 88
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 147,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "vit_representation",
+      "classification": "confirmed design; error contribution unmeasured",
+      "finding": "This is a900,482-parameter custom ViT trained from scratch, not a pretrained visual model. Nonoverlapping16x16RGBpatches (768numbers) are projected to128numbers, producing64patch tokens plusCLS. Four attention blocks, four32-dimensional heads and512-wide MLPs produce the CLS decision. Global context is available, but the learned pixel-to-feature representation is small and must be learned entirely from this recipe.",
+      "cpu_checks": "Four layers are independently initialized and remain distinct; patch projection rank128/128; CLS/positions are nonzero and all56parameter tensors changed. No shared-layer/frozen-CLS/patch-zero bug found.",
+      "caution": "A128/768projection is dimensional compression, not a quantified accuracy loss. Patch size/capacity/from-scratch training are plausible constraints, not isolated causal findings.",
+      "source_refs": [
+        {
+          "path": "models/cat_ViT.py",
+          "line": 25,
+          "end_line": 31
+        },
+        {
+          "path": "models/cat_ViT.py",
+          "line": 65,
+          "end_line": 111
+        },
+        {
+          "path": "models/cat_ViT.py",
+          "line": 132,
+          "end_line": 147
+        },
+        {
+          "path": "training/train.py",
+          "line": 50,
+          "end_line": 56
+        }
+      ]
+    },
+    {
+      "id": "positive_coverage",
+      "classification": "confirmed data/optimization exposure; not proof of insufficient data",
+      "finding": "The million-photo pool is995,000other-primary-label photos and5,000cat-labeled photos (1,000per positive breed), not a million cat examples. Ten completed epochs provide50,000positive and9,950,000negative presentations, reusing5,000unique positives. Selected CNN/ViT checkpoints are epochs7/9, so used checkpoints saw7m/9m total presentations.",
+      "batch_plan_epoch10": {
+        "256images_1cat": 2675,
+        "256images_2cats": 1040,
+        "255images_1cat": 139,
+        "255images_2cats": 53
+      },
+      "cats_per_batch_mean": 1.2797542871768621,
+      "caution": "Five thousand positives is not inherently inadequate; sufficient transfer/bias/labels can learn from fewer. Extra mostly-negative data is not equivalent to more positive visual coverage. Batches are255/256, not a tiny tail batch, and all IDs are visited once.",
+      "source_refs": [
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 363,
+          "end_line": 372
+        },
+        {
+          "path": "data/imagenet128.py",
+          "line": 217,
+          "end_line": 249
+        }
+      ]
+    },
+    {
+      "id": "objective_vs_detector",
+      "classification": "confirmed objective/metric mismatch if user expects precise natural-prevalence cat flags",
+      "finding": "Fixed class weights are approximately[0.5025126,100], a199:1positive/negative per-example ratio. Weighted per-example CE plus validation balanced-accuracy selection deliberately treats the two classes equally in aggregate. The raw argmax is not optimized for natural-prevalence precision, and softmax is not calibrated for that prevalence.",
+      "evidence": "CNN finds199/250cats but flags10,859other labels; ViT179/250 and15,909false flags. FPR21.83%/31.98% combined with0.5%positive prevalence yields precision1.80%/1.11%. Both have nonrandom ranking (AUC.8635/.7592); neither is a precise deployed detector.",
+      "analytic_note": "For an ideal minimizer, weighted posterior q=w_pos*p/(w_pos*p+w_neg*(1-p)); q=.5 corresponds to p=w_neg/(w_pos+w_neg)\u2248.005. This is an explanation of the training objective, not threshold tuning or a calibration claim about these fitted models.",
+      "source_refs": [
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 100,
+          "end_line": 103
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 369,
+          "end_line": 375
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 414,
+          "end_line": 416
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "classification": "confirmed recipe; adequacy is unproven",
+      "finding": "Both architectures get the same constant AdamW baseLR3e-4, betas(.9,.999), weight_decay1e-4, clip1.0, BF16,10epochs/39,070updates, without warmup or an LR scheduler. This is a controlled baseline recipe rather than an architecture-specific convergence study. AdamW still adapts coordinate scales.",
+      "evidence": "ViT train weightedCE falls.706831\u2192.611875 and validationAUC.685279\u2192.766227. From epochs5to10, trainAUC gains.033624 and validationAUC.018088. CNN weightedCE is nearly flat late, while ranking still improves. No curve proves convergence or predicts how many more epochs would be enough.",
+      "caution": "Do not promise100/300epochs, larger models or more data will solve it. No gradient-norm/clipping-frequency history exists, so clip1 cannot be blamed quantitatively.",
+      "source_refs": [
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 64,
+          "end_line": 65
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 172,
+          "end_line": 218
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 296,
+          "end_line": 299
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 375,
+          "end_line": 420
+        }
+      ]
+    },
+    {
+      "id": "cnn_operating_point",
+      "classification": "observed instability; causes unproven",
+      "finding": "During CNN epochs6\u201310, validation BA ranges70.65\u201379.40% and cat recall45.1\u201378.5%, yet AUC stays.86628\u2013.880088. This is much larger decision/recall movement than ranking movement. Lower BA at epoch10 is not by itself evidence that the model forgot visual features or severely overfit.",
+      "candidate_causes": "Changing score offset/scale, constant-rate optimization, rare heavily weighted positive gradients, train/eval differences and CNN BatchNorm running estimates are plausible; no ablation or retained per-epoch logits isolate them.",
+      "caution": "Do not specifically blame BatchNorm. Running variances are finite/positive and eval mode is correctly set. Both models show swings; ViT has LayerNorm, not CNN BatchNorm.",
+      "source_refs": [
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 147,
+          "end_line": 159
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 174,
+          "end_line": 205
+        },
+        {
+          "path": "models/cat_CNN.py",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "underfit_vs_overfit",
+      "classification": "evidence favors weak fitting/ranking over a large conventional generalization gap; not a proof",
+      "finding": "ViT epoch10 train-online AUC.7631 and validationAUC.7662 are both modest. Selected CNN/ViT validation BA exceeds selected natural-test BA by only.51/1.34points, and validation AUC exceeds test by.00984/.01241. Weakness is already present on internal validation, not just a surprise on official held-out photos.",
+      "caution": "Training metrics mix evolving weights, augmentation, dropout/BN train mode and BF16; validation uses fixed eval-mode FP32. Training loss is class-weighted, validation loss is unweighted on balanced data. These are not matched endpoint train/eval measurements, so do not infer an exact generalization gap or lack of overfitting.",
+      "source_refs": [
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 111,
+          "end_line": 131
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 147,
+          "end_line": 170
+        },
+        {
+          "path": "training/imagenet_scale.py",
+          "line": 174,
+          "end_line": 225
+        }
+      ]
+    }
+  ],
+  "actual_runs": {
+    "cnn": {
+      "parameters": 93730,
+      "parameter_tensors": 11,
+      "class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "completed_epochs": 10,
+      "completed_updates": 39070,
+      "selected_epoch": 7,
+      "selected_checkpoint_updates": 27349,
+      "selected_checkpoint_image_presentations": 7000000,
+      "completed_image_presentations": 10000000,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "all_optimizer_parameter_steps": [
+        39070
+      ],
+      "optimizer": {
+        "lr": 0.0003,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": true,
+        "differentiable": false,
+        "fused": true,
+        "decoupled_weight_decay": true
+      },
+      "model_and_optimizer_finite": true,
+      "all_parameter_tensors_differ_from_reconstructed_seed42_initialization": true,
+      "relative_parameter_L2_change_from_reconstructed_initialization": 0.9113351619989605,
+      "natural_test": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7888643216080402,
+        "cat_precision": 0.017996020980285767,
+        "cat_recall": 0.796,
+        "not_cat_recall": 0.7817286432160804,
+        "cat_f1": 0.03519632118853909,
+        "not_cat_f1": 0.8769900329229243,
+        "macro_f1": 0.4560931770557317,
+        "confusion_matrix": [
+          [
+            38891,
+            10859
+          ],
+          [
+            51,
+            199
+          ]
+        ],
+        "roc_auc": 0.8635163819095477,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5413708203125
+      },
+      "late_epochs6to10_validation_range": {
+        "balanced_accuracy": [
+          0.7065,
+          0.794
+        ],
+        "roc_auc": [
+          0.86628,
+          0.880088
+        ],
+        "cat_recall": [
+          0.451,
+          0.785
+        ],
+        "not_cat_recall": [
+          0.803,
+          0.962
+        ]
+      },
+      "epochs5to10_train_AUC_gain": 0.02115007025125626,
+      "epochs5to10_validation_AUC_gain": 0.01565699999999992,
+      "best_validation_BA_minus_selected_test_BA": 0.00513567839195983,
+      "best_validation_AUC_minus_selected_test_AUC": 0.009836618090452331,
+      "learning_curve": [
+        {
+          "epoch": 1,
+          "train_weighted_loss": 0.617217125,
+          "train_online_augmented_BA": 0.7009984924623116,
+          "train_online_augmented_AUC": 0.7760278426130653,
+          "validation_unweighted_loss": 0.671408447265625,
+          "validation_BA": 0.6985,
+          "validation_AUC": 0.790058,
+          "validation_cat_recall": 0.886,
+          "validation_not_cat_recall": 0.511
+        },
+        {
+          "epoch": 2,
+          "train_weighted_loss": 0.5745023125,
+          "train_online_augmented_BA": 0.7382105527638191,
+          "train_online_augmented_AUC": 0.8346264312562814,
+          "validation_unweighted_loss": 0.553009765625,
+          "validation_BA": 0.759,
+          "validation_AUC": 0.845661,
+          "validation_cat_recall": 0.638,
+          "validation_not_cat_recall": 0.88
+        },
+        {
+          "epoch": 3,
+          "train_weighted_loss": 0.5690540625,
+          "train_online_augmented_BA": 0.749340703517588,
+          "train_online_augmented_AUC": 0.8498082186934673,
+          "validation_unweighted_loss": 0.506189697265625,
+          "validation_BA": 0.7735000000000001,
+          "validation_AUC": 0.851126,
+          "validation_cat_recall": 0.751,
+          "validation_not_cat_recall": 0.796
+        },
+        {
+          "epoch": 4,
+          "train_weighted_loss": 0.563304875,
+          "train_online_augmented_BA": 0.7518165829145729,
+          "train_online_augmented_AUC": 0.857654843718593,
+          "validation_unweighted_loss": 0.5373043823242187,
+          "validation_BA": 0.764,
+          "validation_AUC": 0.853966,
+          "validation_cat_recall": 0.652,
+          "validation_not_cat_recall": 0.876
+        },
+        {
+          "epoch": 5,
+          "train_weighted_loss": 0.5611808125,
+          "train_online_augmented_BA": 0.7569778894472362,
+          "train_online_augmented_AUC": 0.8626739911557789,
+          "validation_unweighted_loss": 0.5523501586914062,
+          "validation_BA": 0.76,
+          "validation_AUC": 0.862129,
+          "validation_cat_recall": 0.608,
+          "validation_not_cat_recall": 0.912
+        },
+        {
+          "epoch": 6,
+          "train_weighted_loss": 0.5596318125,
+          "train_online_augmented_BA": 0.765659296482412,
+          "train_online_augmented_AUC": 0.86926521959799,
+          "validation_unweighted_loss": 0.682330078125,
+          "validation_BA": 0.7065,
+          "validation_AUC": 0.86628,
+          "validation_cat_recall": 0.451,
+          "validation_not_cat_recall": 0.962
+        },
+        {
+          "epoch": 7,
+          "train_weighted_loss": 0.553267625,
+          "train_online_augmented_BA": 0.7675381909547738,
+          "train_online_augmented_AUC": 0.874552603919598,
+          "validation_unweighted_loss": 0.4823959045410156,
+          "validation_BA": 0.794,
+          "validation_AUC": 0.873353,
+          "validation_cat_recall": 0.785,
+          "validation_not_cat_recall": 0.803
+        },
+        {
+          "epoch": 8,
+          "train_weighted_loss": 0.555770375,
+          "train_online_augmented_BA": 0.7721969849246231,
+          "train_online_augmented_AUC": 0.8779643607035176,
+          "validation_unweighted_loss": 0.6427869262695313,
+          "validation_BA": 0.7244999999999999,
+          "validation_AUC": 0.8707705,
+          "validation_cat_recall": 0.496,
+          "validation_not_cat_recall": 0.953
+        },
+        {
+          "epoch": 9,
+          "train_weighted_loss": 0.561609,
+          "train_online_augmented_BA": 0.769508040201005,
+          "train_online_augmented_AUC": 0.8789195236180904,
+          "validation_unweighted_loss": 0.5892348022460937,
+          "validation_BA": 0.774,
+          "validation_AUC": 0.880088,
+          "validation_cat_recall": 0.602,
+          "validation_not_cat_recall": 0.946
+        },
+        {
+          "epoch": 10,
+          "train_weighted_loss": 0.55443,
+          "train_online_augmented_BA": 0.7770502512562814,
+          "train_online_augmented_AUC": 0.8838240614070352,
+          "validation_unweighted_loss": 0.6175048217773438,
+          "validation_BA": 0.749,
+          "validation_AUC": 0.877786,
+          "validation_cat_recall": 0.563,
+          "validation_not_cat_recall": 0.935
+        }
+      ]
+    },
+    "vit": {
+      "parameters": 900482,
+      "parameter_tensors": 56,
+      "class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "completed_epochs": 10,
+      "completed_updates": 39070,
+      "selected_epoch": 9,
+      "selected_checkpoint_updates": 35163,
+      "selected_checkpoint_image_presentations": 9000000,
+      "completed_image_presentations": 10000000,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "all_optimizer_parameter_steps": [
+        39070
+      ],
+      "optimizer": {
+        "lr": 0.0003,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": true,
+        "differentiable": false,
+        "fused": true,
+        "decoupled_weight_decay": true
+      },
+      "model_and_optimizer_finite": true,
+      "all_parameter_tensors_differ_from_reconstructed_seed42_initialization": true,
+      "relative_parameter_L2_change_from_reconstructed_initialization": 0.8804246902045761,
+      "natural_test": {
+        "accuracy": 0.6804,
+        "balanced_accuracy": 0.6981105527638191,
+        "cat_precision": 0.011126305320735953,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.6802211055276381,
+        "cat_f1": 0.02191210674501163,
+        "not_cat_f1": 0.808993330305276,
+        "macro_f1": 0.4154527185251438,
+        "confusion_matrix": [
+          [
+            33841,
+            15909
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.7592258894472362,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.6177075390625
+      },
+      "late_epochs6to10_validation_range": {
+        "balanced_accuracy": [
+          0.66,
+          0.7115
+        ],
+        "roc_auc": [
+          0.74888,
+          0.771636
+        ],
+        "cat_recall": [
+          0.449,
+          0.716
+        ],
+        "not_cat_recall": [
+          0.707,
+          0.871
+        ]
+      },
+      "epochs5to10_train_AUC_gain": 0.03362395216080394,
+      "epochs5to10_validation_AUC_gain": 0.018087999999999993,
+      "best_validation_BA_minus_selected_test_BA": 0.013389447236180962,
+      "best_validation_AUC_minus_selected_test_AUC": 0.012410110552763753,
+      "learning_curve": [
+        {
+          "epoch": 1,
+          "train_weighted_loss": 0.7068314375,
+          "train_online_augmented_BA": 0.5824251256281407,
+          "train_online_augmented_AUC": 0.6094989372864321,
+          "validation_unweighted_loss": 0.6631076049804687,
+          "validation_BA": 0.617,
+          "validation_AUC": 0.685279,
+          "validation_cat_recall": 0.449,
+          "validation_not_cat_recall": 0.785
+        },
+        {
+          "epoch": 2,
+          "train_weighted_loss": 0.6630983125,
+          "train_online_augmented_BA": 0.6342949748743718,
+          "train_online_augmented_AUC": 0.6804761405025126,
+          "validation_unweighted_loss": 0.6888544311523438,
+          "validation_BA": 0.621,
+          "validation_AUC": 0.714677,
+          "validation_cat_recall": 0.365,
+          "validation_not_cat_recall": 0.877
+        },
+        {
+          "epoch": 3,
+          "train_weighted_loss": 0.6502625,
+          "train_online_augmented_BA": 0.6485502512562814,
+          "train_online_augmented_AUC": 0.7052047411055277,
+          "validation_unweighted_loss": 0.6246126098632813,
+          "validation_BA": 0.6675,
+          "validation_AUC": 0.723823,
+          "validation_cat_recall": 0.557,
+          "validation_not_cat_recall": 0.778
+        },
+        {
+          "epoch": 4,
+          "train_weighted_loss": 0.6432055,
+          "train_online_augmented_BA": 0.6611507537688442,
+          "train_online_augmented_AUC": 0.7173937563819095,
+          "validation_unweighted_loss": 0.6210872802734375,
+          "validation_BA": 0.6699999999999999,
+          "validation_AUC": 0.738068,
+          "validation_cat_recall": 0.572,
+          "validation_not_cat_recall": 0.768
+        },
+        {
+          "epoch": 5,
+          "train_weighted_loss": 0.6356735,
+          "train_online_augmented_BA": 0.6659195979899497,
+          "train_online_augmented_AUC": 0.7294290903517588,
+          "validation_unweighted_loss": 0.6256929931640625,
+          "validation_BA": 0.665,
+          "validation_AUC": 0.748139,
+          "validation_cat_recall": 0.542,
+          "validation_not_cat_recall": 0.788
+        },
+        {
+          "epoch": 6,
+          "train_weighted_loss": 0.62679425,
+          "train_online_augmented_BA": 0.6733130653266332,
+          "train_online_augmented_AUC": 0.7403870601005025,
+          "validation_unweighted_loss": 0.6131046752929687,
+          "validation_BA": 0.673,
+          "validation_AUC": 0.755031,
+          "validation_cat_recall": 0.557,
+          "validation_not_cat_recall": 0.789
+        },
+        {
+          "epoch": 7,
+          "train_weighted_loss": 0.6274201875,
+          "train_online_augmented_BA": 0.6735135678391959,
+          "train_online_augmented_AUC": 0.7396464973869347,
+          "validation_unweighted_loss": 0.6068023681640625,
+          "validation_BA": 0.6855,
+          "validation_AUC": 0.74888,
+          "validation_cat_recall": 0.663,
+          "validation_not_cat_recall": 0.708
+        },
+        {
+          "epoch": 8,
+          "train_weighted_loss": 0.621038,
+          "train_online_augmented_BA": 0.6827095477386935,
+          "train_online_augmented_AUC": 0.754877519798995,
+          "validation_unweighted_loss": 0.6835107421875,
+          "validation_BA": 0.66,
+          "validation_AUC": 0.762883,
+          "validation_cat_recall": 0.449,
+          "validation_not_cat_recall": 0.871
+        },
+        {
+          "epoch": 9,
+          "train_weighted_loss": 0.615047625,
+          "train_online_augmented_BA": 0.690405527638191,
+          "train_online_augmented_AUC": 0.7613096012060302,
+          "validation_unweighted_loss": 0.5856229248046875,
+          "validation_BA": 0.7115,
+          "validation_AUC": 0.771636,
+          "validation_cat_recall": 0.716,
+          "validation_not_cat_recall": 0.707
+        },
+        {
+          "epoch": 10,
+          "train_weighted_loss": 0.611875125,
+          "train_online_augmented_BA": 0.6916125628140704,
+          "train_online_augmented_AUC": 0.7630530425125628,
+          "validation_unweighted_loss": 0.6140811157226562,
+          "validation_BA": 0.6925,
+          "validation_AUC": 0.766227,
+          "validation_cat_recall": 0.624,
+          "validation_not_cat_recall": 0.761
+        }
+      ],
+      "patch_projection": {
+        "shape": [
+          128,
+          768
+        ],
+        "numerical_rank": 128,
+        "singular_values_min_max": [
+          0.40119048953056335,
+          10.240992546081543
+        ]
+      },
+      "independently_constructed_layers_have_distinct_initial_and_selected_weights": true
+    }
+  },
+  "bounded_negative_checks": [
+    "All current reviewed source hashes match both actual-run executable receipts.",
+    "Every11CNN/56ViTparameter tensor has savedAdamWstep39070; all model/moment tensors inspected are finite. All learned parameters differ from reconstructed seed42initial values.",
+    "Train mode is restored each epoch, evaluation uses eval/inference mode, BF16 loss is computed inFP32, and correct raw-logit argmax drives labels.",
+    "No pretrained weights are loaded. ViT layers are independent; output uses CLS token, not the first image patch.",
+    "Full-coverage batching preserves the natural1:199class ratio without oversampling or a tiny incomplete batch. Fixed per-example class weighting is intentional and not double applied.",
+    "No code evidence supports a hidden center crop, models using only16x16central pixels, failed GPU updates or NaN corruption as the explanation. The separately audited raw replay matched saved scores exactly."
+  ],
+  "what_is_not_established": [
+    "The fraction of failure caused by resolution, model size, receptive field, patch size, lack of pretraining, learning rate, clipping or training duration.",
+    "BatchNorm as the particular cause of score/recall swings; ViT has similar swings without BatchNorm.",
+    "That5,000positive photos are intrinsically insufficient, that no more data can help, or that more epochs/larger models/pretraining would guarantee strong results.",
+    "That BF16 explains poor quality: local numerical parity gates and finite updates passed, but those gates are not a complete FP32-versus-BF16 convergence experiment.",
+    "That ordinary overfitting is absent: no matched endpoint unaugmented train evaluation was retained."
+  ],
+  "questions_for_a_future_separate_experiment": [
+    "Clarify the intended operating objective (balanced recall versus high-precision natural-prevalence flags) before changing architecture. Calibration/operating-point decisions must use a fresh suitable validation design, not tune this already-inspected official test.",
+    "A larger-context or pretrained baseline could distinguish representation limitations from task/input difficulty; it would be a new experiment, not a correction to the valid archived from-scratch runs.",
+    "A controlled convergence comparison could test constantLR versus a specified schedule and log unscaled gradient norms/clipping frequency. The current curves do not justify a fixed large epoch promise."
+  ],
+  "limits": [
+    "Read-only CPU inspection of source/config/history/model/optimizer tensors and frozen labels/batch planning; no model forwards, GPU work, retraining, parameter edits, threshold tuning or slide edits.",
+    "Theoretical CNN receptive field is for eval-mode spatial features. The classifier covers the whole canvas by averaging all locations.",
+    "Only one seed and one shared recipe; size-series results confound more unique images with more optimizer updates.",
+    "Primary domestic-cat labels define positives; other source classes are not verified cat absence."
+  ],
+  "artifact_sha256": {
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+    "reports/fullframe_imagenet_20261028/approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "reports/fullframe_imagenet_20261028/eight-run-verification.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/config.json": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/history.jsonl": "6b09681fb49ca1a19f2b6e9e9988bb21128fdf2c00ef365b400b1216c2f5fe4e",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/best.pt": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/last.pt": "146fe562e2812403b0ce9c97c03670cfca4df890b7e61a40f126a0058f6819a7",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/config.json": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/history.jsonl": "58bf0140af429f240c64bd5d86b039212e58b80f778627e8782f1a81447a7494",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/best.pt": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/last.pt": "63d1517de26e30afef1e8af8b0f26ad486be01220da547172b02547ad2e13781"
+  }
+}

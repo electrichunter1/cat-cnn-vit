@@ -1,0 +1,463 @@
+{
+  "created_at_utc": "2026-10-29T06:45:41.744984+00:00",
+  "source_commit": "99f43bbb3c66aae9a037adb141a27b07673b1c4f",
+  "scope": "Posthoc descriptive audit of already published outputs. No model forward/training, threshold optimization, altered predictions or new quality claim.",
+  "models": {
+    "cnn": {
+      "training_class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "positive_to_negative_loss_weight_ratio": 198.99999549269685,
+      "selected_epoch": 7,
+      "optimizer_updates": 39070,
+      "natural_test": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7888643216080402,
+        "cat_precision": 0.017996020980285767,
+        "cat_recall": 0.796,
+        "not_cat_recall": 0.7817286432160804,
+        "cat_f1": 0.03519632118853909,
+        "not_cat_f1": 0.8769900329229243,
+        "macro_f1": 0.4560931770557317,
+        "confusion_matrix": [
+          [
+            38891,
+            10859
+          ],
+          [
+            51,
+            199
+          ]
+        ],
+        "roc_auc": 0.8635163819095477,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5413708203125
+      },
+      "score_bins": [
+        {
+          "raw_cat_score_interval": [
+            0,
+            0.5
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 38942,
+          "cat_labels": 51,
+          "empirical_cat_fraction": 0.0013096399774022906,
+          "mean_raw_cat_score": 0.13028143346309662
+        },
+        {
+          "raw_cat_score_interval": [
+            0.5,
+            0.9
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 8001,
+          "cat_labels": 69,
+          "empirical_cat_fraction": 0.00862392200974878,
+          "mean_raw_cat_score": 0.6965973973274231
+        },
+        {
+          "raw_cat_score_interval": [
+            0.9,
+            0.99
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 2447,
+          "cat_labels": 81,
+          "empirical_cat_fraction": 0.03310175725378014,
+          "mean_raw_cat_score": 0.950288712978363
+        },
+        {
+          "raw_cat_score_interval": [
+            0.99,
+            1
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 610,
+          "cat_labels": 49,
+          "empirical_cat_fraction": 0.08032786885245902,
+          "mean_raw_cat_score": 0.9957975745201111
+        }
+      ],
+      "source_label_groups": {
+        "domestic_cat_primary_classes": {
+          "photos": 250,
+          "predicted_cat": 199,
+          "predicted_cat_fraction": 0.796
+        },
+        "dog_breed_primary_classes_151_to_268": {
+          "photos": 5900,
+          "predicted_cat": 2938,
+          "predicted_cat_fraction": 0.49796610169491523
+        },
+        "wild_feline_primary_classes_286_to_293": {
+          "photos": 400,
+          "predicted_cat": 225,
+          "predicted_cat_fraction": 0.5625
+        },
+        "remaining_negative_primary_classes": {
+          "photos": 43450,
+          "predicted_cat": 7696,
+          "predicted_cat_fraction": 0.17712313003452243
+        }
+      },
+      "learning_curve": [
+        {
+          "epoch": 1,
+          "train_online_weighted_loss": 0.617217125,
+          "train_online_auc": 0.7760278426130653,
+          "validation_loss": 0.671408447265625,
+          "validation_auc": 0.790058,
+          "validation_balanced_accuracy": 0.6985,
+          "validation_cat_recall": 0.886,
+          "validation_false_positive_rate": 0.489
+        },
+        {
+          "epoch": 2,
+          "train_online_weighted_loss": 0.5745023125,
+          "train_online_auc": 0.8346264312562814,
+          "validation_loss": 0.553009765625,
+          "validation_auc": 0.845661,
+          "validation_balanced_accuracy": 0.759,
+          "validation_cat_recall": 0.638,
+          "validation_false_positive_rate": 0.12
+        },
+        {
+          "epoch": 3,
+          "train_online_weighted_loss": 0.5690540625,
+          "train_online_auc": 0.8498082186934673,
+          "validation_loss": 0.506189697265625,
+          "validation_auc": 0.851126,
+          "validation_balanced_accuracy": 0.7735000000000001,
+          "validation_cat_recall": 0.751,
+          "validation_false_positive_rate": 0.20399999999999996
+        },
+        {
+          "epoch": 4,
+          "train_online_weighted_loss": 0.563304875,
+          "train_online_auc": 0.857654843718593,
+          "validation_loss": 0.5373043823242187,
+          "validation_auc": 0.853966,
+          "validation_balanced_accuracy": 0.764,
+          "validation_cat_recall": 0.652,
+          "validation_false_positive_rate": 0.124
+        },
+        {
+          "epoch": 5,
+          "train_online_weighted_loss": 0.5611808125,
+          "train_online_auc": 0.8626739911557789,
+          "validation_loss": 0.5523501586914062,
+          "validation_auc": 0.862129,
+          "validation_balanced_accuracy": 0.76,
+          "validation_cat_recall": 0.608,
+          "validation_false_positive_rate": 0.08799999999999997
+        },
+        {
+          "epoch": 6,
+          "train_online_weighted_loss": 0.5596318125,
+          "train_online_auc": 0.86926521959799,
+          "validation_loss": 0.682330078125,
+          "validation_auc": 0.86628,
+          "validation_balanced_accuracy": 0.7065,
+          "validation_cat_recall": 0.451,
+          "validation_false_positive_rate": 0.038000000000000034
+        },
+        {
+          "epoch": 7,
+          "train_online_weighted_loss": 0.553267625,
+          "train_online_auc": 0.874552603919598,
+          "validation_loss": 0.4823959045410156,
+          "validation_auc": 0.873353,
+          "validation_balanced_accuracy": 0.794,
+          "validation_cat_recall": 0.785,
+          "validation_false_positive_rate": 0.19699999999999995
+        },
+        {
+          "epoch": 8,
+          "train_online_weighted_loss": 0.555770375,
+          "train_online_auc": 0.8779643607035176,
+          "validation_loss": 0.6427869262695313,
+          "validation_auc": 0.8707705,
+          "validation_balanced_accuracy": 0.7244999999999999,
+          "validation_cat_recall": 0.496,
+          "validation_false_positive_rate": 0.04700000000000004
+        },
+        {
+          "epoch": 9,
+          "train_online_weighted_loss": 0.561609,
+          "train_online_auc": 0.8789195236180904,
+          "validation_loss": 0.5892348022460937,
+          "validation_auc": 0.880088,
+          "validation_balanced_accuracy": 0.774,
+          "validation_cat_recall": 0.602,
+          "validation_false_positive_rate": 0.05400000000000005
+        },
+        {
+          "epoch": 10,
+          "train_online_weighted_loss": 0.55443,
+          "train_online_auc": 0.8838240614070352,
+          "validation_loss": 0.6175048217773438,
+          "validation_auc": 0.877786,
+          "validation_balanced_accuracy": 0.749,
+          "validation_cat_recall": 0.563,
+          "validation_false_positive_rate": 0.06499999999999995
+        }
+      ],
+      "artifacts_sha256": {
+        "config.json": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+        "result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+        "test-predictions.npz": "b9fb6096efe20e05c774a02415f581a42d0a30fe4c13339fe5641e8e8ddfd42a",
+        "history.jsonl": "6b09681fb49ca1a19f2b6e9e9988bb21128fdf2c00ef365b400b1216c2f5fe4e",
+        "best.pt": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc"
+      }
+    },
+    "vit": {
+      "training_class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "positive_to_negative_loss_weight_ratio": 198.99999549269685,
+      "selected_epoch": 9,
+      "optimizer_updates": 39070,
+      "natural_test": {
+        "accuracy": 0.6804,
+        "balanced_accuracy": 0.6981105527638191,
+        "cat_precision": 0.011126305320735953,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.6802211055276381,
+        "cat_f1": 0.02191210674501163,
+        "not_cat_f1": 0.808993330305276,
+        "macro_f1": 0.4154527185251438,
+        "confusion_matrix": [
+          [
+            33841,
+            15909
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.7592258894472362,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.6177075390625
+      },
+      "score_bins": [
+        {
+          "raw_cat_score_interval": [
+            0,
+            0.5
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 33912,
+          "cat_labels": 71,
+          "empirical_cat_fraction": 0.002093654163717858,
+          "mean_raw_cat_score": 0.20922309160232544
+        },
+        {
+          "raw_cat_score_interval": [
+            0.5,
+            0.9
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 15910,
+          "cat_labels": 173,
+          "empirical_cat_fraction": 0.010873664362036455,
+          "mean_raw_cat_score": 0.7281582951545715
+        },
+        {
+          "raw_cat_score_interval": [
+            0.9,
+            0.99
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 178,
+          "cat_labels": 6,
+          "empirical_cat_fraction": 0.033707865168539325,
+          "mean_raw_cat_score": 0.9061548709869385
+        },
+        {
+          "raw_cat_score_interval": [
+            0.99,
+            1
+          ],
+          "interval_semantics": "lower inclusive; upper exclusive except final includes1",
+          "rows": 0,
+          "cat_labels": 0,
+          "empirical_cat_fraction": null,
+          "mean_raw_cat_score": null
+        }
+      ],
+      "source_label_groups": {
+        "domestic_cat_primary_classes": {
+          "photos": 250,
+          "predicted_cat": 179,
+          "predicted_cat_fraction": 0.716
+        },
+        "dog_breed_primary_classes_151_to_268": {
+          "photos": 5900,
+          "predicted_cat": 2981,
+          "predicted_cat_fraction": 0.5052542372881356
+        },
+        "wild_feline_primary_classes_286_to_293": {
+          "photos": 400,
+          "predicted_cat": 172,
+          "predicted_cat_fraction": 0.43
+        },
+        "remaining_negative_primary_classes": {
+          "photos": 43450,
+          "predicted_cat": 12756,
+          "predicted_cat_fraction": 0.29357882623705406
+        }
+      },
+      "learning_curve": [
+        {
+          "epoch": 1,
+          "train_online_weighted_loss": 0.7068314375,
+          "train_online_auc": 0.6094989372864321,
+          "validation_loss": 0.6631076049804687,
+          "validation_auc": 0.685279,
+          "validation_balanced_accuracy": 0.617,
+          "validation_cat_recall": 0.449,
+          "validation_false_positive_rate": 0.21499999999999997
+        },
+        {
+          "epoch": 2,
+          "train_online_weighted_loss": 0.6630983125,
+          "train_online_auc": 0.6804761405025126,
+          "validation_loss": 0.6888544311523438,
+          "validation_auc": 0.714677,
+          "validation_balanced_accuracy": 0.621,
+          "validation_cat_recall": 0.365,
+          "validation_false_positive_rate": 0.123
+        },
+        {
+          "epoch": 3,
+          "train_online_weighted_loss": 0.6502625,
+          "train_online_auc": 0.7052047411055277,
+          "validation_loss": 0.6246126098632813,
+          "validation_auc": 0.723823,
+          "validation_balanced_accuracy": 0.6675,
+          "validation_cat_recall": 0.557,
+          "validation_false_positive_rate": 0.22199999999999998
+        },
+        {
+          "epoch": 4,
+          "train_online_weighted_loss": 0.6432055,
+          "train_online_auc": 0.7173937563819095,
+          "validation_loss": 0.6210872802734375,
+          "validation_auc": 0.738068,
+          "validation_balanced_accuracy": 0.6699999999999999,
+          "validation_cat_recall": 0.572,
+          "validation_false_positive_rate": 0.23199999999999998
+        },
+        {
+          "epoch": 5,
+          "train_online_weighted_loss": 0.6356735,
+          "train_online_auc": 0.7294290903517588,
+          "validation_loss": 0.6256929931640625,
+          "validation_auc": 0.748139,
+          "validation_balanced_accuracy": 0.665,
+          "validation_cat_recall": 0.542,
+          "validation_false_positive_rate": 0.21199999999999997
+        },
+        {
+          "epoch": 6,
+          "train_online_weighted_loss": 0.62679425,
+          "train_online_auc": 0.7403870601005025,
+          "validation_loss": 0.6131046752929687,
+          "validation_auc": 0.755031,
+          "validation_balanced_accuracy": 0.673,
+          "validation_cat_recall": 0.557,
+          "validation_false_positive_rate": 0.21099999999999997
+        },
+        {
+          "epoch": 7,
+          "train_online_weighted_loss": 0.6274201875,
+          "train_online_auc": 0.7396464973869347,
+          "validation_loss": 0.6068023681640625,
+          "validation_auc": 0.74888,
+          "validation_balanced_accuracy": 0.6855,
+          "validation_cat_recall": 0.663,
+          "validation_false_positive_rate": 0.29200000000000004
+        },
+        {
+          "epoch": 8,
+          "train_online_weighted_loss": 0.621038,
+          "train_online_auc": 0.754877519798995,
+          "validation_loss": 0.6835107421875,
+          "validation_auc": 0.762883,
+          "validation_balanced_accuracy": 0.66,
+          "validation_cat_recall": 0.449,
+          "validation_false_positive_rate": 0.129
+        },
+        {
+          "epoch": 9,
+          "train_online_weighted_loss": 0.615047625,
+          "train_online_auc": 0.7613096012060302,
+          "validation_loss": 0.5856229248046875,
+          "validation_auc": 0.771636,
+          "validation_balanced_accuracy": 0.7115,
+          "validation_cat_recall": 0.716,
+          "validation_false_positive_rate": 0.29300000000000004
+        },
+        {
+          "epoch": 10,
+          "train_online_weighted_loss": 0.611875125,
+          "train_online_auc": 0.7630530425125628,
+          "validation_loss": 0.6140811157226562,
+          "validation_auc": 0.766227,
+          "validation_balanced_accuracy": 0.6925,
+          "validation_cat_recall": 0.624,
+          "validation_false_positive_rate": 0.239
+        }
+      ],
+      "artifacts_sha256": {
+        "config.json": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65",
+        "result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+        "test-predictions.npz": "765a07f1273e37bcf07e8ca53d1a68cfd95984b35fe6d7d669bd450bd4e3eff7",
+        "history.jsonl": "58bf0140af429f240c64bd5d86b039212e58b80f778627e8782f1a81447a7494",
+        "best.pt": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17"
+      }
+    }
+  },
+  "source_sha256": {
+    "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492"
+  },
+  "weighted_loss_population_illustration": {
+    "assumptions": "An ideal function minimizing population weighted binary cross-entropy at the same distribution; not an empirical calibration certificate.",
+    "formula": "q = w_cat*p / (w_cat*p + w_negative*(1-p)); inverse p = q/(q+199*(1-q)).",
+    "weight_ratio_exact_counts": 199,
+    "raw_score_threshold0_5_corresponds_to_ideal_natural_p": 0.005,
+    "raw_score0_99_corresponds_to_ideal_natural_p": 0.33221476510067116,
+    "calibration_not_established_for_actual_models": true
+  },
+  "false_alarm_requirement_illustration": {
+    "assumptions": "Illustrative target precision90%, recall80%, prevalence0.5%; not an achieved result.",
+    "required_false_positive_rate": 0.000446677833612507,
+    "formula": "FPR = prevalence*recall*(1-precision)/(precision*(1-prevalence))"
+  },
+  "interpretation_limits": [
+    "Primary non-cat source labels do not verify absence of incidental cats.",
+    "Five domestic-cat primary classes define positives; wild cats are labeled negative by design.",
+    "Train metrics are online augmented/train-mode; validation uses frozen eval-mode weights, so subtracting them is not an exact generalization gap.",
+    "The analysis does not isolate causal effects of architecture, resolution, optimization, BatchNorm or loss.",
+    "Any new operating threshold must be chosen on appropriate validation data before fresh untouched evaluation."
+  ]
+}

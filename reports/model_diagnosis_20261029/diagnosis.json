@@ -1,0 +1,112 @@
+{
+  "created_at_utc": "2026-10-29T06:48:56.426167+00:00",
+  "source_commit": "99f43bbb3c66aae9a037adb141a27b07673b1c4f",
+  "task": "Explain weak1m CNN/ViT performance by inspecting actual code and retained outputs.",
+  "reviewers": 3,
+  "new_mechanical_bug_established": false,
+  "main_diagnosis": "Objective and validation/decision rule emphasize balanced class recall rather than rare-cat precision. Small randomly initialized models and a short fixed training recipe have limited ranking/separation quality; more total rows does not establish a reliable detector.",
+  "confirmed_findings": [
+    {
+      "finding": "Only5000positive photos in1mtraining,995000negative; five domestic-cat primaryclasses.",
+      "source": [
+        "data/imagenet128.py:163",
+        "data/imagenet128.py:199"
+      ],
+      "evidence": "data-review.json"
+    },
+    {
+      "finding": "Inverse-frequency CE weights[0.5025126,100] give199:1per-example cat/negative weighting; applied once; proportional sampler is not balanced oversampling.",
+      "source": [
+        "training/imagenet_scale.py:100",
+        "training/imagenet_scale.py:368",
+        "data/imagenet128.py:217"
+      ],
+      "evidence": "results-review.json"
+    },
+    {
+      "finding": "Internalvalidation1000cat/1000negative; earliest best balanced accuracy chooses checkpoint, final inference raw-logitargmax; naturaltest only0.5%catlabels.",
+      "source": [
+        "data/imagenet128.py:172",
+        "training/imagenet_scale.py:414",
+        "training/imagenet_scale.py:161"
+      ],
+      "evidence": "results-review.json"
+    },
+    {
+      "finding": "CNN has93730parameters,threeconvblocks, final local22x22receptivefield then globalaverage+linear. ViT900482parameters,fourblocks,16pxpatches; both initialized fromscratch.",
+      "source": [
+        "models/cat_CNN.py:62",
+        "models/cat_CNN.py:88",
+        "models/cat_ViT.py:25",
+        "models/cat_ViT.py:91"
+      ],
+      "evidence": "training-review.json"
+    },
+    {
+      "finding": "Both see128x128whole-photo letterbox inputs; medianpositive source500x375 becomes128x96,25%canvaspadding. Objectbbox detail loss is not quantified.",
+      "source": [
+        "data/full_frame.py:27",
+        "training/imagenet_scale.py:113"
+      ],
+      "evidence": "data-review.json"
+    },
+    {
+      "finding": "Actual1mruns tenepochs39070successfulupdates, constantAdamWlr0.0003withoutwarmup/decay. ViT ranking improved acrossrun; convergence not demonstrated.",
+      "source": [
+        "training/imagenet_scale.py:64",
+        "training/imagenet_scale.py:296",
+        "training/imagenet_scale.py:375"
+      ],
+      "evidence": "training-review.json"
+    }
+  ],
+  "observed_heldout_results": {
+    "cnn": {
+      "cat_recall": 0.796,
+      "cat_precision": 0.017996020980285767,
+      "false_positives": 10859,
+      "true_positives": 199,
+      "roc_auc": 0.8635163819095477,
+      "dog_primarylabel_cat_prediction_fraction": 0.49796610169491523
+    },
+    "vit": {
+      "cat_recall": 0.716,
+      "cat_precision": 0.011126305320735953,
+      "false_positives": 15909,
+      "true_positives": 179,
+      "roc_auc": 0.7592258894472362,
+      "dog_primarylabel_cat_prediction_fraction": 0.5052542372881356
+    }
+  },
+  "bounded_checks": "No label-index reversal, double class weighting, skipped/frozen parameter updates, unintended centered crop, shared identical ViT layer weights, or metric/checkpoint selection error found in inspected path. This does not prove absence of all bugs.",
+  "causal_limits": [
+    "No architecture/label/loss/resolution/schedule ablation was run; contributions cannot be causally apportioned.",
+    "BatchNorm, learning-rate and rare-positive gradient explanations for CNN operating-point swings remain hypotheses.",
+    "5000positives are not inherently insufficient; task difficulty, diversity, representations and transfer learning matter.",
+    "Reweighting or raising cutoff does not automatically create calibrated probabilities or strong ranking.",
+    "Primarynoncat annotations do not verify absence of incidental cats."
+  ],
+  "next_experiments_in_priority_order": [
+    "Define practical false-alarm/precision/recall goal and construct enough representative validation negatives for it; choose operatingpoint and calibration on validation, then evaluate once on fresh untouchedtest.",
+    "Run bounded optimization checks and a broader-context CNN/transfer-learning baseline with full-photo inputs; preserve this fromscratchcomparison as history.",
+    "For same-fromscratch comparison, test preregistered longer/warmup/decay recipes and higher-resolution full-photo inputs using validation; measure contribution separately.",
+    "Audit hardnegative dogs/wildcats and positivecoverage for intended domestic-cat-presence task; any pretraining baseline must account for its earlier data exposure and use separate evaluation."
+  ],
+  "external_primary_references": [
+    "https://docs.pytorch.org/docs/2.14/generated/torch.nn.modules.loss.CrossEntropyLoss.html",
+    "https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html",
+    "https://arxiv.org/abs/2010.11929",
+    "https://arxiv.org/abs/2012.12877"
+  ],
+  "source_hashes_unchanged": 132,
+  "no_new_training_or_model_inference": true,
+  "no_threshold_fitted_on_test": true,
+  "deck_and_original_results_unchanged": true,
+  "evidence_sha256": {
+    "data-review.json": "ba1970272d09638514aa858c25fa0e3bb51e2c1adb42908293b73af029d89ba3",
+    "explore_saved_outputs.py.txt": "24dc733396a6aeadde9eb320914a8f031c3b561b56949e13fde624fba09d0b70",
+    "observed-output-diagnostics.json": "0a057fab5bc59d8c9a6a66059e42cb7406a6b98e18d866e4e1dc1f36759c17bd",
+    "results-review.json": "a12da43a9547f77ef974277ee020b9630395acdf62696a0a0c812b78a7f14eac",
+    "training-review.json": "e095a1dffc3173c6ace6aa5a270672286535e025e8561301a414077d7aa9c016"
+  }
+}

@@ -1,0 +1,37 @@
+"""Read-only diagnosis of frozen outputs; no threshold fitting or model forwards."""
+from pathlib import Path
+import json,hashlib,datetime,subprocess
+import numpy as np
+from torchvision.models._meta import _IMAGENET_CATEGORIES
+
+ROOT=Path(__file__).resolve().parents[2]
+W=Path(__file__).resolve().parent
+R=ROOT/'reports/fullframe_imagenet_20261028'
+C=ROOT/'data/external/imagenet_fullframe/cache'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def load(p):return json.loads(p.read_text(encoding='utf-8'))
+labels=np.load(C/'validation-labels.npy',mmap_mode='r',allow_pickle=False)
+assert _IMAGENET_CATEGORIES[151]=='Chihuahua' and _IMAGENET_CATEGORIES[268]=='Mexican hairless'
+assert _IMAGENET_CATEGORIES[286]=='cougar' and _IMAGENET_CATEGORIES[293]=='cheetah'
+out={'created_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip(),'scope':'Posthoc descriptive audit of already published outputs. No model forward/training, threshold optimization, altered predictions or new quality claim.','models':{},'source_sha256':{'training/imagenet_scale.py':sha(ROOT/'training/imagenet_scale.py'),'data/imagenet128.py':sha(ROOT/'data/imagenet128.py'),'models/cat_CNN.py':sha(ROOT/'models/cat_CNN.py'),'models/cat_ViT.py':sha(ROOT/'models/cat_ViT.py')}}
+for m in ['cnn','vit']:
+    p=ROOT/f'runs/imagenet_fullframe_scale_20261028/{m}_1000000_seed42'
+    a=np.load(p/'test-predictions.npz',allow_pickle=False);y=a['target'];s=a['cat_score'];pred=a['prediction']
+    assert np.array_equal(a['row'],np.arange(50000)) and np.array_equal(y,np.isin(labels,range(281,286)).astype(np.int64))
+    cm=np.bincount(2*y+pred,minlength=4).reshape(2,2)
+    result=load(p/'result.json')['natural_test'];assert cm.tolist()==result['confusion_matrix']
+    config=load(p/'config.json');h=[json.loads(x)for x in(p/'history.jsonl').read_text().splitlines()]
+    d={'training_class_counts':config['class_counts'],'fixed_class_weights':config['fixed_class_weights'],'positive_to_negative_loss_weight_ratio':config['fixed_class_weights'][1]/config['fixed_class_weights'][0],'selected_epoch':load(p/'result.json')['selected_epoch'],'optimizer_updates':load(p/'result.json')['optimizer_updates'],'natural_test':result,'score_bins':[],'source_label_groups':{},'learning_curve':[],'artifacts_sha256':{n:sha(p/n)for n in ['config.json','result.json','test-predictions.npz','history.jsonl','best.pt']}}
+    for lo,hi in [(0,.5),(.5,.9),(.9,.99),(.99,1.00000001)]:
+        mask=(s>=lo)&(s<hi)
+        d['score_bins'].append({'raw_cat_score_interval':[lo,min(hi,1)],'interval_semantics':'lower inclusive; upper exclusive except final includes1','rows':int(mask.sum()),'cat_labels':int(y[mask].sum()),'empirical_cat_fraction':float(y[mask].mean())if mask.any()else None,'mean_raw_cat_score':float(s[mask].mean())if mask.any()else None})
+    groups={'domestic_cat_primary_classes':np.isin(labels,range(281,286)),'dog_breed_primary_classes_151_to_268':np.isin(labels,range(151,269)),'wild_feline_primary_classes_286_to_293':np.isin(labels,range(286,294))}
+    groups['remaining_negative_primary_classes']=(y==0)&~groups['dog_breed_primary_classes_151_to_268']&~groups['wild_feline_primary_classes_286_to_293']
+    for name,mask in groups.items():d['source_label_groups'][name]={'photos':int(mask.sum()),'predicted_cat':int(pred[mask].sum()),'predicted_cat_fraction':float(pred[mask].mean())}
+    for row in h:d['learning_curve'].append({'epoch':row['epoch'],'train_online_weighted_loss':row['train']['loss'],'train_online_auc':row['train']['roc_auc'],'validation_loss':row['validation']['loss'],'validation_auc':row['validation']['roc_auc'],'validation_balanced_accuracy':row['validation']['balanced_accuracy'],'validation_cat_recall':row['validation']['cat_recall'],'validation_false_positive_rate':1-row['validation']['not_cat_recall']})
+    out['models'][m]=d
+out['weighted_loss_population_illustration']={'assumptions':'An ideal function minimizing population weighted binary cross-entropy at the same distribution; not an empirical calibration certificate.','formula':'q = w_cat*p / (w_cat*p + w_negative*(1-p)); inverse p = q/(q+199*(1-q)).','weight_ratio_exact_counts':199,'raw_score_threshold0_5_corresponds_to_ideal_natural_p':.005,'raw_score0_99_corresponds_to_ideal_natural_p':.99/(.99+199*.01),'calibration_not_established_for_actual_models':True}
+out['false_alarm_requirement_illustration']={'assumptions':'Illustrative target precision90%, recall80%, prevalence0.5%; not an achieved result.','required_false_positive_rate':.005*.8*.1/(.9*.995),'formula':'FPR = prevalence*recall*(1-precision)/(precision*(1-prevalence))'}
+out['interpretation_limits']=['Primary non-cat source labels do not verify absence of incidental cats.','Five domestic-cat primary classes define positives; wild cats are labeled negative by design.','Train metrics are online augmented/train-mode; validation uses frozen eval-mode weights, so subtracting them is not an exact generalization gap.','The analysis does not isolate causal effects of architecture, resolution, optimization, BatchNorm or loss.','Any new operating threshold must be chosen on appropriate validation data before fresh untouched evaluation.']
+(W/'observed-output-diagnostics.json').write_bytes((json.dumps(out,indent=2)+'\n').encode())
+print(json.dumps({'models':{m:{'precision':d['natural_test']['cat_precision'],'dog_false_positive_rate':d['source_label_groups']['dog_breed_primary_classes_151_to_268']['predicted_cat_fraction']}for m,d in out['models'].items()},'artifact':str(W/'observed-output-diagnostics.json')}))

@@ -1,0 +1,559 @@
+{
+  "schema_version": "model_data_diagnosis_v1",
+  "created_at_utc": "2026-10-29T06:46:05.582877+00:00",
+  "scope": "Fresh direct checks of actual small label/frozen-index/WH arrays, pinned Parquet class vocabulary and saved predictionCSV; read-only source review. Existing immutable exact-pixel/source-ID audit is distinguished from freshly computed membership counts. No training, inference, full153GBrawsource/pixelcache rehash, source/deck edits or membership changes.",
+  "mechanical_data_bug_found": false,
+  "mechanical_issues": [],
+  "conclusions": [
+    {
+      "priority": "high",
+      "finding": "One million images is only5000distinct domestic-cat training positives, not one million cat photos.",
+      "evidence": "Actual frozen1m pool:5000positive,995000negative; exactly1000positive images from each of5primary classes. Full source has6500catrows,6474eligible afterexact checks;1000catsreservedinternalvalidation,5000selectedtraining,474eligiblecatsunused. Tenepochs repeatthese5000cats ratherthancreate50000newcats."
+    },
+    {
+      "priority": "high",
+      "finding": "The target is five domestic-cat primary classes versus all other primary labels; it is not an any-visible-cat detector and not a cat-versus-dog dataset.",
+      "evidence": "All995otherclasses are negative, including8091selected wild-feline images and115340selected dog-block images. Images whose primary label is another object are negative even if an incidental domestic cat is visible; this pipeline has no cat-absence annotations.",
+      "uncertainty": "The number of incidental-cat negatives is unmeasured; primary labels alone cannot establish it."
+    },
+    {
+      "priority": "high",
+      "finding": "Class-definition mismatch alone cannot explain all observed failure.",
+      "evidence": "At the already frozen raw-argmax rule the CNN flags2938/5900dog-block held-out images ascat; ViT2981/5900. Those dogs are intended negatives with115340trainingexamples. This calls for model/optimization/generalization diagnosis as well as label-scope clarification."
+    },
+    {
+      "priority": "medium",
+      "finding": "128x128full-scene letterboxing reduces detail and object scale; retaining every edge is not retaining original resolution.",
+      "evidence": "Measured positive-photo resized-short-side/padding distributions are recorded below. Cat bounding-box size is not measured and can be much smaller than the resized photograph."
+    },
+    {
+      "priority": "medium",
+      "finding": "Imbalance is addressed in the objective but data diversity is not increased by weighting.",
+      "evidence": "Actual1m configs use classweights[0.5025126,100], givingequalaggregateclassweight; sampler1or2catsperbatch. It is inaccurate to say the loss simply ignores the0.5%positiveclass."
+    },
+    {
+      "priority": "medium",
+      "finding": "No new label inversion, wrong cat-index map, row-count or frozen-membership construction bug was found in these direct checks.",
+      "evidence": "Actual target vocabulary, poolcounts, uniquenessofrowIDs, nesting and internal-validation disjointness match the code. This mechanical integrity finding does not establish suitability for arbitrary user photos, near-duplicate-free semantic diversity or verified negative labels."
+    }
+  ],
+  "actual_source_positive_counts": {
+    "281": 1300,
+    "282": 1300,
+    "283": 1300,
+    "284": 1300,
+    "285": 1300
+  },
+  "eligible_source_cat_counts_from_immutable_identity_audit": {
+    "281": 1294,
+    "282": 1287,
+    "283": 1300,
+    "284": 1296,
+    "285": 1297
+  },
+  "actual_frozen_pools": {
+    "validation": {
+      "rows": 2000,
+      "unique_row_ids": 2000,
+      "positive_cats": 1000,
+      "negatives": 1000,
+      "per_positive_class": {
+        "281": 200,
+        "282": 200,
+        "283": 200,
+        "284": 200,
+        "285": 200
+      }
+    },
+    "train_1000": {
+      "rows": 1000,
+      "unique_row_ids": 1000,
+      "positive_cats": 5,
+      "negatives": 995,
+      "per_positive_class": {
+        "281": 1,
+        "282": 1,
+        "283": 1,
+        "284": 1,
+        "285": 1
+      }
+    },
+    "train_10000": {
+      "rows": 10000,
+      "unique_row_ids": 10000,
+      "positive_cats": 50,
+      "negatives": 9950,
+      "per_positive_class": {
+        "281": 10,
+        "282": 10,
+        "283": 10,
+        "284": 10,
+        "285": 10
+      }
+    },
+    "train_100000": {
+      "rows": 100000,
+      "unique_row_ids": 100000,
+      "positive_cats": 500,
+      "negatives": 99500,
+      "per_positive_class": {
+        "281": 100,
+        "282": 100,
+        "283": 100,
+        "284": 100,
+        "285": 100
+      }
+    },
+    "train_1000000": {
+      "rows": 1000000,
+      "unique_row_ids": 1000000,
+      "positive_cats": 5000,
+      "negatives": 995000,
+      "per_positive_class": {
+        "281": 1000,
+        "282": 1000,
+        "283": 1000,
+        "284": 1000,
+        "285": 1000
+      }
+    },
+    "balanced_test": {
+      "rows": 500,
+      "unique_row_ids": 500,
+      "positive_cats": 250,
+      "negatives": 250,
+      "per_positive_class": {
+        "281": 50,
+        "282": 50,
+        "283": 50,
+        "284": 50,
+        "285": 50
+      }
+    }
+  },
+  "nested_training_memberships": true,
+  "train_internal_validation_row_overlap": {
+    "1000": 0,
+    "10000": 0,
+    "100000": 0,
+    "1000000": 0
+  },
+  "actual_positive_and_wild_feline_vocabulary": [
+    {
+      "source_label": 281,
+      "name": "tabby, tabby cat",
+      "selected_training_images": 1000,
+      "official_validation_rows": 50,
+      "binary_target": 1
+    },
+    {
+      "source_label": 282,
+      "name": "tiger cat",
+      "selected_training_images": 1000,
+      "official_validation_rows": 50,
+      "binary_target": 1
+    },
+    {
+      "source_label": 283,
+      "name": "Persian cat",
+      "selected_training_images": 1000,
+      "official_validation_rows": 50,
+      "binary_target": 1
+    },
+    {
+      "source_label": 284,
+      "name": "Siamese cat, Siamese",
+      "selected_training_images": 1000,
+      "official_validation_rows": 50,
+      "binary_target": 1
+    },
+    {
+      "source_label": 285,
+      "name": "Egyptian cat",
+      "selected_training_images": 1000,
+      "official_validation_rows": 50,
+      "binary_target": 1
+    },
+    {
+      "source_label": 286,
+      "name": "cougar, puma, catamount, mountain lion, painter, panther, Felis concolor",
+      "selected_training_images": 1036,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 287,
+      "name": "lynx, catamount",
+      "selected_training_images": 1016,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 288,
+      "name": "leopard, Panthera pardus",
+      "selected_training_images": 999,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 289,
+      "name": "snow leopard, ounce, Panthera uncia",
+      "selected_training_images": 1005,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 290,
+      "name": "jaguar, panther, Panthera onca, Felis onca",
+      "selected_training_images": 1037,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 291,
+      "name": "lion, king of beasts, Panthera leo",
+      "selected_training_images": 1002,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 292,
+      "name": "tiger, Panthera tigris",
+      "selected_training_images": 987,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    },
+    {
+      "source_label": 293,
+      "name": "cheetah, chetah, Acinonyx jubatus",
+      "selected_training_images": 1009,
+      "official_validation_rows": 50,
+      "binary_target": 0
+    }
+  ],
+  "negative_population": {
+    "other_primary_classes": 995,
+    "all_negative_selected": 995000,
+    "dog_label_block_151_through268": {
+      "class_count": 118,
+      "first": "Chihuahua",
+      "last": "Mexican hairless",
+      "selected": 115340,
+      "official_test": 5900
+    },
+    "other_canids_269_through275": [
+      {
+        "source_label": 269,
+        "name": "timber wolf, grey wolf, gray wolf, Canis lupus",
+        "selected": 1036
+      },
+      {
+        "source_label": 270,
+        "name": "white wolf, Arctic wolf, Canis lupus tundrarum",
+        "selected": 999
+      },
+      {
+        "source_label": 271,
+        "name": "red wolf, maned wolf, Canis rufus, Canis niger",
+        "selected": 1010
+      },
+      {
+        "source_label": 272,
+        "name": "coyote, prairie wolf, brush wolf, Canis latrans",
+        "selected": 1008
+      },
+      {
+        "source_label": 273,
+        "name": "dingo, warrigal, warragal, Canis dingo",
+        "selected": 1018
+      },
+      {
+        "source_label": 274,
+        "name": "dhole, Cuon alpinus",
+        "selected": 1020
+      },
+      {
+        "source_label": 275,
+        "name": "African hunting dog, hyena dog, Cape hunting dog, Lycaon pictus",
+        "selected": 998
+      }
+    ],
+    "wild_feline_labels_286_through293": {
+      "selected": 8091,
+      "official_test": 400,
+      "all_binary_target": 0
+    },
+    "nonempty_negative_class_count": 995,
+    "per_negative_class_selected_min_max": [
+      563,
+      1062
+    ]
+  },
+  "resolution_statistics_from_stored_dimensions": {
+    "positive_cats": {
+      "rows": 5000,
+      "original_width_height_median": [
+        500.0,
+        375.0
+      ],
+      "resized_short_side_quantiles_0_5_25_50_75_95_100": [
+        50.0,
+        85.0,
+        96.0,
+        96.0,
+        97.0,
+        126.0,
+        128.0
+      ],
+      "padding_fraction_quantiles_0_5_25_50_75_95_100": [
+        0.0,
+        0.015625,
+        0.2421875,
+        0.25,
+        0.25,
+        0.3359375,
+        0.609375
+      ],
+      "mean_padding_fraction": 0.2347765625,
+      "original_short_side_under128": 66,
+      "resized_short_side_under64": 12,
+      "scope": "Photo geometry from stored originalWH metadata only; does not measure actual cat bounding-box size."
+    },
+    "negative_primary_classes": {
+      "rows": 995000,
+      "original_width_height_median": [
+        500.0,
+        375.0
+      ],
+      "resized_short_side_quantiles_0_5_25_50_75_95_100": [
+        8.0,
+        80.0,
+        85.0,
+        96.0,
+        96.0,
+        123.0,
+        128.0
+      ],
+      "padding_fraction_quantiles_0_5_25_50_75_95_100": [
+        0.0,
+        0.0390625,
+        0.25,
+        0.25,
+        0.3359375,
+        0.375,
+        0.9375
+      ],
+      "mean_padding_fraction": 0.26230919440954775,
+      "original_short_side_under128": 21779,
+      "resized_short_side_under64": 11945,
+      "scope": "Photo geometry from stored originalWH metadata only; does not measure actual cat bounding-box size."
+    }
+  },
+  "actual_run_class_weight_and_exposure_config": {
+    "cnn": {
+      "class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 10,
+      "training_images": 1000000,
+      "optimizer_updates_planned": 39070,
+      "unique_image_presentations_planned": 10000000
+    },
+    "vit": {
+      "class_counts": [
+        995000,
+        5000
+      ],
+      "fixed_class_weights": [
+        0.5025125741958618,
+        100.0
+      ],
+      "epochs": 10,
+      "training_images": 1000000,
+      "optimizer_updates_planned": 39070,
+      "unique_image_presentations_planned": 10000000
+    }
+  },
+  "implied_million_batch_composition": {
+    "batch_size_at_most": 256,
+    "batches_per_full_epoch": 3907,
+    "one_positive_batches": 2814,
+    "two_positive_batches": 1093,
+    "distinct_positives_per_epoch": 5000
+  },
+  "preprocessing_augmentation_assessment": {
+    "geometry": "EXIF-orient/RGB; whole-image bilinear fit into128x128 with fixed124/116/104RGBpadding. No geometric crop or object detector.",
+    "training_augmentation": "Horizontal flip probability0.5; brightness/contrast/saturation factors0.9..1.1; jitteralsoaltersuniformpadding because it is applied afterletterboxing.",
+    "diversity_limit": "No geometric multiscale/object-centric augmentation, bbox-derived cat-presence labels or semantic near-duplicate/subject-diversity measurement in this protocol.",
+    "interpretation": "These are suitability limitations or hypotheses, not proof that augmentation or padding caused this failure."
+  },
+  "actual_saved_prediction_group_counts": {
+    "cnn": {
+      "domestic_primary_cats": {
+        "rows": 250,
+        "predicted_cat": 199,
+        "predicted_cat_fraction": 0.796
+      },
+      "wild_felines_negative_286_293": {
+        "rows": 400,
+        "predicted_cat": 225,
+        "predicted_cat_fraction": 0.5625
+      },
+      "dogs_negative_block151_268": {
+        "rows": 5900,
+        "predicted_cat": 2938,
+        "predicted_cat_fraction": 0.49796610169491523
+      },
+      "other_canids_negative269_275": {
+        "rows": 350,
+        "predicted_cat": 157,
+        "predicted_cat_fraction": 0.44857142857142857
+      }
+    },
+    "vit": {
+      "domestic_primary_cats": {
+        "rows": 250,
+        "predicted_cat": 179,
+        "predicted_cat_fraction": 0.716
+      },
+      "wild_felines_negative_286_293": {
+        "rows": 400,
+        "predicted_cat": 172,
+        "predicted_cat_fraction": 0.43
+      },
+      "dogs_negative_block151_268": {
+        "rows": 5900,
+        "predicted_cat": 2981,
+        "predicted_cat_fraction": 0.5052542372881356
+      },
+      "other_canids_negative269_275": {
+        "rows": 350,
+        "predicted_cat": 148,
+        "predicted_cat_fraction": 0.4228571428571429
+      }
+    }
+  },
+  "immutable_exact_identity_audit_not_recomputed_here": {
+    "train": {
+      "rows": 1281167,
+      "unique_pixel_hashes": 1275220,
+      "duplicate_rows": 5947,
+      "conflicting_binary_hash_groups": 11,
+      "cross_split_hash_groups_excluded": 797,
+      "eligible_unique_rows": 1274412
+    },
+    "official_validation": {
+      "rows": 50000,
+      "unique_pixel_hashes": 49971,
+      "duplicate_rows": 29,
+      "conflicting_binary_hash_groups": 0,
+      "cross_split_hash_groups_excluded": 0,
+      "eligible_unique_rows": 49971
+    },
+    "filename_audit": {
+      "train": {
+        "rows": 1281167,
+        "unique_nonempty_filenames": 1281167
+      },
+      "validation": {
+        "rows": 50000,
+        "unique_nonempty_filenames": 50000
+      },
+      "cross_split_filename_overlap": 0
+    },
+    "near_duplicate_detection": false,
+    "scope": "Exact cachedRGB duplicates/contradictorybinarygroups/crosssplitmatches are audited and excluded from selected training candidates; this is not an absence-of-incidental-cat or near-duplicate audit."
+  },
+  "metric_context": {
+    "official_validation_rows": 50000,
+    "official_positive_cats": 250,
+    "always_predict_negative_accuracy": 0.995,
+    "always_predict_negative_balanced_accuracy": 0.5,
+    "warning": "99.5%naturalaccuracy is achievable while detectingzero cats; balancedmetrics and false-positive rates matter."
+  },
+  "source_lines": [
+    {
+      "path": "data/imagenet128.py",
+      "line": 18,
+      "supports": "Exactly five domestic-cat primary-class positives."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 169,
+      "supports": "All other primary classes enter the negative pool; no absence-of-cat annotation check."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 172,
+      "supports": "Reserve200cats per primary class and1000negatives for internal validation."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 175,
+      "supports": "Per-class quota size//1000; million pool includes1000cats per positive class."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 199,
+      "supports": "Dataset binary targets are np.isin(source_labels,CAT_CLASSES).astype(int64). No inversion."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 144,
+      "supports": "Exact cached-pixel deduplication, contradictory binary groups and held-out hashes excluded; no near-duplicate semantics."
+    },
+    {
+      "path": "data/imagenet128.py",
+      "line": 239,
+      "supports": "Coverage sampler spreads5000positives across3907batches;1or2positives per batch."
+    },
+    {
+      "path": "data/full_frame.py",
+      "line": 30,
+      "supports": "Whole photo fits within128square; object size is not recovered."
+    },
+    {
+      "path": "data/full_frame.py",
+      "line": 48,
+      "supports": "EXIF thenRGB; bilinear full-image resizing and constant meanRGBpadding."
+    },
+    {
+      "path": "training/imagenet_scale.py",
+      "line": 120,
+      "supports": "Only horizontal flip and mild color jitter; applies after cached letterbox, including padding."
+    },
+    {
+      "path": "training/imagenet_scale.py",
+      "line": 371,
+      "supports": "Fixed inverse-class-count weights counter class imbalance in the loss."
+    },
+    {
+      "path": "training/imagenet_scale.py",
+      "line": 103,
+      "supports": "Global weighted per-example CE mean; no per-batch renormalization."
+    },
+    {
+      "path": "data/imagenet_fullframe.py",
+      "line": 379,
+      "supports": "ThreadPool.map preserves input row order before matching label batch assignment."
+    },
+    {
+      "path": "scripts/prepare_fullframe_imagenet.py",
+      "line": 71,
+      "supports": "Frozen candidates exclude every official-validation cached pixel hash."
+    }
+  ],
+  "actual_small_input_sha256": {
+    "identity-audit.json": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+    "frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "train-labels.npy": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+    "validation-labels.npy": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+    "train-source-dimensions.npy": "fc7d588f2c19598c0f06143ca3465ce7e8100906d888a9f8d0b2c291fc0bbb71"
+  },
+  "changes_made": "Only this diagnosticJSON receipt; frozen files, original artifacts, sources and deck preserved."
+}
