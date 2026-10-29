@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-10-29T04:52:50.544118+00:00",
+  "owner": "Windows thread01a179b8-f67a-79f2-a3dd-10c85fc742a6",
+  "direct_human_instruction": "Finish the deck on Windows",
+  "authorization_source": "Direct human answer to ownership question in Windows thread, after read-only check found prior3-slide deck.",
+  "final_presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "single_writer_coordination": "Windows now owns remaining finaldeck edits, rendering/export and final inspection. Mac coordinator should retain its draft/artifacts and stop further deck mutations; it may independently review and verify synced artifacts.",
+  "mac_draft_observed_before_windows_writes": {
+    "revision_id": "GHChOJa9dkYdXA",
+    "slide_ids": [
+      "audit_20261028_1",
+      "fullframe_workflow",
+      "fullframe_comparison",
+      "audit_20261028_2",
+      "audit_20261028_3",
+      "fullframe_catcase"
+    ],
+    "slide_count": 6,
+    "content_status": "Existing exemplars duplicated; current draft still being inspected."
+  },
+  "windows_deck_writes_performed_at_record": false,
+  "separate_progress_snapshot_preserved": "17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU"
+}

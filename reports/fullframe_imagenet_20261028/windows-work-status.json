@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T04:44:53.468715+00:00",
+  "checked_at_utc": "2026-10-29T04:52:50.544118+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -360,8 +360,10 @@
     }
   },
   "preferred_external_legend_figures": "figures/external-legend-controls/render-receipt.json",
-  "mac_handoff": "Mac coordinator readable/active again. Retain original Mac ownership and continue finalSlides/export work; no Windows takeover or new approval is needed for the original handoff.",
+  "mac_handoff": "Superseded by direct human instruction to finish final deck onWindows. Macdraft6slides observed; coordinate single writer through ownership artifact. Mac may independently review/sync, but Windows owns remaining deck writes/export.",
   "slide_ownership_clarification_pending": false,
   "final_deck_read_only_inspection": "final-deck-read-only-inspection.json",
-  "slide_coordination_recovery": "slide-coordination-recovery.json"
+  "slide_coordination_recovery": "slide-coordination-recovery.json",
+  "slide_edit_owner": "Windows, explicitly requested by human: Finish the deck on Windows",
+  "slide_edit_ownership": "slide-edit-ownership.json"
 }
