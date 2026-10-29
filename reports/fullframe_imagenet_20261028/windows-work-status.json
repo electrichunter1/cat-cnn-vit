@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:27:01.373969+00:00",
+  "checked_at_utc": "2026-10-29T03:31:35.577473+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -228,7 +228,7 @@
       "optimizer_steps": 39070,
       "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000000 --output runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42"
     },
-    "latest_recorded_epoch_count": 0,
+    "latest_recorded_epoch_count": 6,
     "million_image_cnn_started": true,
     "million_start_attestation": "million-training-start-attestation.json",
     "million_image_cnn_finished": true,
@@ -249,5 +249,14 @@
     "conditional_plan_go": true,
     "actual_outer_execution_guards_required": true,
     "quality_go": false
+  },
+  "postrun_outer_executor": {
+    "snapshot": "postrun-outer-executor.py.txt",
+    "sha256": "b9f79b96713b4b2a4a3fc77a3f3fb381f89a02eef1a15b58fe4510ca131af243",
+    "actual_execution_started": false,
+    "independent_implementation_review": "pending",
+    "guards": "Fresh outputs, exact reviewed self/plan/protocol/source, exclusive writer,48original artifacts and generated output freezes, complete replay196batchproof/strict8/matrix ready/cert joins before maps, actual map checkpoint/CSV/fixed8/equivalence and paired geometry checks.",
+    "probe_report": "postrun-outer-executor-guard-probes.json",
+    "probe_scope": "13 CPU guard-function probes on earlier wrapper version; final additional administrative self/review binding is under independent source review."
   }
 }

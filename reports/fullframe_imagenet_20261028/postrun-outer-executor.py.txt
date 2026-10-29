@@ -1,0 +1,150 @@
+"""Outer fail-closed orchestration; runs frozen CLIs only after all eight jobs finish."""
+import hashlib,json,math,os,subprocess,sys
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+os.chdir(ROOT)
+sys.path.insert(0,str(ROOT))
+REPORT=Path('reports/fullframe_imagenet_20261028')
+PLAN=REPORT/'postrun-execution-plan.json'
+RECEIPT=REPORT/'postrun-execution-receipt.json'
+
+def require(ok,message):
+    if not ok: raise RuntimeError(message)
+
+def read(path):
+    def bad(value): raise ValueError('Nonfinite JSON value: '+value)
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'),parse_constant=bad)
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda:f.read(8*1024*1024),b''): h.update(block)
+    return h.hexdigest()
+
+def write(path,value):
+    path=Path(path);temporary=path.with_suffix(path.suffix+'.tmp')
+    temporary.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+    temporary.replace(path)
+
+def fresh(path): require(not Path(path).exists(),'Refusing existing output: '+str(path))
+def arg(step,flag): return step['args'][step['args'].index(flag)+1]
+def fingerprint(paths): return {str(p):sha(p) for p in paths}
+def unchanged(hashes):
+    for p,digest in hashes.items(): require(sha(p)==digest,'Frozen artifact changed: '+p)
+
+def source_guard(go):
+    names=subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+    selected={p for p in names if p and (Path(p).suffix.lower() in ('.py','.ps1','.sh') or Path(p).name.startswith('requirements') or p=='.gitattributes')}
+    require(selected==set(go['executable_source_receipt']['code_sha256']),'Executable inventory changed')
+    unchanged(go['executable_source_receipt']['code_sha256'])
+    require(sha(REPORT/'approved-protocol.json')==go['approved_protocol_sha256'],'Approved protocol changed')
+
+def complete(path,count_key,count):
+    j=read(path)
+    require(j.get('passed') is True and j.get('complete') is True,'Incomplete/failed envelope: '+str(path))
+    value=j.get(count_key);actual=len(value) if isinstance(value,(list,dict)) else value
+    require(type(actual) is int and actual==count,'Wrong envelope inventory: '+str(path))
+    return j
+
+def replay_gate(path,protocol):
+    from evaluation.verify_imagenet_scale_results import validate_replay_inventory,verify_replay_receipt
+    j=complete(path,'runs',8)
+    require(j.get('schema_version')=='prediction_replay_v1','Wrong replay schema')
+    rows=validate_replay_inventory(j,False);require(len(rows)==8,'Replay inventory differs')
+    for r in rows.values(): verify_replay_receipt(r,{'rows':50000,'batch_size':256},execution_semantics=protocol['execution_semantics'])
+
+def strict_gate(path):
+    j=complete(path,'runs',8)
+    require(j.get('completed_runs_verified')==8 and j.get('expected_runs')==8 and not j.get('errors'),'Strict run verification failed')
+    return j
+
+def matrix_gate(folder):
+    from evaluation.build_paired_preprocessing_matrix import selected_checkpoint_join,verify_manifest_references
+    folder=Path(folder);ready=complete(folder/'ready-for-review.json','cells',8)
+    require(ready.get('schema_version')=='paired_preprocessing_ready_for_review_v1' and ready.get('ready_for_review') is True,'Matrix is not ready')
+    verify_manifest_references(folder,ready)
+    manifest=read(folder/'matrix.json');verify_manifest_references(folder,manifest)
+    require(manifest['cells']==ready['cells'],'Ready matrix cells differ')
+    require({(c['model'],c['trained_on'],c['tested_on']) for c in manifest['cells']}=={(m,t,i) for m in ('cnn','vit') for t in ('crop','full_frame') for i in ('crop','full_frame')},'Matrix inventory differs')
+    certificates={d:read(folder/(d+'-selection-certificate.json')) for d in ('crop','full_frame')}
+    for c in certificates.values():require(c.get('passed') is True and c.get('complete') is True and len(c.get('runs',{}))==8,'Selection certificate incomplete')
+    require(certificates['full_frame']==strict_gate(REPORT/'eight-run-verification.json'),'Standalone and matrix full-frame certificates differ')
+    joins=selected_checkpoint_join(manifest,certificates)
+    require(joins==ready['identical_selected_checkpoint_join'],'Selected checkpoint joins differ')
+    return manifest,ready
+
+def map_gate(step,matrix,indices,fixed_hash):
+    j=read(Path(arg(step,'--output'))/'methods_and_equivalence.json')
+    require(j['selected_cache_indices_in_order']==indices and j['fixed_indices_file_sha256']==fixed_hash,'Map fixed selection changed')
+    require(len(j['selected_examples'])==8 and [r['index'] for r in j['selected_examples']]==indices,'Map rows differ')
+    e=j['equivalence'];error=e['rollout_max_logit_abs_error']
+    require(isinstance(error,(int,float)) and math.isfinite(error) and 0<=error<=2e-5,'Map rollout parity failed')
+    require(e['saved_live_prediction_disagreements_on_examples']=={'cnn':0,'vit':0},'Map decisions disagree')
+    trained=step['name'].split('trained-',1)[1].split('_tested-',1)[0];tested=step['name'].split('_tested-',1)[1]
+    require(j['cache']['source_metadata_sha256']==sha(arg(step,'--source-metadata')),'Map cache audit SHA differs')
+    for model in ('cnn','vit'):
+        matches=[c for c in matrix['cells'] if (c['model'],c['trained_on'],c['tested_on'])==(model,trained,tested)]
+        require(len(matches)==1,'Map cell missing/duplicate');cell=matches[0]
+        require(j['checkpoints'][model]['sha256']==sha(arg(step,'--'+model+'-checkpoint'))==cell['checkpoint_sha256'],'Map checkpoint SHA differs')
+        require(j['prediction_csv_sha256'][model]==sha(arg(step,'--'+model+'-predictions'))==cell['predictions']['sha256'],'Map CSV SHA differs')
+    return j
+
+def pairing_gate(maps,indices):
+    require(len(maps)==4,'Expected four map combinations')
+    canonical=None
+    for (trained,tested),j in maps.items():
+        identity=[(r['index'],r['source_label'],r['target']) for r in j['selected_examples']]
+        if canonical is None:canonical=identity
+        require(identity==canonical,'Selected source-label identity order differs')
+    for tested in ('crop','full_frame'):
+        a=maps['crop',tested]['selected_examples'];b=maps['full_frame',tested]['selected_examples']
+        for x,y in zip(a,b,strict=True):
+            require(x['input_pixel_sha256']==y['input_pixel_sha256'],'Same-input map pixels differ across checkpoints')
+            require(x['content_rectangle_and_padding']==y['content_rectangle_and_padding'],'Same-input map geometry differs')
+            if tested=='full_frame': require(x.get('source_identity')==y.get('source_identity') and bool(x.get('source_identity')),'Full-frame source filename differs')
+    return {'fixed_indices':indices,'all_four_cells_same_index_label_target_order':True,'same_tested_input_pixels_and_geometry_across_checkpoints':True,'fullframe_source_filenames_match':True,'cross_input_source_identity_basis':'Strict paired matrix verifies every raw filename/label in both 50000-row inputs; fixed maps use the identical indices.'}
+
+def main():
+    require(sys.platform=='win32','This pipeline belongs on Windows')
+    plan=read(PLAN);plan_hash=sha(PLAN);go=read(REPORT/'prelaunch-go.json');protocol=read(REPORT/'approved-protocol.json')
+    review=read(REPORT/'postrun-plan-review-results.json')
+    require(review.get('passed') is True and plan_hash in json.dumps(review),'Plan does not match independent conditional review')
+    own_hash=sha(__file__);executor_review=read(REPORT/'postrun-outer-executor-review-results.json')
+    require(executor_review.get('passed') is True and own_hash in json.dumps(executor_review),'Outer executor does not match independent review')
+    require(sha(REPORT/'postrun-outer-executor.py.txt')==own_hash,'Outer executor snapshot differs')
+    require(read('work/fullframe-quality-queue-state.json')['stage']=='eight_quality_runs_complete','Quality queue has not finished')
+    source_guard(go);require(go['passed'] is True and plan['approved_protocol_sha256']==go['approved_protocol_sha256'],'Protocol/GO binding differs')
+    require(len(plan['steps'])==7,'Postrun inventory differs')
+    for step in plan['steps']:
+        require(arg(step,'--output')==step['output_must_not_exist_before_invocation'],'Output guard differs');fresh(arg(step,'--output'))
+    fresh(RECEIPT)
+    originals=fingerprint(Path(j['output'])/name for j in go['jobs'] for name in ('config.json','history.jsonl','result.json','best.pt','last.pt','test-predictions.csv'))
+    indices=read(REPORT/'fixed-explanation-indices.json');fixed_hash=sha(REPORT/'fixed-explanation-indices.json');require(fixed_hash==plan['fixed_explanation_indices_sha256'],'Fixed selection changed')
+    lock=Path('work/fullframe-postrun.lock')
+    with lock.open('x') as f:f.write(str(os.getpid()))
+    report={'schema_version':'fullframe_postrun_producers_v1','started_at_utc':datetime.now(timezone.utc).isoformat(),'passed':False,'complete':False,'quality_and_slides_approved':False,'plan_sha256':plan_hash,'outer_executor_sha256':own_hash,'outer_executor_review_sha256':sha(REPORT/'postrun-outer-executor-review-results.json'),'original_run_artifact_sha256':originals,'stages':[]}
+    generated={};maps={};matrix=None
+    try:
+        write(RECEIPT,report)
+        for step in plan['steps']:
+            source_guard(go);unchanged(originals);unchanged(generated);require(sha(PLAN)==plan_hash and sha(__file__)==own_hash,'Plan or outer executor changed');fresh(arg(step,'--output'))
+            if step['name'].startswith('explanations_'):matrix,_=matrix_gate(REPORT/'paired-preprocessing-matrix')
+            log=Path('work')/('fullframe-postrun-'+step['name']+'.log')
+            write('work/fullframe-postrun-state.json',{'stage':'running','current_step':step['name'],'pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()})
+            with log.open('x',encoding='utf-8') as handle:subprocess.run([sys.executable,*step['args']],stdout=handle,stderr=subprocess.STDOUT,check=True)
+            if step['name']=='all_row_cuda_replay':replay_gate(arg(step,'--output'),protocol)
+            elif step['name']=='strict_eight_run_verification':strict_gate(arg(step,'--output'))
+            elif step['name']=='paired_matrix':matrix,_=matrix_gate(arg(step,'--output'))
+            else:
+                j=map_gate(step,matrix,indices,fixed_hash);trained=step['name'].split('trained-',1)[1].split('_tested-',1)[0];tested=step['name'].split('_tested-',1)[1];maps[trained,tested]=j
+            output=Path(arg(step,'--output'));files=sorted(p for p in output.rglob('*') if p.is_file()) if output.is_dir() else [output]
+            generated.update(fingerprint(files));report['stages'].append({'name':step['name'],'passed_observed_checks':True,'completed_at_utc':datetime.now(timezone.utc).isoformat(),'output':str(output),'log':str(log)})
+            write(RECEIPT,report)
+        report['paired_map_checks']=pairing_gate(maps,indices);source_guard(go);unchanged(originals);unchanged(generated);require(sha(__file__)==own_hash,'Outer executor changed')
+        report.update(passed=True,complete=True,completed_at_utc=datetime.now(timezone.utc).isoformat(),generated_artifact_sha256=generated,external_actual_result_and_map_reviews='required before ready-for-slides')
+        write(RECEIPT,report);write('work/fullframe-postrun-state.json',{'stage':'producers_complete_external_reviews_pending','pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()})
+    except BaseException as error:
+        report.update(error_type=type(error).__name__,error=str(error));write(RECEIPT,report);write('work/fullframe-postrun-state.json',{'stage':'failed','error':str(error),'pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()});raise
+
+if __name__=='__main__':main()
