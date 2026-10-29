@@ -1,0 +1,359 @@
+{
+  "schema_version": "independent_actual_data_review_v1",
+  "reviewer": "training_review",
+  "started_at_utc": "2026-10-29T02:27:13.332258+00:00",
+  "passed": true,
+  "complete": true,
+  "data_go_for_runtime_profile": true,
+  "quality_training_approved": false,
+  "code_commit": "f0b960fd13117e0b0125be4359b31f017164979e",
+  "method": "Independent CPU NumPy membership/hash grouping, every-row cached-pixel SHA256, projected raw filename/label joins, and actual file/receipt binding; no strict.verify_data, unique_candidates or freeze_indices reused.",
+  "checks": {
+    "source_completion": {
+      "passed": true,
+      "files": 326,
+      "parquets": 324,
+      "actual_file_sizes_total_bytes": 153248194711,
+      "completed_at_utc": "2026-10-29T02:20:20.483994+00:00",
+      "pinned_lfs_receipts_and_audited_shard_digests_checked": true,
+      "source_documents_freshly_hashed": true,
+      "raw_parquet_payloads_freshly_rehashed": false,
+      "unlabeled_test_excluded": true
+    },
+    "preprocessing": {
+      "passed": true,
+      "exact_spec": {
+        "version": "letterbox_v1",
+        "canvas_size": 128,
+        "mode": "letterbox",
+        "resize_interpolation": "Pillow bilinear",
+        "orientation": "EXIF transpose before RGB",
+        "fill_rgb": [
+          124,
+          116,
+          104
+        ],
+        "alignment": "center",
+        "rounding": "round scaled side; clamp each side to1..canvas_size; floor left/top padding",
+        "normalization": {
+          "dtype": "float32",
+          "scale": "uint8/255",
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        },
+        "crop": false,
+        "implementation_sha256": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
+      },
+      "audited_preparation_sources_checked": 8,
+      "candidate_remains_unapproved": true
+    },
+    "filename_identity": {
+      "passed": true,
+      "train_unique_nonempty_filenames": 1281167,
+      "official_validation_unique_nonempty_filenames": 50000,
+      "cross_split_filename_overlap": 0,
+      "ascii_filename_check": true
+    },
+    "train_pixel_groups": {
+      "passed": true,
+      "rows": 1281167,
+      "unique_pixel_hashes": 1275220,
+      "duplicate_rows": 5947,
+      "conflicting_binary_hash_groups": 11,
+      "cross_split_hash_groups_excluded": 797,
+      "eligible_unique_rows": 1274412
+    },
+    "official_validation_pixel_groups": {
+      "passed": true,
+      "rows": 50000,
+      "unique_pixel_hashes": 49971,
+      "duplicate_rows": 29,
+      "conflicting_binary_hash_groups": 0,
+      "cross_split_hash_groups_excluded": 0,
+      "eligible_unique_rows": 49971
+    },
+    "internal_validation": {
+      "passed": true,
+      "images": 2000,
+      "cats": 1000,
+      "not_cats": 1000,
+      "by_cat_class": {
+        "281": 200,
+        "282": 200,
+        "283": 200,
+        "284": 200,
+        "285": 200
+      },
+      "unique_pixels": 2000,
+      "official_validation_pixel_overlap": 0
+    },
+    "training_sets": {
+      "1000": {
+        "passed": true,
+        "unique_images": 1000,
+        "cat": 5,
+        "not_cat": 995,
+        "by_cat_class": {
+          "281": 1,
+          "282": 1,
+          "283": 1,
+          "284": 1,
+          "285": 1
+        },
+        "unique_row_ids": 1000,
+        "unique_cached_pixel_hashes": 1000,
+        "unique_source_filenames": 1000,
+        "internal_validation_row_overlap": 0,
+        "internal_validation_cached_pixel_overlap": 0,
+        "official_validation_cached_pixel_overlap": 0,
+        "heldout_original_rgb_source_hash_overlap": 0
+      },
+      "10000": {
+        "passed": true,
+        "unique_images": 10000,
+        "cat": 50,
+        "not_cat": 9950,
+        "by_cat_class": {
+          "281": 10,
+          "282": 10,
+          "283": 10,
+          "284": 10,
+          "285": 10
+        },
+        "unique_row_ids": 10000,
+        "unique_cached_pixel_hashes": 10000,
+        "unique_source_filenames": 10000,
+        "internal_validation_row_overlap": 0,
+        "internal_validation_cached_pixel_overlap": 0,
+        "official_validation_cached_pixel_overlap": 0,
+        "heldout_original_rgb_source_hash_overlap": 0
+      },
+      "100000": {
+        "passed": true,
+        "unique_images": 100000,
+        "cat": 500,
+        "not_cat": 99500,
+        "by_cat_class": {
+          "281": 100,
+          "282": 100,
+          "283": 100,
+          "284": 100,
+          "285": 100
+        },
+        "unique_row_ids": 100000,
+        "unique_cached_pixel_hashes": 100000,
+        "unique_source_filenames": 100000,
+        "internal_validation_row_overlap": 0,
+        "internal_validation_cached_pixel_overlap": 0,
+        "official_validation_cached_pixel_overlap": 0,
+        "heldout_original_rgb_source_hash_overlap": 0
+      },
+      "1000000": {
+        "passed": true,
+        "unique_images": 1000000,
+        "cat": 5000,
+        "not_cat": 995000,
+        "by_cat_class": {
+          "281": 1000,
+          "282": 1000,
+          "283": 1000,
+          "284": 1000,
+          "285": 1000
+        },
+        "unique_row_ids": 1000000,
+        "unique_cached_pixel_hashes": 1000000,
+        "unique_source_filenames": 1000000,
+        "internal_validation_row_overlap": 0,
+        "internal_validation_cached_pixel_overlap": 0,
+        "official_validation_cached_pixel_overlap": 0,
+        "heldout_original_rgb_source_hash_overlap": 0
+      }
+    },
+    "nesting": {
+      "passed": true,
+      "pairs": [
+        [
+          1000,
+          10000
+        ],
+        [
+          10000,
+          100000
+        ],
+        [
+          100000,
+          1000000
+        ]
+      ]
+    },
+    "official_and_balanced_test": {
+      "passed": true,
+      "official_rows": 50000,
+      "official_cats": 250,
+      "official_unique_cached_pixels": 49971,
+      "official_duplicate_rows_retained": 29,
+      "balanced_rows": 500,
+      "balanced_cats": 250,
+      "balanced_not_cats": 250,
+      "balanced_unique_cached_pixels": 500,
+      "all_official_cat_row_ids_in_balanced_set": true
+    },
+    "actual_all_row_source_and_legacy_joins": {
+      "passed": true,
+      "joins": {
+        "full_train": {
+          "rows_compared": 1281167,
+          "shards": 310,
+          "filename_mismatches": 0,
+          "label_mismatches": 0,
+          "image_payload_columns_read": false
+        },
+        "legacy_train": {
+          "rows_compared": 1281167,
+          "shards": 13,
+          "filename_mismatches": 0,
+          "label_mismatches": 0,
+          "image_payload_columns_read": false
+        },
+        "full_validation": {
+          "rows_compared": 50000,
+          "shards": 14,
+          "filename_mismatches": 0,
+          "label_mismatches": 0,
+          "image_payload_columns_read": false
+        },
+        "legacy_validation": {
+          "rows_compared": 50000,
+          "shards": 1,
+          "filename_mismatches": 0,
+          "label_mismatches": 0,
+          "image_payload_columns_read": false
+        }
+      },
+      "raw_image_payloads_decoded": false
+    },
+    "actual_cache_bytes": {
+      "passed": true,
+      "files_hashed": 12,
+      "file_hashes": [
+        {
+          "path": "cache/train-labels.npy",
+          "bytes": 10249464,
+          "sha256": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+          "passed": true
+        },
+        {
+          "path": "cache/train-pixel-sha256.npy",
+          "bytes": 40997472,
+          "sha256": "79f238cde5b78ee4b6aaa7d579e1ef1e77e7cca7f133963495bab8cdbb37a9ce",
+          "passed": true
+        },
+        {
+          "path": "cache/train-source-sha256.npy",
+          "bytes": 40997472,
+          "sha256": "857b824caa7d27737a1df247f716f4d9265318bc1c1231e2209f956610f9d2fc",
+          "passed": true
+        },
+        {
+          "path": "cache/train-source-dimensions.npy",
+          "bytes": 10249464,
+          "sha256": "fc7d588f2c19598c0f06143ca3465ce7e8100906d888a9f8d0b2c291fc0bbb71",
+          "passed": true
+        },
+        {
+          "path": "cache/train-source-identities.npy",
+          "bytes": 163989504,
+          "sha256": "ca33ee4d5e5bd2ee9c8f80407176f252d7ea08a3149fe25fd3e30918b1e6264f",
+          "passed": true
+        },
+        {
+          "path": "cache/validation-labels.npy",
+          "bytes": 400128,
+          "sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+          "passed": true
+        },
+        {
+          "path": "cache/validation-pixel-sha256.npy",
+          "bytes": 1600128,
+          "sha256": "f5f9c4d1d6da5e3f64cc0c1669a8c54c89d1050113ee7404d52da00ef5c80437",
+          "passed": true
+        },
+        {
+          "path": "cache/validation-source-sha256.npy",
+          "bytes": 1600128,
+          "sha256": "1ee600f4fade67264ca4b2584c776747f63df01d9022861d3be4dd80b6c944cf",
+          "passed": true
+        },
+        {
+          "path": "cache/validation-source-dimensions.npy",
+          "bytes": 400128,
+          "sha256": "1574b1ae790fd444176c1df2a22ed4ec9a7baa747a67e50aa92068fcadd34904",
+          "passed": true
+        },
+        {
+          "path": "cache/validation-source-identities.npy",
+          "bytes": 6400128,
+          "sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+          "passed": true
+        },
+        {
+          "path": "cache/train-images.npy",
+          "bytes": 62971920512,
+          "sha256": "7aaa1870807c782e4087082b482a2f98dbc320816add6709c0eb838d0b9a087d",
+          "passed": true,
+          "every_row_pixel_sha256_checked": 1281167
+        },
+        {
+          "path": "cache/validation-images.npy",
+          "bytes": 2457600128,
+          "sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+          "passed": true,
+          "every_row_pixel_sha256_checked": 50000
+        }
+      ],
+      "images_with_independently_recomputed_cached_pixel_sha256": 1331167,
+      "image_npy_bytes_streamed": 65429520640,
+      "cache_image_payloads_mutated": false
+    },
+    "postflight": {
+      "passed": true,
+      "canonical_and_published_bindings_unchanged": true,
+      "all12_cache_size_mtime_ns_unchanged": true,
+      "all8_preparation_source_hashes_unchanged": true
+    }
+  },
+  "bindings": {
+    "canonical_artifact_sha256": {
+      "cache-audit.json": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1",
+      "identity-audit.json": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+      "proposed-protocol.json": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d",
+      "frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+      "source-tree.json": "e697e40c5732186c8fa1b2ed43f55699088c3d5d395004cfbc4367ebc6665fe1",
+      "download-provenance.json": "511c065ae69802d38deee9ddc39a482990468e78bc427c58909fedbecfcb8423"
+    },
+    "published_metadata_byte_identical": true,
+    "source_completion_summary_sha256": "bd288e205e13b437d98241add72d0ca3e509cc6672f6b90da24134b8a379b6d8",
+    "legacy_protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+    "legacy_indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+  },
+  "limits": [
+    "No training, GPU execution, quality scores, or checkpoint selection.",
+    "Raw original-source image payloads are not decoded again or fully rehashed in this review; pinned receipt/approved shard-ledger digests, actual file sizes and every source filename/label are independently checked.",
+    "Original RGB source-sha256 arrays are file-hash/schema checked; their raw-image pixel digests are not independently recomputed.",
+    "Exact cached-pixel duplicates and filename identities are checked; perceptual/near-duplicate detection and incidental-cat absence are not established.",
+    "This data GO enables runtime profiling only; other reviewers, actual runtime evidence and a final approved launch protocol remain required."
+  ],
+  "stage": "complete",
+  "completed_at_utc": "2026-10-29T02:28:46.234744+00:00",
+  "disk_hashing_completed_at_utc": "2026-10-29T02:28:46.234744+00:00",
+  "code_commit_at_completion": "f0b960fd13117e0b0125be4359b31f017164979e",
+  "decision": "DATA GO for profiling, conditional on the coordinator and other independent review. No quality training approval."
+}

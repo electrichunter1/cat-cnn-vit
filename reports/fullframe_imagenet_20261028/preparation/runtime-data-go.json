@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "data_go_for_runtime_profile": true,
+  "quality_training_approved": false,
+  "checked_at_utc": "2026-10-29T02:31:03.575286+00:00",
+  "scope": "Completed data gate only; actual runtime profiling and both runtime reviews must precede quality launch.",
+  "all_independent_audit_disk_reads_finished": true,
+  "protocol_sha256": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d",
+  "artifact_sha256": {
+    "cache-audit.json": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1",
+    "identity-audit.json": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+    "proposed-protocol.json": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d",
+    "frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "source-tree.json": "e697e40c5732186c8fa1b2ed43f55699088c3d5d395004cfbc4367ebc6665fe1",
+    "download-provenance.json": "511c065ae69802d38deee9ddc39a482990468e78bc427c58909fedbecfcb8423"
+  },
+  "reviews": {
+    "actual-data-validation.json": {
+      "path": "preparation/actual-data-validation.json",
+      "sha256": "36b3ec899575049d00f75b37f3f8a9997c0fc90cab67f7f827421dbc03046301",
+      "passed": true
+    },
+    "actual-data-review-training.json": {
+      "path": "preparation/actual-data-review-training.json",
+      "sha256": "1880df75da4686ea1dc271edaa9c0018f09debe5bdeb765d7ed33071dec49341",
+      "passed": true
+    },
+    "actual-data-review-results.json": {
+      "path": "preparation/actual-data-review-results.json",
+      "sha256": "9b6e777ebc36d4040fc39f9af44a6c18f3cbad4e7502c1830d5737326c4f76e1",
+      "passed": true
+    }
+  },
+  "authorized_profile": {
+    "module": "evaluation.profile_fullframe_runtime",
+    "unique_frozen_training_images": 1000000,
+    "workers": [
+      2,
+      4
+    ],
+    "trials_per_model_worker": 3,
+    "models": [
+      "cnn",
+      "vit"
+    ],
+    "precision": "bf16",
+    "batch_size": 256
+  }
+}
