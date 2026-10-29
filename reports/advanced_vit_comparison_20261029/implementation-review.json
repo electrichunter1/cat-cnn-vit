@@ -1,0 +1,137 @@
+{
+  "schema": "advanced_vit_static_implementation_and_membership_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T20:55:50.003003+00:00",
+  "passed": true,
+  "diagnostic_go": true,
+  "quality_training_go": false,
+  "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+  "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+  "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+  "scope": "Prelaunch static code, actual membership/metadata and CPU-only source/hash review for root-owned discarded-model diagnostics plus six EfficientNet tuning replays. No reviewer GPU call, model import/construction/load/forward or image operation. No actual runtime/parity outcome is approved here.",
+  "binding_sha256": {
+    "common.py": "321797d3b1d5adc9ad1e13c03ccf972ac4b6da16359ca13aa62226d1c60c9f31",
+    "model_factory.py": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+    "run_experiment.py": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+    "prepare_experiment.py": "4a65853906fa12d58553f3ffbf776e514a30ded7c06cd3f643d446bad0aedcbc",
+    "protocol.json": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data-ready.json": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "folds.npz": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "environment.json": "486a09b9cab1f184e6d3fcbb27cba12030d2f32e524f6e40cd71008ec3d43f83",
+    "runtime-repair.json": "8f4c64d5e4fd8de7d2cefb6dc9a6c65f55e36d92e83fd24108a0adede8af51c0"
+  },
+  "actual_membership_checks": {
+    "folds_byte_identical_to_EfficientNet_scaling": true,
+    "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "nested_unique_all_three_sizes": true,
+    "exact_original19994_IDs_and_order": true,
+    "exact_fixed5996_tune_IDs_and_order": true,
+    "zero_train_tune_and_confirmation_ID_overlap": true,
+    "counts_cats_dogs_other": {
+      "5000": [
+        1000,
+        2000,
+        2000
+      ],
+      "10000": [
+        2000,
+        4000,
+        4000
+      ],
+      "19994": [
+        3997,
+        7997,
+        8000
+      ]
+    },
+    "all3sizes_adapter_four_training_views_align_in_CPU_fake_constructor": true,
+    "temporary_exp_W_restored": true
+  },
+  "frozen_input_checks": {
+    "declared_bindings": 460,
+    "noncache_bindings_independently_rehashed": 459,
+    "pixel_cache_bindings_inherited_not_reread": 1,
+    "all6_baseline_size_seed_references_and_artifact_hashes_bound": true,
+    "baseline_results_and_complete_receipts_and_prior_subset_complete_hashes_match": true,
+    "historical_core_88f8_unchanged": true
+  },
+  "runtime_metadata_checks": {
+    "current_interpreter_hash_matches_runtime_repair": true,
+    "current_interpreter_version_matches_environment": "3.12.14",
+    "current_package_metadata_matches_environment": true,
+    "interpreter_Authenticode_status": "Valid",
+    "interpreter_signer": "OpenAI OpCo, LLC",
+    "security_settings_changed": false,
+    "security_scope": "No security setting or runtime file was changed by this reviewer. Repair provenance was read, current interpreter hash/signature checked, and unchanged historical source/package versions bound; actual baseline numerical equivalence still requires the planned GPU parity receipts."
+  },
+  "factory_review": {
+    "implementation": "Pinned installed official timm1.0.30 deit_tiny_patch16_224",
+    "pretrained": false,
+    "teacher_or_distillation": false,
+    "patch_size": 16,
+    "image_size": 224,
+    "tokens_including_class": 197,
+    "blocks": 12,
+    "width": 192,
+    "heads": 3,
+    "head_width": 64,
+    "MLP_width": 768,
+    "binary_parameter_count_static_algebra": 5524802,
+    "relative_to_EfficientNet4010110_parameters": 1.3777183169538991,
+    "head": "Fresh torch.nn.Linear(192,2), fan-in initialization as the established binary-head policy. Native timm trunk initialization retained.",
+    "fused_attention": false,
+    "attention_evidence": "model_factory.py:8-14 sets every block.attn.fused_attn=False. Pinned timm/layers/attention.py:123-140 therefore uses scaled explicit QK matmul,softmax and AV matmul instead of SDPA; canonical FP32 runs are under the old exact-GELU IEEE matmul/convolution execution context. Native GELU defaults to exact nn.GELU.",
+    "native_regularization_static_defaults": "Pinned timm VisionTransformer defaults head/position/patch/projection/attention dropout and drop_path_rate to0. No override is passed. This differs from EfficientNet native dropout/stochastic depth; protocol discloses different family-native regularization.",
+    "construction_limit": "Parameter count was independently derived algebraically; no model was constructed by this reviewer."
+  },
+  "implementation_checks": [
+    {
+      "name": "Training-core reuse and data filtering",
+      "passed": true,
+      "evidence": "Original Data and model factory captured before monkeypatch. data_for constructs old train+tune cache under OLD W in try/finally, masks fold_ids/fold_loc/class_by_fold/y_by_fold consistently, and leaves tune unchanged. Only quality mode replaces exp.Data/model_for/quality_gate; frozen run88f8 supplies objective,seed/fresh init,optimizer,warmup/cosine,RNG resume,finite checks and earliest-best checkpoint selection."
+    },
+    {
+      "name": "Three-LR fairness and six final jobs",
+      "passed": true,
+      "evidence": "All1e-4/3e-4/1e-3 receive10epochs at19994/seed42 with horizon20. Last3BA thenAUC thensmallerLR exacttie chooses one frozenLR. Winning19994seed42 continues10->20 with state/RNG continuity; five other finalconfigs fresh. Eight distinct configurations/140train epochs maximum. No per-size LR or heldout selection."
+    },
+    {
+      "name": "Immutable resume and selection provenance",
+      "passed": true,
+      "evidence": "advanced-inputs.json binds exactconfig except requestedepochs, runner/factory/protocol/dataready/membership hashes before exp.run. Orphan artifacts and changed bindings are rejected. Excluding onlyepochs permits10->20 while fixedhorizon and all scientific inputs remain bound. Versioned advanced receipt e0010/e0020 and inherited archived history/checkpoint/prediction/result artifacts preserve fidelity. Existing selection.json must exactly equal recomputed screens/rule before and after finals."
+    },
+    {
+      "name": "Shared single writer and source protection",
+      "passed": true,
+      "evidence": "session acquires OLD,EfficientNet-scaling and advanced O_EXCL locks in one order and releases only acquired locks. Full460-bound-input checking brackets diagnostic/quality sessions; perjob smaller checks remain. New telemetry/budget paths and keepawake; old artifacts are read-only. Hard cumulative3600s new process wall budget includes diagnostic and quality sessions; minibatch-boundary deadline checks."
+    },
+    {
+      "name": "Diagnostic profile safety and scope",
+      "passed": true,
+      "evidence": "Only train IDs enter25 BF16backward/clippedAdamW updates; first5 timings excluded. Native model discarded after train-only FP32 evaluation and exact repeated-batch equality. No profile quality score or tuning winner is computed. Timing estimator includes all28220 planned updates and140validation passes with25%margin. Unweighted diagnostic loss differs from final class-weighted loss; timing is a proxy, not exact weighted-update parity."
+    },
+    {
+      "name": "Six-baseline runtime parity gate",
+      "passed": true,
+      "evidence": "Exactly6 frozenEfficientNet size/seed references already hash-bound. Reconstruct old factory, load frozen selected checkpoint, replay only previously observed fixed5996 tune rows in64 batches(94batches). Perbatch FP32finite[B,2] guard, ID/target equality, zeroargmax differences and maxrawlogit/score errors<=1e-6. Original prediction files/checkpoints are not rewritten. diagnostics-complete published only after full postchecks; quality gate binds completedprofile/parity SHA and requires parity passed."
+    }
+  ],
+  "quality_launch_requirements_outstanding": [
+    "Actual root-owned25-update training profile and FP32repeatability/memory/timing receipt, source-bound to this runner/factory.",
+    "Actual six-checkpoint5996-row/94-batch baseline parity success after the signed Python patch.",
+    "Independent actual runtime/budget review and separate quality-go.json hash-binding these diagnostic receipts and valid reviews. No quality training is approved by this static receipt."
+  ],
+  "mandatory_diagnostic_findings": [],
+  "limits_and_reporting": [
+    "Official timm architecture is used, but no teacher/pretraining/distillation or original DeiT training-recipe performance claim. Fresh binary head and common20epoch recipe are explicit experimental modifications.",
+    "5.525M versus4.010M parameters and different native regularization/compute are not architecture-only causality or matchedFLOPs. Similar parameter counts do not imply similar GPU cost.",
+    "EfficientNet HPO history differs (its LR screen used128bilinear before later input choice); protocol correctly compares bounded tested pipelines rather than globally optimal families.",
+    "Same selected-at20k/shared tuning fold, one nested membership and two fixedseeds: exploratory selection-biased validation evidence, not fresh-test performance or population-seed uncertainty.",
+    "Fixed20epochs increases optimizerupdates with size; more-data results cannot isolate unique-data effects. Slow learners can be eliminated by10epoch LR screening, and20epochs may not converge.",
+    "Primary is mean epochs18-20, separate from selected-checkpoint secondary bootstrap. OldEfficientNet last3per-photo logits unavailable; primary curves are descriptive.",
+    "Pixel cache was not independently reread; previous data audits and runner full pre/posthash gates cover that inherited asset. Saved future parity reports remain receipt evidence unless independently replayed.",
+    "No assurance of accuracy/calibration or any-visible-cat detection, no parameter ceiling or100k/1m forecast."
+  ],
+  "decision": "PASS for diagnostic execution of the bound implementation only. quality_training_go remainsFalse until actual profile, six-baseline parity and budget gates pass."
+}

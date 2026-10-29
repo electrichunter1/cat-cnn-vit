@@ -1,0 +1,45 @@
+{
+  "schema": "advanced_vit_efficientnet_comparison_v1",
+  "authorization": "Human requested a more advanced ViT on the exact5k/10k/20k subsets on WindowsGPU with independent review and a fair EfficientNet comparison.",
+  "architecture": "deit_tiny",
+  "implementation": "Official timm1.0.30 deit_tiny_patch16_224;12blocks192width3headsMLP768;5524802binaryparameters,1.378xEfficientNetB0.",
+  "initialization": "Fresh scratch; no pretrained weights, teacher, distillation token or external training data. Native trunk initialization; fresh fan-in nn.Linear(192,2) binary head. Explicit attention math with fused_attnFalse for train/eval.",
+  "data": "Exact byte-identical EfficientNet scaling folds:5000/10000/19994 unique nested training photos; same5996 tuning IDs, labels and source pixels. Approximately20%cats40%dogs40%other. No confirmation or official-test model access.",
+  "sizes": [
+    5000,
+    10000,
+    19994
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "image_size": 224,
+  "interpolation": "bicubic",
+  "batch": 64,
+  "horizon": 20,
+  "final_epochs": 20,
+  "learning_rates": [
+    0.0001,
+    0.0003,
+    0.001
+  ],
+  "screen_epochs": 10,
+  "LR_selection": "All3LRs at19994/seed42/10epochs with fixed20epoch horizon. Pick highest epochs8\u201310 mean tuningBA, then meanAUC, then smallerLR exacttie. Freeze oneLR for every size/seed. Resume winning19994seed42 to20 with RNG/state continuity; five other final configurations fresh. At most8configurations/140train epochs; no per-size LR tuning or extra controls.",
+  "recipe": "Frozen experiment.run88f8: AdamW fused wd1e-4, inverse-actual-count binary weightedCE, BF16train/finiteFP32loss,clipnorm1,2epochwarmup+cosine1to.1over20,sharedfullcoverage sampling/augment RNG conventions,hflip+jitter,no crops/stretch/masking,fullphotoletterbox,FP32IEEEevaluation.",
+  "native_regularization": "Retain official model native dropout/stochastic-depth defaults, explicitly captured in factory receipt. Shared training/input recipe does not make different architectures identical.",
+  "primary": "Mean tuningBA over epochs18/19/20 for each size/seed and mean of the two seed metrics; compare against frozenEfficientNet primary scores. Primary curves descriptive only: oldEfficientNet last3 per-photo logits were not retained.",
+  "secondary": "Selected earliest-best tuningBA checkpoint per20epoch run. Report BA/AUC/recall/dogFPR and shared seven-stratum paired photo-bootstrap2000/seed20261029 for DeiTminusEfficientNet at each size and DeiT adjacent-size changes; average per-seed metrics, not an ensemble. Intervals conditional on fixed models/seeds/membership and tuning-selection biased; no seed-population or multiplicity-adjusted significance claim.",
+  "matched_LR_diagnostic": "Mandatory DeiTLR.00119994seed42screen provides a shared-LR10epoch diagnostic if the equally configured Eff10epoch snapshot exists and passes its hashes. No extra full-grid control jobs.",
+  "fairness": "Same data,224bicubic input,batch,epochs,loss,augmentations,seed pair and scoring. DeiT gets bounded LR choice because EfficientNet was tuned. HPO histories are not identical: EffLRwas screened at128bilinear and later selectedinput/family onthissamevalidation. Compare bounded tested pipelines, not architecture-only causality, globalfamilyoptimality, matchedFLOPs/wall or parameter equality.",
+  "limits": "20epochs may not converge either family. One nested training draw/two seeds and reused tuning fold; no new final-test estimate or100k/1mforecast. Fixedepochs increase compute with size. Primary labels are not verified any-visible-cat labels; scoresuncalibrated.",
+  "runtime_gate": "WindowsRTX5070TiCUDArequired,sharedcanonical writerlocks. Rootonly training-ID runtimeprofile with discardedweights and actualall-row6Eff checkpoint FP32tune replay after Python3.12.13to3.12.14 signed-runtime repair. Require zero decision differences and logits/scores within1e-6 over all5996rows/94batches at64 percheckpoint. No baseline rewrite.",
+  "cumulative_new_GPU_process_wall_cap_s": 3600,
+  "runtime_target_s": 1800,
+  "research_sources": [
+    "https://arxiv.org/abs/2012.12877",
+    "https://github.com/facebookresearch/deit/blob/main/models.py",
+    "https://arxiv.org/abs/2106.14881"
+  ],
+  "timm_wheel_sha256": "c8e27adf6801a2fdfb570dbbdd171f2f084756eefc673df8cfaab06bd14864f3"
+}

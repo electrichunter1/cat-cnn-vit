@@ -1,0 +1,197 @@
+"""Official DeiT-Tiny adapter over the unchanged audited training core."""
+from common import *
+import sys,os,time,math,gc
+from contextlib import contextmanager
+import numpy as np
+sys.path.insert(0,str(OLD))
+import experiment as exp
+from model_factory import make_model
+
+ORIGINAL_DATA=exp.Data
+ORIGINAL_FACTORY=exp.model_for
+ACTIVE_N=None
+exp.W=W
+
+def check_inputs(full=False):
+    ready=read(W/'data-ready.json')
+    assert ready['complete'] and ready['folds_sha256']==sha(W/'folds.npz')
+    assert ready['protocol_sha256']==sha(W/'protocol.json')
+    assert ready['environment_sha256']==sha(W/'environment.json')
+    for name,digest in ready['frozen_files'].items():
+        if full or not name.endswith('.npy'):assert sha(ROOT/name)==digest,name
+    assert sha(ROOT/'reports/subset_architecture_hpo_20261029/study-complete.json')==ready['prior_subset_study_sha256']
+    assert sha(ROOT/'reports/efficientnet_data_scaling_20261029/results.json')==ready['baseline_report_sha256']
+    return ready
+
+def data_for(n,size=224,interpolation='bicubic'):
+    assert n in [5000,10000,19994] and (size,interpolation)==(224,'bicubic')
+    exp.W=OLD
+    try:data=ORIGINAL_DATA(size,interpolation,False)
+    finally:exp.W=W
+    folds=np.load(W/'folds.npz');wanted=folds[f'train_{n}'];mask=np.isin(data.fold_ids['train'],wanted)
+    assert np.array_equal(data.fold_ids['train'][mask],wanted)
+    assert np.array_equal(data.fold_ids['tune'],folds['tune'])
+    for name in ['fold_ids','fold_loc','class_by_fold','y_by_fold']:
+        getattr(data,name)['train']=getattr(data,name)['train'][mask]
+    assert len(data.fold_ids['train'])==n
+    return data
+
+def restricted_data(size,interpolation,include_confirm=False):
+    assert not include_confirm
+    return data_for(ACTIVE_N,size,interpolation)
+
+def config(n,seed,lr,epochs):
+    return {'name':f'deit_tiny_n{n}_224_bicubic_lr{lr:g}_seed{seed}','architecture':'deit_tiny',
+        'size':224,'interpolation':'bicubic','lr':lr,'seed':seed,'batch':64,'horizon':20,'epochs':epochs,'train_size':n}
+
+def quality_gate(cfg):
+    assert exp.DEADLINE is not None and ACTIVE_N==cfg['train_size']
+    go=read(W/'quality-go.json')
+    assert go['approved'] and go['data_ready_sha256']==sha(W/'data-ready.json')
+    assert go['runner_sha256']==sha(__file__)
+    assert go['diagnostics_sha256']==sha(W/'diagnostics-complete.json')
+    diagnostics=read(W/'diagnostics-complete.json')
+    assert diagnostics['complete'] and diagnostics['runner_sha256']==sha(__file__)
+    assert diagnostics['profile_sha256']==sha(W/'runtime-profile.json')
+    assert diagnostics['parity_sha256']==sha(W/'runtime-EfficientNet-parity.json')
+    assert read(W/'runtime-EfficientNet-parity.json')['passed'] is True
+    assert len(go['reviews'])>=2
+    for name,digest in go['reviews'].items():assert read(W/name)['passed'] and sha(W/name)==digest
+    assert cfg==config(ACTIVE_N,cfg['seed'],cfg['lr'],cfg['epochs'])
+    assert cfg['lr'] in [.0001,.0003,.001] and cfg['seed'] in [42,123]
+    assert (cfg['epochs']==10 and ACTIVE_N==19994 and cfg['seed']==42) or cfg['epochs']==20
+    if cfg['epochs']==20:assert cfg['lr']==read(W/'selection.json')['selected_lr']
+    exp.check_deadline()
+
+@contextmanager
+def session(mode):
+    locks=[];monitor=None;start=time.monotonic();ledger_path=W/'budget-ledger.json'
+    ledger=read(ledger_path) if ledger_path.exists() else {'cap_s':3600.,'spent_s':0.,'sessions':[]}
+    assert ledger['spent_s']<ledger['cap_s']
+    try:
+        for p in [OLD/'gpu-writer.lock',EFF/'gpu-writer.lock',W/'gpu-writer.lock']:
+            fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+            os.write(fd,json.dumps({'pid':os.getpid(),'mode':mode,'time':time.time()}).encode());os.close(fd);locks.append(p)
+        check_inputs(full=True);exp.require_gpu()
+        exp.DEADLINE=time.monotonic()+ledger['cap_s']-ledger['spent_s']
+        monitor=exp.GPUMonitor(W)
+        with exp.keep_windows_awake(),exp.execution_policy(exp.EXACT_GELU):yield
+        check_inputs(full=True)
+    finally:
+        if monitor is not None:
+            elapsed=time.monotonic()-start;telemetry=monitor.close();ledger['spent_s']+=elapsed
+            ledger['sessions'].append({'mode':mode,'elapsed_s':elapsed,'runner_sha256':sha(__file__),'gpu':exp.torch.cuda.get_device_name(0),'gpu_telemetry':telemetry,'time':time.time()})
+            save(ledger_path,ledger)
+        exp.DEADLINE=None
+        for p in reversed(locks):p.unlink()
+
+def trial(cfg):
+    global ACTIVE_N
+    ACTIVE_N=cfg['train_size'];check_inputs()
+    folder=W/'runs'/cfg['name'];binding=folder/'advanced-inputs.json'
+    inputs={'config':{k:v for k,v in cfg.items() if k!='epochs'},'runner_sha256':sha(__file__),
+        'factory_sha256':sha(W/'model_factory.py'),'protocol_sha256':sha(W/'protocol.json'),
+        'data_ready_sha256':sha(W/'data-ready.json'),'membership_sha256':sha(W/'folds.npz')}
+    if binding.exists():assert read(binding)==inputs,'Resume provenance mismatch'
+    else:
+        assert not folder.exists() or not any(folder.iterdir()),'Orphan trial artifacts'
+        save(binding,inputs)
+    result=exp.run(cfg)
+    assert read(binding)==inputs
+    receipt={'config':cfg,'result_sha256':sha(folder/f'result-e{cfg["epochs"]:04d}.json'),
+        'advanced_inputs_sha256':sha(binding),'runner_sha256':sha(__file__),
+        'factory_sha256':sha(W/'model_factory.py'),'data_ready_sha256':sha(W/'data-ready.json')}
+    save(folder/f'advanced-receipt-e{cfg["epochs"]:04d}.json',receipt)
+    return result,receipt
+
+def diagnostics():
+    gate=read(W/'diagnostic-go.json')
+    assert gate['approved'] and gate['runner_sha256']==sha(__file__) and gate['data_ready_sha256']==sha(W/'data-ready.json')
+    assert len(gate['reviews'])>=2
+    for name,digest in gate['reviews'].items():assert read(W/name)['passed'] and sha(W/name)==digest
+    assert not (W/'diagnostics-complete.json').exists(),'Diagnostics already complete; preserve healthy results'
+    with session('diagnostics'):
+        data=data_for(19994);exp.seed_all(20261029)
+        model=make_model('deit_tiny',224).cuda().to(memory_format=exp.torch.channels_last)
+        model.train();opt=exp.torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.0001,fused=True)
+        aug=exp.torch.Generator(device='cuda').manual_seed(20261029)
+        rng=np.random.default_rng(20261029);order=rng.permutation(len(data.fold_loc['train']))
+        exp.torch.cuda.reset_peak_memory_stats();times=[]
+        for i in range(25):
+            exp.check_deadline();t=time.monotonic()
+            x,y=data.x(data.fold_loc['train'][order[i*64:(i+1)*64]],True,aug)
+            opt.zero_grad(set_to_none=True)
+            with exp.torch.autocast('cuda',dtype=exp.torch.bfloat16):
+                z=model(x);loss=exp.F.cross_entropy(z.float(),y)
+            assert exp.torch.isfinite(z).all() and exp.torch.isfinite(loss)
+            loss.backward();exp.torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True);opt.step();exp.torch.cuda.synchronize()
+            if i>=5:times.append(time.monotonic()-t)
+        model.eval();exp.torch.cuda.synchronize();t=time.monotonic()
+        with exp.torch.inference_mode():
+            for i in range(32):
+                x,_=data.x(data.fold_loc['train'][order[i*64:(i+1)*64]])
+                z=model(x);assert z.dtype==exp.torch.float32 and exp.torch.isfinite(z).all()
+            repeat=model(x);assert exp.torch.equal(z,repeat),'Canonical evaluation is not repeatable'
+        exp.torch.cuda.synchronize();eval_batch_s=(time.monotonic()-t)/33
+        profile={'training_step_s':float(np.mean(times)),'FP32_train_only_eval_batch_s':eval_batch_s,
+            'batch':64,'discarded_weights':True,'quality_metrics_recorded':False,
+            'peak_allocated_bytes':exp.torch.cuda.max_memory_allocated(),'parameters':sum(p.numel() for p in model.parameters()),
+            'estimated_quality_s_with_25percent_margin':1.25*(sum(math.ceil(n/64)*20*2 for n in [5000,10000,19994])+313*20)*float(np.mean(times))+1.25*140*(94*eval_batch_s+1.5),
+            'runner_sha256':sha(__file__),'factory_sha256':sha(W/'model_factory.py')}
+        save(W/'runtime-profile.json',profile)
+        del model,opt,x,y,z,loss,repeat;gc.collect();exp.torch.cuda.empty_cache()
+        ready=check_inputs();parity=[]
+        for ref in ready['baseline_refs']:
+            result_path=ROOT/ref['result'];r=read(result_path);folder=result_path.parent
+            a=np.load(folder/r['selected_tune_path'])
+            model=ORIGINAL_FACTORY('efficientnet_b0',224).cuda().to(memory_format=exp.torch.channels_last)
+            ck=exp.torch.load(folder/r['checkpoint_path'],map_location='cuda',weights_only=False)
+            model.load_state_dict(ck['model']);model.eval();chunks=[]
+            with exp.torch.inference_mode():
+                for begin in range(0,len(data.fold_loc['tune']),64):
+                    exp.check_deadline();x,y=data.x(data.fold_loc['tune'][begin:begin+64]);z=model(x)
+                    assert z.dtype==exp.torch.float32 and z.shape==(len(y),2) and exp.torch.isfinite(z).all()
+                    chunks.append(z.cpu().numpy())
+            z=np.concatenate(chunks);assert np.array_equal(a['raw_ids'],data.fold_ids['tune'])
+            assert np.array_equal(a['targets'],data.y_by_fold['tune'])
+            score=exp.torch.from_numpy(z).softmax(1)[:,1].numpy()
+            errors={'maximum_logit_error':float(np.max(np.abs(z-a['logits']))),
+                'maximum_score_error':float(np.max(np.abs(score-a['scores']))),
+                'decision_differences':int((z.argmax(1)!=a['predictions']).sum())}
+            assert errors['decision_differences']==0 and errors['maximum_logit_error']<=1e-6 and errors['maximum_score_error']<=1e-6,errors
+            parity.append(dict(ref,rows=len(z),batches=len(chunks),checkpoint_sha256=r['checkpoint_sha256'],original_prediction_sha256=r['selected_tune_sha256'],**errors))
+            del model,ck,x,y,z;gc.collect();exp.torch.cuda.empty_cache()
+        save(W/'runtime-EfficientNet-parity.json',{'passed':True,'scope':'New signed Python3.12.14 runtime; replay only already observed tuning data; all baseline artifacts remain unchanged.','runs':parity,'runner_sha256':sha(__file__)})
+        del data;gc.collect();exp.torch.cuda.empty_cache()
+    save(W/'diagnostics-complete.json',{'complete':True,'profile_sha256':sha(W/'runtime-profile.json'),'parity_sha256':sha(W/'runtime-EfficientNet-parity.json'),'runner_sha256':sha(__file__),'data_ready_sha256':sha(W/'data-ready.json')})
+    print(json.dumps(profile),flush=True)
+
+def quality():
+    assert not (W/'complete.json').exists(),'Final cohort already complete'
+    exp.Data=restricted_data;exp.model_for=make_model;exp.quality_gate=quality_gate
+    with session('quality'):
+        screens=[]
+        for lr in [.0001,.0003,.001]:
+            r,receipt=trial(config(19994,42,lr,10));screens.append((r,receipt))
+        winner=min(screens,key=lambda item:(-item[0]['promotion_score']['balanced_accuracy'],-item[0]['promotion_score']['roc_auc'],item[0]['config']['lr']))
+        lr=winner[0]['config']['lr']
+        selection={'selected_lr':lr,'screens':[q for _,q in screens],'rule':read(W/'protocol.json')['LR_selection'],
+            'runner_sha256':sha(__file__),'protocol_sha256':sha(W/'protocol.json')}
+        if (W/'selection.json').exists():assert read(W/'selection.json')==selection
+        else:save(W/'selection.json',selection)
+        finals=[]
+        for n in [19994,5000,10000]:
+            for seed in [42,123]:
+                _,receipt=trial(config(n,seed,lr,20));finals.append(receipt)
+                save(W/'progress.json',{'complete':False,'selected_lr':lr,'finals':finals,'time':time.time()})
+        assert read(W/'selection.json')==selection
+    save(W/'complete.json',{'complete':True,'selected_lr':lr,'finals':finals,'screens':selection['screens'],
+        'selection_sha256':sha(W/'selection.json'),'data_ready_sha256':sha(W/'data-ready.json'),
+        'protocol_sha256':sha(W/'protocol.json'),'runner_sha256':sha(__file__),
+        'diagnostics_sha256':sha(W/'diagnostics-complete.json'),'budget_ledger_sha256':sha(W/'budget-ledger.json')})
+    print('Advanced ViT six-cell cohort complete.',flush=True)
+
+if __name__=='__main__':
+    if sys.argv[1]=='diagnostics':diagnostics()
+    elif sys.argv[1]=='quality':quality()
+    else:raise ValueError('Unknown mode')

@@ -1,0 +1,14 @@
+{
+  "completed": true,
+  "security_settings_changed": false,
+  "method": "Standard venv upgrade using the already installed, validly signed Codex Python distribution",
+  "old_python_sha256": "0a864203aee170314ece97beaad6e50e226e76f0a3d73380a93ec472ed74f040",
+  "new_python_sha256": "9f29b8965d6bf169315bbc20946f33b23c9dacb4587c3cccaf1f536b844b2dc2",
+  "signer": "CN=\"OpenAI OpCo, LLC\", O=\"OpenAI OpCo, LLC\", L=San Francisco, S=California, C=US",
+  "old_python_version": "3.12.13",
+  "new_python_version": "3.12.14",
+  "package_records_unchanged": true,
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "parity_with_frozen_EfficientNet_pending": true
+}

@@ -1,0 +1,73 @@
+"""Freeze the existing memberships and baseline, without training or scoring."""
+from common import *
+import sys
+import platform
+import shutil
+import importlib.metadata as metadata
+import numpy as np
+import timm
+
+def main():
+    assert not (W/'data-ready.json').exists(),'Already frozen'
+    baseline=ROOT/'reports/efficientnet_data_scaling_20261029'
+    receipt=read(baseline/'study-complete.json')
+    assert receipt['complete'] and receipt['results_sha256']==sha(baseline/'results.json')
+    for name,digest in receipt['files_sha256'].items():assert sha(baseline/name)==digest,name
+    old=read(EFF/'data-ready.json')
+    assert old['folds_sha256']==sha(EFF/'folds.npz')
+    shutil.copyfile(EFF/'folds.npz',W/'folds.npz')
+    folds=np.load(W/'folds.npz')
+    assert len(folds['tune'])==5996
+    assert np.array_equal(folds['train_19994'],np.load(OLD/'folds.npz')['train'])
+    assert not np.setdiff1d(folds['train_5000'],folds['train_10000']).size
+    assert not np.setdiff1d(folds['train_10000'],folds['train_19994']).size
+    for n in [5000,10000,19994]:
+        assert len(folds[f'train_{n}'])==len(np.unique(folds[f'train_{n}']))==n
+        assert not np.intersect1d(folds[f'train_{n}'],folds['tune']).size
+    protocol={
+      'schema':'advanced_vit_efficientnet_comparison_v1',
+      'authorization':'Human requested a more advanced ViT on the exact5k/10k/20k subsets on WindowsGPU with independent review and a fair EfficientNet comparison.',
+      'architecture':'deit_tiny','implementation':'Official timm1.0.30 deit_tiny_patch16_224;12blocks192width3headsMLP768;5524802binaryparameters,1.378xEfficientNetB0.',
+      'initialization':'Fresh scratch; no pretrained weights, teacher, distillation token or external training data. Native trunk initialization; fresh fan-in nn.Linear(192,2) binary head. Explicit attention math with fused_attnFalse for train/eval.',
+      'data':'Exact byte-identical EfficientNet scaling folds:5000/10000/19994 unique nested training photos; same5996 tuning IDs, labels and source pixels. Approximately20%cats40%dogs40%other. No confirmation or official-test model access.',
+      'sizes':[5000,10000,19994],'seeds':[42,123],
+      'image_size':224,'interpolation':'bicubic','batch':64,'horizon':20,'final_epochs':20,
+      'learning_rates':[.0001,.0003,.001],'screen_epochs':10,
+      'LR_selection':'All3LRs at19994/seed42/10epochs with fixed20epoch horizon. Pick highest epochs8–10 mean tuningBA, then meanAUC, then smallerLR exacttie. Freeze oneLR for every size/seed. Resume winning19994seed42 to20 with RNG/state continuity; five other final configurations fresh. At most8configurations/140train epochs; no per-size LR tuning or extra controls.',
+      'recipe':'Frozen experiment.run88f8: AdamW fused wd1e-4, inverse-actual-count binary weightedCE, BF16train/finiteFP32loss,clipnorm1,2epochwarmup+cosine1to.1over20,sharedfullcoverage sampling/augment RNG conventions,hflip+jitter,no crops/stretch/masking,fullphotoletterbox,FP32IEEEevaluation.',
+      'native_regularization':'Retain official model native dropout/stochastic-depth defaults, explicitly captured in factory receipt. Shared training/input recipe does not make different architectures identical.',
+      'primary':'Mean tuningBA over epochs18/19/20 for each size/seed and mean of the two seed metrics; compare against frozenEfficientNet primary scores. Primary curves descriptive only: oldEfficientNet last3 per-photo logits were not retained.',
+      'secondary':'Selected earliest-best tuningBA checkpoint per20epoch run. Report BA/AUC/recall/dogFPR and shared seven-stratum paired photo-bootstrap2000/seed20261029 for DeiTminusEfficientNet at each size and DeiT adjacent-size changes; average per-seed metrics, not an ensemble. Intervals conditional on fixed models/seeds/membership and tuning-selection biased; no seed-population or multiplicity-adjusted significance claim.',
+      'matched_LR_diagnostic':'Mandatory DeiTLR.00119994seed42screen provides a shared-LR10epoch diagnostic if the equally configured Eff10epoch snapshot exists and passes its hashes. No extra full-grid control jobs.',
+      'fairness':'Same data,224bicubic input,batch,epochs,loss,augmentations,seed pair and scoring. DeiT gets bounded LR choice because EfficientNet was tuned. HPO histories are not identical: EffLRwas screened at128bilinear and later selectedinput/family onthissamevalidation. Compare bounded tested pipelines, not architecture-only causality, globalfamilyoptimality, matchedFLOPs/wall or parameter equality.',
+      'limits':'20epochs may not converge either family. One nested training draw/two seeds and reused tuning fold; no new final-test estimate or100k/1mforecast. Fixedepochs increase compute with size. Primary labels are not verified any-visible-cat labels; scoresuncalibrated.',
+      'runtime_gate':'WindowsRTX5070TiCUDArequired,sharedcanonical writerlocks. Rootonly training-ID runtimeprofile with discardedweights and actualall-row6Eff checkpoint FP32tune replay after Python3.12.13to3.12.14 signed-runtime repair. Require zero decision differences and logits/scores within1e-6 over all5996rows/94batches at64 percheckpoint. No baseline rewrite.',
+      'cumulative_new_GPU_process_wall_cap_s':3600,'runtime_target_s':1800,
+      'research_sources':['https://arxiv.org/abs/2012.12877','https://github.com/facebookresearch/deit/blob/main/models.py','https://arxiv.org/abs/2106.14881'],
+      'timm_wheel_sha256':'c8e27adf6801a2fdfb570dbbdd171f2f084756eefc673df8cfaab06bd14864f3',
+    }
+    save(W/'protocol.json',protocol)
+    frozen=dict(old['bindings'])
+    for name,digest in list(frozen.items()):assert sha(ROOT/name)==digest,name
+    for name in ['common.py','model_factory.py','run_experiment.py','prepare_experiment.py','protocol.json','runtime-repair.json']:
+        frozen[(W/name).relative_to(ROOT).as_posix()]=sha(W/name)
+    pkg=Path(timm.__file__).parent
+    for p in sorted(pkg.rglob('*.py')):frozen[p.relative_to(ROOT).as_posix()]=sha(p)
+    environment={'python':sys.version,'platform':platform.platform(),'packages':{n:metadata.version(n) for n in ['torch','torchvision','numpy','Pillow','timm','safetensors','huggingface_hub','PyYAML']}}
+    save(W/'environment.json',environment)
+    baseline_refs=[]
+    for n in [5000,10000,19994]:
+      for seed in [42,123]:
+        folder=(OLD/'runs'/f'efficientnet_b0_224_bicubic_lr0.001_seed{seed}') if n==19994 else (EFF/'runs'/f'efficientnet_b0_n{n}_224_bicubic_lr0.001_seed{seed}')
+        r=read(folder/'result-e0020.json')
+        for key,dkey in [('checkpoint_path','checkpoint_sha256'),('selected_tune_path','selected_tune_sha256'),('history_path','history_sha256')]:
+            p=folder/r[key];assert sha(p)==r[dkey];frozen[p.relative_to(ROOT).as_posix()]=r[dkey]
+        frozen[(folder/'result-e0020.json').relative_to(ROOT).as_posix()]=sha(folder/'result-e0020.json')
+        baseline_refs.append({'train_size':n,'seed':seed,'result':(folder/'result-e0020.json').relative_to(ROOT).as_posix()})
+    save(W/'data-ready.json',{'complete':True,'folds_sha256':sha(W/'folds.npz'),'protocol_sha256':sha(W/'protocol.json'),
+      'frozen_files':frozen,'environment_sha256':sha(W/'environment.json'),
+      'baseline_report_sha256':sha(baseline/'results.json'),'baseline_complete_sha256':sha(baseline/'study-complete.json'),
+      'baseline_refs':baseline_refs,'prior_subset_study_sha256':old['prior_study_sha256']})
+    print(json.dumps({'ready':True,'bindings':len(frozen),'exact_EfficientNet_memberships':True}))
+
+if __name__=='__main__':main()

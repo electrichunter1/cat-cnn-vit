@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+  "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+  "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+  "reviews": {
+    "implementation-review.json": "246fd04f69ecf9af3783861bf07f4be9a9f23e9848c6b15b319b6b3c7dee9f87",
+    "supervisor-diagnostic-review.json": "84f4155f8e66d05f195c0d83679768484aab12fbcc6cf91029883ae13ab98d89"
+  }
+}

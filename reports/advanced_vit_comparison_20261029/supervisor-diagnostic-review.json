@@ -1,0 +1,69 @@
+{
+  "schema_version": "advanced_vit_supervisor_static_diagnostic_admission_v1",
+  "created_at_utc": "2026-10-29T20:55:40.427236+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "diagnostic_go": true,
+  "quality_training_go": false,
+  "scope": "Static source and actual metadata review only. No GPU work, model construction, classifier forward, image decoding or quality scores. This admits the declared discarded-weight training-only profile and six existing-EfficientNet tuning replays, not the LR quality screen.",
+  "bindings": {
+    "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+    "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+    "common_sha256": "321797d3b1d5adc9ad1e13c03ccf972ac4b6da16359ca13aa62226d1c60c9f31",
+    "preparation_sha256": "4a65853906fa12d58553f3ffbf776e514a30ded7c06cd3f643d446bad0aedcbc",
+    "environment_sha256": "486a09b9cab1f184e6d3fcbb27cba12030d2f32e524f6e40cd71008ec3d43f83",
+    "runtime_repair_sha256": "8f4c64d5e4fd8de7d2cefb6dc9a6c65f55e36d92e83fd24108a0adede8af51c0",
+    "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "EfficientNet_results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+    "original_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065"
+  },
+  "actual_checks": {
+    "exact_byte_identical_EfficientNet_memberships": true,
+    "unchanged_5996_tuning_order": true,
+    "nested_unique_training_membership_and_zero_tune_confirmation_overlap": true,
+    "counts_cats_dogs_other": {
+      "5000": [
+        1000,
+        2000,
+        2000
+      ],
+      "10000": [
+        2000,
+        4000,
+        4000
+      ],
+      "19994": [
+        3997,
+        7997,
+        8000
+      ]
+    },
+    "frozen_non_npy_bindings_independently_rehashed": 456,
+    "total_frozen_binding_count": 460,
+    "six_baseline_references_exact_inventory_and_recipe": true,
+    "legitimate_signed_venv_patch_upgrade_without_security_policy_changes_recorded": true,
+    "current_runner_has_two_review_and_diagnostic_hash_gates": true
+  },
+  "source_assessment": [
+    "Official pinned timm 1.0.30 non-distilled DeiT-Tiny is constructed with pretrained=False, a fan-in 2-logit head, 12 blocks, width 192 and an asserted 5,524,802 parameters. Distillation-token/head attributes are rejected. Explicit unfused attention math is fixed for train and evaluation.",
+    "Data adapter retains the exact old training/tuning cache but restricts update indices to the requested nested training subset. It rejects confirmation construction and requires 224 bicubic inputs.",
+    "Diagnostics use 25 training batches with discarded weights (5 warmup and 20 synchronized timings), then 32 training-only FP32 evaluation batches plus an exact-repeat check. No ViT tuning quality metric is recorded.",
+    "Six frozen EfficientNet checkpoints are replayed only on already observed 5,996-row tuning data. Each batch must have finite float32 2-logit outputs; guards require canonical IDs/targets, zero decision differences and maximum raw-logit/score errors no greater than 1e-6.",
+    "Both diagnostic and quality entrypoints require at least two passed, hash-bound reviews. Quality additionally requires the current completed profile/parity chain, and final 20-epoch configurations must use the frozen selected LR.",
+    "Canonical locks across all three studies prevent overlapping GPU writers. Immutable input receipts protect resume; source/data hashes are checked across each session. The cumulative new-process cap is 3,600 seconds."
+  ],
+  "runtime_admission_pending": {
+    "training_updates": 28220,
+    "full_5996_row_tuning_evaluations": 140,
+    "maximum_distinct_training_configurations": 8,
+    "need_before_quality_go": "Add actual diagnostics spent time, measured training/evaluation costs, startup/checkpoint/hash overhead and safety margin. Verify actual CUDA memory fit and all six successful baseline parity receipts. Do not treat this static approval as runtime or quality-results approval."
+  },
+  "fairness_limits": [
+    "The CNN and transformer have different parameter counts, native regularization and HPO histories. Selected per-architecture LR is appropriate but is not identical hyperparameter tuning.",
+    "The common fixed-20-epoch recipe does not establish converged model-family superiority or matched FLOPs/wall time.",
+    "Use descriptive last-three-epoch primary means and separately labelled selected-best paired photo intervals. These are reused-tuning results, not a fresh confirmation test."
+  ],
+  "remaining_diagnostic_blockers": []
+}

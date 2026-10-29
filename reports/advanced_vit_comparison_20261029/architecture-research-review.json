@@ -1,0 +1,163 @@
+{
+  "schema_version": "advanced_vit_scaling_architecture_research_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "architecture_research_go": true,
+  "quality_training_go": false,
+  "scope": "Primary-source architecture research and direct local source/package-metadata reads only. No model construction, classifier calls, GPU work, installation, image/holdout access or changes to prior studies by this reviewer.",
+  "recommendation": {
+    "name": "DeiT-Tiny patch16/224, non-distilled, trained from scratch",
+    "implementation": "Pinned official timm 1.0.30 factory deit_tiny_patch16_224 with pretrained=False and num_classes=2; no distillation token/head, teacher or checkpoint download.",
+    "architecture": {
+      "input_px": 224,
+      "patch_px": 16,
+      "patches": 196,
+      "tokens_with_class": 197,
+      "blocks": 12,
+      "embedding": 192,
+      "heads": 3,
+      "mlp_ratio": 4,
+      "mlp_width": 768,
+      "qkv_bias": true,
+      "pooling": "class token",
+      "position_embedding": "learned",
+      "norm_epsilon": 0.000001,
+      "output": "two raw logits in [not_cat, cat] order"
+    },
+    "parameters": {
+      "binary_expected_analytic": 5524802,
+      "parent_reports_actual_cpu_count": 5524802,
+      "reviewer_constructed_model": false,
+      "EfficientNet_B0_binary_prior": 4010110,
+      "original_small_ViT_prior": 900482,
+      "parameter_ratio_vs_EfficientNet": 1.3777183169538991
+    },
+    "rationale": "A substantially deeper, wider established ViT remains close enough in model size to make a bounded scratch comparison practical. This is a standard ViT architecture at a stronger size than the four-block local model, not a new attention mechanism or a claim of 2026 state of the art.",
+    "architecture_recipe_boundary": "The paper's data-efficient training result combines architecture with a much longer ImageNet schedule and a stronger training recipe. Its published accuracy is not a forecast for this binary, class-enriched 20-epoch study. The non-distilled option deliberately omits the teacher mechanism.",
+    "explicit_defaults_to_freeze": "Record actual initialization, LayerNorm epsilon, all dropout/stochastic-depth rates, attention backend and head initialization in the executable/config receipt. Recommended pinned factory defaults for the new architecture; do not silently substitute a torchvision analogue or import the paper's augmentation/optimizer recipe. The existing EfficientNet initialization and regularization are not thereby identical."
+  },
+  "primary_sources": [
+    {
+      "url": "https://proceedings.mlr.press/v139/touvron21a.html",
+      "kind": "ICML 2021 primary paper landing page",
+      "supports": "DeiT builds on ViT; teacher distillation is a separate contribution."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v139/touvron21a/touvron21a.pdf",
+      "kind": "primary paper",
+      "locations": "Table 1; Table 5; training ablations",
+      "supports": "Tiny width 192, three heads, 12 layers and 224px; reported transformer training uses 300 epochs. Strong training results do not establish 20-epoch small-data superiority."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/models.py",
+      "kind": "authors' official implementation",
+      "locations": "deit_tiny_patch16_224, lines 55-67; separate distilled factory lines 97-109",
+      "supports": "Canonical dimensions, qkv bias, norm epsilon and optional pretrained branch. Non-distilled factory has no teacher head."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/models/deit.py",
+      "kind": "official maintained implementation family",
+      "supports": "Local pinned timm factory is the selected implementation; local hashed installed bytes, rather than moving main, must govern execution."
+    },
+    {
+      "url": "https://github.com/facebookresearch/LeViT",
+      "kind": "authors' official alternative implementation",
+      "supports": "LeViT-128S is a hierarchical hybrid alternative; the advertised model-zoo results use distillation. Those scores are not evidence for a teacher-free scratch run."
+    },
+    {
+      "url": "https://arxiv.org/abs/2110.02178",
+      "kind": "MobileViT primary paper",
+      "supports": "MobileViT is a convolution/transformer hybrid alternative, with additional architecture and implementation choices."
+    }
+  ],
+  "alternatives_considered": [
+    {
+      "name": "LeViT-128S",
+      "decision": "Not selected for this bounded first comparison",
+      "reason": "More structural hybrid changes and a distinct normalization/stem design; official advertised scores involve distillation. Potential efficiency is hardware-dependent, not proof of RTX training speed."
+    },
+    {
+      "name": "MobileViT / custom convolutional stem",
+      "decision": "Not selected",
+      "reason": "A reasonable future hybrid question, but adds implementation and convolutional inductive-bias factors. The existing conv-stem study already partly probes that direction. Avoid screening architectures on new tuning outcomes before choosing this one."
+    }
+  ],
+  "fair_learning_rate_policy": {
+    "recommended": true,
+    "grid": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "screen": "All three LRs on the unchanged 19,994-photo train fold, seed 42, 10 epochs, with the final 20-epoch scheduler horizon from the start.",
+    "select": "Highest mean tuning balanced accuracy over epochs 8-10, then mean tuning AUC, then an explicit deterministic exact-tie LR rule frozen prospectively. Keep every trial and failure.",
+    "freeze": "One winning LR for all three training sizes and both seeds. Do not choose an LR separately for each size.",
+    "continue": "Resume the winning seed-42 trajectory from epoch 10 through 20 with optimizer, scheduler and RNG intact; do not restart/reset the horizon. Five other final runs start fresh.",
+    "final_inventory": "Six size/seed final runs, plus two losing 10-epoch LR screens: at most eight distinct configurations and 140 training epochs.",
+    "matched_lr_diagnostic": "The mandatory LR 0.001 screen provides a same-LR 10-epoch seed-42 comparison. An all-six fixed-0.001 study would answer a narrower recipe-swap question, but failure there would not establish transformer-family inferiority.",
+    "fairness_limit": "EfficientNet had a three-LR screen at 128px/bilinear plus architecture/preprocessing search; this prospective ViT screen uses 224px/bicubic and known prior outcomes. This is a comparison of family-tuned pipelines under matched data and the main schedule, not identical HPO histories or an architecture-only causal experiment."
+  },
+  "preserved_comparison": {
+    "training_sizes": [
+      5000,
+      10000,
+      19994
+    ],
+    "seeds": [
+      42,
+      123
+    ],
+    "tuning_rows": 5996,
+    "membership": "Reuse byte-identical existing nested train memberships and tuning order/labels. No sample replacement, confirmation access, official ImageNet validation or newly chosen thresholds.",
+    "shared_recipe": "224px whole-photo bicubic input from the audited cache; unchanged normalization, flip/jitter, batch 64, class-weight formula, AdamW/weight decay 0.0001, clipping 1, two-epoch warmup and 20-epoch cosine horizon. Retain the existing BF16 training and canonical finite FP32 evaluation policies, recording actual execution settings.",
+    "primary": "Last-three-epoch tuning BA (epochs 18-20), each seed and mean of seeds, plus paired architecture differences at each size. No photo bootstrap interval for the primary: reused EfficientNet does not retain all three epochs' predictions.",
+    "secondary": "Saved selected-best tuning predictions permit separately labelled paired seven-stratum photo bootstrap comparisons, conditional on fixed seeds, memberships and tuning-selected checkpoints. No ensemble substitution or seed-population confidence claim.",
+    "interpretation": "Tuning/HPO exposure makes these exploratory validation results. Fixed epochs do not equate FLOPs, wall time or updates across sizes. Report actual costs and every size/seed; no fresh-test, universal-family ranking, pure-data causality or future-accuracy guarantee."
+  },
+  "runtime_admission": {
+    "measured_by_this_reviewer": false,
+    "launch_go": false,
+    "requirement": "Root must profile the exact factory at 224px/batch64 on training IDs only using discarded weights, observe finite gradients, full tuning-evaluation cost, peak GPU memory and total declared eight-configuration budget before any quality screen.",
+    "caution": "A compact parameter count is not a memory or speed measurement. The paper's V100 inference throughput does not predict RTX 5070 Ti batch-64 training. Do not silently reduce only this model's batch, seed count or epochs to fit.",
+    "environment": "Parent repaired the Python launcher and installed pinned timm; parity with the frozen EfficientNet execution is a separate mandatory gate after this runtime change."
+  },
+  "local_observations": {
+    "direct_metadata": {
+      "timm": "1.0.30",
+      "torch": "2.14.1+cu132",
+      "torchvision": "0.29.1+cu132",
+      "numpy": "2.5.3"
+    },
+    "installed_source_refs": [
+      ".venv/Lib/site-packages/timm/models/deit.py:130-141,253-260",
+      ".venv/Lib/site-packages/timm/models/vision_transformer.py:722-765",
+      "models/cat_ViT.py:22-31"
+    ],
+    "sources_sha256": {
+      "timm_deit_py": "5d064ca39779594015156daabed7ec55cd8443ebcd9fd3fad33420de200976af",
+      "timm_vision_transformer_py": "88891e4af894a7797b2d625db1be93c85c9843110d8491fd6aba927320b06df7",
+      "original_cat_ViT_py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492"
+    },
+    "parent_reported_install": {
+      "timm_wheel_sha256": "c8e27adf6801a2fdfb570dbbdd171f2f084756eefc673df8cfaab06bd14864f3",
+      "note": "Wheel hash and actual CPU parameter count are attributed to parent; this reviewer independently read installed package metadata and factory source only."
+    },
+    "runtime_change": "Initial metadata-only Python launch was blocked by Application Control; this reviewer did not bypass it. The parent subsequently recorded a standard signed-Python venv repair with no policy change. runtime-repair.json reports parity pending; this research review does not certify that gate."
+  },
+  "unchanged_prior_bindings": {
+    "scaling_protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "scaling_data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "nested_folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "EfficientNet_scaling_results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+    "hashes_rechecked_by_this_reviewer": true
+  },
+  "findings": [],
+  "remaining_gates": [
+    "Freeze actual new protocol, factory/dependency/config hashes and deterministic tie rule.",
+    "Independent adapter/data/resume audit and finite train-only runtime/budget admission.",
+    "Repaired-runtime parity with the six frozen EfficientNet validation predictions before quality screens.",
+    "Prospective analysis and independent prelaunch approvals; actual results audit remains separate."
+  ],
+  "conclusion": "Research GO for scratch non-distilled DeiT-Tiny and the bounded three-LR protocol. No accuracy, runtime or quality-launch assurance; no model or holdout was accessed by this reviewer."
+}
