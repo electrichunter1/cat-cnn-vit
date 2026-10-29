@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-10-29T04:28:22.668335+00:00",
+  "read_only": true,
+  "windows_slide_writes_performed": false,
+  "presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "presentation_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit?usp=drivesdk",
+  "observed_title": "FYS 54I Max Nguyen CNN and ViT \u2014 three-slide GPU update \u2014 October 28 2026",
+  "observed_modified_time": "2026-10-28T22:19:32.767Z",
+  "observed_revision_id": "63nvxCFPzIeDJQ",
+  "observed_slide_count": 3,
+  "observed_slide_ids": [
+    "audit_20261028_1",
+    "audit_20261028_3",
+    "audit_20261028_2"
+  ],
+  "observed_content_scope": "Historical cropped-source explanation and cropped model results. Final corrected6-slide update is not yet present.",
+  "mac_coordinator_status": "Unreachable on current and previous heartbeat checks. No new final export is published inorigin/main.",
+  "existing_handoff_constraint": "Mac coordinator owns all nativeSlides writes; do not edit either deck fromWindows.",
+  "user_clarification_requested": "Finish existing finaldeck onWindows or reconnectCodex onMac. Await reply before dependent slide writes.",
+  "proposed_maximum_six_roles": [
+    "Whole-photo input and basic CNN/ViT workflow",
+    "GitHub project integration and actualWindowsGPU run record",
+    "Four-size full-frame results table in prior metric format",
+    "Matched-full-frame1mquality comparison, including ViT decline",
+    "Frozen dog false-positive diagnostic with actualmapcontrols",
+    "Frozen desk-cat false-negative diagnostic with actualmapcontrols"
+  ],
+  "data_and_assets_ready_receipt": "ready-for-slides.json",
+  "separate_progress_snapshot_preserved": "17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU"
+}
