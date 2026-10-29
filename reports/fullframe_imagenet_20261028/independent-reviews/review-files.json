@@ -1,0 +1,14 @@
+{
+  "EXPLANATION-CLOSURE-c4ca96e.md": "94ba3db26151b2058ac8a9b5441685e731cf9c789f8cb5e154532d5808c33142",
+  "gpu-runtime-measurement-closure-c4ca96e.md": "7e0e2395b2da11f9d502037aa63a8fdacd9a0a7d090e2ddeacb76b8a85831f70",
+  "training-logic-independent-audit-28142a0.md": "e2c20cc94a4d54845a55e5e0b5dabd9a59d1025d238ad2761f31184306a3231b",
+  "training-replay-matrix-audit-481abcb.md": "b4817180117df5a163ee7a2c853752f08d5e7e0f22bd7f9746e895a3f52ae090",
+  "PAIRED-SOURCE-EXECUTION-REVIEW-481abcb.md": "0f6dc09d5cb1e664b0211d09ec3d83e2daff103ea358b4c50943fa18def52100",
+  "training-result-verifier-audit-54fba69.md": "90e7fc86613286e16394cb51038d87d9f423d898b43ae699a6f499dbb9fb80d5",
+  "STREAMING-REVIEW-4c46011.md": "de811630d037e9bcec36dc6a92134c5675364756ee354eedac4a9bc0a35afd90",
+  "README.md": "92037116c341f37c02dbc6ade595c9a6cea3448d29ed6f2a072f54dacd491cbd",
+  "training-replay-closure-audit-967bf44.md": "ff7544eaf77ce53eff54ef7b0c1a96e3b456ed0f985ab7663bd905bfff270404",
+  "gpu-final-confirmation-review.md": "0b3b2efddb0e310df691502271f87fc09e7111cefb8c37d3f07848d32236fe3c",
+  "gpu-confirmation-independent-recomputation.json": "d11fe6ea7cfa8ff82e6d7c48a414623a178f828387c25410ed1a06fbd1b671d0",
+  "training-preparation-script-audit-4c46011.md": "35d839f9fc503a3993f46d05ba22ba9b0ff7f4390402576a615bd5a4ea3ced11"
+}

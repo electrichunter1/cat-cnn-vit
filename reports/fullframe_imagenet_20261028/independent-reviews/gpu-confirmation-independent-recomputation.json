@@ -1,0 +1,169 @@
+{
+  "reviewed_head": "d45340ce5ef691ec9666e0225aee884c7f7975e5",
+  "source_commit": "b649412bb55f084d6bee933545c76cdf50e5a48d",
+  "artifact_sha256": "af6ddb04067db8680e75b7fdba985546c2ad21c1e83b6c921f102dd3974ad4a7",
+  "source_files_compared_current_and_git": 122,
+  "source_files_raw_hash_equal": 121,
+  "source_line_ending_only_differences": [
+    {
+      "file": ".gitattributes",
+      "cause": "Windows CRLF checkout versus Mac/Git LF; text identical",
+      "windows_sha256": "dc189dfda271ec39ad5f6d114810dcea0dc71b683c545c57c342ace03ea29e50",
+      "mac_and_git_lf_sha256": "3c38f926d714a6b699df4ad272a1830ca0abea92474806bdf1f188646dc0ec39",
+      "windows_hash_equals_crlf_git_text": true
+    }
+  ],
+  "all_executable_sources_match": true,
+  "retained_trial_count": 18,
+  "retained_trial_receipt_gates_passed": true,
+  "measured_visit_order_sha256": "ed2482cebbcfc24cfd835bdd580397baaca6a3f74fb0cf76656a20fbf8c4d218",
+  "timings": [
+    {
+      "model": "cnn",
+      "mode": "streamed_baseline",
+      "workers": 2,
+      "median_images_per_second": 7923.4032230142675,
+      "seconds": [
+        12.949335400000564,
+        12.908443199994508,
+        12.923739599995315
+      ],
+      "setup_seconds": null,
+      "peak_allocated_gib_max": 1.6363410949707031
+    },
+    {
+      "model": "cnn",
+      "mode": "streamed_combined_finite_cached_normalization",
+      "workers": 2,
+      "median_images_per_second": 8098.567090629551,
+      "seconds": [
+        12.650533599997289,
+        12.639377900006366,
+        12.644212100000004
+      ],
+      "setup_seconds": 0.0007747999916318804,
+      "peak_allocated_gib_max": 1.6363420486450195
+    },
+    {
+      "model": "cnn",
+      "mode": "gpu_resident_upper_bound",
+      "workers": 0,
+      "median_images_per_second": 8325.76642582806,
+      "seconds": [
+        12.299167999997735,
+        12.310919499999727,
+        12.287021700001787
+      ],
+      "setup_seconds": 1.6923518999974476,
+      "peak_allocated_gib_max": 3.992194175720215
+    },
+    {
+      "model": "vit",
+      "mode": "streamed_baseline",
+      "workers": 2,
+      "median_images_per_second": 16073.204909465674,
+      "seconds": [
+        6.502162399992812,
+        6.278011000002152,
+        6.370851400002721
+      ],
+      "setup_seconds": null,
+      "peak_allocated_gib_max": 0.5421838760375977
+    },
+    {
+      "model": "vit",
+      "mode": "streamed_combined_finite_cached_normalization",
+      "workers": 2,
+      "median_images_per_second": 17477.947830847996,
+      "seconds": [
+        5.901526400004514,
+        5.824816300009843,
+        5.8588114000012865
+      ],
+      "setup_seconds": 0.0007542999956058338,
+      "peak_allocated_gib_max": 0.5421848297119141
+    },
+    {
+      "model": "vit",
+      "mode": "gpu_resident_upper_bound",
+      "workers": 0,
+      "median_images_per_second": 19226.607461719974,
+      "seconds": [
+        5.321641099988483,
+        5.348958999995375,
+        5.325952600003802
+      ],
+      "setup_seconds": 1.6657116999995196,
+      "peak_allocated_gib_max": 2.8980369567871094
+    }
+  ],
+  "gains": [
+    {
+      "model": "cnn",
+      "streamed_throughput_gain_percent": 2.210715051160128,
+      "streamed_fixed_work_time_reduction_percent": 2.1628995062343392,
+      "resident_gain_vs_streamed_baseline_percent": 5.078161384556212,
+      "resident_gain_vs_streamed_optimized_percent": 2.8054263508095145
+    },
+    {
+      "model": "vit",
+      "streamed_throughput_gain_percent": 8.73965664778562,
+      "streamed_fixed_work_time_reduction_percent": 8.03723031432213,
+      "resident_gain_vs_streamed_baseline_percent": 19.61900299297017,
+      "resident_gain_vs_streamed_optimized_percent": 10.004948222729283
+    }
+  ],
+  "numerical_checks": {
+    "cnn": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 2.592455712147057e-05,
+        "gradient_cosine": 0.9999465942382812,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "baseline_vs_optimized_one_update_max_parameter_difference": 0.0,
+      "baseline_vs_optimized_one_update_optimizer_difference": 0.0,
+      "resident_vs_streamed_one_update_model_state_difference": 0.0,
+      "resident_vs_streamed_one_update_optimizer_difference": 0.0,
+      "maximum_one_update_loss_difference": 0.0,
+      "exact_native_rollout_max_logit_error": null,
+      "passed": true
+    },
+    "vit": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 0.0009517688304185867,
+        "gradient_cosine": 0.999943733215332,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "baseline_vs_optimized_one_update_max_parameter_difference": 0.0,
+      "baseline_vs_optimized_one_update_optimizer_difference": 0.0,
+      "resident_vs_streamed_one_update_model_state_difference": 0.0,
+      "resident_vs_streamed_one_update_optimizer_difference": 0.0,
+      "maximum_one_update_loss_difference": 0.0,
+      "exact_native_rollout_max_logit_error": 4.470348358154297e-07,
+      "passed": true
+    }
+  },
+  "resident_input_parity": {
+    "passed": true,
+    "images_compared_byte_for_byte": 51200,
+    "labels_and_original_row_order_equal": true,
+    "original_identity_mapping": "Equal cache-row order references the same SHA256-verified source-manifest filename/label mapping",
+    "visit_order_sha256": "e05b131d93bf74ff7ae3338d3b07d46c07840e5b877799a8c2fbb1865e32a190"
+  },
+  "cache_verified_before_timing": {
+    "passed": true,
+    "checked_at_utc": "2026-10-28T23:30:02.574583+00:00",
+    "checked_before_timing": true,
+    "files": [
+      "source-dimensions.npy",
+      "train-images.npy",
+      "train-labels.npy"
+    ]
+  },
+  "quality_training_go": false,
+  "verification_boundary": "Independent receipt arithmetic/hash/source review on Mac only; live CUDA and cache bytes checked by Windows runner, not rerun on Mac. Full-source/cache/split audit and sustained throughput remain pending."
+}
