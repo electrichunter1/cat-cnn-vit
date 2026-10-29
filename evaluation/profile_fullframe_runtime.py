@@ -85,7 +85,7 @@ def profile_trace(name, loader, weights, path):
         del model, optimizer
 
 
-def verify_telemetry(path, gpu_name, *, expected_start=None, expected_end=None):
+def verify_telemetry(path, gpu_name, *, expected_start=None, expected_end=None, restrict_to_window=False):
     samples, dropped = [], 0
     with path.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle, skipinitialspace=True):
@@ -99,6 +99,11 @@ def verify_telemetry(path, gpu_name, *, expected_start=None, expected_end=None):
                 samples.append({"timestamp": stamp, "gpu_percent": utilization, "memory_mib": memory})
             except (KeyError, TypeError, ValueError, AttributeError):
                 dropped += 1
+    if restrict_to_window:
+        if expected_start is None or expected_end is None:
+            raise ValueError("Per-trial telemetry requires explicit window bounds")
+        window_start, window_end = datetime.fromisoformat(expected_start), datetime.fromisoformat(expected_end)
+        samples = [s for s in samples if window_start <= datetime.fromisoformat(s["timestamp"]) <= window_end]
     if len(samples) < 2 or dropped > max(1, len(samples) // 5) or not max(s["gpu_percent"] for s in samples) > 0:
         raise RuntimeError("NVIDIA telemetry does not contain sustained valid samples from the selected GPU")
     stamps = [datetime.fromisoformat(s["timestamp"]) for s in samples]
@@ -119,6 +124,8 @@ def verify_telemetry(path, gpu_name, *, expected_start=None, expected_end=None):
             warnings.append("Samples do not cover the measurement window")
     return {"path": str(path.resolve()), "sha256": sha256(path), "valid_samples": len(samples),
             "dropped_malformed_samples": dropped, "first_sample": samples[0], "last_sample": samples[-1],
+            "sample_scope": "Actual synchronized trial interval" if restrict_to_window else "Entire monitoring interval, including numerical checks, all trials and optional profiling",
+            "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
             "expected_start": expected_start, "expected_end": expected_end,
             "sample_span_seconds": (stamps[-1] - stamps[0]).total_seconds(),
             "largest_sample_gap_seconds": max(gaps), "coverage_complete": not warnings,
@@ -135,16 +142,19 @@ def full_trial(name, loader, weights, trial_number):
     try:
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
+        started_at_utc = now()
         start = time.perf_counter()
         result = train_epoch(model, loader, torch.device("cuda"), optimizer, weights,
                              epoch=trial_number, **options(name))
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - start
+        completed_at_utc = now()
         if result["images"] != 1000000 or result["unique_ids_visited"] != 1000000 or not result["coverage_complete"]:
             raise RuntimeError("Full randomized training-cache coverage failed")
         if result["optimizer_steps"] != len(loader):
             raise RuntimeError("Successful update count differs")
-        return {"trial": trial_number, "seconds": elapsed, "images_per_second": 1000000 / elapsed,
+        return {"trial": trial_number, "started_at_utc": started_at_utc, "completed_at_utc": completed_at_utc,
+                "seconds": elapsed, "images_per_second": 1000000 / elapsed,
                 "images": result["images"], "unique_ids": result["unique_ids_visited"],
                 "optimizer_steps": result["optimizer_steps"], "coverage_complete": True,
                 "visited_id_order_sha256": result["visited_id_order_sha256"],
@@ -202,6 +212,8 @@ def main():
               "actual_fixed_settings": fixed,
               "runtime_candidate_overrides": "Worker settings and the two optimized runtime options are explicit candidates; they do not rewrite the supplied candidate protocol. Final launch protocol must bind the selected options.",
               "worker_plan": args.workers, "trials_per_model_worker": args.trials,
+              "loader_startup": {},
+              "memory_scope": "Per-trial PyTorch allocated peak includes the active model/optimizer and fixed weights. PyTorch reserved memory reflects this process's allocator history. NVIDIA device-used memory also includes CUDA context and other Windows GPU users; it is not model-exclusive VRAM.",
               "numerical_checks": {}, "results": [], "profiles": {}, "complete": False}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     telemetry_path = args.output.with_suffix(".gpu.csv")
@@ -227,6 +239,21 @@ def main():
                         report["numerical_checks"][name] = numerical_check(name, check_loader, weights)
                 finally:
                     close_loader(check_loader)
+                # Start persistent workers once outside every timed epoch. The
+                # actual timed iterator resets to the declared trial epoch and
+                # train_epoch still proves complete, paired once-per-ID visits.
+                for worker, loader in loaders.items():
+                    loader.batch_sampler.set_epoch(0)
+                    startup_at = now()
+                    startup_start = time.perf_counter()
+                    iterator = iter(loader)
+                    first = next(iterator)
+                    report["loader_startup"][str(worker)] = {
+                        "started_at_utc": startup_at, "seconds": time.perf_counter() - startup_start,
+                        "first_batch_images": len(first[1]), "excluded_from_trial_timing": True,
+                        "scope": "Initial worker creation and first prefetched CPU batch; no model updates. OS-cache state is not reset."}
+                    del first, iterator
+                write_report(args.output, report)
                 for trial in range(args.trials):
                     names = ("cnn", "vit") if trial % 2 == 0 else ("vit", "cnn")
                     workers = args.workers if trial % 2 == 0 else list(reversed(args.workers))
@@ -235,9 +262,8 @@ def main():
                             if telemetry.poll() is not None:
                                 raise RuntimeError("NVIDIA telemetry stopped during measurements")
                             loader = loaders[worker]
-                            row = {"model": name, "workers": worker, "started_at_utc": now(),
+                            row = {"model": name, "workers": worker,
                                    **full_trial(name, loader, weights, trial + 1)}
-                            row["completed_at_utc"] = now()
                             report["results"].append(row)
                             write_report(args.output, report)
                             print(json.dumps(row), flush=True)
@@ -279,10 +305,17 @@ def main():
     telemetry_summary = verify_telemetry(telemetry_path, report["gpu"],
                                          expected_start=report["telemetry_started_at_utc"],
                                          expected_end=report["telemetry_ended_at_utc"])
-    report.update(complete=telemetry_summary["coverage_complete"], ready_for_launch_review=telemetry_summary["coverage_complete"],
+    for row in report["results"]:
+        try:
+            row["gpu_telemetry"] = verify_telemetry(telemetry_path, report["gpu"], expected_start=row["started_at_utc"],
+                                                    expected_end=row["completed_at_utc"], restrict_to_window=True)
+        except (ValueError, RuntimeError) as error:
+            row["gpu_telemetry"] = {"coverage_complete": False, "error": str(error)}
+    ready = telemetry_summary["coverage_complete"] and all(r["gpu_telemetry"]["coverage_complete"] for r in report["results"])
+    report.update(complete=ready, ready_for_launch_review=ready,
                   completed_at_utc=now(), combined_median_epoch_seconds=totals,
                   recommended_workers=min(w for w in totals if totals[w] <= totals[best] * 1.02),
-                  worker_selection_rule="Minimize sum of CNN/ViT median full-epoch seconds; within 2% use fewer workers. Trial timing includes model/optimizer first update, loading, transfers and training metrics; excludes model construction and separate profiler.",
+                  worker_selection_rule="Minimize sum of CNN/ViT median full-epoch seconds; within 2% use fewer workers. Trial timing includes model/optimizer first update, loading, transfers and training metrics; excludes model construction, separately recorded initial loader startup and optional profiler.",
                   telemetry=telemetry_summary)
     write_report(args.output, report)
     return 0 if report["complete"] else 2

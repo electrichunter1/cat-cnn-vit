@@ -384,5 +384,21 @@ class MatrixVerificationTests(unittest.TestCase):
             self.verify()
 
 
+class ExplanationScalarCertificateTests(unittest.TestCase):
+    def test_nonfinite_negative_or_excessive_scalar_metadata_cannot_pass(self):
+        metadata = {"selected_examples": [{"cnn_saved_prediction": 1, "cnn_live_prediction": 1,
+                                           "vit_saved_prediction": 0, "vit_live_prediction": 0,
+                                           "cnn_score_abs_error": 0., "vit_score_abs_error": 1e-6}],
+                    "equivalence": {"rollout_max_logit_abs_error": 1e-6}}
+        cross.validate_explanation_scalars(metadata)
+        for key in ("cnn_score_abs_error", "vit_score_abs_error", "rollout_max_logit_abs_error"):
+            for invalid in (float("nan"), float("inf"), float("-inf"), -1., 2.01e-5, "nan"):
+                modified = copy.deepcopy(metadata)
+                target = modified["equivalence"] if key.startswith("rollout") else modified["selected_examples"][0]
+                target[key] = invalid
+                with self.subTest(key=key, invalid=invalid), self.assertRaisesRegex(ValueError, "finite"):
+                    cross.validate_explanation_scalars(modified)
+
+
 if __name__ == "__main__":
     unittest.main()

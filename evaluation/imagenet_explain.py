@@ -49,6 +49,19 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def require_finite(name, *values):
+    """NaN comparisons never establish numerical equivalence or valid maps."""
+    for value in values:
+        if isinstance(value, dict):
+            require_finite(name, *value.values())
+        elif isinstance(value, (tuple, list)):
+            require_finite(name, *value)
+        else:
+            finite = bool(torch.isfinite(value).all()) if isinstance(value, torch.Tensor) else bool(np.isfinite(value).all())
+            if not finite:
+                raise RuntimeError(f"Nonfinite {name}; refusing comparison or export")
+
+
 def load_cache(images_path, labels_path):
     """Validate metadata and labels without loading the whole image cache into RAM."""
     images = np.load(images_path, mmap_mode="r", allow_pickle=False)
@@ -182,6 +195,7 @@ def checked_checkpoint(path, expected_name, device="cpu"):
 
 def figure(pixels, maps, path, caption=None, content_rectangle=None):
     """Five equal square panels; slide versions have no baked-in narrative labels."""
+    require_finite("figure pixels/maps", pixels, maps)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -242,7 +256,7 @@ def write_csv(path, records):
         writer.writerows(records)
 
 
-def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=False):
+def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=False, metadata_sha256=None):
     validate_checkpoint_execution(checkpoint)
     mode = checkpoint_preprocessing(checkpoint)
     protocol = checkpoint.get("training_config", {}).get("protocol", {})
@@ -250,7 +264,13 @@ def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=Fals
     expected_spec = checkpoint.get("preprocessing_spec")
     if mode == "letterbox" and metadata is None:
         raise ValueError("Full-frame explanations require the actual cache audit/preprocessing spec")
+    if expected_source and metadata is None:
+        raise ValueError("ImageNet explanations require the actual audited cache provenance")
+    if protocol.get("cache_audit_sha256") is not None and metadata_sha256 is None:
+        raise ValueError("ImageNet checkpoint requires the actual cache audit hash")
     mismatch = []
+    if metadata_sha256 is not None and protocol.get("cache_audit_sha256") is not None and metadata_sha256 != protocol["cache_audit_sha256"]:
+        mismatch.append("cache_audit_sha256")
     if metadata is not None:
         for key, value in expected_source.items():
             if metadata.get(key) != value:
@@ -262,6 +282,7 @@ def validate_cache_contract(checkpoint, metadata, allow_cross_preprocessing=Fals
     if mismatch and not allow_cross_preprocessing:
         raise ValueError("Checkpoint/cache preprocessing contract differs; explicit --allow-cross-preprocessing is only for fixed-checkpoint input controls")
     return {"checkpoint_mode": mode, "expected_source": expected_source, "expected_spec": expected_spec,
+            "expected_cache_audit_sha256": protocol.get("cache_audit_sha256"), "supplied_metadata_sha256": metadata_sha256,
             "cache_source": {key: metadata.get(key) for key in ("dataset", "revision", "input_preprocessing", "preprocessing_spec")} if metadata else None,
             "mismatched_fields": mismatch, "explicit_cross_preprocessing_override": bool(mismatch and allow_cross_preprocessing),
             "legacy_no_source_provenance": not bool(expected_source or expected_spec)}
@@ -275,10 +296,11 @@ def verify_cache_file(path, metadata):
 
 
 def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output, device_name, batch_size,
-                          source_metadata=None, allow_cross_preprocessing=False):
+                          source_metadata=None, allow_cross_preprocessing=False, source_metadata_sha256=None):
     device = choose_device(device_name)
     model, checkpoint = checked_checkpoint(checkpoint_path, name, device)
-    input_contract = validate_cache_contract(checkpoint, source_metadata, allow_cross_preprocessing)
+    input_contract = validate_cache_contract(checkpoint, source_metadata, allow_cross_preprocessing,
+                                             metadata_sha256=source_metadata_sha256)
     rows = []
     confusion = torch.zeros((2, 2), dtype=torch.int64)
     with torch.inference_mode(), checkpoint_execution(checkpoint):
@@ -286,6 +308,7 @@ def cross_domain_evaluate(checkpoint_path, name, images, labels, indices, output
             current = indices[start:start + batch_size]
             logits = model(tensor_from_cache(images, current).to(device))
             scores = logits.softmax(1).cpu()
+            require_finite("cross-domain logits/scores", logits, scores)
             predicted = logits.argmax(1).cpu().numpy()
             for index, pred, score in zip(current, predicted, scores[:, 1].numpy()):
                 source_label = int(labels[index])
@@ -320,7 +343,7 @@ def main(argv=None):
     parser.add_argument("--explanation-device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--rollout-gelu-approximation", choices=("none", "tanh"), default="none",
                         help="Reconstruction only; must pass unchanged-model logit equivalence. Windows fused CUDA forward uses tanh in the measured build.")
-    parser.add_argument("--source-metadata", type=Path, help="Optional cache/dataset provenance JSON to retain in the methods record")
+    parser.add_argument("--source-metadata", type=Path, help="Audited cache JSON, required for ImageNet checkpoints and bound to actual input files")
     parser.add_argument("--source-dimensions", type=Path, help="Audited oriented original width,height array for full-frame padding rectangles")
     parser.add_argument("--allow-cross-preprocessing", action="store_true",
                         help="Explicit fixed-checkpoint crop/full-frame input control; all mismatches are recorded")
@@ -352,14 +375,18 @@ def main(argv=None):
     checkpoints = {name: pair[1] for name, pair in loaded.items()}
     checkpoint_hashes = {name: sha256(path) for name, path in paths.items()}
     source_metadata = None
+    source_metadata_hash = None
     if args.source_metadata is not None:
         source_metadata = json.loads(args.source_metadata.read_text(encoding="utf-8"))
-    contracts = {name: validate_cache_contract(checkpoints[name], source_metadata, args.allow_cross_preprocessing) for name in paths}
+        source_metadata_hash = sha256(args.source_metadata)
+    contracts = {name: validate_cache_contract(checkpoints[name], source_metadata, args.allow_cross_preprocessing,
+                                              metadata_sha256=source_metadata_hash) for name in paths}
+    if source_metadata is not None:
+        verify_cache_file(args.images, source_metadata)
+        verify_cache_file(args.labels, source_metadata)
     dimensions = None
     identities = None
     if any(c["checkpoint_mode"] == "letterbox" for c in contracts.values()) or (source_metadata and source_metadata.get("input_preprocessing") == "letterbox"):
-        verify_cache_file(args.images, source_metadata)
-        verify_cache_file(args.labels, source_metadata)
         if source_metadata.get("input_preprocessing") == "letterbox":
             validate_full_frame_spec(source_metadata.get("preprocessing_spec"))
             if args.source_dimensions is None:
@@ -389,8 +416,10 @@ def main(argv=None):
         with checkpoint_execution(checkpoints["vit"]):
             rollout, vit_logits, attention = vit_rollout(models["vit"], x, args.rollout_gelu_approximation)
             normal_vit_logits = predict(models["vit"], x)[0]
+        require_finite(f"Grad-CAM, rollout, native/instrumented logits and attention at index {index}",
+                       cam, cnn_logits, rollout, vit_logits, normal_vit_logits, attention)
         rollout_error = float((vit_logits - normal_vit_logits).abs().max())
-        if rollout_error > 2e-5:
+        if not np.isfinite(rollout_error) or rollout_error > 2e-5:
             raise RuntimeError(f"Instrumented ViT forward is not equivalent at cache index {index}: {rollout_error}")
         max_rollout_error = max(max_rollout_error, rollout_error)
         maps.update(cnn_gradcam=cam, vit_rollout=rollout)
@@ -405,13 +434,15 @@ def main(argv=None):
         for name in paths:
             with checkpoint_execution(checkpoints[name]):
                 score_map, margin_map, logits = occlusion(models[name], x)
+            require_finite(f"{name} occlusion maps/logits at index {index}", score_map, margin_map, logits)
             live_score = float(logits.softmax(1)[0, 1])
+            require_finite(f"{name} live score at index {index}", live_score)
             saved = predictions[name][index]
             live_prediction = int(logits.argmax(1)[0])
             if live_prediction != saved["prediction"]:
                 raise RuntimeError(f"Saved prediction disagrees with replayed raw-logit argmax for {name} index {index}: saved={saved['prediction']}, live={live_prediction}. A rounded softmax score alone cannot resolve this boundary.")
             score_error = abs(live_score - saved["cat_score"])
-            if score_error > args.score_tolerance:
+            if not np.isfinite(score_error) or score_error > args.score_tolerance:
                 raise RuntimeError(f"Checkpoint/cache/prediction mismatch for {name} index {index}: |ΔP(cat)|={score_error}")
             if name == "cnn":
                 torch.testing.assert_close(cnn_logits, logits, atol=2e-5, rtol=1e-5)
@@ -467,7 +498,8 @@ def main(argv=None):
             cross_domain[name] = cross_domain_evaluate(path, name, images, labels,
                                                        sorted(predictions[name]), output,
                                                        args.cross_domain_device, args.batch_size,
-                                                       source_metadata, args.allow_cross_preprocessing)
+                                                       source_metadata, args.allow_cross_preprocessing,
+                                                       source_metadata_sha256=source_metadata_hash)
     if any(sha256(path) != checkpoint_hashes[name] for name, path in paths.items()):
         raise RuntimeError("A supplied checkpoint changed during explanation")
     if args.fixed_indices and sha256(args.fixed_indices) != fixed_selection_hash:
@@ -480,6 +512,7 @@ def main(argv=None):
                   "shape": list(images.shape), "image_dtype": str(images.dtype), "label_dtype": str(labels.dtype),
                   "comparison_prediction_rows": len(predictions["cnn"]),
                   "source_metadata": source_metadata,
+                  "source_metadata_sha256": source_metadata_hash,
                   "scope": "Actual cached 128x128 RGB inputs; full-frame caches retain the entire resized photo with padding. Original full-resolution source files are separate."},
         "binary_task": {"positive_source_classes_zero_based": list(CAT_SOURCE_LABELS),
                         "negative_scope": "Other ImageNet source classes; not independently verified absence of domestic cats in the scene.",
@@ -523,7 +556,7 @@ def main(argv=None):
                         "Post-hoc inspection reuses test data; future tuning needs an independent final holdout."],
         "elapsed_seconds": time.time() - start,
     }
-    (output / "methods_and_equivalence.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (output / "methods_and_equivalence.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     lines = ["# Explanations of the cached ImageNet test inputs", "",
              "This is analysis of saved checkpoints. Figures show actual cached 128 x 128 inputs. A full-frame cache retains the entire resized photo with padding; original full-resolution files are separate. Cyan dashed rectangles mark photo bounds, with padding outside.", "",
              "Five panels: actual cached input; CNN Grad-CAM of the cat-minus-noncat margin; **class-agnostic** ViT rollout; signed CNN occlusion; signed ViT occlusion.", "",
@@ -538,7 +571,7 @@ def main(argv=None):
         lines += [f"## Cache index {row['index']} · source class {row['source_label']}", "", f"![Matched model explanations]({row['figure']})", ""]
     (output / "README.md").write_text("\n".join(lines), encoding="utf-8")
     print(json.dumps({"output": str(output), "examples": len(evidence),
-                      "rollout_max_logit_abs_error": max_rollout_error, "elapsed_seconds": time.time() - start}), flush=True)
+                      "rollout_max_logit_abs_error": max_rollout_error, "elapsed_seconds": time.time() - start}, allow_nan=False), flush=True)
 
 
 if __name__ == "__main__":

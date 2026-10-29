@@ -1,22 +1,22 @@
 {
-  "checked_at_utc": "2026-10-29T00:21:55.965919+00:00",
+  "checked_at_utc": "2026-10-29T00:42:59.014552+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_download": {
-    "verified_files": 149,
+    "verified_files": 179,
     "expected_files": 326,
-    "verified_bytes": 71368951835,
+    "verified_bytes": 85099550398,
     "expected_bytes": 153248194711,
-    "verified_parquet_files": 147,
+    "verified_parquet_files": 177,
     "completed": false
   },
   "prepared_prefix": {
     "train": {
-      "verified_prepared_shards": 147,
-      "rows": 607551
+      "verified_prepared_shards": 177,
+      "rows": 731541
     },
     "validation": {
       "verified_prepared_shards": 0,
@@ -38,12 +38,14 @@
     "strict_verifier": "Independent review findings closed: canonical cache binding and exact executable receipt coverage. Actual full-data/run certification still pending.",
     "maps": "Independent actual-letterbox fixture verified pixel-derived photo bounds, filename export, fixed slide order and native/rollout equivalence. Three selection/wording edge cases subsequently fixed.",
     "full_test_suite": {
-      "tests": 119,
-      "passed": 117,
+      "tests": 130,
+      "passed": 128,
       "skipped": 2,
       "skip_scope": "Windows symlink fixtures",
       "actual_cuda_tests_ran": true
-    }
+    },
+    "nonfinite_map_guard": "Independent Mac probe found a synthetic NaN-head acceptance path, not an observed trained-model failure. Fixed explicit finite checks for native/instrumented logits, live scores, all maps/attention, cross-domain scores and strict JSON; independent Windows review passed actual corrupt-head CLI regression. Historical scalar certificates now require finite nonnegative errors within unchanged2e-5 tolerance; tiny modified-metadata regression added.",
+    "full_test_log": "work/fullframe-all-tests-final-published.log"
   },
   "pilot_disclosure": {
     "receipt": "pilot-internal-reserve-disclosure.json",
@@ -67,13 +69,17 @@
     "Independent final review and at-most-six-slide final update"
   ],
   "reviewed_file_sha256": {
-    "evaluation/verify_imagenet_scale_results.py": "e5fa0135e46f2451dbc282f07db3ec64861ba339ee94d36bc1a61492ad3ac80a",
-    "evaluation/verify_cross_domain_results.py": "f7460399d062719aa28ca063824335643f47c4e61aee5df786f7dbcf7afb7805",
-    "evaluation/imagenet_explain.py": "7b346966a3189391465d5701edb009574a0ef08f644e3d92853677a28e6c9967",
+    "evaluation/verify_imagenet_scale_results.py": "e0d7f1f87d4757e6b6fd0b41c1cf2710e4cbbdd471253927f4da41f110506485",
+    "evaluation/verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+    "evaluation/imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
     "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
     "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
-    "evaluation/profile_fullframe_runtime.py": "740aa098227f3fb16d904a01e45802878bf5c6169baf762b0f59a9b1e27e3a06",
-    "evaluation/test_fullframe_runtime.py": "97fbe631804b92f1a93fb274b7c981d37a9b4f3b77725afc3a937d185652844c"
+    "evaluation/profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+    "evaluation/test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+    "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+    "evaluation/replay_imagenet_scale_results.py": "af730e8b809a986ba59d8f0f15190fd9a4ad07e1eaa210e2112a5b4924b5fec3",
+    "evaluation/test_fullframe_replay.py": "2e798ac4e0dbf41a5218c6e3148e2363d8e7c54e1d6e1cc2926a02df4cc7c467",
+    "evaluation/test_fullframe_result_verification.py": "6debdd44a88920576947efa815d9464a0f271ea8ba48112e1a7e43ba7e71a001"
   },
   "progress_pdf": {
     "path": "reports/progress_update_20261028/Progress-Update.pdf",
@@ -83,8 +89,8 @@
   },
   "runtime_profile_code": {
     "module": "evaluation.profile_fullframe_runtime",
-    "independent_review": "GO for planned workers2/4 after complete data/frozen receipts and clean source commit; actual GPU timing not run yet",
-    "cpu_telemetry_tests_passed": 4,
+    "independent_review": "Windows independent bounded code GO; Mac-requested loader-startup separation and per-trial timestamp/telemetry corrections implemented and reviewed locally. Actual corpus execution remains pending.",
+    "cpu_telemetry_tests_passed": 5,
     "runtime_options": {
       "workers": [
         2,
@@ -96,7 +102,21 @@
     "scope": "Different seeded epoch orders shared across settings/models; exact frozen training IDs only, no internal-reserve or official-held-out model scoring. Full SHA verification precedes timing; OS-cache state is disclosed. Every model/update is discarded.",
     "command_after_complete_data_review": ".venv/Scripts/python.exe -m evaluation.profile_fullframe_runtime --protocol data/external/imagenet_fullframe/cache/proposed-protocol.json --output reports/fullframe_imagenet_20261028/actual-million-runtime.json",
     "telemetry": "Actual selected-GPU samples must be finite, ordered and cover the full measurement window before ready_for_launch_review=true",
-    "quality_go": false
+    "quality_go": false,
+    "measurement_scope": "Persistent workers prestarted once with startup reported separately. Synchronized per-trial UTC/performance windows bind model/worker telemetry. Overall samples are explicitly aggregate. OS cache is not reset; allocator versus whole-device memory scopes are separate."
   },
-  "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows."
+  "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows.",
+  "all_row_replay_code": {
+    "module": "evaluation.replay_imagenet_scale_results",
+    "independent_review": "GO on producer/consumer code; seven CPU tests include postflight failure after eight passing entries, earlier run-artifact mutation and partial-envelope rejection. Actual CUDA replay remains pending.",
+    "schema": "prediction_replay_v1",
+    "receipt_completion": "Final consumer requires top-level passed/complete=True and exactly8pairs; six run-artifacts per pair are frozen beforepreflight and rechecked before final publication.",
+    "numerics": "Windows RTX5070Ti FP32 raw-logit argmax; zero decision disagreements; maxscoreerror<=2e-5; all50000official rows in order."
+  },
+  "final_control_requirements": [
+    "Old/full input caches must be hash-bound and filename/label correspondence verified for all50000official rows; indices alone are insufficient.",
+    "Old-crop and full-frame explanation paths now require actual cache provenance/hash; cross overrides are explicit and recorded.",
+    "Strict eight-run and paired-matrix reports now export checkpoint/protocol SHAs. The final combined audit must confirm identical selected checkpoint SHAs between them.",
+    "Paired matrix, actual live replay, final full-data certification and final slides are not complete."
+  ]
 }

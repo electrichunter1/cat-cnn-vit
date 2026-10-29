@@ -76,6 +76,18 @@ def relative_image(path):
     return normalized.split("downloaded_images/", 1)[-1]
 
 
+def validate_explanation_scalars(methods):
+    def bounded(value, label):
+        require(isinstance(value, (int, float)) and np.isfinite(value) and 0 <= value <= 2e-5,
+                f"{label} must be finite, nonnegative and within the original tolerance")
+    for row in methods["selected_examples"]:
+        for name in ("cnn", "vit"):
+            require(row[f"{name}_saved_prediction"] == row[f"{name}_live_prediction"],
+                    "Explanation changed a selected prediction")
+            bounded(row[f"{name}_score_abs_error"], f"{name} selected score error")
+    bounded(methods["equivalence"]["rollout_max_logit_abs_error"], "Native/rollout logit error")
+
+
 def verify_historical(report, cache, runs, reference_runs):
     """Only the preserved cropped/ImageNet versus OpenImages experiment."""
     audit = read_json(cache / "cache-audit.json")
@@ -83,6 +95,7 @@ def verify_historical(report, cache, runs, reference_runs):
             "Historical mode only accepts the pinned cropped cache; use --matrix for full-frame")
     explanations = report / "explanations_1m"
     methods = json.loads((explanations / "methods_and_equivalence.json").read_text())
+    validate_explanation_scalars(methods)
     source_labels = np.load(cache / "validation-labels.npy", allow_pickle=False)
     pixels = np.load(cache / "validation-images.npy", mmap_mode="r", allow_pickle=False)
     frozen = np.load(cache / "frozen-indices.npz", allow_pickle=False)
@@ -138,11 +151,6 @@ def verify_historical(report, cache, runs, reference_runs):
                 if not np.isfinite(values).all():
                     raise ValueError(f"Nonfinite explanation array: {index}/{key}")
             np.testing.assert_allclose(arrays["vit_rollout"].sum(), 1, rtol=0, atol=1e-6)
-        for name in ("cnn", "vit"):
-            if row[f"{name}_saved_prediction"] != row[f"{name}_live_prediction"] or row[f"{name}_score_abs_error"] > 2e-5:
-                raise ValueError("Explanation changed a selected prediction or exceeded original tolerance")
-    if methods["equivalence"]["rollout_max_logit_abs_error"] > 2e-5:
-        raise ValueError("Instrumented rollout failed original native-forward tolerance")
     result = {"passed": True, "complete": True, "mode": "historical_cropped_openimages", "matrix": matrix, "actual_heatmap_inputs_verified": len(methods["selected_examples"]),
               "native_rollout_max_logit_abs_error": methods["equivalence"]["rollout_max_logit_abs_error"],
               "method": "Independent CSV confusion counts and direct pairwise AUC with tie half-credit, actual frozen test paths/targets, original source indices, numeric maps and exact cached input bytes.",
@@ -256,6 +264,7 @@ def verify_matrix(path, *, allow_incomplete=False, expected_rows=50000):
         replay_bindings["predictions_sha256"] = cell["predictions"]["sha256"]
         verify_replay_receipt(replay, replay_bindings, execution_semantics=checkpoint["execution_semantics"])
         matrix.append({"model": model, "trained_on": trained, "tested_on": tested, "available_checks_passed": True,
+                       "checkpoint_sha256": checkpoint["checkpoint_sha256"], "protocol_sha256": checkpoint["protocol_sha256"],
                        "metrics": actual, "rounding_boundary": boundary, "predictions_sha256": cell["predictions"]["sha256"]})
     require(allow_incomplete or found == EXPECTED_CELLS, "Expected all eight paired matrix cells")
     complete = not allow_incomplete and found == EXPECTED_CELLS

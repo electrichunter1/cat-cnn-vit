@@ -15,7 +15,7 @@ from data.cat_data import CLASS_TO_IDX
 from evaluation.imagenet_explain import (CAT_SOURCE_LABELS, SOFTMAX_BOUNDARY_LOWER,
                                          SOFTMAX_BOUNDARY_UPPER, checked_checkpoint,
                                          load_cache, load_predictions, select_indices,
-                                         sha256, tensor_from_cache, fixed_indices)
+                                         sha256, tensor_from_cache, fixed_indices, figure, require_finite, validate_cache_contract)
 from training.train import make_model
 from evaluation.interpret import occlusion, vit_rollout
 from training.imagenet_scale import preprocess_batch
@@ -108,6 +108,35 @@ class ImageNetExplanationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exactly the same"):
             fixed_indices({"cnn": rows, "vit": {0: rows[0]}}, path)
 
+    def test_nonfinite_logits_attention_and_all_map_paths_are_rejected(self):
+        require_finite("valid zeros", torch.zeros(2), [np.zeros((2, 2))])
+        for value in (float("nan"), float("inf"), float("-inf")):
+            for invalid in (torch.tensor([[value, 0.]]), [np.array([value])]):
+                with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "Nonfinite"):
+                    require_finite("logits or attention", invalid)
+            for key in ("cnn_gradcam", "vit_rollout", "cnn_occlusion", "vit_occlusion", "cnn_occlusion_margin", "vit_occlusion_margin"):
+                maps = {name: np.zeros((8, 8)) for name in ("cnn_gradcam", "vit_rollout", "cnn_occlusion", "vit_occlusion")}
+                maps[key] = np.array([[value]])
+                output = self.root / "bad-map.png"
+                with self.subTest(value=value, map=key), self.assertRaisesRegex(RuntimeError, "Nonfinite"):
+                    figure(self.images[0], maps, output)
+                self.assertFalse(output.exists())
+
+    def test_historical_crop_requires_audited_cache_and_recorded_hash_binding(self):
+        protocol = {"dataset": "benjamin-paine/imagenet-1k-128x128", "revision": "pinned",
+                    "cache_audit_sha256": "a" * 64}
+        checkpoint = {"training_config": {"protocol": protocol}}
+        metadata = {"dataset": protocol["dataset"], "revision": "pinned"}
+        with self.assertRaisesRegex(ValueError, "audited cache"):
+            validate_cache_contract(checkpoint, None)
+        with self.assertRaisesRegex(ValueError, "actual cache audit hash"):
+            validate_cache_contract(checkpoint, metadata)
+        self.assertFalse(validate_cache_contract(checkpoint, metadata, metadata_sha256="a" * 64)["mismatched_fields"])
+        with self.assertRaisesRegex(ValueError, "contract differs"):
+            validate_cache_contract(checkpoint, metadata, metadata_sha256="b" * 64)
+        control = validate_cache_contract(checkpoint, metadata, True, metadata_sha256="b" * 64)
+        self.assertIn("cache_audit_sha256", control["mismatched_fields"])
+        self.assertTrue(control["explicit_cross_preprocessing_override"])
     def test_predictions_reject_shifted_labels_indices_and_invalid_scores(self):
         self.write_predictions(self.valid_rows())
         rows = load_predictions(self.csv, self.labels)
@@ -224,6 +253,25 @@ class ImageNetExplanationTests(unittest.TestCase):
         self.assertEqual(confusion, [[0, 4], [0, 4]])
         for name, path in checkpoints.items():
             self.assertEqual(sha256(path), hashes[name])
+        # A NaN head can keep argmax=0 while every score/map comparison is NaN.
+        # This previously bypassed `error > tolerance` and claimed zero error.
+        corrupt = torch.load(checkpoints["vit"], map_location="cpu", weights_only=True)
+        corrupt["model_state_dict"]["head.weight"].fill_(float("nan"))
+        bad_checkpoint = self.root / "vit-nonfinite.pt"
+        torch.save(corrupt, bad_checkpoint)
+        bad_rows = [{"index": i, "target": int(label in CAT_SOURCE_LABELS), "prediction": 0,
+                     "cat_score": .25, "source_label": int(label)} for i, label in enumerate(self.labels)]
+        bad_csv = self.write_predictions(bad_rows, self.root / "vit-nonfinite.csv")
+        corrupt_command = command.copy()
+        corrupt_command[corrupt_command.index("--vit-checkpoint") + 1] = str(bad_checkpoint)
+        corrupt_command[corrupt_command.index("--vit-predictions") + 1] = str(bad_csv)
+        corrupt_output = self.root / "nonfinite-explained"
+        corrupt_command[corrupt_command.index("--output") + 1] = str(corrupt_output)
+        failed = subprocess.run(corrupt_command, cwd=repo, text=True, capture_output=True, timeout=90)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("Nonfinite", failed.stderr)
+        self.assertFalse((corrupt_output / "methods_and_equivalence.json").exists())
+        self.assertFalse(list(corrupt_output.glob("*.npz")))
         # The narrow band permits CSV parsing, but replay must resolve the
         # actual raw-logit winner rather than accepting an arbitrary label.
         corrupted = []

@@ -54,6 +54,18 @@ class RuntimeTelemetryTests(unittest.TestCase):
                                expected_start=start, expected_end=end)
         self.assertFalse(unordered["coverage_complete"])
 
+    def test_trial_statistics_only_use_samples_inside_actual_trial_window(self):
+        report = self.check(self.header + self.samples)
+        start, end = report["first_sample"]["timestamp"], report["last_sample"]["timestamp"]
+        outside = ("2026/10/28 20:16:50.201, NVIDIA GeForce RTX 5070 Ti, 1 %, 3000 MiB, 40 W, 35\n")
+        after = ("2026/10/28 20:17:30.201, NVIDIA GeForce RTX 5070 Ti, 0 %, 3000 MiB, 40 W, 35\n")
+        trial = self.check(self.header + outside + self.samples + after,
+                           expected_start=start, expected_end=end, restrict_to_window=True)
+        self.assertTrue(trial["coverage_complete"])
+        self.assertEqual(trial["valid_samples"], 2)
+        self.assertEqual(trial["median_gpu_percent"], 94)
+        self.assertEqual(trial["peak_memory_mib"], 3600)
+
 
 if __name__ == "__main__":
     unittest.main()

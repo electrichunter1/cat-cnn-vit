@@ -8,6 +8,9 @@ input_images_sha256, source_labels_sha256, rows, device:"cuda",
 decision_rule:"raw_logit_argmax", execution_semantics, passed:true,
 all_rows_in_order:true, prediction_disagreements:0, max_score_abs_error:0.0}].
 Every hash must bind the actual artifacts; score tolerance is fixed at 2e-5.
+Final receipt consumption requires top-level passed=true, complete=true and
+exactly the eight planned identities; entries in an unfinished producer are
+progress evidence only, even when all eight individual forwards have passed.
 This verifier checks receipts and saved tensors; it performs no live inference.
 """
 import argparse
@@ -385,10 +388,27 @@ def verify_run(folder, protocol, protocol_hash, data, replay=None, require_repla
     if replay is not None:
         verify_replay_receipt(replay, bindings, execution_semantics=protocol.get("execution_semantics"))
     return {"available_checks_passed": True, "model": config["model"], "training_images": n, "updates": schedule["updates"],
+            "checkpoint_sha256": result["checkpoint_sha256"], "protocol_sha256": protocol_hash,
             "image_presentations": result["image_presentations"], "selected_epoch": schedule["selected_epoch"], "orders": schedule["orders"],
             "metrics": {k: result[k] for k in ("natural_test", "balanced_test")}, "rounding_boundary": boundary,
             "checkpoint_predictions_replay_receipt_verified": replay is not None, "source_files_verified": source_files,
             "serialized_cuda_optimizer_storages": sum(s.startswith("cuda:") for s in locations)}
+
+
+def validate_replay_inventory(receipt, allow_incomplete=False):
+    require(receipt.get("schema_version") == "prediction_replay_v1", "Unsupported replay receipt schema")
+    require(isinstance(receipt.get("runs"), list), "Replay receipt runs must be a list")
+    replays = {}
+    for entry in receipt["runs"]:
+        require(isinstance(entry, dict), "Replay entry must be an object")
+        pair = (entry.get("model"), entry.get("training_images"))
+        require(type(pair[1]) is int and pair in EXPECTED_PAIRS and pair not in replays, "Unexpected/duplicate replay identity")
+        replays[pair] = entry
+    if not allow_incomplete:
+        require(receipt.get("passed") is True and receipt.get("complete") is True,
+                "Final replay producer has not completed its postflight checks")
+        require(set(replays) == EXPECTED_PAIRS, "Final replay receipt must cover exactly all eight pairs")
+    return replays
 
 
 def verify_experiment(runs, data, protocol_path, *, allow_incomplete=False, replay_path=None, require_replay=False):
@@ -397,12 +417,7 @@ def verify_experiment(runs, data, protocol_path, *, allow_incomplete=False, repl
     evidence = verify_data(data, protocol)
     replays = {}
     if replay_path is not None:
-        receipt = read_json(replay_path)
-        require(receipt.get("schema_version") == "prediction_replay_v1", "Unsupported replay receipt schema")
-        for entry in receipt["runs"]:
-            pair = (entry["model"], entry["training_images"])
-            require(pair in EXPECTED_PAIRS and pair not in replays, "Unexpected/duplicate replay identity")
-            replays[pair] = entry
+        replays = validate_replay_inventory(read_json(replay_path), allow_incomplete)
     require_replay = require_replay or protocol["dataset"] == FULL_DATASET
     verified, errors, orders = {}, {}, {}
     for pair, folder in found.items():
