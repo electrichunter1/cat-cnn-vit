@@ -1,0 +1,187 @@
+"""CPU-only, prospective paired analysis. Never imports or evaluates a model."""
+import ast, hashlib, json, math, sys, csv
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+W=Path(__file__).resolve().parent; ROOT=W.parents[1]
+OUT=ROOT/'reports/subset_architecture_hpo_20261029'
+FIG=OUT/'figures'; FIG.mkdir(exist_ok=True)
+METRICS=['balanced_accuracy','roc_auc','average_precision','recall','precision','dog_false_positive_rate','other_false_positive_rate','dog_other_50_50_standardized_ba']
+NAMES={'cnn32':'CNN32','cnn64':'CNN64','cnn128':'CNN128','resnet18_half':'Residual CNN','vit128':'ViT128','vit256':'ViT256','convstem_vit128':'Conv-stem ViT','efficientnet_b0':'EfficientNet-B0'}
+
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def save(path,value): Path(path).write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+def figure(name,fig):
+    for suffix in ['png','svg','pdf']: fig.savefig(FIG/f'{name}.{suffix}',dpi=180,bbox_inches='tight')
+    plt.close(fig)
+
+# Reuse only the independently fixture-tested pure-NumPy metric function via
+# AST extraction. Importing experiment would load torch/models; this never does.
+tree=ast.parse((W/'experiment.py').read_text())
+METRIC_SOURCE_SHA=sha(W/'experiment.py')
+fn=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='rank_metrics')
+namespace={'np':np}; exec(compile(ast.Module(body=[fn],type_ignores=[]),'<reviewed-pure-metrics>','exec'),namespace)
+rank=namespace['rank_metrics']
+
+def add_standard(m,weight):
+    m['dog_other_50_50_standardized_ba']=.5*m['recall']+.25*(1-m['dog_false_positive_rate'])+.25*(1-m['other_false_positive_rate'])
+    m['source_negative_mix_standardized_ba']=.5*m['recall']+.5*(1-weight*m['dog_false_positive_rate']-(1-weight)*m['other_false_positive_rate'])
+    return m
+
+def binomial_counts(successes,n):
+    assert 0<=successes<=n and n>0
+    z=1.959963984540054; rate=successes/n; denominator=1+z*z/n
+    center=(rate+z*z/(2*n))/denominator
+    half=z*math.sqrt(rate*(1-rate)/n+z*z/(4*n*n))/denominator
+    return {'count':int(successes),'n_photos':int(n),'wilson95':[max(0.,center-half),min(1.,center+half)],'exact_one_sided95_upper_if_zero':float(1-.05**(1/n)) if successes==0 else None,'unit':'Per-seed photos; the same photos across seeds are not2n independent trials.'}
+
+def screen():
+    source=json.loads((W/'architecture-screen.json').read_text()); results=source['all']
+    assert len(results)==24 and {r['trained_epochs'] for r in results}=={10}
+    order=['cnn32','cnn64','cnn128','resnet18_half','vit128','vit256','convstem_vit128','efficientnet_b0']; lrs=[1e-4,3e-4,1e-3]
+    matrix=np.array([[next(r['promotion_score']['balanced_accuracy'] for r in results if r['config']['architecture']==a and r['config']['lr']==lr) for lr in lrs] for a in order])
+    fig,ax=plt.subplots(figsize=(8,6)); im=ax.imshow(matrix*100,vmin=50,vmax=100,cmap='viridis',aspect='auto')
+    ax.set(xticks=range(3),xticklabels=['0.0001','0.0003','0.001'],yticks=range(8),yticklabels=[NAMES[a] for a in order],xlabel='Learning rate',title='Equal-budget architecture × learning-rate screen')
+    for i in range(8):
+        for j in range(3): ax.text(j,i,f'{matrix[i,j]*100:.1f}%',ha='center',va='center',color='white' if matrix[i,j]<.8 else 'black')
+    fig.colorbar(im,ax=ax,label='Tuning balanced accuracy (%)'); fig.text(.5,.015,'19,994 train / 5,996 tune • seed42 • mean epochs8–10 • whole-photo128px\nSelection data, not held-out performance; no uncertainty estimated from this single seed.',ha='center',fontsize=9)
+    fig.subplots_adjust(bottom=.2); figure('architecture_lr_screen',fig)
+    fig,axes=plt.subplots(1,2,figsize=(11,4.5),sharey=True)
+    for ax,family in zip(axes,[['cnn32','cnn64','cnn128'],['vit128','vit256','convstem_vit128']]):
+        rows=[next(r for r in results if r['config']['architecture']==a and r['config']['lr']==3e-4) for a in family]
+        for r in rows:
+            a=r['config']['architecture']; ax.scatter(r['params'],100*r['promotion_score']['balanced_accuracy'],s=70)
+            ax.annotate(NAMES[a],(r['params'],100*r['promotion_score']['balanced_accuracy']),xytext=(4,7 if a!='convstem_vit128' else -16),textcoords='offset points',fontsize=9)
+        ax.set_xscale('log'); ax.set_xlabel('Trainable parameters (log scale)'); ax.grid(alpha=.2); ax.margins(x=.3,y=.3)
+    axes[0].set_ylabel('Tuning balanced accuracy (%)'); axes[0].set_title('Same CNN topology, wider channels'); axes[1].set_title('ViT width and same-token convolutional stem')
+    fig.suptitle('Parameter count alone is a hypothesis to test',fontsize=14); fig.text(.5,.015,'Fixed LR0.0003,128px,10epochs,seed42 • ViT256 also doubles head count • Conv-stem changes input representation\nThese20k-subset controls cannot explain the historical million-image scaling curve.',ha='center',fontsize=9); fig.tight_layout(rect=[0,.12,1,.94]); figure('capacity_controls',fig)
+    save(OUT/'architecture-screen-results.json',source)
+    with (OUT/'architecture-screen-results.csv').open('w',newline='',encoding='utf-8') as f:
+        writer=csv.writer(f); writer.writerow(['architecture','lr','parameters','fidelity_epochs','last3_mean_tune_BA','selected_checkpoint_tune_BA','selected_epoch','elapsed_s'])
+        for r in results: writer.writerow([r['config']['architecture'],r['config']['lr'],r['params'],10,r['promotion_score']['balanced_accuracy'],r['tune']['balanced_accuracy'],r['selected_epoch'],r['elapsed_s']])
+
+def preprocess_plot(frozen):
+    fig,axes=plt.subplots(1,2,figsize=(11,4.5),sharey=True)
+    for ax,family in zip(axes,frozen['final_families']):
+        values=[]; labels=[]
+        for size,interp in [(128,'bilinear'),(128,'bicubic'),(224,'bilinear'),(224,'bicubic')]:
+            paths=list((W/'runs').glob(f'{family["architecture"]}_{size}_{interp}_lr{family["lr"]:g}_seed42/result-e0010.json'))
+            assert len(paths)==1; r=json.loads(paths[0].read_text()); values.append(r['promotion_score']['balanced_accuracy']*100); labels.append(f'{size}\n{interp}')
+        ax.bar(range(4),values,color=['#4b80b5','#7fa9cc','#2a9d8f','#79c9b9']); ax.set(xticks=range(4),xticklabels=labels,title=NAMES[family['architecture']]); ax.set_ylim(40,100); ax.grid(axis='y',alpha=.2)
+        for i,v in enumerate(values): ax.text(i,v+.8,f'{v:.1f}',ha='center',fontsize=9)
+    axes[0].set_ylabel('Last3-epoch mean tuning balanced accuracy (%)'); fig.suptitle('Whole-photo preprocessing comparisons at equal10-epoch fidelity')
+    fig.text(.5,.01,'Original photos at both resolutions • no cropping or stretching • same chosenLR within each architecture\nResolution changes object scale and ViT token count; this is a pipeline comparison, not proof of a universal resolution effect.',ha='center',fontsize=9); fig.tight_layout(rect=[0,.13,1,.94]); figure('preprocessing_comparison',fig)
+
+def whole_photo_controls():
+    ids=np.load(W/'selected-ids.npy'); labels=np.load(W/'selected-source-labels.npy'); folds=np.load(W/'folds.npz'); train=folds['train']; classes=labels[np.searchsorted(ids,train)]
+    groups=[np.isin(classes,range(281,286)),(classes>=151)&(classes<=268),~np.isin(classes,range(281,286))&~((classes>=151)&(classes<=268))]
+    chosen=[int(train[np.flatnonzero(mask)[0]]) for mask in groups]
+    dims=np.load(ROOT/'data/external/imagenet_fullframe/cache/train-source-dimensions.npy',mmap_mode='r')
+    names=np.load(ROOT/'data/external/imagenet_fullframe/cache/train-source-identities.npy',mmap_mode='r')
+    variants=[(128,'bilinear'),(128,'bicubic'),(224,'bilinear'),(224,'bicubic')]
+    fig,axes=plt.subplots(3,4,figsize=(11,8))
+    for col,(size,interp) in enumerate(variants):
+        cache=np.load(W/'cache'/f'{size}-{interp}.npy',mmap_mode='r')
+        for row,raw in enumerate(chosen):
+            ax=axes[row,col]; ax.imshow(cache[np.searchsorted(ids,raw)].transpose(1,2,0)); width,height=map(int,dims[raw]); scale=min(size/width,size/height); nw=max(1,min(size,round(width*scale))); nh=max(1,min(size,round(height*scale))); left,top=(size-nw)//2,(size-nh)//2
+            ax.add_patch(Rectangle((left-.5,top-.5),nw,nh,fill=False,edgecolor='#ff58b2',lw=1.3)); ax.set_xticks([]); ax.set_yticks([])
+            if row==0:ax.set_title(f'{size}px {interp}')
+            if col==0:ax.set_ylabel(['Cat primary label','Dog primary label','Other primary label'][row])
+            ax.set_xlabel(f'Source row {raw}',fontsize=8)
+    fig.suptitle('Whole photographs retained; pink boundaries separate photo and padding')
+    fig.text(.5,.01,'First cat/dog/other in the frozen training order; no prediction-based selection • panels shown at a common display size\nHigher-resolution inputs were decoded from original photos, not upscaled from 128px.',ha='center',fontsize=9); fig.tight_layout(rect=[0,.07,1,.96]); figure('whole_photo_preprocessing_controls',fig)
+    save(OUT/'whole-photo-control-photo-ids.json',{'selection':'First cat/dog/other in frozen train order; no prediction-based selection','photos':[{'source_row':r,'filename':names[r].decode(),'original_oriented_size':dims[r].tolist()} for r in chosen]})
+
+def analyze():
+    complete=json.loads((W/'confirmation/complete.json').read_text()); frozen=json.loads((W/'finalists-frozen.json').read_text()); plan=json.loads((W/'analysis-plan.json').read_text())
+    assert complete['complete'] is True and complete['frozen_finalists_sha256']==sha(W/'finalists-frozen.json')
+    assert METRIC_SOURCE_SHA==complete['source_sha256']==sha(W/'experiment.py')
+    bindings=complete['producer_interval_bindings_sha256']
+    assert bindings[str(W/'analysis-plan.json')]==sha(W/'analysis-plan.json')
+    for p in [W/'folds.npz',W/'selected-ids.npy',W/'selected-source-labels.npy']: assert bindings[str(p)]==sha(p)
+    expected=frozen['frozen_checkpoints']; actual=complete['results']
+    assert 4<=len(expected)<=8 and len(actual)==len(expected)
+    assert len({r['config']['name'] for r in expected})==len(expected)
+    assert len({r['config']['name'] for r in actual})==len(actual)
+    assert {r['config']['name'] for r in expected}=={r['config']['name'] for r in actual}
+    confirm_ids=np.load(W/'folds.npz')['confirm']; selected_ids=np.load(W/'selected-ids.npy')
+    confirm_classes=np.load(W/'selected-source-labels.npy',mmap_mode='r')[np.searchsorted(selected_ids,confirm_ids)]
+    payload={}; common=None
+    for r in complete['results']:
+        path=W/r['raw_prediction_path']; assert sha(path)==r['raw_prediction_sha256']; a=dict(np.load(path)); cfg=r['config']; key=(cfg['architecture'],cfg['size'],cfg['interpolation'],cfg['lr'])
+        item=next(x for x in expected if x['config']['name']==cfg['name'])
+        assert r['config']==item['config'] and r['checkpoint_sha256']==item['checkpoint_sha256'] and set(r['roles'])==set(item['roles'])
+        assert r['frozen_recall80_threshold']==item['threshold_recall80']
+        assert np.array_equal(a['raw_ids'],confirm_ids) and np.array_equal(a['source_labels'],confirm_classes)
+        assert np.array_equal(a['targets'],np.isin(confirm_classes,range(281,286)).astype(np.int64))
+        assert a['logits'].dtype==np.float32 and a['logits'].shape==(len(confirm_ids),2) and np.isfinite(a['logits']).all()
+        assert np.array_equal(a['predictions'],a['logits'].argmax(1)) and np.isfinite(a['scores']).all() and ((a['scores']>=0)&(a['scores']<=1)).all()
+        exp=np.exp(a['logits']-a['logits'].max(1,keepdims=True)); live=exp[:,1]/exp.sum(1)
+        assert np.allclose(a['scores'],live,rtol=0,atol=2e-7)
+        reproduced=add_standard(rank(a['targets'],a['scores'],a['predictions'],a['source_labels']),plan['source_metadata_dog_negative_fraction'])
+        assert all(abs(reproduced[k]-r['raw_argmax'][k])<=1e-12 for k in METRICS)
+        if common is None:common=a
+        else:assert all(np.array_equal(common[k],a[k]) for k in ['raw_ids','targets','source_labels'])
+        payload.setdefault(key,[]).append({'record':r,'arrays':a})
+    groups=sorted(payload); contexts=['raw_argmax','frozen_recall80']; weight=plan['source_metadata_dog_negative_fraction']
+    def calculate(item,idx,context):
+        a=item['arrays']; p=a['predictions'][idx] if context=='raw_argmax' else (a['scores'][idx]>=item['record']['frozen_recall80_threshold']).astype(np.int64)
+        ranked=rank(a['targets'][idx],a['scores'][idx],p,a['source_labels'][idx])
+        m=add_standard({k:v for k,v in ranked.items() if not k.startswith('best_precision_at_recall_ge_')},weight)
+        cls=a['source_labels'][idx]; y=a['targets'][idx]; dogs=(cls>=151)&(cls<=268); other=(y==0)&~dogs
+        m['dog_false_positive_count_interval']=binomial_counts(int(p[dogs].sum()),int(dogs.sum()))
+        m['other_false_positive_count_interval']=binomial_counts(int(p[other].sum()),int(other.sum()))
+        m['cat_true_positive_count_interval']=binomial_counts(int(p[y==1].sum()),int((y==1).sum()))
+        return m
+    population=np.arange(len(common['raw_ids'])); point={}
+    for key in groups:
+        payload[key].sort(key=lambda v:v['record']['config']['seed']); assert [v['record']['config']['seed'] for v in payload[key]]==[42,123]
+        point[key]={ctx:[calculate(item,population,ctx) for item in payload[key]] for ctx in contexts}
+    c=common['source_labels']; strata=[np.flatnonzero(c==i) for i in range(281,286)]+[np.flatnonzero((c>=151)&(c<=268)),np.flatnonzero((common['targets']==0)&~((c>=151)&(c<=268)))]
+    assert sum(map(len,strata))==len(c) and all(len(s) for s in strata)
+    draws={ctx:np.empty((plan['bootstrap_resamples'],len(groups),len(METRICS))) for ctx in contexts}; rng=np.random.default_rng(plan['bootstrap_seed'])
+    for repeat in range(plan['bootstrap_resamples']):
+        idx=np.concatenate([rng.choice(s,len(s),replace=True) for s in strata])
+        for j,key in enumerate(groups):
+            for ctx in contexts:
+                values=[calculate(item,idx,ctx) for item in payload[key]]
+                draws[ctx][repeat,j]=np.mean([[m[k] for k in METRICS] for m in values],axis=0)
+        if (repeat+1)%250==0: print('Paired bootstrap',repeat+1,'/',plan['bootstrap_resamples'],flush=True)
+    summaries=[]
+    for j,key in enumerate(groups):
+        entry={'architecture':key[0],'size':key[1],'interpolation':key[2],'lr':key[3],'roles':sorted({role for v in payload[key] for role in v['record']['roles']}),'seeds':[42,123],'per_seed':{ctx:point[key][ctx] for ctx in contexts}}
+        for ctx in contexts:
+            entry[ctx]={'mean':{metric:float(np.mean([m[metric] for m in point[key][ctx]])) for metric in METRICS+['source_negative_mix_standardized_ba']},'seed_range':{metric:[float(min(m[metric] for m in point[key][ctx])),float(max(m[metric] for m in point[key][ctx]))] for metric in METRICS},'stratified_photo_bootstrap95':{metric:np.quantile(draws[ctx][:,j,k],[.025,.975]).tolist() for k,metric in enumerate(METRICS)}}
+        summaries.append(entry)
+    p=frozen['primary_settings']; primary=(p['architecture'],p['size'],p['interpolation'],p['lr']); pi=groups.index(primary); comparisons=[]
+    for j,key in enumerate(groups):
+        if j==pi:continue
+        d={'primary':list(primary),'comparison':list(key),'interpretation':'Prospectively frozen primary; paired marginal intervals, no multiplicity-adjusted or globaloptimum claim.'}
+        for ctx in contexts:
+            d[ctx]={metric:{'mean_difference':float(np.mean([m[metric] for m in point[primary][ctx]])-np.mean([m[metric] for m in point[key][ctx]])),'paired_bootstrap95':np.quantile(draws[ctx][:,pi,k]-draws[ctx][:,j,k],[.025,.975]).tolist()} for k,metric in enumerate(METRICS)}
+        comparisons.append(d)
+    result={'complete':True,'primary_settings_chosen_before_confirmation':p,'groups':summaries,'paired_comparisons':comparisons,'analysis_plan':plan,'analysis_plan_sha256':sha(W/'analysis-plan.json'),'analysis_source_sha256':sha(__file__),'confirmation_complete_sha256':sha(W/'confirmation/complete.json'),'prospective_primary_vs_controls':'Both originalbaseline settings are in the eligiblefinalset; if the primary equals a baseline, improvement over itself is zero by definition, not a new independent comparison.','interval_limit':'Photograph-resampling conditional on fixed seeds/settings; no seed-populationCI; marginal intervals and selection on tuning do not establish global optimality. Percentile FPR intervals can collapse at zero observedFP; per-seed count/Wilson intervals and exact one-sided zero-FP upper bounds are provided separately. Shared seed photos are never pooled as2n independent observations.'}
+    save(OUT/'confirmed-results.json',result)
+    save(OUT/'all-confirmation-run-metrics.json',complete)
+    save(OUT/'finalists-frozen.json',frozen)
+    fig,ax=plt.subplots(figsize=(10,5.5)); ys=np.arange(len(groups)); labels=[]
+    for i,(key,summary) in enumerate(zip(groups,summaries)):
+        mean=summary['raw_argmax']['mean']['balanced_accuracy']*100; low,high=np.array(summary['raw_argmax']['stratified_photo_bootstrap95']['balanced_accuracy'])*100
+        color='#137d68' if key==primary else '#3b6e9f'
+        ax.plot([low,high],[i,i],color=color,lw=1.5); ax.plot([low,low],[i-.07,i+.07],color=color); ax.plot([high,high],[i-.07,i+.07],color=color); ax.scatter(mean,i,color=color,s=65,zorder=3)
+        for m in summary['per_seed']['raw_argmax']:ax.scatter(m['balanced_accuracy']*100,i+.12,s=18,color='#677786',alpha=.8)
+        labels.append(f'{NAMES[key[0]]} | {key[1]}px {key[2]} | LR{key[3]:g}'+(' ★ selected' if key==primary else ''))
+        ax.text(high+.5,i,f'{mean:.2f}%',va='center',fontsize=9)
+    ax.set(yticks=ys,yticklabels=labels,xlabel='Held-out balanced accuracy (%)',title='Prospective confirmation on the same19,985 photographs'); ax.invert_yaxis(); ax.grid(axis='x',alpha=.2); ax.margins(x=.15,y=.2)
+    fig.text(.5,.02,'Mean of per-seed metrics • bars: 95% stratified photo percentile intervals conditional on two fixed seeds\nSmall dots: individual seeds • 450 cats / 9,998 dogs / 9,537 other • raw argmax • paired-difference intervals reported separately',ha='center',fontsize=9); fig.tight_layout(rect=[0,.12,1,1]); figure('heldout_confirmation',fig)
+    preprocess_plot(frozen)
+    save(OUT/'analysis-artifacts.json',{'analysis_source_sha256':sha(__file__),'files':{str(p.relative_to(OUT)):sha(p) for p in [OUT/'confirmed-results.json',OUT/'all-confirmation-run-metrics.json',*sorted(FIG.glob('*'))]}})
+    print('Analysis complete',json.dumps(p),flush=True)
+
+if __name__=='__main__':
+    if sys.argv[1]=='screen':screen(); whole_photo_controls()
+    elif sys.argv[1]=='final':analyze()
+    else:raise ValueError('screen or final')

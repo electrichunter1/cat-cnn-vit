@@ -1,0 +1,29 @@
+{
+  "selection": "First cat/dog/other in frozen train order; no prediction-based selection",
+  "photos": [
+    {
+      "source_row": 360585,
+      "filename": "n02123159_2644_n02123159.JPEG",
+      "original_oriented_size": [
+        500,
+        500
+      ]
+    },
+    {
+      "source_row": 231588,
+      "filename": "n02093647_171_n02093647.JPEG",
+      "original_oriented_size": [
+        350,
+        340
+      ]
+    },
+    {
+      "source_row": 737896,
+      "filename": "n03445777_606_n03445777.JPEG",
+      "original_oriented_size": [
+        500,
+        333
+      ]
+    }
+  ]
+}

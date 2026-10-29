@@ -1,0 +1,131 @@
+{
+  "schema_version": "independent_confirmation_evaluator_review_v2",
+  "created_at_utc": "2026-10-29T16:57:43.657992+00:00",
+  "reviewer": "fullframe_results_review",
+  "review_stage": "final_code_only",
+  "passed": true,
+  "confirmation_producer_go": true,
+  "confirmation_release_go": false,
+  "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+  "reviewed_evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+  "trainer_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+  "protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+  "scope": "Static final producer and synthetic CPU/AST fixtures only. CPUsoftmax used synthetic logits, never classifier inference. No actual model forward, GPU call, actual confirmation-image read, source/data/deck edit or release. Only this review JSON written; temporary fixture files removed.",
+  "verdict": "Confirmation PRODUCER CODE GO. Actual finalist artifacts and independent confirmation release still require later audit; this receipt cannot authorize scoring.",
+  "actual_finalist_artifacts_audited": false,
+  "actual_confirmation_opened": false,
+  "initial_review_history": {
+    "evaluator_sha256": "2d92dd1f6a69c6d1da2465583e2963a7b41981d01e214c7f4ab456410284f556",
+    "receipt_sha256_before_update": "8d0b71c190a9d3f9052d20004254148f155cdb0493a6634b2bb37f233a0a9297",
+    "initial_empty_inventory_completion_bug_reproduced": true,
+    "all_initial_findings_closed": true
+  },
+  "closed_findings": [
+    {
+      "id": "inventory_not_validated",
+      "status": "closed",
+      "references": [
+        "confirm.py:13-39",
+        "confirm.py:43-46"
+      ],
+      "closure": "Derive exact nonempty4..8checkpoint inventory from BOTH2finalist+2baseline groups, each with expected protocol seeds/completed horizon/configs. Require unique CPpaths/outputnames and exact config/CP/tuning SHA/roles joins; preserve deduplicated roles."
+    },
+    {
+      "id": "actual_data_and_protocol_unbound",
+      "status": "closed",
+      "references": [
+        "confirm.py:16-17",
+        "confirm.py:61-69",
+        "confirm.py:95-97"
+      ],
+      "closure": "Bind exact protocol, original quality-go frozen sources, data-ready receipt and every actual data-ready file before opening confirmation."
+    },
+    {
+      "id": "pre_post_immutable_bindings_incomplete",
+      "status": "closed",
+      "references": [
+        "confirm.py:61-69",
+        "confirm.py:138-141"
+      ],
+      "closure": "Snapshot sources/data/checkpoints/tune predictions, evaluator/GO/finalists/reviews, analysis-plan and trial-ledger; recheck originals and every generated rawprediction file before final complete."
+    },
+    {
+      "id": "frozen_threshold_unverified",
+      "status": "closed",
+      "references": [
+        "confirm.py:40-57"
+      ],
+      "closure": "Tune IDs, canonical source/binary labels, finite FP32logits, rawargmax predictions and exactCPUsoftmax scores are joined. Threshold must be finite[0,1] and equal largest >=80%tuning-recall cutoff with all ties retained."
+    },
+    {
+      "id": "selected_epoch_lost",
+      "status": "closed",
+      "references": [
+        "confirm.py:29",
+        "confirm.py:108-111",
+        "confirm.py:134"
+      ],
+      "closure": "Actual loaded checkpoint epoch is joined to nested selected run receipt and stored."
+    },
+    {
+      "id": "independent_release_evidence_not_enforced",
+      "status": "closed",
+      "references": [
+        "confirm.py:5-12",
+        "confirm.py:93-97"
+      ],
+      "closure": "Require2distinct SHA-bound review receipts with passed=true, confirmation_release_go=true and matching actual finalist/evaluator/source bindings. This code-only review has release_go=false."
+    },
+    {
+      "id": "hook_cleanup",
+      "status": "closed",
+      "references": [
+        "confirm.py:119-122"
+      ],
+      "closure": "Hook removed in finally; deadline checked per raw-output batch."
+    }
+  ],
+  "cpu_fixture_results": {
+    "passed_probes_at_092eb4ac": 38,
+    "preflight_main_probes": [
+      "Valid4deduplicated final/baseline-role inventory accepted",
+      "Empty/missing/duplicate inventory rejected",
+      "Missing baseline and duplicated seed rejected",
+      "Wrong roles rejected",
+      "Wrong/NaN cutoff rejected",
+      "Wrong protocolSHA rejected",
+      "Substituted tuning rawIDs/sourceLabels/targets/predictions/scores rejected even after updating declared prediction hashes on both nested joins",
+      "Changed actual declared data bytes rejected",
+      "Nonrelease independent review rejected",
+      "Valid main stopped immediately after opening marker before any image/model call",
+      "Repeat main rejected by started marker",
+      "Oracle precision-frontier fields removed"
+    ],
+    "raw_output_coverage_postflight_probes": [
+      "Valid finite FP32[B,2]CUDA-metadata accepted",
+      "Raw -inf/+inf/NaN/wrongshape/wrongdtype/CPU/zero-batch rejected",
+      "313batches=312x64+17 and19985unique exact ordered IDs accepted",
+      "Wrong final batch/interior size/count,zero forwards,permuted or duplicate IDs rejected",
+      "Unchanged original/generated hashes accepted",
+      "Changed original or generated output rejected"
+    ],
+    "focused_current_delta": "Currente2ac3c2 differs from tested092eb4ac ONLY by adding analysis-plan.json and trial-ledger.jsonl to interval bindings; replacing that exact byte sequence restores092eb4ac SHA. Actual added binding loop captures both hashes and detects changes. Remaining code byte-identical to38-probe-tested version.",
+    "fixture_limits": "No actual confirmation pixels or real model/checkpoint states used. Tiny metadata acceptance used4deduplicated checkpoints; actual4..8inventory is a later release audit. CUDA device metadata was simulated for hook tests. Coverage used19985synthetic IDs. CPUtorchsoftmax operated only on tiny synthetic logit arrays."
+  },
+  "semantics": [
+    "Inherited evaluate asserts finite float32[B,2]logits before loss/softmax/argmax; producer hook additionally requiresCUDA and positivebatch. Authentic19985rows atB64 require313forwards,312full64batches plus17.",
+    "Rawargmax primary metrics are separate from frozen tuning-recall80 threshold secondary metrics. No heldout threshold fitting; oracle precision-frontier fields are stripped.",
+    "Finalist and baseline roles evaluate on identical confirmation IDs/order. Exact shared checkpoint paths are evaluated once and retain both roles.",
+    "Equal50/50dog-other BA and cat-dog BA are named standardizations. Actual pooledBA/precision/AP retain actual fold-mixture/prevalence interpretation.",
+    "Progress is partial evidence. Only complete.json after all expected unique checkpoints and all original/generated hash checks supports final completion."
+  ],
+  "actual_release_requirements": [
+    "Wait for actual completed search, freeze actual finalist JSON and every checkpoint/tuning prediction/history/config; independently audit actual seed/control inventory, promotion scores, earliest-tie selections and actual checkpoint states.",
+    "Recompute actual tuning arrays/metrics/80%-recall cutoffs, source-ID/label joins, full data file integrity and exact analysis plan. Confirm all450cats/9998dogs/9537other rows remain the approved sealed fold.",
+    "Issue2actual independent release-review receipts with explicit release_go=true and matching current evaluator/finalists/source bindings. Only afterward create matching confirmation-go. This receipt deliberately has release_go=false.",
+    "Bind the approved analysis-plan SHA explicitly in actual release-review/GO evidence as well as producer interval bindings. Plan and trial ledger must not change through confirmation.",
+    "After real evaluation, independently audit all prelisted rows/batches/finite FP32CUDA evidence/raw decisions/metrics/artifact hashes and paired uncertainty. No new winner/seed/threshold selection after opening."
+  ]
+}

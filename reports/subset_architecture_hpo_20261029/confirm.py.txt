@@ -1,0 +1,144 @@
+"""One independently released, hash-bound confirmation pass for frozen models."""
+from experiment import *
+
+def preflight(frozen,go):
+    assert len(go['review_receipts'])>=2 and len({r['path'] for r in go['review_receipts']})==len(go['review_receipts'])
+    for review in go['review_receipts']:
+        p=W/review['path']; assert sha(p)==review['sha256']
+        approval=json.loads(p.read_text())
+        assert approval['passed'] is True and approval['confirmation_release_go'] is True
+        assert approval['bindings']['finalists_sha256']==sha(W/'finalists-frozen.json')
+        assert approval['bindings']['evaluator_sha256']==sha(__file__)
+        assert approval['bindings']['source_sha256']==sha(W/'experiment.py')
+    assert frozen['training_search_complete'] is True and frozen['confirmation_opened'] is False
+    assert len(frozen['final_families'])==len(frozen['baselines'])==2
+    assert {b['architecture'] for b in frozen['baselines']}=={'cnn32','vit128'}
+    protocol=json.loads((W/'search-protocol.json').read_text())
+    assert frozen['protocol_sha256']==sha(W/'search-protocol.json')
+    expected={}
+    for group in frozen['final_families']+frozen['baselines']:
+        role='baseline' if 'role' in group else 'finalist'
+        assert len(group['runs'])==len(protocol['seeds'])
+        assert sorted(r['config']['seed'] for r in group['runs'])==sorted(protocol['seeds'])
+        for r in group['runs']:
+            cfg=r['config']; assert r['trained_epochs']==cfg['horizon']==protocol['horizon']
+            assert cfg['architecture']==group['architecture'] and cfg['size']==group['size'] and cfg['interpolation']==group['interpolation'] and cfg['lr']==group['lr']
+            assert cfg['architecture'] in ARCHES and cfg['size'] in [128,224] and cfg['interpolation'] in ['bilinear','bicubic'] and cfg['batch']==64
+            assert Path(cfg['name']).name==cfg['name'] and cfg['name'] not in ['.','..']
+            path=str(Path('runs')/cfg['name']/r['checkpoint_path'])
+            item={'config':cfg,'checkpoint_path':path,'checkpoint_sha256':r['checkpoint_sha256'],'tune_prediction_path':str(Path('runs')/cfg['name']/r['selected_tune_path']),'tune_prediction_sha256':r['selected_tune_sha256'],'selected_epoch':r['selected_epoch'],'roles':{role}}
+            if path in expected:
+                prior=expected[path]
+                assert all(prior[k]==item[k] for k in item if k!='roles')
+                prior['roles'].add(role)
+            else: expected[path]=item
+    actual=frozen['frozen_checkpoints']
+    assert 4<=len(actual)<=8 and len(actual)==len(expected),'Nonempty exact finalist+baseline inventory required'
+    assert len({a['checkpoint_path'] for a in actual})==len(actual)
+    assert len({a['config']['name'] for a in actual})==len(actual),'Unique output names required'
+    assert {a['checkpoint_path'] for a in actual}==set(expected)
+    tune_ids=np.load(W/'folds.npz')['tune']
+    selected_ids=np.load(W/'selected-ids.npy')
+    expected_tune_classes=np.load(W/'selected-source-labels.npy',mmap_mode='r')[np.searchsorted(selected_ids,tune_ids)]
+    for item in actual:
+        e=expected[item['checkpoint_path']]
+        assert all(item[k]==e[k] for k in ['config','checkpoint_path','checkpoint_sha256','tune_prediction_path','tune_prediction_sha256'])
+        assert len(item['roles'])==len(set(item['roles'])) and set(item['roles'])==e['roles']
+        assert math.isfinite(item['threshold_recall80']) and 0<=item['threshold_recall80']<=1
+        assert sha(W/item['tune_prediction_path'])==item['tune_prediction_sha256']
+        tune=np.load(W/item['tune_prediction_path'])
+        assert np.array_equal(tune['raw_ids'],tune_ids) and tune['logits'].shape==(len(tune_ids),2) and tune['logits'].dtype==np.float32
+        assert np.isfinite(tune['logits']).all() and np.isfinite(tune['scores']).all()
+        assert np.array_equal(tune['source_labels'],expected_tune_classes)
+        assert np.array_equal(tune['targets'],np.isin(expected_tune_classes,range(281,286)).astype(np.int64))
+        assert np.array_equal(tune['predictions'],tune['logits'].argmax(1))
+        assert np.array_equal(tune['scores'],torch.from_numpy(tune['logits']).softmax(1)[:,1].numpy())
+        positives=np.sort(tune['scores'][tune['targets']==1])[::-1]
+        assert item['threshold_recall80']==float(positives[math.ceil(.8*len(positives))-1])
+    assert len({r['config']['seed'] for r in actual})==len(protocol['seeds'])
+    primary=frozen['primary_settings']
+    assert any(all(group[k]==primary[k] for k in ['architecture','size','interpolation','lr']) for group in frozen['final_families']+frozen['baselines'])
+    quality=json.loads((W/'quality-go.json').read_text()); bindings={str(ROOT/p):h for p,h in quality['frozen_files'].items()}
+    ready=json.loads((W/'data-ready.json').read_text()); assert ready['complete'] is True
+    bindings.update({str(W/p):h for p,h in ready['files'].items()})
+    for p in [Path(__file__),W/'quality-go.json',W/'confirmation-go.json',W/'finalists-frozen.json',W/'analysis-plan.json',W/'trial-ledger.jsonl']:
+        bindings[str(p)]=sha(p)
+    for review in go['review_receipts']: bindings[str(W/review['path'])]=review['sha256']
+    for item in actual:
+        bindings[str(W/item['checkpoint_path'])]=item['checkpoint_sha256']; bindings[str(W/item['tune_prediction_path'])]=item['tune_prediction_sha256']
+    for p,digest in bindings.items(): assert sha(p)==digest,p
+    return expected,bindings
+
+def remove_oracle_fields(metrics):
+    return {k:v for k,v in metrics.items() if not k.startswith('best_precision_at_recall_ge_')}
+
+class ConfirmationData:
+    x=Data.x
+    def __init__(self,size,interpolation):
+        release=json.loads((W/'confirmation-go.json').read_text())
+        assert release['approved'] is True and release['evaluator_sha256']==sha(__file__)
+        assert release['finalists_sha256']==sha(W/'finalists-frozen.json')
+        ids=np.load(W/'selected-ids.npy'); folds=np.load(W/'folds.npz'); chosen=folds['confirm']
+        loc=np.searchsorted(ids,chosen)
+        pixels=np.load(W/'cache'/f'{size}-{interpolation}.npy',mmap_mode='r')
+        self.images=torch.from_numpy(np.array(pixels[loc],copy=True)).cuda()
+        classes=np.load(W/'selected-source-labels.npy',mmap_mode='r')[loc]
+        self.labels=torch.tensor(np.isin(classes,range(281,286)).astype(np.int64),device='cuda')
+        self.fold_ids={'confirm':chosen}; self.fold_loc={'confirm':np.arange(len(chosen),dtype=np.int64)}
+        self.class_by_fold={'confirm':classes}; self.y_by_fold={'confirm':np.isin(classes,range(281,286)).astype(np.int64)}
+        self.mean=torch.tensor([.485,.456,.406],device='cuda')[None,:,None,None]; self.std=torch.tensor([.229,.224,.225],device='cuda')[None,:,None,None]; self.size=size
+
+def main():
+    require_gpu(); go=json.loads((W/'confirmation-go.json').read_text()); frozen=json.loads((W/'finalists-frozen.json').read_text())
+    assert go['approved'] is True and go['evaluator_sha256']==sha(__file__) and go['finalists_sha256']==sha(W/'finalists-frozen.json')
+    assert frozen['training_search_complete'] is True and frozen['confirmation_opened'] is False
+    assert frozen['source_sha256']==sha(W/'experiment.py') and frozen['driver_sha256']==sha(W/'driver.py')
+    assert frozen['data_ready_sha256']==sha(W/'data-ready.json') and frozen['trial_ledger_sha256']==sha(W/'trial-ledger.jsonl')
+    expected,bindings=preflight(frozen,go)
+    for item in frozen['frozen_checkpoints']:
+        assert sha(W/item['checkpoint_path'])==item['checkpoint_sha256']
+        assert sha(W/item['tune_prediction_path'])==item['tune_prediction_sha256']
+    output=W/'confirmation'; output.mkdir(exist_ok=True)
+    assert not (output/'started.json').exists(),'Confirmation already opened; do not silently rescore'
+    save(output/'started.json',{'frozen_finalists_sha256':sha(W/'finalists-frozen.json'),'go_sha256':sha(W/'confirmation-go.json'),'evaluator_sha256':sha(__file__),'time':time.time(),'no_additional_model_selection_allowed':True})
+    results=[]
+    for item in frozen['frozen_checkpoints']:
+        check_deadline(); cfg=item['config']; checkpoint_path=W/item['checkpoint_path']
+        data=ConfirmationData(cfg['size'],cfg['interpolation']); model=model_for(cfg['architecture'],cfg['size']).cuda().to(memory_format=torch.channels_last)
+        ck=torch.load(checkpoint_path,map_location='cuda',weights_only=False)
+        assert ck['experiment_source_sha256']==frozen['source_sha256']
+        assert {k:v for k,v in ck['config'].items() if k!='epochs'}=={k:v for k,v in cfg.items() if k!='epochs'}
+        selected_epoch=ck['epoch']; assert selected_epoch==expected[item['checkpoint_path']]['selected_epoch']
+        model.load_state_dict(ck['model']); del ck
+        batches=[]
+        def check_output(module,args,z):
+            check_deadline()
+            assert z.dtype==torch.float32 and z.ndim==2 and z.shape[1]==2 and torch.isfinite(z).all()
+            assert z.device.type=='cuda' and z.shape[0]>0
+            batches.append(int(z.shape[0]))
+        hook=model.register_forward_hook(check_output)
+        path=output/(cfg['name']+'.npz')
+        try: metrics=evaluate(model,data,'confirm',64,output=path)
+        finally: hook.remove()
+        assert sum(batches)==len(data.fold_ids['confirm']) and len(batches)==math.ceil(len(data.fold_ids['confirm'])/64)
+        assert batches==[64]*(len(batches)-1)+[len(data.fold_ids['confirm'])-64*(len(batches)-1)]
+        raw=np.load(path); assert np.array_equal(raw['raw_ids'],data.fold_ids['confirm']) and len(np.unique(raw['raw_ids']))==len(raw['raw_ids'])
+        metrics=remove_oracle_fields(metrics)
+        fixed=remove_oracle_fields(rank_metrics(raw['targets'],raw['scores'],(raw['scores']>=item['threshold_recall80']).astype(np.int64),raw['source_labels']))
+        dogs=(raw['source_labels']>=151)&(raw['source_labels']<=268); other=(raw['targets']==0)&~dogs
+        # Equal dog/other weighting standardizes the slight final mixture
+        # imbalance. It is not observed natural-prevalence performance.
+        for m in [metrics,fixed]:
+            m['dog_other_50_50_standardized_ba']=.5*m['recall']+.25*(1-m['dog_false_positive_rate'])+.25*(1-m['other_false_positive_rate'])
+            m['cat_dog_balanced_accuracy']=.5*(m['recall']+1-m['dog_false_positive_rate'])
+        record={'config':cfg,'roles':item['roles'],'checkpoint_sha256':item['checkpoint_sha256'],'selected_epoch':selected_epoch,'raw_argmax':metrics,'frozen_recall80_threshold':item['threshold_recall80'],'at_frozen_recall80_threshold':fixed,'raw_prediction_path':str(path.relative_to(W)),'raw_prediction_sha256':sha(path),'finite_FP32_CUDA_batches':batches,'rows':len(raw['raw_ids']),'per_breed_recall':{str(c):float(raw['predictions'][raw['source_labels']==c].mean()) for c in range(281,286)}}
+        results.append(record); save(output/'progress.json',{'completed':len(results),'expected':len(frozen['frozen_checkpoints']),'results':results})
+        print('Confirmation',cfg['name'],'BA',metrics['balanced_accuracy'],flush=True)
+        del model,data,raw; gc.collect(); torch.cuda.empty_cache()
+    for p,digest in bindings.items(): assert sha(p)==digest,p
+    for result in results: assert sha(W/result['raw_prediction_path'])==result['raw_prediction_sha256']
+    assert len(results)==len(expected)
+    save(output/'complete.json',{'complete':True,'results':results,'frozen_finalists_sha256':sha(W/'finalists-frozen.json'),'source_sha256':sha(W/'experiment.py'),'evaluator_sha256':sha(__file__),'producer_interval_bindings_sha256':bindings,'primary_settings_chosen_before_confirmation':frozen['primary_settings'],'all_prelisted_unique_checkpoints_evaluated_once':True,'official_test_access':False,'time':time.time()})
+
+if __name__=='__main__':
+    with writer_session('confirmation'),execution_policy(EXACT_GELU): main()

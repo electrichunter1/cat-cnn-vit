@@ -1,0 +1,16 @@
+{
+  "quality_search_started": true,
+  "confirmation_opened": false,
+  "finalists_not_yet_chosen": true,
+  "files": {
+    "confirm.py": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+    "analyze.py": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+    "analysis-plan.json": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+    "confirmation-evaluator-review.json": "cb0933bb12d347e51758705b356c24246bf76a168d70173499bcf29657209dab",
+    "analysis-code-review.json": "64ee34933d14f3b2c76153418b82771e1dd85890731225ed3d4ebce7e95a8986",
+    "supervisor-confirmation-code-review.json": "e57232a1d35d49deae948270f523c410b3bb4e6e43a8e739c275367941e2e75c",
+    "supervisor-confirmation-code-pass.json": "5a473ac9c830c8e79d4b266618bbb2f16ddb569b9ffa84758d3c89900a6e2ecb"
+  },
+  "no_new_quality_source_or_protocol_change": true,
+  "time": 1793293784.341801
+}

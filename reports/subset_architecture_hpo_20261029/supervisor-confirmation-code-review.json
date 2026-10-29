@@ -1,0 +1,65 @@
+{
+  "schema_version": "supervisor_confirmation_code_review_v1",
+  "created_at_utc": "2026-10-29T16:50:03.441991+00:00",
+  "reviewer": "subset_search_supervisor",
+  "scope": "CODE-ONLY read-only review ofnewconfirmationproducer plusprospectiveCPUanalysisplan. Noimageread,classifierforward,GPUjob,confirmationcacheorfinaloutcomeaccess. Rootsolewriter. FrozenqualityGO/plan/sourceunmodified.",
+  "evaluator_sha256_at_review": "6499a800c57975d5011d3e97b89c09103285a21e98cd56710b6dfbf6eb7f6b92",
+  "confirmation_release_go": false,
+  "actual_finalists_exist": false,
+  "static_pass": [
+    "ConfirmationDatarejectswithoutapprovedevaluator/finalistsmanifesthash.",
+    "Producerrequiresclosedfrozenfinalistsandsource/driver/dataready/trialledger/checkpoint/tuningpredictionhashmatchesbeforestartedmarker.",
+    "Finitefloat32CUDArawlogithookandevaluate2-columnshapechecks precedeloss/softmax/argmax; exact64batchcoverage/positivetailrowschecked.",
+    "PredictionsretainexactuniqueconfirmationrowIDsandusevalidation-frozenrecall80threshold;0.5decisionisrawargmaxnotprobabilitycalibrationclaim.",
+    "Startedmarkerstopsaccidentalsecondpass;checkpointshaendchecksandcompleteenvelopedisallowpartialcompletionclaims."
+  ],
+  "findings": [
+    {
+      "id": "C1",
+      "priority": "before_release",
+      "finding": "selected_epoch=item.get(...)isnullbecausefreezerdoesnotcurrentlyputselected_epochinitems. Recordactualck[epoch]beforedeletingcheckpoint."
+    },
+    {
+      "id": "C2",
+      "priority": "before_release",
+      "finding": "Checkprotocolshaandallfrozenqualitydependencies/source/datafilesatlaunch,notjustdata-readyJSONhash. RehashboundselectedIDs/folds/labels/cachefiles orbindanactualfreshauditreceiptcoveringallfiles."
+    },
+    {
+      "id": "C3",
+      "priority": "before_release",
+      "finding": "Freezeevaluator,GO,finalists,experiment/driver/protocol,datareceipt,alltuningprediction/checkpointartifactsacrossENTIREproducerintervalandverifyend. Importedwriter_sessiononlyfreezesexperiment.py,notconfirm.py."
+    },
+    {
+      "id": "C4",
+      "priority": "before_release",
+      "finding": "rank_metricsincludesbest_precision_at_recall_ge_*frontiersderivedfromconfirmation. Striptheseoperating-pointkeysfromconfirmationtables;retainonlyfrozenvalidationthresholdmetricsanddeclaredthreshold-freeAUC/AP."
+    },
+    {
+      "id": "C5",
+      "priority": "reporting",
+      "finding": "Commentmentionssource-populationstandardizationbutimplementationonlyadds50/50dog-otherBAandcatdogBA. Do notclaimnaturalpopulationperformanceunlessmetadata-onlyweightsandtheirsourceareexplicitlybound."
+    }
+  ],
+  "prospective_cpu_bootstrap": {
+    "inputs": "Onlyaftercompleteapprovedconfirmation:hashverifiedsavedpredictionNPZsforallprelisteduniquefinalist/baselinecheckpoints. VerifyidenticalrawIDorder/targets/sourceclassesandfinitefloat32[19985,2]rawlogitsbeforeanalysis.",
+    "seed": 20261029,
+    "resamples": 2000,
+    "strata": "Fivecatprimaryclasses281..285,dogs151..268,othernegatives. Preserveactualstratumcountseachdraw; same resampledrowindicesforallmodels/seeds/comparisons.",
+    "seed_aggregation": "Calculatepercheckpointmetriconpairedresampledphotos,thenmeanacross42/123forpipelinecomparison. Thisisconditionaluncertaintyonthesetwotrainedmodels,notensemblepredictionorseedpopulationCI. Recordbothseedsandrange/SDseparately.",
+    "threshold_policy": "Useexactpercheckpointvalidation-frozenrecall80thresholdforeverybootstrapdraw. Neverrecompute80%thresholdfromconfirmationorresample. Rawargmaxmetricsalongside.",
+    "metrics": [
+      "BAonactualnegativegroupmixture",
+      "50/50dog-otherstandardizedBA",
+      "catdogBA",
+      "ROC-AUC",
+      "APwithactual450/19985prevalence",
+      "catrecallanddog/otherFPR",
+      "observedprecisionatfrozenthreshold"
+    ],
+    "paired_comparisons": "Primarypipelinesettingschosenontuningandfrozenbeforeopening,includingoriginalbaselineseligible. Compareprelistedwinner-vsoriginalCNN32andwinner-vsoriginalViT128onSAMEphotos/seeds; deduplicateidenticalcheckpoint/configcomparisons. No winner/seedreselectionafterholdout.",
+    "confidence_interval": "Percentile95%marginalpairedstratifiedbootstrapintervalsforeachdeclaredcontrast; do notclaimsimultaneous95%familywisecoverageormultiplicity-adjustedsignificance. Intervalscoveringzeroremaininconclusive; do notasserttie/equivalence.",
+    "rare_rate_intervals": "AddexactbinomialorWilsonintervalsfortargetrecall/dogFPR/otherFPR,especiallyzeroFP.2seedsand450catphotossupportlimitedinferenceonly.",
+    "MDE": "Pairedprecision/MDEdependsmodelerrordiscordance,scorecorrelation,stratumncountsandseedvariation; no universalMDEfollowsfrom19985or450alone.",
+    "interpretation": "Newsubset/HPOmixtureandfoldsdifferfromhistoricmillionstudy. Architecture/preprocessingclaimsarematcheswithnewfrozenbaselines; no acrossstudycropping-onlycausalityorglobal-optimumclaim."
+  }
+}

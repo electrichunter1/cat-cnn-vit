@@ -1,0 +1,150 @@
+{
+  "schema_version": "independent_analysis_code_review_v1",
+  "created_at_utc": "2026-10-29T17:09:03.822374+00:00",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "analysis_code_go": true,
+  "confirmation_release_go": false,
+  "actual_analysis_results_go": false,
+  "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+  "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+  "metric_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "confirmation_evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+  "scope": "Read-only source/metadata review and tiny synthetic CPU AST fixtures. No actual confirmation images/predictions/results read, no real confirmation bootstrap, no classifier/model forward, GPU call, training, source/data/deck edits or release. Only this review JSON written; temporary synthetic fixtures removed.",
+  "verdict": "CODE GO for the fixed analysis implementation and plan. No remaining material code blocker found in paired resampling, seed aggregation, fixed thresholds, provenance gates, count uncertainty or plotted interval units. Actual confirmation artifacts and rendered figures still require independent review after the separately approved release.",
+  "bootstrap_method": {
+    "resamples": 2000,
+    "rng_seed": 20261029,
+    "unit": "Photo/source row, not optimizer update, augmented presentation or independent seed replicate",
+    "strata": [
+      "cat281",
+      "cat282",
+      "cat283",
+      "cat284",
+      "cat285",
+      "dog151..268",
+      "othernegative"
+    ],
+    "pairing": "A single within-stratum-with-replacement index vector is reused across every pipeline, both seeds and both operating contexts in each replicate. Thus pair differences subtract matching photo draws.",
+    "seed_aggregation": "Compute each seed metric first, then arithmetic mean of the two fixed seeds. Do not average scores and call that the same estimator; do not pool shared seed photos as2n independent observations.",
+    "thresholds": "Rawargmax uses saved raw-logit decisions. Frozen80%-recall score threshold is read from the preselected per-checkpoint receipt and held fixed for every confirmation resample. No refitting or winner choice occurs in the bootstrap.",
+    "intervals": "Marginal percentile95% absolute/paired-difference photo intervals conditional on the fixed settings and2seeds. Not seed-population intervals and not multiplicity-adjusted. Seven stratum counts and the sampled prevalence are fixed, so these do not estimate deployment-prevalence uncertainty.",
+    "references": [
+      "analyze.py:129-165",
+      "analysis-plan.json"
+    ]
+  },
+  "closed_findings": [
+    {
+      "id": "input_inventory_source_plan_bindings",
+      "status": "closed",
+      "references": [
+        "analyze.py:98-128"
+      ],
+      "closure": "Require complete/finalists hash, metric-source hash, recorded analysis-plan and metadata hashes; exact nonempty4..8expected config-name inventory; config/checkpoint/roles/cutoff joins; canonical sourceIDs/labels/targets; finite FP32rawlogits, rawargmax decisions and bounded softmax-consistent probabilities; independently reproduce reported primary metrics."
+    },
+    {
+      "id": "CI_plot_clamping_and_label",
+      "status": "closed",
+      "references": [
+        "analyze.py:171-180"
+      ],
+      "closure": "Plot exact percentile low/high independently of mean; no clipping interval to the point estimate. Metric fractions are multiplied by100 for percent axis. Caption explicitly calls bars stratified photo percentile intervals conditional on2fixedseeds; paired-difference intervals are reported separately."
+    },
+    {
+      "id": "zero_FP_percentile_degeneracy",
+      "status": "closed",
+      "references": [
+        "analyze.py:34-39",
+        "analyze.py:134-138",
+        "analyze.py:166"
+      ],
+      "closure": "Per-seed dog/other FP counts+n and cat TP counts+n now include two-sided Wilson95% score intervals and exact one-sided95%zero-error upper bound1-.05**(1/n). These are reported separately from paired-bootstrap mean/difference intervals; zero bootstrapFPR interval does not establish zero populationFPR."
+    },
+    {
+      "id": "oracle_frontier_republication",
+      "status": "closed",
+      "references": [
+        "analyze.py:130-138"
+      ],
+      "closure": "calculate filters all best_precision_at_recall_ge_* keys before point/per-seed JSON serialization. No oracle frontier is published or used for primary/threshold selection."
+    }
+  ],
+  "CPU_fixtures": [
+    {
+      "name": "actual_final_bootstrap_block",
+      "passed": true,
+      "source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+      "synthetic_resamples": 2000,
+      "pure_metric_calls": 16008,
+      "details": "Two identical pipeline settings x2fixedseeds,18synthetic photos across all7strata. Every metric call retained5catclass counts[2,2,2,2,2],4dogs and4other. Actual mean-per-seed rawBA=.625 while averaging scores into an ensemble givesBA=.75, proving the intended distinction. Absolute rawBA95%interval=[.55,.70]; identical paired-model differences were exactly0 withCI[0,0] for all8metrics and both contexts. Frozen-threshold BA remained1.0.",
+      "oracle_filter": "Serialized result contains no best_precision_at_recall_ge_ keys anywhere, including per_seed; separate zero-FP count bounds retained."
+    },
+    {
+      "name": "input_guard_and_interval_plot_probes",
+      "passed": true,
+      "probes": 15,
+      "details": [
+        "Valid exact4inventory/canonical arrays accepted",
+        "Missing/duplicate result,wrongcheckpoint,wrongroles,wrongcutoff,wrongmetric-source rejected",
+        "Changed analysis-plan and changed source-label metadata rejected",
+        "Substituted rawIDs/sourceLabels/targets/rawdecisions/scores rejected after updated declared NPZSHA",
+        "CIplot retained exact[60%,80%] interval with point40%, demonstrating no clamping to point"
+      ],
+      "scope_note": "These guard paths were tested before later metric-reproduction/filter additions; unchanged guards were inspected again in final source."
+    },
+    {
+      "name": "final_source_additional_guard_probes",
+      "passed": true,
+      "probes": 4,
+      "details": [
+        "Correct raw metrics accepted by current source",
+        "Incorrect reported rawBA rejected",
+        "Tinynegative probability rejected even within2e-7softmax tolerance",
+        "Probability1+float32epsilon rejected even within2e-7softmax tolerance"
+      ]
+    },
+    {
+      "name": "count_interval_boundary_probes",
+      "passed": true,
+      "valid_cases": 5,
+      "invalid_count_rejected": true,
+      "examples": {
+        "zero_FP_over9998dogs": {
+          "wilson95_upper": 0.00038407515621099113,
+          "exact_one_sided95_upper": 0.00029958826845588593
+        },
+        "zero_FP_over9537other": {
+          "wilson95_upper": 0.0004026331259432701,
+          "exact_one_sided95_upper": 0.00031406750737561495
+        },
+        "360_TP_over450cats_wilson95": [
+          0.7605725078479408,
+          0.8343489008342768
+        ]
+      },
+      "caution": "Wilson is an approximate score interval; the exact expression here applies specifically to zero observed errors and is one-sided95%. No2nseed pooling."
+    },
+    {
+      "name": "source_metadata_standardization_weight",
+      "passed": true,
+      "actual_metadata_only": true,
+      "raw_train_rows": 1281167,
+      "raw_cat_rows": 6500,
+      "raw_dog_rows": 147873,
+      "raw_negative_rows": 1274667,
+      "dog_fraction_of_raw_negative_rows": 0.11600912238255168,
+      "source_labels_sha256": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+      "interpretation": "Exactly matches frozen plan; this is raw pinned training-source primary-label mixture, not eligible-unique or confirmation negative mixture. The source-negative-mix BA is explicitly exploratory, not observed natural population performance."
+    }
+  ],
+  "publication_and_interpretation_limits": [
+    "No actual confirmation result or real bootstrap was reviewed/run. Later artifact review must verify complete producer receipt, all prelisted unique selected checkpoints/seeds/roles, saved row/batch/decision joins, and actual plot/render values/readability.",
+    "Before release, bind approved analysis-plan and analysis-source hashes in actual release evidence. Producer currently captures plan+trial-ledger interval hashes; approval must identify the actual preregistered plan, not merely a current filename.",
+    "Analysis retains the validation-selected primary; it does not choose a new winner from confirmation. Report all prelisted settings/seeds and both fixed operating contexts, and preserve failures.",
+    "AP/precision and pooledBA require actual sampled prior/negative-mixture labels. Percent axis uses100xstoredfractions; differences in percent are percentage points. Source-weightedBA is an explicitly labeled metadata-only conditional projection.",
+    "Percentile intervals at zeroFPR can collapse; use the separate per-seed count-based intervals for rare/zero-error uncertainty. The shared photos across seeds must not be treated as independent2ntrials.",
+    "Confidence statements assume independent sampled photos within strata; conservative pHash/exact dedup does not prove all near duplicates or dependence absent. Fixed-seed/photo intervals do not include architecture-search uncertainty or seed-population variation.",
+    "This subset comparison cannot prove global architecture optimality, guarantee million-image scaling, establish that preprocessing alone caused historical performance, or validate an any-visible-cat detector from primary-class labels."
+  ]
+}

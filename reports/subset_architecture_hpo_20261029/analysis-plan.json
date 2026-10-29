@@ -1,0 +1,37 @@
+{
+  "schema": "prospective_confirmation_analysis_v1",
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 20261029,
+  "strata": [
+    "cat281",
+    "cat282",
+    "cat283",
+    "cat284",
+    "cat285",
+    "dog151..268",
+    "othernegative"
+  ],
+  "unit": "source photograph, within stratum with replacement; identical sampled IDs for all models and seeds",
+  "summary": "compute each seed metric then average seeds; never average scores as though an ensemble",
+  "comparison": "preselected primary vs fixedCNN32 and fixedViT128 baseline and the other finalfamily; allseeds kept; no winner change after confirmation",
+  "metrics": [
+    "balanced_accuracy",
+    "roc_auc",
+    "average_precision",
+    "recall",
+    "precision",
+    "dog_false_positive_rate",
+    "other_false_positive_rate",
+    "dog_other_50_50_standardized_ba"
+  ],
+  "interval": "marginal percentile95, paired differences same resamples; no multiplicity-adjusted or seed-population coverage claim",
+  "operating_points": [
+    "rawargmax primary",
+    "percheckpoint frozen tuning80recallthreshold secondary, no refitting per resample"
+  ],
+  "source_metadata_dog_negative_fraction": 0.11600912238255168,
+  "source_weighted_ba_label": "exploratory metadata-standardized classconditional estimate, not observed naturalpopulation performance",
+  "source_labels_sha256": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+  "no_confirmation_scores_seen": true,
+  "binomial_uncertainty": "Per-seed dog/otherFP and catTP count+n, Wilson95 and exact one-sided95 zero-FP upper bound1-.05**(1/n), alongside conditional paired-photo bootstrap. Same photos across seeds are not2n independent observations."
+}

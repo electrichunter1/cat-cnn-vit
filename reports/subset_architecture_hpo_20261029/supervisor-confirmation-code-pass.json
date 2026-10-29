@@ -1,0 +1,53 @@
+{
+  "schema_version": "supervisor_confirmation_bounded_code_pass_v2",
+  "created_at_utc": "2026-10-29T16:54:23.709653+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "code_design_go": true,
+  "confirmation_release_go": false,
+  "scope": "Bounded CODE-ONLY review. Noimagepixels,GPU,classifierforwards,confirmationcache,finalistscontents,orhiddenoutcomesaccessed. Sourceprimary-labelmetadataonlyusedtovalidatepreregisteredpopulationweight. Frozenqualityplan/receipts/sourceunmodified.",
+  "bindings": {
+    "evaluator_sha256": "092eb4ac4f6684067a400115967f084f45c4147648b91e1e7ea7e46d4d42842d",
+    "analysis_plan_sha256": "69dac38ec5c9f51445fca5fc678c032a4569be25b2ad0e09987f63868d6e58ef",
+    "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47"
+  },
+  "resolved_prior_findings": [
+    "Actualcheckpointselectedepochreadbeforedeletionandjoinedtoexpectedfrozenrunselectedepoch.",
+    "Preflightrequires>=2approvedactualreleasereceiptswithmatchingfinalist/evaluator/sourceSHAs; checksnonemptyexact4..8inventory,2optimized/2baselinegroups,bothprotocolseeds,rolecoverage,config/settingjoinsanduniqueoutputnames.",
+    "CanonicaltuningIDs/classes/binarytargets/finiteFP32rawlogits/argmax/CPUsoftmaxscoresandlargestthresholdachieving80%recallarerecomputedandmatchedbeforeopening.",
+    "Allqualityfrozenfilesincludinghistoricaldependenciesandactualdata-readyfileshashesareverifiedbefore/afterproducer; evaluator,quality/confirmationGO,finalists,releasereviews,alltuningpredictions/checkpointsinterval-bound; allrawoutputSHAsrechecked.",
+    "FP32CUDAfinitepositivebatchhookwithdeadline+exactcoverage; hookremovedfinally. Existingstartedmarkerstopsunacknowledgedsecondpass;partialresultsnotmarkedcomplete.",
+    "Posthocbestprecisionatrecalloraclefieldsstrippedfrombothrawargmaxandfrozen-thresholdconfirmationmetrics. Onlydeclaredthreshold-freeAUC/APandfrozenoperatingthresholdsretained.",
+    "50/50dog/otherBAandcatdogBAareexplicitconditionalstandardizations,notobservedpopulationperformance."
+  ],
+  "analysis_plan_pass": {
+    "resamples": 2000,
+    "seed": 20261029,
+    "seven_strata": true,
+    "same_sampled_photos_all_models_seeds": true,
+    "per_seed_then_mean_metrics_not_ensemble": true,
+    "fixed_validation_threshold_per_draw": true,
+    "marginal95_no_familywise_or_seed_population_claim": true,
+    "all_prelisted_baselines_and_primary_kept": true,
+    "metadata_dog_negative_fraction_verified": 0.11600912238255168,
+    "metadata_counts": {
+      "dog_primary_label_rows": 147873,
+      "all_noncat_primary_label_rows": 1274667
+    },
+    "metadata_scope": "Fullpinnedtraininglabelmetadata,includingitsraw-rowduplicateweighting. Thegroup-reweightedBAisexploratoryclassconditionalextrapolation,notmeasurednewnaturalpopulationBAorverifiedcat-presenceclassification."
+  },
+  "prospective_actual_release_checks": [
+    "Waitforfinalists-frozen.jsonandcompletehealthysearch; checknoconfirmationstartedmarker/outcomes.",
+    "Verifyfrozenmanifestsource/driver/protocol/data/ledgerandEVERYbaseline/finalistresult/history/checkpoint/tunepredictionSHA; actualconfiguration20epochs/bothseeds/last3promotionmeans/earliestbestcheckpoints/primarytuningrankingandthresholds.",
+    "Bindanalysis-planandactualtrial-ledgerSHAinreleasereceiptandprospectiveconfirmationGO. Recommendedalsoincludeanalysis-plan.jsonandtrial-ledger.jsonlinproducerintervalbindingsforoneplaceprovenance; nochangefrozenqualityfiles.",
+    "Reviewactualreleasecodehashunchangedandrequireanotherindependentreleaseapprovalbeforeopening; code-designpassaloneisNOTreleaseauthorization."
+  ],
+  "remaining_code_blockers": [],
+  "limitations": [
+    "Reviewdoesnotexecuteclassifierorverifyfutureactualresultquality. ActualreleaseGOstillfalseuntilfinalistsandhashchecks.",
+    "Two-seedconditionalphotoCIsdonotmeasureseedpopulationuncertainty;selectedprimarywinnercannotchangeafteropening.",
+    "Sourcepopulationnegativegroupweightingassumesgroupconditionaltransportabilityanddoesnotrepairlabelscope/domainshift."
+  ]
+}
