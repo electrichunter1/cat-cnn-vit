@@ -1,0 +1,54 @@
+{
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "created_at_utc": "2026-10-29T02:20:38.628112+00:00",
+  "train": {
+    "rows": 1281167,
+    "unique_pixel_hashes": 1275220,
+    "duplicate_rows": 5947,
+    "conflicting_binary_hash_groups": 11,
+    "cross_split_hash_groups_excluded": 797,
+    "eligible_unique_rows": 1274412
+  },
+  "official_validation": {
+    "rows": 50000,
+    "unique_pixel_hashes": 49971,
+    "duplicate_rows": 29,
+    "conflicting_binary_hash_groups": 0,
+    "cross_split_hash_groups_excluded": 0,
+    "eligible_unique_rows": 49971
+  },
+  "legacy_identity_comparison": {
+    "train": {
+      "rows_compared": 1281167,
+      "identity_or_label_mismatches": 0,
+      "all_rows_same_image_identity_order": true
+    },
+    "validation": {
+      "rows_compared": 50000,
+      "identity_or_label_mismatches": 0,
+      "all_rows_same_image_identity_order": true
+    }
+  },
+  "source_filename_identity_audit": {
+    "train": {
+      "rows": 1281167,
+      "unique_nonempty_filenames": 1281167
+    },
+    "validation": {
+      "rows": 50000,
+      "unique_nonempty_filenames": 50000
+    },
+    "cross_split_filename_overlap": 0
+  },
+  "reused_exact_previous_image_membership": true,
+  "membership_scope": "Exact prior photo identities retained if source names/order/labels and all new pixel-uniqueness/disjointness checks permit; otherwise newly frozen nested sets, explicitly reported.",
+  "eligible_train_cat_counts": {
+    "281": 1294,
+    "282": 1287,
+    "283": 1300,
+    "284": 1296,
+    "285": 1297
+  },
+  "near_duplicate_detection": false
+}

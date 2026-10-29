@@ -1,0 +1,39 @@
+{
+  "completed_at_utc": "2026-10-29T02:21:44.766728+00:00",
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "verified_files": 326,
+  "verified_bytes": 153248194711,
+  "source_download_completed_at_utc": "2026-10-29T02:20:20.483994+00:00",
+  "train_decoded_rows": 1281167,
+  "official_validation_decoded_rows": 50000,
+  "unlabeled_test_downloaded": false,
+  "files": {
+    "download-provenance.json": {
+      "bytes": 120692,
+      "sha256": "511c065ae69802d38deee9ddc39a482990468e78bc427c58909fedbecfcb8423"
+    },
+    "source-tree.json": {
+      "bytes": 130259,
+      "sha256": "e697e40c5732186c8fa1b2ed43f55699088c3d5d395004cfbc4367ebc6665fe1"
+    },
+    "cache-audit.json": {
+      "bytes": 322921,
+      "sha256": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1"
+    },
+    "identity-audit.json": {
+      "bytes": 1617,
+      "sha256": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6"
+    },
+    "proposed-protocol.json": {
+      "bytes": 4374,
+      "sha256": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d"
+    },
+    "frozen-indices.npz": {
+      "bytes": 3823249,
+      "sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+    }
+  },
+  "scope": "Completed preparation artifacts copied byte-identically. Actual independent full-data validation and runtime reviews are pending. No corrected quality training has started.",
+  "approved_for_quality_training": false
+}

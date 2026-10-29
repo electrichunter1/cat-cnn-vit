@@ -1,0 +1,138 @@
+{
+  "approved_for_full_training": false,
+  "dataset": "benjamin-paine/imagenet-1k",
+  "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
+  "seed": 42,
+  "sizes": [
+    1000,
+    10000,
+    100000,
+    1000000
+  ],
+  "models": [
+    "cnn",
+    "vit"
+  ],
+  "input_size": 128,
+  "cat_classes": [
+    281,
+    282,
+    283,
+    284,
+    285
+  ],
+  "label_scope": "Five domestic-cat primary classes vs other primary classes; not verified cat absence",
+  "source_preprocessing": "Original variable-size photographs; EXIF orientation, RGB conversion, full-image aspect-preserving bilinear resize and mean-RGB padding to 128. No cropping.",
+  "cache_audit_sha256": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1",
+  "identity_audit_sha256": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+  "indices_sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+  "batch_size": 256,
+  "epochs": 10,
+  "minimum_optimizer_steps": 500,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "gradient_clip_norm": 1.0,
+  "precision": "bf16",
+  "workers": 4,
+  "persistent_workers": true,
+  "loss": "mean of per-example cross entropy times fixed N/(2*class_count); no per-batch weight renormalization",
+  "augmentation": "GPU horizontal flip p=.5; brightness/contrast/saturation factors U(.9,1.1), batch-shared random operation order; fixed independent augmentation generator",
+  "checkpoint_selection": "Ten predeclared ceil(k*max_epochs/10) balanced-validation looks, earliest tie; epoch10 extra diagnostic excluded unless already scheduled.",
+  "validation": "200 unique training cats per breed plus 1000 training non-cats, reserved first",
+  "test": "Official 50000 validation rows retained, including reported duplicate correlation; headline all 250 cat rows plus 250 seeded negative rows; unlabeled test ignored",
+  "counts": {
+    "1000": {
+      "unique_images": 1000,
+      "cat": 5,
+      "not_cat": 995,
+      "by_cat_class": {
+        "281": 1,
+        "282": 1,
+        "283": 1,
+        "284": 1,
+        "285": 1
+      }
+    },
+    "10000": {
+      "unique_images": 10000,
+      "cat": 50,
+      "not_cat": 9950,
+      "by_cat_class": {
+        "281": 10,
+        "282": 10,
+        "283": 10,
+        "284": 10,
+        "285": 10
+      }
+    },
+    "100000": {
+      "unique_images": 100000,
+      "cat": 500,
+      "not_cat": 99500,
+      "by_cat_class": {
+        "281": 100,
+        "282": 100,
+        "283": 100,
+        "284": 100,
+        "285": 100
+      }
+    },
+    "1000000": {
+      "unique_images": 1000000,
+      "cat": 5000,
+      "not_cat": 995000,
+      "by_cat_class": {
+        "281": 1000,
+        "282": 1000,
+        "283": 1000,
+        "284": 1000,
+        "285": 1000
+      }
+    }
+  },
+  "approved_train_sizes": [],
+  "approval_scope": "Root coordination GO after checkpoint serialization regression, repeated real CUDA/AMP smokes, and complete frozen membership audit; all eight Windows GPU runs authorized.",
+  "optimizer_implementation": "fused capturable AdamW; parameter/input/gradient/optimizer tensors asserted CUDA",
+  "input_preprocessing": "letterbox",
+  "preprocessing_spec": {
+    "version": "letterbox_v1",
+    "canvas_size": 128,
+    "mode": "letterbox",
+    "resize_interpolation": "Pillow bilinear",
+    "orientation": "EXIF transpose before RGB",
+    "fill_rgb": [
+      124,
+      116,
+      104
+    ],
+    "alignment": "center",
+    "rounding": "round scaled side; clamp each side to1..canvas_size; floor left/top padding",
+    "normalization": {
+      "dtype": "float32",
+      "scale": "uint8/255",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "crop": false,
+    "implementation_sha256": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
+  },
+  "execution_semantics": {
+    "version": "exact_gelu_ieee_v1",
+    "mha_fastpath_enabled": false,
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
+  },
+  "paired_photo_membership_with_cropped_baseline": true,
+  "approval_basis": "User requested uncropped million-image rerun on Windows CUDA. Full-data and CUDA numerical checks must pass before launch; no test scores may guide settings."
+}
