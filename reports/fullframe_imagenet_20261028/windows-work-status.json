@@ -1,26 +1,26 @@
 {
-  "checked_at_utc": "2026-10-29T01:24:15.125975+00:00",
+  "checked_at_utc": "2026-10-29T02:25:59.809973+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_download": {
-    "verified_files": 241,
+    "verified_files": 326,
     "expected_files": 326,
-    "verified_bytes": 112563917496,
+    "verified_bytes": 153248194711,
     "expected_bytes": 153248194711,
-    "verified_parquet_files": 239,
-    "completed": false
+    "verified_parquet_files": 324,
+    "completed": true
   },
   "prepared_prefix": {
     "train": {
-      "verified_prepared_shards": 238,
-      "rows": 983654
+      "verified_prepared_shards": 310,
+      "rows": 1281167
     },
     "validation": {
-      "verified_prepared_shards": 0,
-      "rows": 0
+      "verified_prepared_shards": 14,
+      "rows": 50000
     }
   },
   "quality_training_started": false,
@@ -106,7 +106,8 @@
     "command_after_complete_data_review": ".venv/Scripts/python.exe -m evaluation.profile_fullframe_runtime --protocol data/external/imagenet_fullframe/cache/proposed-protocol.json --output reports/fullframe_imagenet_20261028/actual-million-runtime.json",
     "telemetry": "Actual selected-GPU samples must be finite, ordered and cover the full measurement window before ready_for_launch_review=true",
     "quality_go": false,
-    "measurement_scope": "Persistent workers prestarted once with startup reported separately. Synchronized per-trial UTC/performance windows bind model/worker telemetry. Overall samples are explicitly aggregate. OS cache is not reset; allocator versus whole-device memory scopes are separate."
+    "measurement_scope": "Persistent workers prestarted once with startup reported separately. Synchronized per-trial UTC/performance windows bind model/worker telemetry. Overall samples are explicitly aggregate. OS cache is not reset; allocator versus whole-device memory scopes are separate.",
+    "actual_execution": "Pending completion of both independent Windows data reviews; no corrected quality training has started."
   },
   "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows.",
   "all_row_replay_code": {
@@ -157,7 +158,15 @@
     ],
     "scheduling": "After all conditions pass, no additional coordinator scheduling round or human permission is needed. If any condition fails, do not launch.",
     "planned_prelaunch_receipt": "reports/fullframe_imagenet_20261028/prelaunch-go.json",
-    "actual_data_and_runtime_reviews": "pending",
+    "actual_data_and_runtime_reviews": "Parent actual data validator passed; two independent actual data reviews running; runtime not started.",
     "final_results_and_slides": "Mac coordinator independently verifies final artifacts/results and owns Slides."
+  },
+  "actual_data_validation": {
+    "passed": true,
+    "receipt": "preparation/actual-data-validation.json",
+    "full_cache_files_rehashed": 12,
+    "code_commit": "6b5846f224ec022fd4adf10cea4a2fc275f9c332",
+    "reused_exact_prior_frozen_membership": true,
+    "independent_actual_reviews": "Both Windows reviewers are checking actual completed data; pending their signed receipts."
   }
 }
