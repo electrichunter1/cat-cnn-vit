@@ -1,0 +1,22 @@
+{
+  "completed_at_utc": "2026-10-29T02:53:43.494185+00:00",
+  "runtime_report_sha256": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+  "traces": {
+    "cnn": {
+      "path": "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-cnn.json.gz",
+      "bytes": 711591,
+      "sha256": "ea3e5bf5d008d7bf02f87e7476a90a580e2638f146929ba25da68019d537cb0d",
+      "uncompressed_sha256": "97e7f0b535ddf2f10eeeba4142ac9ef4f3e65dba5b469d1356e3b442c0e976b7",
+      "cuda_kernel_events_available": true,
+      "profiled_updates": 20
+    },
+    "vit": {
+      "path": "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-vit.json.gz",
+      "bytes": 2675241,
+      "sha256": "6a9a63c434fb7b8caa7c98b710cf0a3cd49ae71705498df729233c7ee5d0dc94",
+      "uncompressed_sha256": "2596285f9e60d51332f4754a44ea03f9219d70884bea2ad194131ed0f14fdfa5",
+      "cuda_kernel_events_available": true,
+      "profiled_updates": 20
+    }
+  }
+}

@@ -1,0 +1,1311 @@
+{
+  "started_at_utc": "2026-10-29T02:31:41.438930+00:00",
+  "platform": "Windows",
+  "host": "BuzzPC",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.14.1+cu132",
+  "cuda_version": "13.2",
+  "cudnn_version": 92400,
+  "code_commit": "9228beaed0998fcdd67778923421682e8128f373",
+  "protocol_sha256": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d",
+  "data_audit": {
+    "cache_files_rehashed": 12,
+    "test_rows": 50000,
+    "test_unique_pixel_hashes": 49971,
+    "near_duplicate_detection": false
+  },
+  "source_receipt": {
+    "code_sha256": {
+      ".gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+      "data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "data/cat_data.py": "7f3b71a9aada7d9978f18f5b70665b0040989044a374e305f4de66cb3984ee4f",
+      "data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+      "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "data/imagenet128_source.py": "aec26bab58a5d5d1c17f739c7a1c60f2824108cd159674ebd94de7633b9786ac",
+      "data/imagenet_fullframe.py": "1a9b3242d32fe7fbd7267f497f335a3f30fdfdd904d2ad7b8684be2d7e0e63b8",
+      "data/imagenet_fullframe_source.py": "463c113733bb003bb9b48a40213e43b6f3f28bb8e92232dead208a9645d88497",
+      "data/legacy/__init__.py": "67c800d1adeb8866c9b949b7e0cc38660d0389bbbaf5fea234e7c0b81721d07f",
+      "data/legacy/downloader.py": "771ab363e0723efac8cd46ed59ecf9fe08aead782aa365f2fb5caf593e6da9c9",
+      "data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "docs/diagrams/build_architecture_poster.py": "44d5e9f25918907a05e890e03e86aa636c8d83082308b2d808e9516dd637230d",
+      "docs/evaluation_update_20261014/build_update.py": "a996fe61ee014b700ab0c04682a8ec52bc7865a3fd9031ca60e861d1da8d274c",
+      "docs/weekly_progress_20261007/build_drafts.py": "85fcc109a5e673365087b3f663698ee73b7cb046869a221c228d620df7b24954",
+      "docs/weekly_progress_20261014/build_week.py": "9c93d93f068b271f03dca9c5f14fc908cabb441ae9572bf371a4fdf0551f6af9",
+      "evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "evaluation/audit_saved_runs.py": "dc40c9e6d1add54d6300310f622c210dfe748ccb035ebb9e46de0ac4443f1e1c",
+      "evaluation/benchmark_fullframe_gpu.py": "072cb437e5c9b2b09c2c833013d6e7b0694fa499a8d3f488894c5696f4c06dab",
+      "evaluation/build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+      "evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+      "evaluation/imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
+      "evaluation/interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+      "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "evaluation/profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+      "evaluation/replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+      "evaluation/show_fullframe_preprocessing.py": "1f97e313489e1f1c6de1b813e7939edd4d5045deb19b629de4a71582811966a8",
+      "evaluation/test_architecture_audit.py": "9615c7cf5f5ea51ed54b0bc50b820d7604d1efe5bcbff00f9f86c21b79c233b2",
+      "evaluation/test_dataset_restore.py": "f1d218777c33e7420f0ced3f83247c0f74f3abac65d5902c39e9a2c08f341b22",
+      "evaluation/test_full_frame.py": "562545ff34c67f2f3513f65ef41ac4f59dcc834ad72d171e359bceac834d9611",
+      "evaluation/test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
+      "evaluation/test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+      "evaluation/test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+      "evaluation/test_fullframe_streaming.py": "22915426abbf470bad69ee927844650dc1a6fe3e206d11cf91c1be05e1da9f3b",
+      "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+      "evaluation/test_imagenet_scale.py": "57b6a36711094c73ec24095108fc8ea2ad1e2ad7e02ae6dd1228d33199aa901f",
+      "evaluation/test_interpret.py": "d2f02a8f3cec2eb9c7864a78ab97787072f9f407594a5488d9129c7680bd7133",
+      "evaluation/test_manifest_selection.py": "a921801a4408be85bda4d279adab5011b68e8bb98d31bdfdc2b9a3ba76f0500c",
+      "evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "evaluation/test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a",
+      "evaluation/verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+      "evaluation/verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
+      "inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "inference/predict.py": "9ca8326aba1bb25c58ed152df25bf58c2af5f6b069ef1e0888547f04dfa852c7",
+      "models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+      "reports/cnn_vs_vit_100000_20261013/build_negative_sources.py": "b22e630edecb6374a6b17976ef065aadff9d6bc8d345e528c62d349e50980ceb",
+      "reports/cnn_vs_vit_100000_20261013/download_training_images.py": "bea3c2310e839fef2745f21610e13ca7f19c781a305ab730d8459d0392dcd27e",
+      "reports/cnn_vs_vit_100000_20261013/finish_pipeline.py": "fd7adff6a4c59476540c7579ab8d63db4e26d68a58eec3ec14aef16123c11886",
+      "reports/cnn_vs_vit_100000_20261013/run_experiment.py": "b5da28307e6ab2f9ff8920142dcd0a50a30b965cc43bd97e92845b91a58aa0ee",
+      "reports/cnn_vs_vit_100000_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_100000_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_100000_20261013/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "reports/cnn_vs_vit_100000_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_100000_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_100000_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_100000_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_100000_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_100000_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_100000_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_100000_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_100000_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_100000_20261013/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "reports/cnn_vs_vit_100000_20261013/summarize_experiment.py": "002237a8a20fd1468f07de73ddbf5a67049dd4dc510e8878f7130ca4af5f7517",
+      "reports/cnn_vs_vit_all_images_20261014/run_experiment.py": "94028211c5a9613298525101246e59ad28864871f0808202ccda72be5975fffc",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_all_images_20261014/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_all_images_20261014/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_all_images_20261014/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_all_images_20261014/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "reports/cnn_vs_vit_all_images_20261014/summarize_experiment.py": "84968ed3eacae98da0ea50327b232489fff59d7fbf6c8f661cbfe5c377c3a896",
+      "reports/cnn_vs_vit_scaling_20261013/run_experiment.py": "86038718a9b89f2c268bf902c036f3e35a8e191d65303cd274a8443dcbe8904f",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_scaling_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_scaling_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_scaling_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_scaling_20261013/source/training/train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+      "reports/cnn_vs_vit_scaling_20261013/summarize_experiment.py": "a10b1a50508c2fc95616443f172b3a1b1a37a9decd6c471362a5290877bb6a29",
+      "reports/interpretability_20261028/build_seminar_figures.py": "a0d8eaf498ab91508278a6235f0c22c483bf6bfb73d8f3b93204b88bbd3656b2",
+      "requirements-analysis.txt": "72e714d4c3a90f884c7447e83682325947842ac8b186c1047b237130cf03b27a",
+      "requirements-fullframe.txt": "93a200e76430f8e897a500a1af3f9d2361fd7d931cd2e87a9d49f8b1fdc6a80e",
+      "requirements-imagenet.txt": "1ad43c6de1411e621fdce72254fe26f6bd3cc5f770691b8cf9e697ead9a5af56",
+      "requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a",
+      "requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+      "scripts/audit_dataset_archive.py": "d1beb7c92b4c5cabd7627a711296916c990eb24f4b675a5167c35f2d90f5dab7",
+      "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+      "scripts/await_fullframe_preparation.py": "4123fb73150d6a28b31e63c2e8b4fc4bf1392b3a75575b3be66607dba3e8512c",
+      "scripts/prepare_fullframe_benchmark.py": "ea4442089f2194c79627374fc8cf5449c532244582ae6c26270afe390bb41062",
+      "scripts/prepare_fullframe_imagenet.py": "c224312aa890886f87d1a88f7a38ebf71612a1bcd7190617e8416fbb44364cd4",
+      "scripts/prepare_imagenet128.py": "baa78a643170815de50d259aef0deef42616dd1705d0e3c6d914a39c81ab46c4",
+      "scripts/restore_dataset.py": "b1e1c62788c8fc9e6df6ebebd3aabb6cf723b23e159e439cfcbf9819f402dab0",
+      "training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
+    },
+    "git_status_porcelain": [],
+    "tracked_executable_source_clean": true,
+    "scope": "All tracked Python/shell/requirements sources and .gitattributes; all imported project helpers must be tracked. Docs/result changes are recorded but do not block."
+  },
+  "execution_semantics": {
+    "version": "exact_gelu_ieee_v1",
+    "mha_fastpath_enabled": false,
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
+  },
+  "unique_training_photos": 1000000,
+  "internal_validation_overlap": 0,
+  "frozen_train_ids_sha256": "3a91470d36adf872f1a5a2bc50612608b602eb2f54ad7d8dac733698f53e83dc",
+  "scope": "Hardware measurements on frozen training IDs only; models and optimizer updates discarded; no held-out model scoring or checkpoint selection. Repeated epochs are presentations, not additional unique images.",
+  "os_cache_scope": "Full-cache SHA256 verification runs before timing. OS caches are not evicted or reset. These are repeated full-working-set measurements, not cold-storage benchmarks. Each trial uses a different seeded epoch order, shared across settings and models.",
+  "optimized_options": {
+    "combine_finite_checks": true,
+    "cache_normalization": true
+  },
+  "actual_fixed_settings": {
+    "seed": 42,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "gradient_clip_norm": 1.0,
+    "optimizer": "AdamW"
+  },
+  "runtime_candidate_overrides": "Worker settings and the two optimized runtime options are explicit candidates; they do not rewrite the supplied candidate protocol. Final launch protocol must bind the selected options.",
+  "worker_plan": [
+    2,
+    4
+  ],
+  "trials_per_model_worker": 3,
+  "loader_startup": {
+    "2": {
+      "started_at_utc": "2026-10-29T02:31:44.140025+00:00",
+      "seconds": 4.131064200002584,
+      "first_batch_images": 256,
+      "excluded_from_trial_timing": true,
+      "scope": "Initial worker creation and first prefetched CPU batch; no model updates. OS-cache state is not reset."
+    },
+    "4": {
+      "started_at_utc": "2026-10-29T02:31:48.270898+00:00",
+      "seconds": 7.374128900002688,
+      "first_batch_images": 256,
+      "excluded_from_trial_timing": true,
+      "scope": "Initial worker creation and first prefetched CPU batch; no model updates. OS-cache state is not reset."
+    }
+  },
+  "memory_scope": "Per-trial PyTorch allocated peak includes the active model/optimizer and fixed weights. PyTorch reserved memory reflects this process's allocator history. NVIDIA device-used memory also includes CUDA context and other Windows GPU users; it is not model-exclusive VRAM.",
+  "numerical_checks": {
+    "cnn": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 6.136434967629611e-05,
+        "gradient_cosine": 0.999800980091095,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "one_update_differences": {
+        "model": 0.0,
+        "optimizer": 0.0,
+        "loss": 0.0
+      },
+      "passed": true
+    },
+    "vit": {
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 0.002888098359107971,
+        "gradient_cosine": 0.9999639987945557,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "one_update_differences": {
+        "model": 0.0,
+        "optimizer": 0.0,
+        "loss": 0.0
+      },
+      "passed": true
+    }
+  },
+  "results": [
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 1,
+      "started_at_utc": "2026-10-29T02:31:55.649785+00:00",
+      "completed_at_utc": "2026-10-29T02:33:37.941259+00:00",
+      "seconds": 102.29168500000378,
+      "images_per_second": 9775.965661333696,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.671875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 102,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:31:55.671000-04:00",
+          "gpu_percent": 1.0,
+          "memory_mib": 7791.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:33:37.791000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7812.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:31:55.649785+00:00",
+        "expected_end": "2026-10-29T02:33:37.941259+00:00",
+        "sample_span_seconds": 102.12,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 97.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7814.0
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 1,
+      "started_at_utc": "2026-10-29T02:33:37.945608+00:00",
+      "completed_at_utc": "2026-10-29T02:35:19.855461+00:00",
+      "seconds": 101.90948909999861,
+      "images_per_second": 9812.628920342744,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.671875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:33:38.802000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7801.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:35:18.899000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7784.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:33:37.945608+00:00",
+        "expected_end": "2026-10-29T02:35:19.855461+00:00",
+        "sample_span_seconds": 100.097,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7895.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 1,
+      "started_at_utc": "2026-10-29T02:35:19.879485+00:00",
+      "completed_at_utc": "2026-10-29T02:36:06.953608+00:00",
+      "seconds": 47.074060500002815,
+      "images_per_second": 21243.12178253542,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:35:19.909000-04:00",
+          "gpu_percent": 1.0,
+          "memory_mib": 7784.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:36:06.421000-04:00",
+          "gpu_percent": 89.0,
+          "memory_mib": 7785.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:35:19.879485+00:00",
+        "expected_end": "2026-10-29T02:36:06.953608+00:00",
+        "sample_span_seconds": 46.512,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 88.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7802.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 1,
+      "started_at_utc": "2026-10-29T02:36:06.962111+00:00",
+      "completed_at_utc": "2026-10-29T02:36:54.043288+00:00",
+      "seconds": 47.08116479999444,
+      "images_per_second": 21239.916307255808,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:36:07.432000-04:00",
+          "gpu_percent": 86.0,
+          "memory_mib": 7785.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:36:53.942000-04:00",
+          "gpu_percent": 90.0,
+          "memory_mib": 7783.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:36:06.962111+00:00",
+        "expected_end": "2026-10-29T02:36:54.043288+00:00",
+        "sample_span_seconds": 46.51,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 88.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7791.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 2,
+      "started_at_utc": "2026-10-29T02:36:54.050788+00:00",
+      "completed_at_utc": "2026-10-29T02:37:41.886170+00:00",
+      "seconds": 47.83540690000518,
+      "images_per_second": 20905.017116095478,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:36:54.953000-04:00",
+          "gpu_percent": 84.0,
+          "memory_mib": 7783.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:37:41.466000-04:00",
+          "gpu_percent": 81.0,
+          "memory_mib": 7796.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:36:54.050788+00:00",
+        "expected_end": "2026-10-29T02:37:41.886170+00:00",
+        "sample_span_seconds": 46.513,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 85.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7824.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 2,
+      "started_at_utc": "2026-10-29T02:37:41.894174+00:00",
+      "completed_at_utc": "2026-10-29T02:38:30.770307+00:00",
+      "seconds": 48.87627839999914,
+      "images_per_second": 20459.822898463925,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 48,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:37:42.477000-04:00",
+          "gpu_percent": 85.0,
+          "memory_mib": 7796.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:38:29.994000-04:00",
+          "gpu_percent": 76.0,
+          "memory_mib": 7782.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:37:41.894174+00:00",
+        "expected_end": "2026-10-29T02:38:30.770307+00:00",
+        "sample_span_seconds": 47.517,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 88.0,
+        "median_gpu_percent": 85.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7804.0
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 2,
+      "started_at_utc": "2026-10-29T02:38:30.775307+00:00",
+      "completed_at_utc": "2026-10-29T02:40:12.325890+00:00",
+      "seconds": 101.55036790001031,
+      "images_per_second": 9847.330154280007,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 101,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:38:31.006000-04:00",
+          "gpu_percent": 96.0,
+          "memory_mib": 7782.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:40:12.088000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7782.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:38:30.775307+00:00",
+        "expected_end": "2026-10-29T02:40:12.325890+00:00",
+        "sample_span_seconds": 101.082,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7821.0
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 2,
+      "started_at_utc": "2026-10-29T02:40:12.329896+00:00",
+      "completed_at_utc": "2026-10-29T02:41:53.922742+00:00",
+      "seconds": 101.59354889999668,
+      "images_per_second": 9843.144676285963,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:40:13.101000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7782.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:41:53.201000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7784.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:40:12.329896+00:00",
+        "expected_end": "2026-10-29T02:41:53.922742+00:00",
+        "sample_span_seconds": 100.1,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7822.0
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 3,
+      "started_at_utc": "2026-10-29T02:41:53.927251+00:00",
+      "completed_at_utc": "2026-10-29T02:43:35.438442+00:00",
+      "seconds": 101.51120439999795,
+      "images_per_second": 9851.129300560444,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 101,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:41:54.212000-04:00",
+          "gpu_percent": 1.0,
+          "memory_mib": 7782.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:43:35.324000-04:00",
+          "gpu_percent": 71.0,
+          "memory_mib": 7796.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:41:53.927251+00:00",
+        "expected_end": "2026-10-29T02:43:35.438442+00:00",
+        "sample_span_seconds": 101.112,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7814.0
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 3,
+      "started_at_utc": "2026-10-29T02:43:35.442442+00:00",
+      "completed_at_utc": "2026-10-29T02:45:16.916547+00:00",
+      "seconds": 101.47397839999758,
+      "images_per_second": 9854.74321365549,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "peak_allocated_gib": 1.6564092636108398,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:43:36.335000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7796.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:45:16.442000-04:00",
+          "gpu_percent": 97.0,
+          "memory_mib": 7791.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:43:35.442442+00:00",
+        "expected_end": "2026-10-29T02:45:16.916547+00:00",
+        "sample_span_seconds": 100.107,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7808.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 3,
+      "started_at_utc": "2026-10-29T02:45:16.924057+00:00",
+      "completed_at_utc": "2026-10-29T02:46:03.826367+00:00",
+      "seconds": 46.90213499999663,
+      "images_per_second": 21320.99103804276,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 46,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:45:17.453000-04:00",
+          "gpu_percent": 87.0,
+          "memory_mib": 7791.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:46:02.958000-04:00",
+          "gpu_percent": 89.0,
+          "memory_mib": 7788.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:45:16.924057+00:00",
+        "expected_end": "2026-10-29T02:46:03.826367+00:00",
+        "sample_span_seconds": 45.505,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 87.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7792.0
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 3,
+      "started_at_utc": "2026-10-29T02:46:03.834373+00:00",
+      "completed_at_utc": "2026-10-29T02:46:51.287771+00:00",
+      "seconds": 47.45375210000202,
+      "images_per_second": 21073.149239972478,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "coverage_complete": true,
+      "visited_id_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "peak_allocated_gib": 0.5630760192871094,
+      "peak_reserved_gib": 3.685546875,
+      "gpu_telemetry": {
+        "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+        "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "first_sample": {
+          "timestamp": "2026-10-28T22:46:03.969000-04:00",
+          "gpu_percent": 1.0,
+          "memory_mib": 7788.0
+        },
+        "last_sample": {
+          "timestamp": "2026-10-28T22:46:50.483000-04:00",
+          "gpu_percent": 88.0,
+          "memory_mib": 7703.0
+        },
+        "sample_scope": "Actual synchronized trial interval",
+        "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+        "expected_start": "2026-10-29T02:46:03.834373+00:00",
+        "expected_end": "2026-10-29T02:46:51.287771+00:00",
+        "sample_span_seconds": 46.514,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 87.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7806.0
+      }
+    }
+  ],
+  "profiles": {
+    "cnn": {
+      "trace_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\fullframe-runtime-traces\\actual-million-runtime-c0f7fbc081f2\\actual-million-runtime-cnn.json",
+      "trace_sha256": "97e7f0b535ddf2f10eeeba4142ac9ef4f3e65dba5b469d1356e3b442c0e976b7",
+      "profiled_updates": 20,
+      "timing_used_for_worker_selection": false,
+      "cuda_kernel_events_available": true,
+      "scope": "Profiler overhead excluded from throughput trials. If CUDA events are unavailable in this Windows build, CPU trace and separate NVIDIA telemetry are retained without claiming a kernel trace.",
+      "largest_cpu_operations": [
+        {
+          "operation": "cudaStreamSynchronize",
+          "calls": 46,
+          "self_cpu_us": 421745.70000000007,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "cudaLaunchKernel",
+          "calls": 2677,
+          "self_cpu_us": 18446.49999999934,
+          "self_device_us": 0
+        },
+        {
+          "operation": "enumerate(DataLoader)#_MultiProcessingDataLoaderIter.__next__",
+          "calls": 21,
+          "self_cpu_us": 13547.199999999917,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "Optimizer.step#AdamW.step",
+          "calls": 20,
+          "self_cpu_us": 2695.6000000001222,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::empty",
+          "calls": 914,
+          "self_cpu_us": 2500.5999999999403,
+          "self_device_us": 0
+        },
+        {
+          "operation": "Activity Buffer Request",
+          "calls": 3,
+          "self_cpu_us": 2201.6000000000013,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::copy_",
+          "calls": 426,
+          "self_cpu_us": 2199.800000000225,
+          "self_device_us": 17097.998999999625
+        },
+        {
+          "operation": "aten::_to_copy",
+          "calls": 366,
+          "self_cpu_us": 2154.2000000003864,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::convolution_backward",
+          "calls": 60,
+          "self_cpu_us": 2077.2000000003754,
+          "self_device_us": 95038.46899999944
+        },
+        {
+          "operation": "aten::empty_strided",
+          "calls": 588,
+          "self_cpu_us": 2049.7999999997983,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::mul",
+          "calls": 260,
+          "self_cpu_us": 1874.7000000008047,
+          "self_device_us": 13348.944999999665
+        },
+        {
+          "operation": "cudaMemcpyAsync",
+          "calls": 106,
+          "self_cpu_us": 1869.1999999998716,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::div",
+          "calls": 60,
+          "self_cpu_us": 1528.8999999999432,
+          "self_device_us": 3392.1740000001155
+        },
+        {
+          "operation": "aten::cudnn_convolution",
+          "calls": 60,
+          "self_cpu_us": 1468.6000000003114,
+          "self_device_us": 41150.06499999972
+        },
+        {
+          "operation": "aten::native_batch_norm",
+          "calls": 60,
+          "self_cpu_us": 1435.5999999997657,
+          "self_device_us": 59688.79300000013
+        },
+        {
+          "operation": "aten::unsqueeze",
+          "calls": 446,
+          "self_cpu_us": 1287.6999999992513,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::fill_",
+          "calls": 314,
+          "self_cpu_us": 1129.6999999998097,
+          "self_device_us": 11372.274999999927
+        },
+        {
+          "operation": "aten::to",
+          "calls": 829,
+          "self_cpu_us": 1119.1000000000859,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::native_batch_norm_backward",
+          "calls": 60,
+          "self_cpu_us": 1106.7000000000116,
+          "self_device_us": 62652.44000000016
+        },
+        {
+          "operation": "aten::mm",
+          "calls": 40,
+          "self_cpu_us": 955.7000000004409,
+          "self_device_us": 128.9989999998652
+        }
+      ],
+      "largest_device_operations": [
+        {
+          "operation": "aten::convolution_backward",
+          "calls": 60,
+          "self_cpu_us": 2077.2000000003754,
+          "self_device_us": 95038.46899999944
+        },
+        {
+          "operation": "aten::max_pool2d_with_indices_backward",
+          "calls": 60,
+          "self_cpu_us": 556.1999999998807,
+          "self_device_us": 65182.558000000274
+        },
+        {
+          "operation": "_ZN2at6native52_GLOBAL__N__71d79c19_19_DilatedMaxPool2d_cu_9872839c22max_pool_backward_nhwcIN3c108BFloat16EfEEvPKT_PKxixxxiiiiiiiiiiiiiiiPS5_",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 65182.558000000274
+        },
+        {
+          "operation": "aten::native_batch_norm_backward",
+          "calls": 60,
+          "self_cpu_us": 1106.7000000000116,
+          "self_device_us": 62652.44000000016
+        },
+        {
+          "operation": "aten::native_batch_norm",
+          "calls": 60,
+          "self_cpu_us": 1435.5999999997657,
+          "self_device_us": 59688.79300000013
+        },
+        {
+          "operation": "aten::max_pool2d_with_indices",
+          "calls": 60,
+          "self_cpu_us": 725.8000000001193,
+          "self_device_us": 41727.62400000017
+        },
+        {
+          "operation": "_ZN2at6native52_GLOBAL__N__71d79c19_19_DilatedMaxPool2d_cu_9872839c21max_pool_forward_nhwcIN3c108BFloat16EiEEvPKT_iT0_S8_S8_S8_S8_iiiiiiiiS8_S8_S8_S8_iiPS5_Px",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 41727.62400000017
+        },
+        {
+          "operation": "aten::cudnn_convolution",
+          "calls": 60,
+          "self_cpu_us": 1468.6000000003114,
+          "self_device_us": 41150.06499999972
+        },
+        {
+          "operation": "_ZN2at6native46batch_norm_backward_elemt_channels_last_kernelILi4EN3c108BFloat16EffEEvPKT0_S6_PKT1_S9_PKT2_S9_S9_PS4_S7_ii",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 37311.671000000315
+        },
+        {
+          "operation": "aten::threshold_backward",
+          "calls": 60,
+          "self_cpu_us": 368.3000000000102,
+          "self_device_us": 34891.02000000016
+        },
+        {
+          "operation": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13BinaryFunctorIN3c108BFloat16ES4_S4_ZNS0_66_GLOBAL__N__6ce0a3c7_28_ActivationThresholdKernel_cu_548778f2_448821threshold_kernel_implIS4_EEvRNS_18TensorIteratorBaseET_S9_EUlS4_S4_E_EESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 34891.02000000016
+        },
+        {
+          "operation": "_ZN2at6native47batch_norm_transform_input_channels_last_kernelIN3c108BFloat16EffLi4EEEvPKT_S6_PKT0_S9_PKT1_SC_PS4_iib",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 32054.35699999998
+        },
+        {
+          "operation": "_ZN2at6native50batch_norm_collect_statistics_channels_last_kernelINS0_3VarEN3c108BFloat16EfLi4EEEvPKT0_PT1_S9_PVS8_PiiiS8_",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 27565.63300000008
+        },
+        {
+          "operation": "_ZN5cudnn19engines_precompiled20convertTensor_kernelI13__nv_bfloat16ffL21cudnnKernelDataType_t2EEEvT1_PKT_S4_PT0_y",
+          "calls": 40,
+          "self_cpu_us": 0,
+          "self_device_us": 26470.351999999766
+        },
+        {
+          "operation": "_ZN2at6native47batch_norm_backward_reduce_channels_last_kernelILi4EN3c108BFloat16EffEEvPKT0_S6_PKT1_S9_PS7_SA_PT2_SC_PVS7_Piii",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 25340.768999999847
+        },
+        {
+          "operation": "aten::clamp_min_",
+          "calls": 60,
+          "self_cpu_us": 262.20000000009895,
+          "self_device_us": 23567.674000000385
+        },
+        {
+          "operation": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__a62a4dcd_16_TensorCompare_cu_71e06f4e19launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE7_clEvEUlNS5_8BFloat16EE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "calls": 60,
+          "self_cpu_us": 0,
+          "self_device_us": 23567.674000000385
+        },
+        {
+          "operation": "sm80_xmma_wgrad_implicit_gemm_indexed_wo_smem_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize16x64x64_stage1_warpsize1x4x1_g1_tensor16x8x8_aligna4_alignc4_execute_kernel__5x_cudnn",
+          "calls": 20,
+          "self_cpu_us": 0,
+          "self_device_us": 23485.33299999994
+        },
+        {
+          "operation": "_Z33convolve_common_engine_float_NHWCI13__nv_bfloat16S0_Li128ELi5ELi5ELi3ELi3ELi3ELb1ELb0ELb0ELb0ELb0EEviiiPKT_S3_iPT0_25conv_kernel_common_paramsyyffbPKS4_S8_bb",
+          "calls": 20,
+          "self_cpu_us": 0,
+          "self_device_us": 22268.15999999991
+        },
+        {
+          "operation": "aten::copy_",
+          "calls": 426,
+          "self_cpu_us": 2199.800000000225,
+          "self_device_us": 17097.998999999625
+        }
+      ]
+    },
+    "vit": {
+      "trace_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\fullframe-runtime-traces\\actual-million-runtime-c0f7fbc081f2\\actual-million-runtime-vit.json",
+      "trace_sha256": "2596285f9e60d51332f4754a44ea03f9219d70884bea2ad194131ed0f14fdfa5",
+      "profiled_updates": 20,
+      "timing_used_for_worker_selection": false,
+      "cuda_kernel_events_available": true,
+      "scope": "Profiler overhead excluded from throughput trials. If CUDA events are unavailable in this Windows build, CPU trace and separate NVIDIA telemetry are retained without claiming a kernel trace.",
+      "largest_cpu_operations": [
+        {
+          "operation": "cudaLaunchKernel",
+          "calls": 7352,
+          "self_cpu_us": 54605.50000000048,
+          "self_device_us": 0
+        },
+        {
+          "operation": "cudaStreamSynchronize",
+          "calls": 46,
+          "self_cpu_us": 14043.200000000024,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::mm",
+          "calls": 760,
+          "self_cpu_us": 12978.400000000169,
+          "self_device_us": 17684.38499999969
+        },
+        {
+          "operation": "aten::copy_",
+          "calls": 3506,
+          "self_cpu_us": 12811.499999998801,
+          "self_device_us": 28576.33699999949
+        },
+        {
+          "operation": "autograd::engine::evaluate_function: NativeLayerNormBackward0",
+          "calls": 180,
+          "self_cpu_us": 12597.899999999929,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "enumerate(DataLoader)#_MultiProcessingDataLoaderIter.__next__",
+          "calls": 21,
+          "self_cpu_us": 12098.700000000128,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::_to_copy",
+          "calls": 2166,
+          "self_cpu_us": 10253.000000000871,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::empty",
+          "calls": 3439,
+          "self_cpu_us": 9076.89999999883,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::transpose",
+          "calls": 3660,
+          "self_cpu_us": 8857.60000000093,
+          "self_device_us": 0
+        },
+        {
+          "operation": "cuLaunchKernel",
+          "calls": 1020,
+          "self_cpu_us": 8249.099999999962,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::empty_strided",
+          "calls": 2818,
+          "self_cpu_us": 8070.300000000316,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::sum",
+          "calls": 440,
+          "self_cpu_us": 6845.199999999986,
+          "self_device_us": 9149.123999999894
+        },
+        {
+          "operation": "autograd::engine::evaluate_function: AddmmBackward0",
+          "calls": 260,
+          "self_cpu_us": 6079.999999998516,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::addmm",
+          "calls": 260,
+          "self_cpu_us": 4753.100000001054,
+          "self_device_us": 7191.341999999735
+        },
+        {
+          "operation": "cudaMemcpyAsync",
+          "calls": 326,
+          "self_cpu_us": 4182.600000000061,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::empty_like",
+          "calls": 2012,
+          "self_cpu_us": 4169.700000000819,
+          "self_device_us": 0
+        },
+        {
+          "operation": "cudaMemsetAsync",
+          "calls": 660,
+          "self_cpu_us": 3970.8999999997322,
+          "self_device_us": 0
+        },
+        {
+          "operation": "aten::reshape",
+          "calls": 1420,
+          "self_cpu_us": 3756.9999999987085,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "aten::linear",
+          "calls": 680,
+          "self_cpu_us": 3689.6000000009735,
+          "self_device_us": 0.0
+        },
+        {
+          "operation": "Optimizer.step#AdamW.step",
+          "calls": 20,
+          "self_cpu_us": 3689.4999999998327,
+          "self_device_us": 0.0
+        }
+      ],
+      "largest_device_operations": [
+        {
+          "operation": "aten::copy_",
+          "calls": 3506,
+          "self_cpu_us": 12811.499999998801,
+          "self_device_us": 28576.33699999949
+        },
+        {
+          "operation": "aten::_efficient_attention_backward",
+          "calls": 80,
+          "self_cpu_us": 1965.5000000005675,
+          "self_device_us": 24458.073000000128
+        },
+        {
+          "operation": "_Z49fmha_cutlassB_bf16_aligned_64x64_k32_dropout_sm80N22PyTorchMemEffAttention23AttentionBackwardKernelIN7cutlass4arch4Sm80ENS1_10bfloat16_tELb1ELb1ELb1ELi64ELi64ELi32ELb0EE6ParamsE",
+          "calls": 80,
+          "self_cpu_us": 0,
+          "self_device_us": 24458.073000000128
+        },
+        {
+          "operation": "aten::mm",
+          "calls": 760,
+          "self_cpu_us": 12978.400000000169,
+          "self_device_us": 17684.38499999969
+        },
+        {
+          "operation": "aten::mul",
+          "calls": 260,
+          "self_cpu_us": 1653.0000000004693,
+          "self_device_us": 13693.92200000018
+        },
+        {
+          "operation": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "calls": 120,
+          "self_cpu_us": 0,
+          "self_device_us": 13531.197000000102
+        },
+        {
+          "operation": "aten::native_layer_norm_backward",
+          "calls": 180,
+          "self_cpu_us": 2278.09999999938,
+          "self_device_us": 13244.131999999838
+        },
+        {
+          "operation": "aten::convolution_backward",
+          "calls": 20,
+          "self_cpu_us": 1539.5000000002983,
+          "self_device_us": 11841.099000000315
+        },
+        {
+          "operation": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE10_clEvEUlN3c108BFloat16EE_EEvS4_RKT_EUliE_EEviT1_",
+          "calls": 980,
+          "self_cpu_us": 0,
+          "self_device_us": 10094.509000000275
+        },
+        {
+          "operation": "aten::_efficient_attention_forward",
+          "calls": 80,
+          "self_cpu_us": 1132.8000000004104,
+          "self_device_us": 9197.85700000001
+        },
+        {
+          "operation": "_Z40fmha_cutlassF_bf16_aligned_64x64_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass10bfloat16_tENS1_4arch4Sm80ELb1ELi64ELi64ELi64ELb1ELb1EE6ParamsE",
+          "calls": 80,
+          "self_cpu_us": 0,
+          "self_device_us": 9197.85700000001
+        },
+        {
+          "operation": "aten::sum",
+          "calls": 440,
+          "self_cpu_us": 6845.199999999986,
+          "self_device_us": 9149.123999999894
+        },
+        {
+          "operation": "Memcpy HtoD (Pinned -> Device)",
+          "calls": 40,
+          "self_cpu_us": 0,
+          "self_device_us": 8749.03499999997
+        },
+        {
+          "operation": "aten::add",
+          "calls": 260,
+          "self_cpu_us": 2147.899999999925,
+          "self_device_us": 8625.895999999848
+        },
+        {
+          "operation": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_15CUDAFunctor_addIfEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "calls": 80,
+          "self_cpu_us": 0,
+          "self_device_us": 8116.5720000002075
+        },
+        {
+          "operation": "_ZN7cutlass7Kernel2I67cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8EEvNT_6ParamsE",
+          "calls": 240,
+          "self_cpu_us": 0,
+          "self_device_us": 7748.580999999998
+        },
+        {
+          "operation": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__a62a4dcd_16_TensorCompare_cu_71e06f4e19launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "calls": 80,
+          "self_cpu_us": 0,
+          "self_device_us": 7528.596000000034
+        },
+        {
+          "operation": "aten::clamp_",
+          "calls": 60,
+          "self_cpu_us": 337.7000000002008,
+          "self_device_us": 7508.341000000015
+        },
+        {
+          "operation": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f35GammaBetaBackwardCUDAKernelTemplateIffLj32ELj32ELj256ELb0ELb1ELb0EEEvxxPKT_S5_PKT0_S8_PS3_S9_",
+          "calls": 162,
+          "self_cpu_us": 0,
+          "self_device_us": 7338.259000000158
+        },
+        {
+          "operation": "aten::addmm",
+          "calls": 260,
+          "self_cpu_us": 4753.100000001054,
+          "self_device_us": 7191.341999999735
+        }
+      ]
+    }
+  },
+  "complete": true,
+  "telemetry_started_at_utc": "2026-10-29T02:31:41.487466+00:00",
+  "throughput_trials_complete": true,
+  "telemetry_ended_at_utc": "2026-10-29T02:47:04.573397+00:00",
+  "ready_for_launch_review": true,
+  "completed_at_utc": "2026-10-29T02:47:05.135185+00:00",
+  "combined_median_epoch_seconds": {
+    "2": 148.6676093999995,
+    "4": 149.00412000001234
+  },
+  "recommended_workers": 2,
+  "worker_selection_rule": "Minimize sum of CNN/ViT median full-epoch seconds; within 2% use fewer workers. Trial timing includes model/optimizer first update, loading, transfers and training metrics; excludes model construction, separately recorded initial loader startup and optional profiler.",
+  "telemetry": {
+    "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\actual-million-runtime.gpu.csv",
+    "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+    "valid_samples": 913,
+    "dropped_malformed_samples": 0,
+    "first_sample": {
+      "timestamp": "2026-10-28T22:31:41.536000-04:00",
+      "gpu_percent": 3.0,
+      "memory_mib": 3847.0
+    },
+    "last_sample": {
+      "timestamp": "2026-10-28T22:47:03.622000-04:00",
+      "gpu_percent": 1.0,
+      "memory_mib": 7741.0
+    },
+    "sample_scope": "Entire monitoring interval, including numerical checks, all trials and optional profiling",
+    "malformed_sample_count_scope": "Whole CSV; incomplete final record may be outside this trial",
+    "expected_start": "2026-10-29T02:31:41.487466+00:00",
+    "expected_end": "2026-10-29T02:47:04.573397+00:00",
+    "sample_span_seconds": 922.086,
+    "largest_sample_gap_seconds": 1.013,
+    "coverage_complete": true,
+    "coverage_warnings": [],
+    "max_gpu_percent": 98.0,
+    "median_gpu_percent": 97.0,
+    "fraction_nonzero_gpu_samples": 1.0,
+    "peak_memory_mib": 7895.0
+  }
+}
