@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:10:47.418665+00:00",
+  "checked_at_utc": "2026-10-29T03:13:48.893210+00:00",
   "schema_version": "fullframe_quality_progress_v1",
   "passed": false,
   "complete": false,
@@ -121,6 +121,17 @@
     "optimizer_steps": 39070,
     "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 1000000 --output runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42"
   },
-  "current_recorded_epochs": 0,
-  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim."
+  "current_recorded_epochs": 2,
+  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim.",
+  "active_training_snapshot": {
+    "model": "cnn",
+    "size": 1000000,
+    "epochs_recorded": 2,
+    "completed_optimizer_updates": 7814,
+    "each_recorded_epoch_visits_1000000_unique_ids_once": true,
+    "recorded_train_epoch_seconds": [
+      106.5602923999977,
+      98.44574229999853
+    ]
+  }
 }

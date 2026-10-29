@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:10:47.418665+00:00",
+  "checked_at_utc": "2026-10-29T03:13:48.893710+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -228,8 +228,9 @@
       "optimizer_steps": 39070,
       "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 1000000 --output runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42"
     },
-    "latest_recorded_epoch_count": 0,
+    "latest_recorded_epoch_count": 2,
     "million_image_cnn_started": true,
     "million_start_attestation": "million-training-start-attestation.json"
-  }
+  },
+  "postrun_execution_plan": "postrun-execution-plan.json"
 }
