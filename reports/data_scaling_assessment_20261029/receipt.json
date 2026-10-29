@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only analysis of completed experiments; no training or inference.",
+  "conclusion": "More unique relevant cats and hard negatives plausibly help; more epochs on fixed data show diminishing validation returns. No numerical new-data forecast is justified.",
+  "historical_compute_caveat": "Update and presentation totals cover the complete allocated jobs. The selected checkpoints can be earlier than each final epoch, so these are not exact selected-weight training exposures.",
+  "prior_completed_study_unchanged_sha256": "52deb528e46f09b468b91d7ebf50fa6fa368b7b1c47fac76863bb3505d560273",
+  "figure_visually_inspected": true,
+  "artifacts_sha256": {
+    "analysis-source.py.txt": "214a53556bb8b321064deb781b64bd5c0d638b34936d402a2b039cc845ee80f8",
+    "assessment.json": "79850b7a6dfed350a794a1ae42df79a92ce2a71159a7d6c38ac818a8ff85de5f",
+    "efficientnet_training_curve.csv": "f2ff9caac90357d55e7b7f50cf9530fedc5d5e3d92025d62b0575ea8271dd94c",
+    "historical_data_curve.csv": "a5dda3c2c8afe6200ba4b83f2e3af105963a2613615689719a429ae27322a99a",
+    "independent-critique.json": "818184b6b261e9bf3ba6d2c88c2420df1a15bf210f9c1344aff292c549d86c24",
+    "training_and_data_scaling.pdf": "d09828491dbbe6528a2a8ca3d2ffcc40a2b1c7483ea1a00de8ef7813f7571803",
+    "training_and_data_scaling.png": "e46457b76af3d39c71261ab1dd131e26d295e20e819479612706ce851157b07f"
+  }
+}

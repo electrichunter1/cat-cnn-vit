@@ -1,0 +1,69 @@
+"""Read existing measurements only. No model imports, inference or training."""
+from pathlib import Path
+import csv, hashlib, json
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+W=Path(__file__).resolve().parent; ROOT=W.parents[1]
+OUT=ROOT/'reports/data_scaling_assessment_20261029'; OUT.mkdir(exist_ok=True)
+
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p):return json.loads(Path(p).read_text())
+def history(p):return [json.loads(line) for line in Path(p).read_text().splitlines()]
+def save(p,v):Path(p).write_text(json.dumps(v,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+
+def main():
+    old_complete=ROOT/'reports/subset_architecture_hpo_20261029/study-complete.json'
+    preserved=sha(old_complete); dependencies={}
+    old=[]
+    for arch in ['cnn','vit']:
+        for n in [1000,10000,100000,1000000]:
+            folder=ROOT/'runs/imagenet_fullframe_scale_20261028'/f'{arch}_{n}_seed42'
+            result=read(folder/'result.json'); h=history(folder/'history.jsonl')
+            for p in [folder/'result.json',folder/'history.jsonl']:dependencies[p.relative_to(ROOT).as_posix()]=sha(p)
+            row={'architecture':arch,'unique_photos':n,'unique_cat_photos':n//200,'epochs_completed':len(h),'selected_checkpoint_epoch':result['selected_epoch'],'total_allocated_optimizer_updates':result['optimizer_updates'],'total_image_presentations':result['image_presentations'],'cat_image_presentations':n//200*len(h),'historical_50000_test_BA':result['natural_test']['balanced_accuracy'],'historical_50000_test_AUC':result['natural_test']['roc_auc']}
+            assert row['total_image_presentations']==n*len(h)
+            old.append(row)
+    prior=ROOT/'work/subset-search-20261029'; frozen=read(prior/'finalists-frozen.json')
+    group=next(g for g in frozen['final_families'] if g['architecture']=='efficientnet_b0')
+    histories=[]
+    for run in group['runs']:
+        p=prior/'runs'/run['config']['name']/run['history_path']; histories.append(history(p));dependencies[p.relative_to(ROOT).as_posix()]=sha(p)
+    epochs=[]
+    for ep in range(1,21):
+        selected=[h[max(0,ep-3):ep] for h in histories]
+        epochs.append({'epochs':ep,'unique_train_photos':19994,'unique_cat_photos':3997,'optimizer_updates_per_seed':313*ep,'image_presentations_per_seed':19994*ep,'cat_presentations_per_seed':3997*ep,'validation_BA_trailing3_mean_seeds':float(np.mean([np.mean([v['tune']['balanced_accuracy'] for v in block]) for block in selected])),'validation_AUC_trailing3_mean_seeds':float(np.mean([np.mean([v['tune']['roc_auc'] for v in block]) for block in selected])),'best_validation_BA_so_far_mean_seeds':float(np.mean([max(v['tune']['balanced_accuracy'] for v in h[:ep]) for h in histories])),'weighted_online_train_loss_trailing3_mean_seeds':float(np.mean([np.mean([v['weighted_train_loss'] for v in block]) for block in selected]))})
+    by_epoch={r['epochs']:r for r in epochs}
+    held=read(ROOT/'reports/subset_architecture_hpo_20261029/confirmed-results.json')
+    test=next(g for g in held['groups'] if g['architecture']=='efficientnet_b0')
+    for p in [prior/'finalists-frozen.json',ROOT/'reports/subset_architecture_hpo_20261029/confirmed-results.json']:
+        dependencies[p.relative_to(ROOT).as_posix()]=sha(p)
+    result={'scope':'Retrospective read-only assessment of already completed measurements. No new training, inference, test thresholds or winner changes.','historical_data_curve':old,'current_EfficientNet_epoch_curve':epochs,'current_train_and_holdout':{'unique_train_photos':19994,'unique_train_cat_photos':3997,'selected_epochs':[r['selected_epoch'] for r in group['runs']],'selected_checkpoint_train_audit_BA_mean':float(np.mean([r['endpoint_train_audit']['balanced_accuracy'] for r in group['runs']])),'training_audit_scope':'Fixed2000training-photo audit at each selected checkpoint; not full-training endpoint accuracy.','selected_checkpoint_tuning_BA_mean':group['mean_selected_checkpoint_tuning_ba'],'heldout_BA_mean':test['raw_argmax']['mean']['balanced_accuracy'],'heldout_photos':19985,'heldout_primary_cat_photos':450},'observed_EfficientNet_10_to20_validation_gain_pp':100*(by_epoch[20]['validation_BA_trailing3_mean_seeds']-by_epoch[10]['validation_BA_trailing3_mean_seeds']),'data_composition_catch':{'historical_million_photos':1000000,'historical_million_cat_photos':5000,'current_train_cat_photos':3997,'total_photo_ratio':1000000/19994,'cat_photo_ratio_historical_million_vs_new_subset':5000/3997,'all_source_raw_cats':6500,'eligible_unique_source_cats':6474,'new_allocated_cat_counts':{'train':3997,'tune':1997,'confirmation':450},'interpretation':'These are composition comparisons, not an approved new training membership. Reusing the historical million membership would overlap current tuning. Preserving current heldouts leaves little additional unique-cat headroom in this source; larger same-source training mostly adds negatives. Those may help hard-negative coverage, but do not create new cat variety.'},'assessment':{'likely_helpful':'More genuinely new, relevant, correctly labelled cat and hard-negative photos plausibly improve generalization. The selected-model training-audit/heldout gap supports this hypothesis but does not prove its cause.','extra_epochs':'The fixed-data validation curve is flattening while training loss declines. Additional epochs alone are less compelling than more varied data or other generalization measures.','forecast_limit':'EfficientNet was measured at only one unique-data size. No defensible numerical100k/1m performance prediction or95%promise can be fitted from its epoch curve. Older architectures used a different recipe, mixture and test, and their data size and update counts co-varied.','recommended_next_measurement_only':'A prospective fixed-recipe EfficientNet data-size pilot at nested5k/10k/20k, preserving class/negative mixture, seeds and explicit compute controls, would establish its own curve. Scaling to50k/100k at20%cats needs additional externalcatdata. Existing confirmation is already observed; future final claims need a fresh test. No such training is launched by this assessment.'},'research_sources':[{'url':'https://arxiv.org/abs/1712.00409','use':'Empirical data/model/compute scaling motivates measuring controlled learning curves; does not supply an exponent for our classifier.'},{'url':'https://arxiv.org/abs/2106.04560','use':'Vision scaling jointly considers model,data andcompute; does not guarantee a larger dataset improves this particular frozen pipeline.'}],'source_sha256':sha(__file__),'input_artifact_sha256':dependencies,'completed_study_receipt_sha256_unchanged':preserved}
+    result['historical_compute_scope']='Update and presentation totals cover the complete allocated jobs. The selected checkpoints can be earlier than each final epoch, so these are not exact selected-weight training exposures.'
+    result['current_train_and_holdout']['training_audit_scope']='Fixed 2,000-training-photo audit at each selected checkpoint; not full-training endpoint accuracy.'
+    result['assessment']['forecast_limit']='EfficientNet was measured at only one unique-data size. Its epoch curve cannot provide a defensible numerical 100k/1m prediction or a 95% promise. Older architectures used a different recipe, mixture and test; data size and update counts co-varied.'
+    result['assessment']['recommended_next_measurement_only']='A prospective fixed-recipe EfficientNet data-size pilot at nested 5k/10k/20k, preserving class and negative mixture, seeds and explicit compute controls, would establish its own curve. Scaling to 50k/100k at 20% cats needs additional external cat data. Existing confirmation is already observed; future final claims need a fresh test. No such training is launched by this assessment.'
+    result['research_sources'][1]['use']='Vision scaling jointly considers model, data and compute; it does not guarantee a larger dataset improves this particular frozen pipeline.'
+    save(OUT/'assessment.json',result)
+    for filename,rows in [('historical_data_curve.csv',old),('efficientnet_training_curve.csv',epochs)]:
+        with (OUT/filename).open('w',newline='',encoding='utf-8') as f:writer=csv.DictWriter(f,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)
+    fig,axes=plt.subplots(1,2,figsize=(13,5.5))
+    for arch,color,label in [('cnn','#287caa','Original small CNN'),('vit','#3c9981','Original plain ViT')]:
+        rows=[r for r in old if r['architecture']==arch];axes[0].plot([r['unique_photos'] for r in rows],[100*r['historical_50000_test_BA'] for r in rows],'o-',label=label,color=color)
+    axes[0].set_xscale('log'); axes[0].set_xticks([1000,10000,100000,1000000],['1k\n5 cats','10k\n50 cats','100k\n500 cats','1m\n5,000 cats']);axes[0].set_ylim(45,90);axes[0].set(ylabel='Historical test balanced accuracy (%)',xlabel='Unique training photos',title='Historical data-size runs');axes[0].legend(fontsize=9);axes[0].grid(alpha=.2)
+    for h in histories:
+        smoothed=[np.mean([v['tune']['balanced_accuracy'] for v in h[i-3:i]])*100 for i in range(3,21)]
+        axes[1].plot(range(3,21),smoothed,color='#9aa8b4',alpha=.7,lw=1)
+    axes[1].plot(range(3,21),[100*r['validation_BA_trailing3_mean_seeds'] for r in epochs[2:]],color='#226b9e',lw=2.3,label='Mean of two seeds')
+    axes[1].scatter([10,20],[100*by_epoch[i]['validation_BA_trailing3_mean_seeds'] for i in [10,20]],color='#226b9e');axes[1].annotate(f'10 → 20 epochs: +{result["observed_EfficientNet_10_to20_validation_gain_pp"]:.2f} points',(11,79.5),fontsize=10)
+    axes[1].set(xlabel='Epochs on the same 19,994 photos',ylabel='Smoothed tuning balanced accuracy (%)',title='Current EfficientNet: more training time',ylim=(60,90));axes[1].grid(alpha=.2);axes[1].legend(fontsize=9)
+    fig.suptitle('More unique data and more epochs are different experiments',fontsize=15)
+    fig.text(.5,.015,'LEFT: original one-seed 50k test; allocated updates 500/520/3,910/39,070 also change; selected checkpoints can be earlier.\nRIGHT: current 224px EfficientNet, fixed data, trailing-three-epoch tuning means; no new model or test evaluation.\nPanels use different models, splits and negative mixtures: do not compare their absolute scores.',ha='center',fontsize=8)
+    fig.tight_layout(rect=[0,.16,1,.94])
+    for suffix in ['png','pdf']:fig.savefig(OUT/f'training_and_data_scaling.{suffix}',dpi=180,bbox_inches='tight')
+    plt.close(fig)
+    assert sha(old_complete)==preserved
+    print(json.dumps({'epoch10_BA':by_epoch[10]['validation_BA_trailing3_mean_seeds'],'epoch20_BA':by_epoch[20]['validation_BA_trailing3_mean_seeds'],'gain_pp':result['observed_EfficientNet_10_to20_validation_gain_pp'],'old_receipt_unchanged':True},indent=2))
+
+if __name__=='__main__':main()

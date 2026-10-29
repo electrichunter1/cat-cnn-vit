@@ -1,0 +1,31 @@
+{
+  "schema_version": "independent_data_scaling_critique_v1",
+  "created_at_utc": "2026-10-29T18:44:12.700597+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "scope": "Brief read-only critique of completed measurements and the new assessment/chart. No training, GPU work, classifier calls, threshold changes, data membership changes or edits to completed-study artifacts.",
+  "conclusion": "More genuinely new, relevant, correctly labelled cats and hard negatives are likely to be more useful than simply repeating more epochs on the same photos. This is a conditional research judgment, not a demonstrated EfficientNet data-scaling result or a promised accuracy gain.",
+  "evidence": [
+    "The historical 100k-to-1m increase still gained 6.14 balanced-accuracy points for the CNN and 8.66 for the ViT. These four one-seed points do not establish data saturation or a parameter-limited ceiling.",
+    "Historical unique photos, unique cats and optimizer updates co-varied. The 500/520/3,910/39,070 updates are allocated budgets; selected checkpoints can be earlier. They are not an exact fixed-compute comparison of the selected models.",
+    "For the current fixed-data EfficientNet, mean trailing-three-epoch tuning BA at epochs 5/10/15/20 is 76.15/82.34/83.31/83.07%. The gain from 10 to 20 is only 0.72 points, and the last segment is nearly flat. This supports diminishing returns from additional epochs under this recipe, not a guarantee that all longer schedules fail.",
+    "The selected checkpoints are epochs 12 and 15. Their fixed 2,000-training-photo audit averages 93.27% BA, versus 83.28% on confirmation. That descriptive generalization gap makes more useful variety plausible; it does not identify a unique cause or prove that capacity is insufficient.",
+    "The old million-photo run contained only 5,000 unique cats; the current 19,994-photo training set already contains 3,997. Total image count therefore exaggerates the difference in positive variety."
+  ],
+  "source_headroom": "The source has 6,474 eligible cats. Current train/tune/confirmation use 3,997/1,997/450. The remaining 30 are exactly six near-duplicate-quarantined cats and 24 pilot-excluded confirmation cats. They are not a substantial new clean positive pool. The 24 pilot cases could only be considered under a separately audited future training protocol; the six quarantine cases must not be casually reused across folds.",
+  "important_distinctions": [
+    "Adding mostly easy negatives is not the same intervention as adding new cats and lookalike dogs. Additional hard-negative variety may reduce false alarms, but positive diversity, labels, sampling, class weighting and compute must be controlled.",
+    "The new EfficientNet was measured at one unique-data size. Its epoch curve cannot fit a data-scaling law or forecast 95% accuracy at 100k or 1m.",
+    "The historical and current studies use different models, recipes, folds and negative mixtures. Their absolute scores must not be combined into one data-scaling series.",
+    "The current confirmation has already been opened. Preserve its completed results; any future performance claim needs an appropriate prospective evaluation rather than further tuning on these outcomes."
+  ],
+  "chart_review": "The two panels correctly separate historical data size from current fixed-data epoch progress. Cat counts, changing allocated updates, earlier selected checkpoints and incompatible absolute-score comparisons are disclosed. The chart is readable and consistent with the inspected measurements.",
+  "bindings": {
+    "assessment_sha256": "79850b7a6dfed350a794a1ae42df79a92ce2a71159a7d6c38ac818a8ff85de5f",
+    "chart_sha256": "e46457b76af3d39c71261ab1dd131e26d295e20e819479612706ce851157b07f",
+    "EfficientNet_seed42_result_sha256": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7",
+    "EfficientNet_seed123_result_sha256": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe"
+  },
+  "remaining_material_findings": [],
+  "new_training_authorized_or_started_by_this_review": false
+}
