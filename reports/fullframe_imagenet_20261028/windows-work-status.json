@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:40:07.400134+00:00",
+  "checked_at_utc": "2026-10-29T03:40:41.188662+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -199,7 +199,7 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "eight_quality_runs_complete_audits_pending",
+    "stage": "eight_quality_runs_complete_postrun_producers_running",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
@@ -249,7 +249,7 @@
   "postrun_outer_executor": {
     "snapshot": "postrun-outer-executor.py.txt",
     "sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
-    "actual_execution_started": false,
+    "actual_execution_started": true,
     "independent_implementation_review": {
       "passed": true,
       "path": "postrun-outer-executor-review-results.json",
@@ -257,7 +257,13 @@
     },
     "guards": "Fresh outputs, exact reviewed self/plan/protocol/source, exclusive writer,48original artifacts and generated output freezes, complete replay196batchproof/strict8/matrix ready/cert joins before maps, actual map checkpoint/CSV/fixed8/equivalence and paired geometry checks.",
     "probe_report": "postrun-outer-executor-current-guard-probes.json",
-    "probe_scope": "CURRENT exactfdc9 wrapper rerun passed14 guard-function checks plus5 exact-current review/error-handler probes. Older804 probe receipt remains historical."
+    "probe_scope": "CURRENT exactfdc9 wrapper rerun passed14 guard-function checks plus5 exact-current review/error-handler probes. Older804 probe receipt remains historical.",
+    "actual_python_pid": 52388,
+    "launcher_pid": 42472,
+    "live_state": "work/fullframe-postrun-state.json",
+    "execution_receipt": "postrun-execution-receipt.json",
+    "launch_attestation": "postrun-launch-attestation.json",
+    "stage_at_launch": "all_row_cuda_replay"
   },
   "eight_run_saved_artifact_review": {
     "path": "eight-run-saved-training-review.json",

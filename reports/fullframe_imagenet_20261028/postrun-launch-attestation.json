@@ -1,0 +1,14 @@
+{
+  "started_at_utc": "2026-10-29T03:40:09.920630+00:00",
+  "checked_at_utc": "2026-10-29T03:40:41.188662+00:00",
+  "stage": "all_row_cuda_replay",
+  "outer_python_pid": 52388,
+  "launcher_pid": 42472,
+  "executor_sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
+  "executor_review_sha256": "a85e39c08b4079c126caff548f822f7e52b97d335178c9fc445a63c612fd3de6",
+  "current_guard_probes_sha256": "4df8deec55936851be8af75df1cfb3f4d3147d22ca19cda18b600b017959c0d1",
+  "plan_sha256": "726a63bacc9ec87bcb71d94c689fbed84f5a001da74542a8554bb81cf880146e",
+  "launch_commit": "e30148b52780fb0c7eaab74d5989b30dfb160490",
+  "all_eight_training_jobs_complete_before_start": true,
+  "scope": "Guarded producer sequence active. Full-cache hash preflight precedes actual CUDA replay; no completed prediction or quality certificate is claimed at launch."
+}
