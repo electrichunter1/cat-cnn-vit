@@ -1,0 +1,56 @@
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath 'C:\Users\maxhu\Documents\GitHub\cat-cnn-vit'
+$fullframeRoot = (Get-Location).Path
+$fullframePython = Join-Path $fullframeRoot '.venv\Scripts\python.exe'
+$fullframeProtocol = 'reports/fullframe_imagenet_20261028/approved-protocol.json'
+$fullframeGo = Get-Content -LiteralPath 'reports/fullframe_imagenet_20261028/prelaunch-go.json' -Raw | ConvertFrom-Json
+$fullframeState = 'work/fullframe-quality-queue-state.json'
+$fullframeCurrent = $null
+function Write-FullframeState($stage, $detail) {
+    $fullframeValue = [ordered]@{stage=$stage; updated_at_utc=[DateTime]::UtcNow.ToString('o'); current_job=$fullframeCurrent; detail=$detail}
+    $fullframeValue | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath ($fullframeState + '.tmp') -Encoding UTF8
+    Move-Item -LiteralPath ($fullframeState + '.tmp') -Destination $fullframeState -Force
+}
+function Assert-FullframeFrozen {
+    if ($fullframeGo.passed -ne $true) { throw 'Prelaunch GO is not passed' }
+    if ((Get-FileHash -LiteralPath $fullframeProtocol -Algorithm SHA256).Hash.ToLowerInvariant() -ne $fullframeGo.approved_protocol_sha256) { throw 'Approved protocol changed' }
+    foreach ($fullframeSource in $fullframeGo.executable_source_receipt.code_sha256.PSObject.Properties) {
+        if ((Get-FileHash -LiteralPath $fullframeSource.Name -Algorithm SHA256).Hash.ToLowerInvariant() -ne $fullframeSource.Value) { throw ('Frozen executable changed: ' + $fullframeSource.Name) }
+    }
+    if ((Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $fullframeGo.queue_launcher_sha256) { throw 'Queue launcher changed' }
+}
+try {
+    Assert-FullframeFrozen
+    $fullframeJobs = @($fullframeGo.jobs)
+    if ($fullframeJobs.Count -ne 8) { throw 'Prelaunch must contain exactly eight jobs' }
+    $fullframeExpectedPairs = @()
+    foreach ($fullframeSize in @(1000, 10000, 100000, 1000000)) {
+        foreach ($fullframeModel in @('cnn', 'vit')) { $fullframeExpectedPairs += ('{0}:{1}' -f $fullframeModel, $fullframeSize) }
+    }
+    $fullframeActualPairs = @($fullframeJobs | ForEach-Object { '{0}:{1}' -f $_.model, $_.size })
+    if (@($fullframeActualPairs | Select-Object -Unique).Count -ne 8) { throw 'Duplicate training pair in prelaunch' }
+    if (@(Compare-Object $fullframeExpectedPairs $fullframeActualPairs).Count -ne 0) { throw 'Prelaunch job inventory differs from all eight approved pairs' }
+    if (@($fullframeJobs.output | Select-Object -Unique).Count -ne 8) { throw 'Duplicate run output in prelaunch' }
+    foreach ($fullframeJob in $fullframeJobs) {
+        $fullframeExpectedOutput = 'runs/imagenet_fullframe_scale_20261028/{0}_{1}_seed42' -f $fullframeJob.model, $fullframeJob.size
+        if ($fullframeJob.output -cne $fullframeExpectedOutput) { throw 'Run output does not match its approved pair' }
+    }
+    foreach ($fullframeJob in $fullframeGo.jobs) {
+        if (Test-Path -LiteralPath $fullframeJob.output) { throw ('Refusing existing output: ' + $fullframeJob.output) }
+    }
+    foreach ($fullframeJob in $fullframeGo.jobs) {
+        Assert-FullframeFrozen
+        $fullframeCurrent = $fullframeJob
+        Write-FullframeState 'running' 'Fresh quality training; prior outputs are preserved.'
+        & $fullframePython -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol $fullframeProtocol --model $fullframeJob.model --size $fullframeJob.size --output $fullframeJob.output
+        if ($LASTEXITCODE -ne 0) { throw ('Training exit code ' + $LASTEXITCODE) }
+        if (-not (Test-Path -LiteralPath (Join-Path $fullframeJob.output 'result.json'))) { throw 'Successful process did not publish final run result' }
+        Assert-FullframeFrozen
+    }
+    $fullframeCurrent = $null
+    Write-FullframeState 'eight_quality_runs_complete' 'Actual all-row replay and independent result audits remain required.'
+} catch {
+    Write-FullframeState 'failed' $_.Exception.Message
+    Write-Error $_
+    exit 1
+}

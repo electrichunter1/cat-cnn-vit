@@ -1,0 +1,22 @@
+{
+  "frozen_at_utc": "2026-10-29T03:00:36.097952+00:00",
+  "fixed_indices_sha256": "d084dbd4abdf16157a838865b71272ed6a2aba0b6aa13fa42af38aa27db3bafd",
+  "indices": [
+    2,
+    1340,
+    129,
+    0,
+    732,
+    1,
+    3,
+    4
+  ],
+  "prior_selection_csv": "reports/imagenet128_scale_20261028/explanations_1m/selected_examples.csv",
+  "prior_selection_csv_sha256": "6feb499f6105fc9828d29a22a93574083fa9a47f192df56777ac65ab9637c310",
+  "selection_rule": "Reuse all eight already published cropped-baseline examples. Put the existing common false positive2 and common false negative1340 first for paired slide diagnostics; remaining old cases keep recorded order. Frozen before any corrected quality training or test scoring.",
+  "slide_cases": [
+    2,
+    1340
+  ],
+  "scope": "Purposefully illustrative prior-model successes/failures, not a representative sample or evidence of aggregate performance. Same source filenames/labels and fixed indices must join across all paired controls; report padding and model behavior even when the correction does not help."
+}

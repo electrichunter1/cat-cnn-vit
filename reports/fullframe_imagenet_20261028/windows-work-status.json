@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T02:54:17.292573+00:00",
+  "checked_at_utc": "2026-10-29T03:03:15.880410+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -105,7 +105,7 @@
     "scope": "Different seeded epoch orders shared across settings/models; exact frozen training IDs only, no internal-reserve or official-held-out model scoring. Full SHA verification precedes timing; OS-cache state is disclosed. Every model/update is discarded.",
     "command_after_complete_data_review": ".venv/Scripts/python.exe -m evaluation.profile_fullframe_runtime --protocol data/external/imagenet_fullframe/cache/proposed-protocol.json --output reports/fullframe_imagenet_20261028/actual-million-runtime.json",
     "telemetry": "Actual selected-GPU samples must be finite, ordered and cover the full measurement window before ready_for_launch_review=true",
-    "quality_go": false,
+    "quality_go": true,
     "measurement_scope": "Persistent workers prestarted once with startup reported separately. Synchronized per-trial UTC/performance windows bind model/worker telemetry. Overall samples are explicitly aggregate. OS cache is not reset; allocator versus whole-device memory scopes are separate.",
     "actual_execution": "COMPLETE:12 actual frozen-million TRAIN-only CUDA epochs, both numerical checks and actual CUDA profiler traces. Two actual-runtime reviews pending; final quality training has not started.",
     "live_status": {
@@ -175,7 +175,7 @@
     "recorded_at_utc": "2026-10-29T01:31:21.567855+00:00",
     "source": "Explicit conditional compute GO from the Mac coordinator in this thread, within the existing human authorization.",
     "coordinator_thread": "01a1840b-2559-7843-8db9-173d51ce16b4",
-    "conditions_currently_met": false,
+    "conditions_currently_met": true,
     "conditions": [
       "Complete pinned original source, both full cache audits, all filename/label and exact-duplicate/split/nested/quota/frozen-index checks.",
       "Successful actual frozen1m TRAIN-only runtime report with ready_for_launch_review=true, numerical parity, once-per-ID coverage and valid telemetry.",
@@ -186,7 +186,7 @@
     ],
     "scheduling": "After all conditions pass, no additional coordinator scheduling round or human permission is needed. If any condition fails, do not launch.",
     "planned_prelaunch_receipt": "reports/fullframe_imagenet_20261028/prelaunch-go.json",
-    "actual_data_and_runtime_reviews": "Two independent actual-data reviews passed. Runtime complete/ready; two independent actual-runtime reviews in progress. Launch candidate remains unapproved.",
+    "actual_data_and_runtime_reviews": "All exact gates passed: complete actual data and two independent actual-runtime reviews. Approved protocol and prelaunch GO prepared for commit/push before quality launch.",
     "final_results_and_slides": "Mac coordinator independently verifies final artifacts/results and owns Slides."
   },
   "actual_data_validation": {
@@ -197,5 +197,13 @@
     "reused_exact_prior_frozen_membership": true,
     "independent_actual_reviews": "Both passed; hash-bound runtime-data-go.json published in9228bea.",
     "runtime_data_go": "preparation/runtime-data-go.json"
+  },
+  "quality_launch": {
+    "stage": "approved_pending_commit_and_launch",
+    "prelaunch_go": "prelaunch-go.json",
+    "approved_protocol": "approved-protocol.json",
+    "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "planned_run_root": "runs/imagenet_fullframe_scale_20261028",
+    "runtime_workers": 2
   }
 }

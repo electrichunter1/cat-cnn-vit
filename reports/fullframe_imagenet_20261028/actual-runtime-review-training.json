@@ -1,0 +1,373 @@
+{
+  "schema_version": "independent_actual_runtime_review_v1",
+  "reviewer": "training_review",
+  "started_at_utc": "2026-10-29T03:02:30.058934+00:00",
+  "review_code_commit": "674fa9ea12f42ec5c71fd17417a7f5c9953aee82",
+  "passed": true,
+  "runtime_go_for_quality_training": true,
+  "checks": {
+    "data_and_candidate": {
+      "passed": true,
+      "canonical_cache_files_stat_checked": 12,
+      "all_data_GO_references_verified": true,
+      "changed_fields": [
+        "approval_scope",
+        "cache_normalization",
+        "combine_finite_checks",
+        "runtime_selection",
+        "workers"
+      ],
+      "measured_settings": {
+        "workers": 2,
+        "combine_finite_checks": true,
+        "cache_normalization": true
+      },
+      "all_other_recipe_fields_identical_to_proposal": true,
+      "candidate_unapproved": true,
+      "no_quality_or_test_tuning_in_reviewed_selection_code": true
+    },
+    "source_constancy": {
+      "passed": true,
+      "runtime_code_commit": "9228beaed0998fcdd67778923421682e8128f373",
+      "files_matched_to_current_and_recorded_Git_blobs": 132,
+      "recorded_runtime_git_status_clean": true,
+      "current_changes_are_artifacts_only": true
+    },
+    "trials": {
+      "passed": true,
+      "complete_trials": 12,
+      "timed_unique_training_photos": 1000000,
+      "timed_image_presentations": 12000000,
+      "optimizer_steps_per_trial": 3907,
+      "independently_reconstructed_epoch_order_sha256": {
+        "1": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+        "2": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+        "3": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952"
+      },
+      "median_epoch_seconds_by_model_workers": {
+        "cnn:2": 101.59354889999668,
+        "cnn:4": 101.55036790001031,
+        "vit:2": 47.074060500002815,
+        "vit:4": 47.45375210000202
+      },
+      "combined_median_seconds": {
+        "2": 148.6676093999995,
+        "4": 149.00412000001234
+      },
+      "recommended_workers": 2,
+      "relative_combined_difference_percent": 0.22635098618384308,
+      "startup_seconds_excluded_and_disclosed": {
+        "2": {
+          "started_at_utc": "2026-10-29T02:31:44.140025+00:00",
+          "seconds": 4.131064200002584,
+          "first_batch_images": 256,
+          "excluded_from_trial_timing": true,
+          "scope": "Initial worker creation and first prefetched CPU batch; no model updates. OS-cache state is not reset."
+        },
+        "4": {
+          "started_at_utc": "2026-10-29T02:31:48.270898+00:00",
+          "seconds": 7.374128900002688,
+          "first_batch_images": 256,
+          "excluded_from_trial_timing": true,
+          "scope": "Initial worker creation and first prefetched CPU batch; no model updates. OS-cache state is not reset."
+        }
+      }
+    },
+    "numerical_gates": {
+      "passed": true,
+      "actual_evidence": {
+        "cnn": {
+          "bf16": {
+            "finite_loss_and_gradients": true,
+            "relative_loss_difference": 6.136434967629611e-05,
+            "gradient_cosine": 0.999800980091095,
+            "preliminary_gate": true,
+            "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+          },
+          "one_update_differences": {
+            "model": 0.0,
+            "optimizer": 0.0,
+            "loss": 0.0
+          },
+          "passed": true
+        },
+        "vit": {
+          "bf16": {
+            "finite_loss_and_gradients": true,
+            "relative_loss_difference": 0.002888098359107971,
+            "gradient_cosine": 0.9999639987945557,
+            "preliminary_gate": true,
+            "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+          },
+          "one_update_differences": {
+            "model": 0.0,
+            "optimizer": 0.0,
+            "loss": 0.0
+          },
+          "passed": true
+        }
+      },
+      "one_update_model_optimizer_loss_differences_all_exactly_zero": true
+    },
+    "raw_nvidia_telemetry": {
+      "passed": true,
+      "timestamp_timezone": "America/New_York,2026-10-28 UTC-04:00",
+      "overall": {
+        "valid_samples": 913,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 922.086,
+        "largest_sample_gap_seconds": 1.013,
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7895.0,
+        "span_fraction": 0.9989167519876327,
+        "median_power_w": 208.07,
+        "max_temperature_c": 58.33
+      },
+      "actual_trial_windows": {
+        "cnn:2:1": {
+          "valid_samples": 102,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 102.12,
+          "largest_sample_gap_seconds": 1.013,
+          "max_gpu_percent": 97.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7814.0,
+          "span_fraction": 0.9983236726063798,
+          "median_power_w": 206.86,
+          "max_temperature_c": 55.19
+        },
+        "cnn:4:1": {
+          "valid_samples": 100,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 100.097,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 98.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7895.0,
+          "span_fraction": 0.9822112097443609,
+          "median_power_w": 208.27499999999998,
+          "max_temperature_c": 56.36
+        },
+        "vit:2:1": {
+          "valid_samples": 47,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 46.512,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 90.0,
+          "median_gpu_percent": 88.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7802.0,
+          "span_fraction": 0.9880587685085498,
+          "median_power_w": 199.9,
+          "max_temperature_c": 56.04
+        },
+        "vit:4:1": {
+          "valid_samples": 47,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 46.51,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 90.0,
+          "median_gpu_percent": 88.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7791.0,
+          "span_fraction": 0.9878682514670354,
+          "median_power_w": 200.23,
+          "max_temperature_c": 56.1
+        },
+        "vit:4:2": {
+          "valid_samples": 47,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 46.513,
+          "largest_sample_gap_seconds": 1.013,
+          "max_gpu_percent": 90.0,
+          "median_gpu_percent": 85.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7824.0,
+          "span_fraction": 0.9723555672660876,
+          "median_power_w": 197.36,
+          "max_temperature_c": 55.98
+        },
+        "vit:2:2": {
+          "valid_samples": 48,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 47.517,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 88.0,
+          "median_gpu_percent": 85.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7804.0,
+          "span_fraction": 0.9721922968005673,
+          "median_power_w": 196.915,
+          "max_temperature_c": 55.9
+        },
+        "cnn:4:2": {
+          "valid_samples": 101,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 101.082,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 98.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7821.0,
+          "span_fraction": 0.9953857182681067,
+          "median_power_w": 209.35,
+          "max_temperature_c": 57.64
+        },
+        "cnn:2:2": {
+          "valid_samples": 100,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 100.1,
+          "largest_sample_gap_seconds": 1.013,
+          "max_gpu_percent": 98.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7822.0,
+          "span_fraction": 0.985305599175753,
+          "median_power_w": 209.88,
+          "max_temperature_c": 57.96
+        },
+        "cnn:2:3": {
+          "valid_samples": 101,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 101.112,
+          "largest_sample_gap_seconds": 1.013,
+          "max_gpu_percent": 98.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7814.0,
+          "span_fraction": 0.9960675173242721,
+          "median_power_w": 209.92,
+          "max_temperature_c": 58.1
+        },
+        "cnn:4:3": {
+          "valid_samples": 100,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 100.107,
+          "largest_sample_gap_seconds": 1.013,
+          "max_gpu_percent": 98.0,
+          "median_gpu_percent": 97.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7808.0,
+          "span_fraction": 0.9865275480872682,
+          "median_power_w": 210.195,
+          "max_temperature_c": 58.33
+        },
+        "vit:2:3": {
+          "valid_samples": 46,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 45.505,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 90.0,
+          "median_gpu_percent": 87.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7792.0,
+          "span_fraction": 0.9702080771714656,
+          "median_power_w": 201.44,
+          "max_temperature_c": 57.76
+        },
+        "vit:4:3": {
+          "valid_samples": 47,
+          "dropped_malformed_samples": 0,
+          "sample_span_seconds": 46.514,
+          "largest_sample_gap_seconds": 1.012,
+          "max_gpu_percent": 90.0,
+          "median_gpu_percent": 87.0,
+          "fraction_nonzero_gpu_samples": 1.0,
+          "peak_memory_mib": 7806.0,
+          "span_fraction": 0.9802037780308167,
+          "median_power_w": 199.25,
+          "max_temperature_c": 57.33
+        }
+      },
+      "outside_window_samples_excluded_from_trial_statistics": true
+    },
+    "actual_cuda_traces": {
+      "cnn": {
+        "passed": true,
+        "compressed_sha256": "ea3e5bf5d008d7bf02f87e7476a90a580e2638f146929ba25da68019d537cb0d",
+        "uncompressed_sha256": "97e7f0b535ddf2f10eeeba4142ac9ef4f3e65dba5b469d1356e3b442c0e976b7",
+        "cuda_kernel_events": 2837,
+        "cuda_kernel_duration_us_sum": 490733.713,
+        "fused_AdamW_cpu_calls": 20,
+        "fused_AdamW_cuda_kernels": 20,
+        "actual_cuda_device": 0,
+        "device_name": "NVIDIA GeForce RTX 5070 Ti",
+        "device_total_memory_bytes": 17066360832,
+        "fwdbwd_flow_events": 1120,
+        "bf16_text_markers": 5480,
+        "used_for_worker_timing": false
+      },
+      "vit": {
+        "passed": true,
+        "compressed_sha256": "6a9a63c434fb7b8caa7c98b710cf0a3cd49ae71705498df729233c7ee5d0dc94",
+        "uncompressed_sha256": "2596285f9e60d51332f4754a44ea03f9219d70884bea2ad194131ed0f14fdfa5",
+        "cuda_kernel_events": 8752,
+        "cuda_kernel_duration_us_sum": 183767.711,
+        "fused_AdamW_cpu_calls": 20,
+        "fused_AdamW_cuda_kernels": 20,
+        "actual_cuda_device": 0,
+        "device_name": "NVIDIA GeForce RTX 5070 Ti",
+        "device_total_memory_bytes": 17066360832,
+        "fwdbwd_flow_events": 10120,
+        "bf16_text_markers": 43480,
+        "used_for_worker_timing": false
+      }
+    },
+    "queue": {
+      "passed": true,
+      "launcher_sha256": "bb96199f70c496cd89b62c209a6325fe8d4d32390f70310b9bb790261c150f06",
+      "snapshot_byte_identical_to_actual": true,
+      "independent_PowerShell_AST_parse_errors": 0,
+      "exact_eight_unique_model_size_pairs_and_unique_pair_bound_outputs_guarded": true,
+      "existing_outputs_refused_before_any_job": true,
+      "jobs_serial_and_stop_on_failure": true,
+      "protocol_executable_and_own_launcher_hashes_checked_before_and_after_each_job": true,
+      "prior_missing_inventory_guard_resolved": true,
+      "training_not_invoked_by_this_review": true
+    }
+  },
+  "findings": [
+    {
+      "priority": "informational",
+      "finding": "Workers2 and4 are nearly tied; workers2 satisfies the predeclared within2percent/fewer-workers rule. No strong superiority or convergence claim is warranted."
+    },
+    {
+      "priority": "resolved",
+      "finding": "Queue now rejects empty/partial/duplicate pair inventories and mismatched/duplicate outputs before training."
+    }
+  ],
+  "limits": [
+    "No new GPU execution, training, source edits or test-quality scoring.",
+    "The prior hash-bound actual-data review is reused; this runtime review rechecks metadata hashes/cache stats, not another65GB cache-payload rehash.",
+    "AMP and optimization parity evidence is one real batch/one update, not a convergence guarantee; production finite guards remain required.",
+    "Three paired trials on one Windows host with warm/unreset OS cache do not establish broad hardware superiority or cold-storage performance.",
+    "GPU telemetry is device-wide; PyTorch reserved memory includes allocator history and NVIDIA memory includes other Windows GPU users.",
+    "Kernel traces cover20 disposable training updates per model and were excluded from worker selection."
+  ],
+  "artifact_sha256": {
+    "runtime": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+    "telemetry": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+    "trace_index": "d0e5cb2a02ed1b8ef6200c8c558433e7dc84edc4edd8fa559a51bcad5ee7a875",
+    "candidate": "831048461170680ac0ae993bbe9ed4179c45e7951f96717a111e5387dc4adf8e",
+    "proposal": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d",
+    "data_go": "7fe9599c9eedf144b9cec4ce6ede098149c49907c22965b174c5cc840f772343",
+    "prior_training_data_review": "1880df75da4686ea1dc271edaa9c0018f09debe5bdeb765d7ed33071dec49341",
+    "queue_snapshot": "bb96199f70c496cd89b62c209a6325fe8d4d32390f70310b9bb790261c150f06",
+    "queue_actual": "bb96199f70c496cd89b62c209a6325fe8d4d32390f70310b9bb790261c150f06"
+  },
+  "completed_at_utc": "2026-10-29T03:02:34.416599+00:00",
+  "review_code_commit_at_completion": "674fa9ea12f42ec5c71fd17417a7f5c9953aee82",
+  "candidate_may_be_approved_after_second_independent_runtime_GO": true,
+  "approval_conditions": [
+    "Second independent actual-runtime review must also pass and be hash-bound in the committed prelaunch GO.",
+    "Only administrative approval flags, approved_train_sizes, approval text and reviewer/prelaunch references may change from this exact launch candidate.",
+    "Preserve the measured workers2, combined finite checks, cached normalization and every other recipe/data/execution/membership/exposure field.",
+    "Before invoking the reviewed queue, bind the final approved protocol, exact132-file executable receipt and corrected launcher SHA in prelaunch-go.json."
+  ],
+  "currently_approved_for_full_training": false,
+  "decision": "RUNTIME GO for quality training once the second independent GO and administrative prelaunch approval are committed; this review itself starts no training."
+}

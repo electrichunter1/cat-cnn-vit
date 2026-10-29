@@ -1,0 +1,772 @@
+{
+  "schema_version": "actual_runtime_review_v1",
+  "reviewer": "independent_windows_results_reviewer",
+  "started_at_utc": "2026-10-29T02:59:16.807904+00:00",
+  "passed": true,
+  "runtime_go_for_quality_training": true,
+  "candidate_may_be_approved_after_other_reviewer_go": true,
+  "quality_training_already_approved": false,
+  "findings": [
+    {
+      "severity": "info",
+      "message": "All measured coverage/order, numerical gate predicates, CSV telemetry, trace fingerprints and candidate-recipe checks pass."
+    },
+    {
+      "severity": "limitation",
+      "message": "CPU and GPU optimizer annotations are counted separately:20 CPU steps and20 GPU annotations per trace, not40 training updates."
+    },
+    {
+      "severity": "limitation",
+      "message": "Workers2 and4 have very similar measured medians; the predeclared within2% fewer-worker rule supports workers2 without a significance claim."
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Saved-artifact/runtime audit; no new CUDA workload or quality training was performed.",
+    "Full-epoch coverage is corroborated by reviewed runtime guards, reported counts and independently reconstructed order hashes; full GPU kernel traces cover separate20-update profiler passes, not every timed epoch.",
+    "Numerical raw gradient/model snapshots were discarded. Gate predicates are independently recomputed from retained measurements and hash-matched source; this is one-batch BF16 and one-update parity evidence, not a convergence or whole-trajectory equivalence claim.",
+    "NVIDIA telemetry is device-wide, including other Windows GPU users. PyTorch reserved memory reflects allocator history.",
+    "OS caches were not reset; trials follow a complete cache rehash and exclude initial persistent-loader startup and profiler overhead. These are repeated full-working-set measurements, not cold-storage or full-job time guarantees.",
+    "Worker comparison uses two tested settings and three trials per model/setting; small timing differences do not establish a general performance ranking."
+  ],
+  "source_verification": {
+    "runtime_code_commit": "9228beaed0998fcdd67778923421682e8128f373",
+    "review_code_commit": "674fa9ea12f42ec5c71fd17417a7f5c9953aee82",
+    "recorded_executable_files": 132,
+    "exact_recorded_commit_tree_coverage": true,
+    "all_recorded_blob_and_current_file_hashes_equal": true,
+    "code_sha256": {
+      ".gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+      "data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "data/cat_data.py": "7f3b71a9aada7d9978f18f5b70665b0040989044a374e305f4de66cb3984ee4f",
+      "data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+      "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "data/imagenet128_source.py": "aec26bab58a5d5d1c17f739c7a1c60f2824108cd159674ebd94de7633b9786ac",
+      "data/imagenet_fullframe.py": "1a9b3242d32fe7fbd7267f497f335a3f30fdfdd904d2ad7b8684be2d7e0e63b8",
+      "data/imagenet_fullframe_source.py": "463c113733bb003bb9b48a40213e43b6f3f28bb8e92232dead208a9645d88497",
+      "data/legacy/__init__.py": "67c800d1adeb8866c9b949b7e0cc38660d0389bbbaf5fea234e7c0b81721d07f",
+      "data/legacy/downloader.py": "771ab363e0723efac8cd46ed59ecf9fe08aead782aa365f2fb5caf593e6da9c9",
+      "data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "docs/diagrams/build_architecture_poster.py": "44d5e9f25918907a05e890e03e86aa636c8d83082308b2d808e9516dd637230d",
+      "docs/evaluation_update_20261014/build_update.py": "a996fe61ee014b700ab0c04682a8ec52bc7865a3fd9031ca60e861d1da8d274c",
+      "docs/weekly_progress_20261007/build_drafts.py": "85fcc109a5e673365087b3f663698ee73b7cb046869a221c228d620df7b24954",
+      "docs/weekly_progress_20261014/build_week.py": "9c93d93f068b271f03dca9c5f14fc908cabb441ae9572bf371a4fdf0551f6af9",
+      "evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "evaluation/audit_saved_runs.py": "dc40c9e6d1add54d6300310f622c210dfe748ccb035ebb9e46de0ac4443f1e1c",
+      "evaluation/benchmark_fullframe_gpu.py": "072cb437e5c9b2b09c2c833013d6e7b0694fa499a8d3f488894c5696f4c06dab",
+      "evaluation/build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+      "evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+      "evaluation/imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
+      "evaluation/interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+      "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "evaluation/profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+      "evaluation/replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+      "evaluation/show_fullframe_preprocessing.py": "1f97e313489e1f1c6de1b813e7939edd4d5045deb19b629de4a71582811966a8",
+      "evaluation/test_architecture_audit.py": "9615c7cf5f5ea51ed54b0bc50b820d7604d1efe5bcbff00f9f86c21b79c233b2",
+      "evaluation/test_dataset_restore.py": "f1d218777c33e7420f0ced3f83247c0f74f3abac65d5902c39e9a2c08f341b22",
+      "evaluation/test_full_frame.py": "562545ff34c67f2f3513f65ef41ac4f59dcc834ad72d171e359bceac834d9611",
+      "evaluation/test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
+      "evaluation/test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+      "evaluation/test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+      "evaluation/test_fullframe_streaming.py": "22915426abbf470bad69ee927844650dc1a6fe3e206d11cf91c1be05e1da9f3b",
+      "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+      "evaluation/test_imagenet_scale.py": "57b6a36711094c73ec24095108fc8ea2ad1e2ad7e02ae6dd1228d33199aa901f",
+      "evaluation/test_interpret.py": "d2f02a8f3cec2eb9c7864a78ab97787072f9f407594a5488d9129c7680bd7133",
+      "evaluation/test_manifest_selection.py": "a921801a4408be85bda4d279adab5011b68e8bb98d31bdfdc2b9a3ba76f0500c",
+      "evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "evaluation/test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a",
+      "evaluation/verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+      "evaluation/verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
+      "inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "inference/predict.py": "9ca8326aba1bb25c58ed152df25bf58c2af5f6b069ef1e0888547f04dfa852c7",
+      "models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+      "reports/cnn_vs_vit_100000_20261013/build_negative_sources.py": "b22e630edecb6374a6b17976ef065aadff9d6bc8d345e528c62d349e50980ceb",
+      "reports/cnn_vs_vit_100000_20261013/download_training_images.py": "bea3c2310e839fef2745f21610e13ca7f19c781a305ab730d8459d0392dcd27e",
+      "reports/cnn_vs_vit_100000_20261013/finish_pipeline.py": "fd7adff6a4c59476540c7579ab8d63db4e26d68a58eec3ec14aef16123c11886",
+      "reports/cnn_vs_vit_100000_20261013/run_experiment.py": "b5da28307e6ab2f9ff8920142dcd0a50a30b965cc43bd97e92845b91a58aa0ee",
+      "reports/cnn_vs_vit_100000_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_100000_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_100000_20261013/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "reports/cnn_vs_vit_100000_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_100000_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_100000_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_100000_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_100000_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_100000_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_100000_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_100000_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_100000_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_100000_20261013/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "reports/cnn_vs_vit_100000_20261013/summarize_experiment.py": "002237a8a20fd1468f07de73ddbf5a67049dd4dc510e8878f7130ca4af5f7517",
+      "reports/cnn_vs_vit_all_images_20261014/run_experiment.py": "94028211c5a9613298525101246e59ad28864871f0808202ccda72be5975fffc",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_all_images_20261014/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_all_images_20261014/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_all_images_20261014/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_all_images_20261014/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_all_images_20261014/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_all_images_20261014/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "reports/cnn_vs_vit_all_images_20261014/summarize_experiment.py": "84968ed3eacae98da0ea50327b232489fff59d7fbf6c8f661cbfe5c377c3a896",
+      "reports/cnn_vs_vit_scaling_20261013/run_experiment.py": "86038718a9b89f2c268bf902c036f3e35a8e191d65303cd274a8443dcbe8904f",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "reports/cnn_vs_vit_scaling_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "reports/cnn_vs_vit_scaling_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "reports/cnn_vs_vit_scaling_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "reports/cnn_vs_vit_scaling_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "reports/cnn_vs_vit_scaling_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "reports/cnn_vs_vit_scaling_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "reports/cnn_vs_vit_scaling_20261013/source/training/train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+      "reports/cnn_vs_vit_scaling_20261013/summarize_experiment.py": "a10b1a50508c2fc95616443f172b3a1b1a37a9decd6c471362a5290877bb6a29",
+      "reports/interpretability_20261028/build_seminar_figures.py": "a0d8eaf498ab91508278a6235f0c22c483bf6bfb73d8f3b93204b88bbd3656b2",
+      "requirements-analysis.txt": "72e714d4c3a90f884c7447e83682325947842ac8b186c1047b237130cf03b27a",
+      "requirements-fullframe.txt": "93a200e76430f8e897a500a1af3f9d2361fd7d931cd2e87a9d49f8b1fdc6a80e",
+      "requirements-imagenet.txt": "1ad43c6de1411e621fdce72254fe26f6bd3cc5f770691b8cf9e697ead9a5af56",
+      "requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a",
+      "requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+      "scripts/audit_dataset_archive.py": "d1beb7c92b4c5cabd7627a711296916c990eb24f4b675a5167c35f2d90f5dab7",
+      "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+      "scripts/await_fullframe_preparation.py": "4123fb73150d6a28b31e63c2e8b4fc4bf1392b3a75575b3be66607dba3e8512c",
+      "scripts/prepare_fullframe_benchmark.py": "ea4442089f2194c79627374fc8cf5449c532244582ae6c26270afe390bb41062",
+      "scripts/prepare_fullframe_imagenet.py": "c224312aa890886f87d1a88f7a38ebf71612a1bcd7190617e8416fbb44364cd4",
+      "scripts/prepare_imagenet128.py": "baa78a643170815de50d259aef0deef42616dd1705d0e3c6d914a39c81ab46c4",
+      "scripts/restore_dataset.py": "b1e1c62788c8fc9e6df6ebebd3aabb6cf723b23e159e439cfcbf9819f402dab0",
+      "training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
+    },
+    "runtime_to_review_commit_changed_paths": [
+      "reports/fullframe_imagenet_20261028/actual-million-runtime.gpu.csv",
+      "reports/fullframe_imagenet_20261028/actual-million-runtime.json",
+      "reports/fullframe_imagenet_20261028/launch-candidate-protocol.json",
+      "reports/fullframe_imagenet_20261028/runtime-trace-index.json",
+      "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-cnn.json.gz",
+      "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-vit.json.gz",
+      "reports/fullframe_imagenet_20261028/windows-work-status.json"
+    ]
+  },
+  "artifact_hashes": {
+    "runtime": {
+      "path": "reports/fullframe_imagenet_20261028/actual-million-runtime.json",
+      "bytes": 62344,
+      "sha256": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c"
+    },
+    "candidate": {
+      "path": "reports/fullframe_imagenet_20261028/launch-candidate-protocol.json",
+      "bytes": 5301,
+      "sha256": "831048461170680ac0ae993bbe9ed4179c45e7951f96717a111e5387dc4adf8e"
+    },
+    "telemetry": {
+      "path": "reports/fullframe_imagenet_20261028/actual-million-runtime.gpu.csv",
+      "bytes": 78551,
+      "sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e"
+    },
+    "trace_index": {
+      "path": "reports/fullframe_imagenet_20261028/runtime-trace-index.json",
+      "bytes": 997,
+      "sha256": "d0e5cb2a02ed1b8ef6200c8c558433e7dc84edc4edd8fa559a51bcad5ee7a875"
+    },
+    "proposed": {
+      "path": "data/external/imagenet_fullframe/cache/proposed-protocol.json",
+      "bytes": 4374,
+      "sha256": "f3d41af1a9dd19491a902eecec9d166fbfbf9ea57d9fa863d9e5117e2eb4883d"
+    },
+    "cache_audit": {
+      "path": "data/external/imagenet_fullframe/cache/cache-audit.json",
+      "bytes": 322921,
+      "sha256": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1"
+    },
+    "identity_audit": {
+      "path": "data/external/imagenet_fullframe/cache/identity-audit.json",
+      "bytes": 1617,
+      "sha256": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6"
+    },
+    "frozen": {
+      "path": "data/external/imagenet_fullframe/cache/frozen-indices.npz",
+      "bytes": 3823249,
+      "sha256": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+    },
+    "runtime_data_go": {
+      "path": "reports/fullframe_imagenet_20261028/preparation/runtime-data-go.json",
+      "bytes": 1969,
+      "sha256": "7fe9599c9eedf144b9cec4ce6ede098149c49907c22965b174c5cc840f772343"
+    }
+  },
+  "trial_coverage_and_gpu_windows": [
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 1,
+      "seconds": 102.29168500000378,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "gpu_window": {
+        "valid_samples": 102,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 102.12,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 97.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7814.0,
+        "first_timestamp": "2026-10-28T22:31:55.671000-04:00",
+        "last_timestamp": "2026-10-28T22:33:37.791000-04:00",
+        "peak_power_watts": 208.49,
+        "peak_temperature_c": 55.19
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 1,
+      "seconds": 101.90948909999861,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "gpu_window": {
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 100.097,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7895.0,
+        "first_timestamp": "2026-10-28T22:33:38.802000-04:00",
+        "last_timestamp": "2026-10-28T22:35:18.899000-04:00",
+        "peak_power_watts": 209.41,
+        "peak_temperature_c": 56.36
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 1,
+      "seconds": 47.074060500002815,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "gpu_window": {
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 46.512,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 88.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7802.0,
+        "first_timestamp": "2026-10-28T22:35:19.909000-04:00",
+        "last_timestamp": "2026-10-28T22:36:06.421000-04:00",
+        "peak_power_watts": 203.11,
+        "peak_temperature_c": 56.04
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 1,
+      "seconds": 47.08116479999444,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "gpu_window": {
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 46.51,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 88.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7791.0,
+        "first_timestamp": "2026-10-28T22:36:07.432000-04:00",
+        "last_timestamp": "2026-10-28T22:36:53.942000-04:00",
+        "peak_power_watts": 204.22,
+        "peak_temperature_c": 56.1
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 2,
+      "seconds": 47.83540690000518,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "gpu_window": {
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 46.513,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 85.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7824.0,
+        "first_timestamp": "2026-10-28T22:36:54.953000-04:00",
+        "last_timestamp": "2026-10-28T22:37:41.466000-04:00",
+        "peak_power_watts": 199.76,
+        "peak_temperature_c": 55.98
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 2,
+      "seconds": 48.87627839999914,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "gpu_window": {
+        "valid_samples": 48,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 47.517,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 88.0,
+        "median_gpu_percent": 85.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7804.0,
+        "first_timestamp": "2026-10-28T22:37:42.477000-04:00",
+        "last_timestamp": "2026-10-28T22:38:29.994000-04:00",
+        "peak_power_watts": 199.67,
+        "peak_temperature_c": 55.9
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 2,
+      "seconds": 101.55036790001031,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "gpu_window": {
+        "valid_samples": 101,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 101.082,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7821.0,
+        "first_timestamp": "2026-10-28T22:38:31.006000-04:00",
+        "last_timestamp": "2026-10-28T22:40:12.088000-04:00",
+        "peak_power_watts": 210.45,
+        "peak_temperature_c": 57.64
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 2,
+      "seconds": 101.59354889999668,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "gpu_window": {
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 100.1,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7822.0,
+        "first_timestamp": "2026-10-28T22:40:13.101000-04:00",
+        "last_timestamp": "2026-10-28T22:41:53.201000-04:00",
+        "peak_power_watts": 210.51,
+        "peak_temperature_c": 57.96
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 2,
+      "trial": 3,
+      "seconds": 101.51120439999795,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "gpu_window": {
+        "valid_samples": 101,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 101.112,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7814.0,
+        "first_timestamp": "2026-10-28T22:41:54.212000-04:00",
+        "last_timestamp": "2026-10-28T22:43:35.324000-04:00",
+        "peak_power_watts": 210.44,
+        "peak_temperature_c": 58.1
+      }
+    },
+    {
+      "model": "cnn",
+      "workers": 4,
+      "trial": 3,
+      "seconds": 101.47397839999758,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "gpu_window": {
+        "valid_samples": 100,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 100.107,
+        "largest_sample_gap_seconds": 1.013,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 98.0,
+        "median_gpu_percent": 97.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7808.0,
+        "first_timestamp": "2026-10-28T22:43:36.335000-04:00",
+        "last_timestamp": "2026-10-28T22:45:16.442000-04:00",
+        "peak_power_watts": 210.76,
+        "peak_temperature_c": 58.33
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 2,
+      "trial": 3,
+      "seconds": 46.90213499999663,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "gpu_window": {
+        "valid_samples": 46,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 45.505,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 87.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7792.0,
+        "first_timestamp": "2026-10-28T22:45:17.453000-04:00",
+        "last_timestamp": "2026-10-28T22:46:02.958000-04:00",
+        "peak_power_watts": 205.53,
+        "peak_temperature_c": 57.76
+      }
+    },
+    {
+      "model": "vit",
+      "workers": 4,
+      "trial": 3,
+      "seconds": 47.45375210000202,
+      "optimizer_steps": 3907,
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "reconstructed_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "gpu_window": {
+        "valid_samples": 47,
+        "dropped_malformed_samples": 0,
+        "sample_span_seconds": 46.514,
+        "largest_sample_gap_seconds": 1.012,
+        "coverage_complete": true,
+        "coverage_warnings": [],
+        "max_gpu_percent": 90.0,
+        "median_gpu_percent": 87.0,
+        "fraction_nonzero_gpu_samples": 1.0,
+        "peak_memory_mib": 7806.0,
+        "first_timestamp": "2026-10-28T22:46:03.969000-04:00",
+        "last_timestamp": "2026-10-28T22:46:50.483000-04:00",
+        "peak_power_watts": 202.95,
+        "peak_temperature_c": 57.33
+      }
+    }
+  ],
+  "independently_reconstructed_epoch_orders": {
+    "1": {
+      "visited_id_order_sha256": "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "batch_size_counts": {
+        "255": 192,
+        "256": 3715
+      }
+    },
+    "2": {
+      "visited_id_order_sha256": "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "batch_size_counts": {
+        "255": 192,
+        "256": 3715
+      }
+    },
+    "3": {
+      "visited_id_order_sha256": "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+      "images": 1000000,
+      "unique_ids": 1000000,
+      "optimizer_steps": 3907,
+      "batch_size_counts": {
+        "255": 192,
+        "256": 3715
+      }
+    }
+  },
+  "successful_timed_optimizer_updates": 46884,
+  "timed_image_presentations": 12000000,
+  "distinct_training_photos": 1000000,
+  "worker_selection": {
+    "per_model_median_epoch_seconds": {
+      "cnn": {
+        "2": 101.59354889999668,
+        "4": 101.55036790001031
+      },
+      "vit": {
+        "2": 47.074060500002815,
+        "4": 47.45375210000202
+      }
+    },
+    "combined_median_epoch_seconds": {
+      "2": 148.6676093999995,
+      "4": 149.00412000001234
+    },
+    "recommended_workers": 2,
+    "rule": "Minimum sum of model medians; any setting within2% of fastest qualifies, choose fewer workers.",
+    "relative_combined_time_difference_4_vs_2": 0.002263509861838431
+  },
+  "gpu_csv_recomputation": {
+    "samples": 913,
+    "whole_window": {
+      "valid_samples": 913,
+      "dropped_malformed_samples": 0,
+      "sample_span_seconds": 922.086,
+      "largest_sample_gap_seconds": 1.013,
+      "coverage_complete": true,
+      "coverage_warnings": [],
+      "max_gpu_percent": 98.0,
+      "median_gpu_percent": 97.0,
+      "fraction_nonzero_gpu_samples": 1.0,
+      "peak_memory_mib": 7895.0,
+      "first_timestamp": "2026-10-28T22:31:41.536000-04:00",
+      "last_timestamp": "2026-10-28T22:47:03.622000-04:00",
+      "peak_power_watts": 210.76,
+      "peak_temperature_c": 58.33
+    },
+    "all_twelve_windows_match": true,
+    "timezone": "America/New_York, actual dates are UTC-04:00; compared against UTC report bounds"
+  },
+  "numerical_gates": {
+    "cnn": {
+      "recomputed_bf16_gate": true,
+      "recomputed_one_update_parity_gate": true,
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 6.136434967629611e-05,
+        "gradient_cosine": 0.999800980091095,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "one_update_differences": {
+        "model": 0.0,
+        "optimizer": 0.0,
+        "loss": 0.0
+      },
+      "passed": true
+    },
+    "vit": {
+      "recomputed_bf16_gate": true,
+      "recomputed_one_update_parity_gate": true,
+      "bf16": {
+        "finite_loss_and_gradients": true,
+        "relative_loss_difference": 0.002888098359107971,
+        "gradient_cosine": 0.9999639987945557,
+        "preliminary_gate": true,
+        "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+      },
+      "one_update_differences": {
+        "model": 0.0,
+        "optimizer": 0.0,
+        "loss": 0.0
+      },
+      "passed": true
+    }
+  },
+  "cuda_trace_evidence": {
+    "cnn": {
+      "compressed": {
+        "path": "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-cnn.json.gz",
+        "bytes": 711591,
+        "sha256": "ea3e5bf5d008d7bf02f87e7476a90a580e2638f146929ba25da68019d537cb0d"
+      },
+      "uncompressed_sha256": "97e7f0b535ddf2f10eeeba4142ac9ef4f3e65dba5b469d1356e3b442c0e976b7",
+      "kernel_events": 2837,
+      "total_kernel_duration_us": 490733.713,
+      "cpu_optimizer_steps": 20,
+      "gpu_optimizer_annotations": 20,
+      "kernel_start_utc": "2026-10-29T02:46:51.498304+00:00",
+      "kernel_end_utc": "2026-10-29T02:46:52.062949+00:00",
+      "device": {
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "totalGlobalMem": 17066360832,
+        "computeMajor": 12,
+        "computeMinor": 0,
+        "maxThreadsPerBlock": 1024,
+        "maxThreadsPerMultiprocessor": 1536,
+        "regsPerBlock": 65536,
+        "warpSize": 32,
+        "sharedMemPerBlock": 49152,
+        "numSms": 70,
+        "regsPerMultiprocessor": 65536,
+        "sharedMemPerBlockOptin": 101376,
+        "sharedMemPerMultiprocessor": 102400
+      },
+      "profiler_excluded_from_worker_timings": true,
+      "kernel_name_examples": [
+        "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEESt5arrayIPcLy1EELb0EEEviT0_T1_",
+        "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_"
+      ]
+    },
+    "vit": {
+      "compressed": {
+        "path": "reports/fullframe_imagenet_20261028/runtime-traces/actual-million-runtime-vit.json.gz",
+        "bytes": 2675241,
+        "sha256": "6a9a63c434fb7b8caa7c98b710cf0a3cd49ae71705498df729233c7ee5d0dc94"
+      },
+      "uncompressed_sha256": "2596285f9e60d51332f4754a44ea03f9219d70884bea2ad194131ed0f14fdfa5",
+      "kernel_events": 8752,
+      "total_kernel_duration_us": 183767.711,
+      "cpu_optimizer_steps": 20,
+      "gpu_optimizer_annotations": 20,
+      "kernel_start_utc": "2026-10-29T02:46:52.959587+00:00",
+      "kernel_end_utc": "2026-10-29T02:46:53.372418+00:00",
+      "device": {
+        "id": 0,
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "totalGlobalMem": 17066360832,
+        "computeMajor": 12,
+        "computeMinor": 0,
+        "maxThreadsPerBlock": 1024,
+        "maxThreadsPerMultiprocessor": 1536,
+        "regsPerBlock": 65536,
+        "warpSize": 32,
+        "sharedMemPerBlock": 49152,
+        "numSms": 70,
+        "regsPerMultiprocessor": 65536,
+        "sharedMemPerBlockOptin": 101376,
+        "sharedMemPerMultiprocessor": 102400
+      },
+      "profiler_excluded_from_worker_timings": true,
+      "kernel_name_examples": [
+        "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+        "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_"
+      ]
+    }
+  },
+  "candidate_protocol_diff": {
+    "approval_scope": {
+      "proposed": "Root coordination GO after checkpoint serialization regression, repeated real CUDA/AMP smokes, and complete frozen membership audit; all eight Windows GPU runs authorized.",
+      "candidate": "Unapproved launch candidate. Final authorization requires two independent actual-data/runtime reviews and a committed prelaunch GO; only measured runtime options changed."
+    },
+    "cache_normalization": {
+      "proposed": "<absent>",
+      "candidate": true
+    },
+    "combine_finite_checks": {
+      "proposed": "<absent>",
+      "candidate": true
+    },
+    "runtime_selection": {
+      "proposed": "<absent>",
+      "candidate": {
+        "report": "reports/fullframe_imagenet_20261028/actual-million-runtime.json",
+        "sha256": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+        "telemetry_sha256": "87b67fa5e46aeb2194a893a7f8ca90efc096f10b733349d03b726a53fd9bb42e",
+        "data_go_sha256": "7fe9599c9eedf144b9cec4ce6ede098149c49907c22965b174c5cc840f772343",
+        "worker_selection_rule": "Minimize sum of CNN/ViT median full-epoch seconds; within 2% use fewer workers. Trial timing includes model/optimizer first update, loading, transfers and training metrics; excludes model construction, separately recorded initial loader startup and optional profiler.",
+        "quality_or_test_scores_used": false
+      }
+    },
+    "workers": {
+      "proposed": 4,
+      "candidate": 2
+    }
+  },
+  "candidate_approval_scope": {
+    "allowed_after_other_runtime_reviewer_go": true,
+    "allowed_changes": [
+      "approved_for_full_training=True",
+      "approved_train_sizes=[1000,10000,100000,1000000]",
+      "Administrative approval_scope/reviewer-reference fields binding both actual-data reviews, both runtime reviews and these exact runtime/candidate hashes"
+    ],
+    "scientific_recipe_changes_allowed_without_new_review": false,
+    "require_committed_prelaunch_protocol_and_reviews": true,
+    "measured_runtime_settings": {
+      "workers": 2,
+      "combine_finite_checks": true,
+      "cache_normalization": true
+    },
+    "quality_or_test_scores_used_for_selection": false
+  },
+  "completed_at_utc": "2026-10-29T02:59:21.871807+00:00"
+}

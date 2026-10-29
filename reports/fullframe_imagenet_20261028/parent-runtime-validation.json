@@ -1,0 +1,95 @@
+{
+  "checked_at_utc": "2026-10-29T02:55:19.790072+00:00",
+  "passed": true,
+  "tracked_executable_files": 132,
+  "code_commit": "674fa9ea12f42ec5c71fd17417a7f5c9953aee82",
+  "source_hashes_match_runtime": true,
+  "strict_git_blob_verification": true,
+  "candidate_changed_fields": [
+    "approval_scope",
+    "cache_normalization",
+    "combine_finite_checks",
+    "runtime_selection",
+    "workers"
+  ],
+  "schedules": {
+    "1000": {
+      "epochs": 125,
+      "optimizer_steps": 500,
+      "selection_milestones": [
+        13,
+        25,
+        38,
+        50,
+        63,
+        75,
+        88,
+        100,
+        113,
+        125
+      ]
+    },
+    "10000": {
+      "epochs": 13,
+      "optimizer_steps": 520,
+      "selection_milestones": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "100000": {
+      "epochs": 10,
+      "optimizer_steps": 3910,
+      "selection_milestones": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "1000000": {
+      "epochs": 10,
+      "optimizer_steps": 39070,
+      "selection_milestones": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "scope": "Parent check; two independent actual runtime reviews remain required. No held-out model scoring.",
+  "actual_trace_kernels": {
+    "cnn": 2837,
+    "vit": 8752
+  },
+  "queue_launcher_sha256": "bb96199f70c496cd89b62c209a6325fe8d4d32390f70310b9bb790261c150f06",
+  "queue_inventory_checks": {
+    "complete_eight_pairs_accepted": true,
+    "empty_rejected": true,
+    "partial_rejected": true,
+    "duplicate_pair_rejected": true,
+    "wrong_output_rejected": true,
+    "scope": "Invoked inventory ScriptBlock extracted from the actual queue; no training process was launched."
+  }
+}
