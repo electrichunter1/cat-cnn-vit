@@ -1,0 +1,34 @@
+{
+  "schema": "efficientnet_nested_data_scaling_v1",
+  "authorization": "Human requested EfficientNet 5k/10k/20k same-settings Windows GPU experiment and independent review.",
+  "sizes_actual": [
+    5000,
+    10000,
+    19994
+  ],
+  "size_label_note": "20k is the exact existing audited 19,994-photo fold, not padded with duplicate/quarantined photos.",
+  "seeds": [
+    42,
+    123
+  ],
+  "epochs": 20,
+  "batch": 64,
+  "horizon": 20,
+  "architecture": "efficientnet_b0",
+  "weights": null,
+  "size": 224,
+  "interpolation": "bicubic",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "recipe": "Reuse frozen experiment.run unchanged: scratch native trunk plus fan-in binary head; AdamW fused, inverse-frequency binary loss, BF16 train, finite FP32 loss, clipnorm1, two-epoch warmup/cosine to0.1 over20, full-coverage sampling, hflip/jitter, full-photo letterbox/normalization; FP32 IEEE evaluation.",
+  "membership": "Deterministic nested training-only fine-source-class proportional prefixes; approximately20%cats40%dogs40%other. No performance-based subset selection. Existing duplicate/exclusion policies inherited.",
+  "reuse": "Exact original19994 seed42/123 completed20epoch results/checkpoints/history/tuning predictions are referenced and hash-verified; no retraining or extra evaluation of them.",
+  "evaluation": "Same fixed5996 tuning photos every epoch. No confirmation or official test access, no threshold search, no new architecture or LR choices. This is exploratory validation evidence; the pipeline and20k result were previously selected/observed.",
+  "primary": "Mean raw-argmax tuning balanced accuracy over epochs18/19/20, separately for each seed and the mean of two seed metrics. Adjacent and5k-to20k differences reported without photo CI because original20k last3 raw predictions are unavailable.",
+  "secondary": "Best tuning checkpoint BA/AUC/cat recall/dog FPR, exact BA ties earliest. Same-photo seven-stratum paired bootstrap2000 seed20261029 for selected-checkpoint BA contrasts, mean of per-seed metrics, NOT ensemble. Conditional on these two fixed seeds and this nested membership; selection-biased tuning comparison, not a fresh test, no population-seed CI or multiplicity-adjusted significance claims.",
+  "interpretation": "Report all sizes/seeds whether gains occur or not. Consistent positive primary adjacent differences in both seeds support more data under this fixed20epoch recipe. Mixed directions are reported as mixed. Neither outcome identifies a parameter ceiling or forecasts100k/1m. Fixed epochs allocate1580/3140/6260 updates, so data and compute co-vary; no isolated unique-data causal claim.",
+  "new_gpu_wall_cap_s": 1800,
+  "one_writer": "Canonical old study lock plus new lock, fail closed on live/stale locks; no automatic restart.",
+  "source_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+  "prepare_sha256": "6886ca28b2fa3749ef0dc93633bbe32fba8a2cfc7113132ae7c4a37d5b52266a"
+}

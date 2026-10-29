@@ -1,0 +1,79 @@
+{
+  "schema_version": "independent_efficientnet_data_scaling_design_v1",
+  "created_at_utc": "2026-10-29T18:55:18.420566+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "design_go": true,
+  "actual_membership_checks_passed": true,
+  "scope": "Read-only supervision of the authorized four new 5k/10k jobs and exact reuse of two completed 19,994-photo runs. No GPU work, classifier call, training, test access or completed-study artifact edits. This approves design and membership; future results require separate review.",
+  "bindings": {
+    "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+    "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "preparation_sha256": "6886ca28b2fa3749ef0dc93633bbe32fba8a2cfc7113132ae7c4a37d5b52266a",
+    "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "frozen_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "prior_study_complete_sha256": "52deb528e46f09b468b91d7ebf50fa6fa368b7b1c47fac76863bb3505d560273"
+  },
+  "actual_checks": [
+    "The 5,000 and 10,000 memberships are unique, nested subsets of the exact original 19,994-photo training fold, preserving its row order. No tuning or confirmation overlap.",
+    "Macro-class counts match all declared quotas; source-class shuffles and proportional prefix selection are deterministic and independent of performance. One nested membership draw is shared across initialization seeds.",
+    "The same 5,996 tuning IDs and labels are used. Existing source cache, exclusion and original-code bindings are retained. The runner transfers the original train/tune cache but indexes only the selected training subset for model updates; confirmation is excluded.",
+    "All non-cache bindings and both reused 20-epoch result/checkpoint/history/tuning-prediction hash chains were verified. The already-audited cache checksum is bound and is checked in full by the runner before/after execution.",
+    "The adapter reuses the frozen training core without modifying it, preserves the recipe and per-seed RNG conventions, fixes only data membership, and permits exactly four new jobs. It has canonical plus local writer locks and a 1,800-second new-process budget."
+  ],
+  "counts": {
+    "5000": {
+      "total": 5000,
+      "cats": 1000,
+      "dogs": 2000,
+      "other": 2000,
+      "per_cat_class": {
+        "281": 200,
+        "282": 200,
+        "283": 200,
+        "284": 200,
+        "285": 200
+      },
+      "updates_per_seed": 1580
+    },
+    "10000": {
+      "total": 10000,
+      "cats": 2000,
+      "dogs": 4000,
+      "other": 4000,
+      "per_cat_class": {
+        "281": 400,
+        "282": 400,
+        "283": 400,
+        "284": 400,
+        "285": 400
+      },
+      "updates_per_seed": 3140
+    },
+    "19994": {
+      "total": 19994,
+      "cats": 3997,
+      "dogs": 7997,
+      "other": 8000,
+      "per_cat_class": {
+        "281": 800,
+        "282": 799,
+        "283": 800,
+        "284": 799,
+        "285": 799
+      },
+      "updates_per_seed": 6260
+    }
+  },
+  "statistical_contract": {
+    "primary": "Last-three-epoch tuning BA mean at epochs 18/19/20, with both seed values and size differences. Descriptive only; no paired photo CI is attached to this primary curve.",
+    "secondary": "Paired photo bootstrap on the saved selected-best checkpoints only, clearly separated from the primary mean. Conditional on two fixed initializations and this one nested sample; validation was already used for HPO, so this is exploratory and selection-biased, not a fresh held-out estimate.",
+    "reason_for_separate_CI": "The reused 20k run has no retained per-photo predictions for each of epochs 18/19/20. Aggregate epoch scores cannot reconstruct their paired photo covariance.",
+    "compute": "Fixed 20 epochs allocate 1,580/3,140/6,260 updates. Data variety, presentations, warmup steps and compute co-vary. This answers whether more training data helps under the chosen per-photo training recipe, not a pure fixed-compute causal effect.",
+    "equal_update_controls": "Not necessary for this authorized initial comparison. Do not add extra jobs. A later pure-variety experiment would need a separately declared step-based schedule and equal-update control; comparing early 20k epochs to completed small-data runs is only descriptive because their LR phases differ.",
+    "interpretation": "Report all sizes and seeds. Consistent positive adjacent primary differences support more data under this recipe; mixed directions remain mixed. No 100k/1m extrapolation, 95% forecast, global scaling law or new test-based selection."
+  },
+  "remaining_material_findings": [],
+  "launch_condition": "Root may freeze the adapter/protocol/data bindings and combine this receipt with the second independent implementation/data review before the four authorized jobs. No new confirmation or official-test model calls."
+}

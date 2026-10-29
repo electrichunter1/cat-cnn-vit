@@ -1,0 +1,116 @@
+{
+  "schema_version": "independent_efficientnet_scaling_statistics_design_v1",
+  "created_at_utc": "2026-10-29T18:55:15.826874+00:00",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "statistics_design_go": true,
+  "actual_result_go": false,
+  "bindings": {
+    "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "runner_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+    "prepare_sha256": "6886ca28b2fa3749ef0dc93633bbe32fba8a2cfc7113132ae7c4a37d5b52266a",
+    "frozen_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065"
+  },
+  "scope": "Prospective statistics/design review and bounded metadata membership/reuse checks only; no model/GPU/inference/image work. Root remains sole implementation and GPU writer. No new result was used to approve this plan. Only this own review output written.",
+  "verdict": "GO for the specified exploratory nested-size experiment, subject to separate implementation/runtime approval. The estimand and CI limitations are correctly prespecified; no remaining statistical-design blocker found. Actual four new runs and final analysis require later review.",
+  "actual_membership_checks": {
+    "counts": {
+      "5000": {
+        "total": 5000,
+        "cats": 1000,
+        "dogs": 2000,
+        "other": 2000,
+        "cat_class_counts": {
+          "281": 200,
+          "282": 200,
+          "283": 200,
+          "284": 200,
+          "285": 200
+        },
+        "steps_per_epoch": 79,
+        "total_updates": 1580,
+        "presentations_per_seed": 100000
+      },
+      "10000": {
+        "total": 10000,
+        "cats": 2000,
+        "dogs": 4000,
+        "other": 4000,
+        "cat_class_counts": {
+          "281": 400,
+          "282": 400,
+          "283": 400,
+          "284": 400,
+          "285": 400
+        },
+        "steps_per_epoch": 157,
+        "total_updates": 3140,
+        "presentations_per_seed": 200000
+      },
+      "19994": {
+        "total": 19994,
+        "cats": 3997,
+        "dogs": 7997,
+        "other": 8000,
+        "cat_class_counts": {
+          "281": 800,
+          "282": 799,
+          "283": 800,
+          "284": 799,
+          "285": 799
+        },
+        "steps_per_epoch": 313,
+        "total_updates": 6260,
+        "presentations_per_seed": 399880
+      }
+    },
+    "nested_5000_in10000_in19994": true,
+    "original_19994_exact_order_and_membership_reused": true,
+    "tune5996_exact_order_unchanged": true,
+    "zero_new_train_ID_overlap_tune_or_confirmation": true,
+    "unique_IDs_no_oversampling": true,
+    "full_input_image_hashes_reread": false,
+    "new_run_directory_present": false
+  },
+  "original_19994_reuse": [
+    {
+      "seed": 42,
+      "result_sha256": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7",
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "history_sha256": "25eddcb1b0620330b8e3648d55b051b7e82d9206f0454a4dd594d27fa2611e99",
+      "tuning_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae",
+      "known_primary_last3_tuning_BA": 0.8264942842287103
+    },
+    {
+      "seed": 123,
+      "result_sha256": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe",
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "history_sha256": "a4c6ccbf9ae64b723692427f69358ce1ae8240e272d3634a10f30daf02ad02c3",
+      "tuning_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c",
+      "known_primary_last3_tuning_BA": 0.8348493190732168
+    }
+  ],
+  "primary_estimand": {
+    "definition": "For each size and each fixed seed, average tuning raw-argmax BA at epochs18/19/20; report both seed values and their arithmetic mean. Report all adjacent and5k-to19994per-seed/mean differences.",
+    "uncertainty": "No photo-bootstrap CI for this primary: original19994last3per-photo predictions were not retained. Do not replace them with best-checkpoint predictions or run extra old inference. Three serial epochs are not independent replicates; two seeds do not support a reliable seed-population CI.",
+    "direction_rule": "Call a consistent positive primary trend under this fixed20epoch recipe only if both adjacent differences are positive in both seeds; report mixed/flat/negative directions explicitly otherwise. Tiny exact-positive differences are not significance or practical-importance claims.",
+    "plots": "Primary last3trend points/per-seed values must be separated from secondary best-checkpoint CIs. A seed range may be labeled a range, never a confidence interval."
+  },
+  "secondary_estimand": {
+    "definition": "Earliest best tuning-BA checkpoint out of20eligible epochs. Report its BA/AUC/cat recall/dogFPR separately from primary last3mean.",
+    "paired_bootstrap": "For selected-checkpoint BA contrasts only, use2000resamples,seed20261029, the same seven tuning-photo strata and identical sampled IDs for all sizes/seeds; compute each seed metric then average. Hold chosen checkpoints fixed; do not reselect epoch in resamples and do not average probabilities as an ensemble.",
+    "strata": "Five cat primary classes plus dogs and other negatives; actual tuning5996counts1997cats/1999dogs/2000other.",
+    "label": "Exploratory conditional photo intervals for tuning-selected checkpoints, conditional on fixed seeds and this single nested membership. They do not correct tuning/HPO/epoch-selection bias, estimate seed/dataset-draw populations or establish fresh-test significance. No multiplicity-adjusted coverage claim."
+  },
+  "critical_interpretation_limits": [
+    "The pipeline and19994endpoint were previously selected/observed on this same tuning set; this is not a blind prospective test or unbiased scaling curve. No new confirmation/official-test scoring or threshold optimization is authorized by this design.",
+    "Fixed20epochs allocate1580/3140/6260optimizer updates and100000/200000/399880photo presentations per seed. Data amount and compute/warmup-step budgets co-vary; this does not isolate unique-data causality.",
+    "One nested membership draw plus2initialization seeds does not measure sampling variance across different training subsets. Nesting improves comparability but does not remove finite-draw, optimization or historical-selection effects.",
+    "The same loss-weight formula is reused; exact coefficients differ slightly at19994because actual cat/negative counts3997/15997differ from nominal20/80%. State formula equivalence rather than bit-identical class weights.",
+    "Saving new per-epoch logits would improve provenance but cannot repair the missing old19994last3predictions. Any restricted new5k-vs10k primary-photo analysis would need its own explicit label and must not be generalized to the three-size primary.",
+    "More-data help, if observed, is conditional on EfficientNet224bicubic/LR0.001/20epochs and the enriched20/40/40mixture. Neither monotonic nor mixed outcomes identify a parameter ceiling, global optimum, calibration quality or100k/1mforecast."
+  ],
+  "findings": []
+}

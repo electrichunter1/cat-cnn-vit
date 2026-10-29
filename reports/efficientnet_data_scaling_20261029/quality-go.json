@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+  "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+  "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+  "analysis_source_sha256": "6dd4744d636733b4506b3e525ce6ed50ec0bf3d64b0ac2cd4830d1a1d4becc87",
+  "reviews": {
+    "training-code-review.json": "32c345b1e3a53db2425c4c76baa9a50dabfd8ebd41cad0e498b380db227eaf6e",
+    "statistics-design-review.json": "87b7cb2563e1d8f6e4a29a88decf802132049bd5bef38f1e5fcd4f3d19e620a3",
+    "supervisor-design-review.json": "1220f6a3205260850535f0c9bb0992d8e2599811909e786d1cf8f7d2e8fd6d55"
+  },
+  "authorized_new_jobs": 4,
+  "reused_original_19994_jobs": 2,
+  "confirmation_and_official_test_access": false
+}

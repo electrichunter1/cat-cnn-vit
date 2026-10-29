@@ -1,0 +1,149 @@
+"""Thin data-membership adapter over the frozen, previously audited trainer."""
+from pathlib import Path
+import sys
+import os
+import time
+import json
+from contextlib import contextmanager
+
+W = Path(__file__).resolve().parent
+ROOT = W.parents[1]
+OLD = ROOT / 'work/subset-search-20261029'
+sys.path.insert(0, str(OLD))
+import experiment as exp
+from prepare_scaling import sha, save
+import numpy as np
+
+ORIGINAL_DATA = exp.Data
+ACTIVE_N = None
+exp.W = W
+
+def check_inputs(full=False):
+    ready = json.loads((W / 'data-ready.json').read_text())
+    protocol = json.loads((W / 'protocol.json').read_text())
+    assert ready['complete'] and ready['folds_sha256'] == sha(W / 'folds.npz')
+    assert ready['protocol_sha256'] == sha(W / 'protocol.json')
+    assert protocol['source_sha256'] == sha(__file__)
+    assert protocol['prepare_sha256'] == sha(W / 'prepare_scaling.py')
+    for name, expected in ready['bindings'].items():
+        if full or not name.endswith('.npy'):
+            assert sha(ROOT / name) == expected, name
+    assert sha(ROOT / 'reports/subset_architecture_hpo_20261029/study-complete.json') == ready['prior_study_sha256']
+    return ready
+
+def restricted_data(size, interpolation, include_confirm=False):
+    assert not include_confirm and ACTIVE_N in [5000, 10000]
+    assert (size, interpolation) == (224, 'bicubic')
+    exp.W = OLD
+    try:
+        data = ORIGINAL_DATA(size, interpolation, include_confirm=False)
+    finally:
+        exp.W = W
+    subsets = np.load(W / 'folds.npz')
+    assert np.array_equal(data.fold_ids['tune'], subsets['tune'])
+    original = data.fold_ids['train']
+    wanted = subsets[f'train_{ACTIVE_N}']
+    mask = np.isin(original, wanted)
+    assert np.array_equal(original[mask], wanted) and mask.sum() == ACTIVE_N
+    for name in ['fold_ids', 'fold_loc', 'class_by_fold', 'y_by_fold']:
+        getattr(data, name)['train'] = getattr(data, name)['train'][mask]
+    assert len(data.fold_loc['train']) == ACTIVE_N
+    return data
+
+def quality_gate(config):
+    assert exp.DEADLINE is not None and ACTIVE_N == config['train_size']
+    go = json.loads((W / 'quality-go.json').read_text())
+    assert go['approved'] is True and go['adapter_sha256'] == sha(__file__)
+    assert go['data_ready_sha256'] == sha(W / 'data-ready.json')
+    assert len(go['reviews']) >= 2
+    for name, expected in go['reviews'].items():
+        review = json.loads((W / name).read_text())
+        assert review['passed'] is True and sha(W / name) == expected
+    expected = {'name': f'efficientnet_b0_n{ACTIVE_N}_224_bicubic_lr0.001_seed{config["seed"]}',
+        'architecture': 'efficientnet_b0', 'size': 224, 'interpolation': 'bicubic',
+        'lr': .001, 'seed': config['seed'], 'batch': 64, 'horizon': 20, 'epochs': 20,
+        'train_size': ACTIVE_N}
+    assert config == expected and config['seed'] in [42, 123]
+    exp.check_deadline()
+
+@contextmanager
+def exclusive_session():
+    locks = []
+    start = time.monotonic()
+    before = None
+    monitor = None
+    ledger_path = W / 'budget-ledger.json'
+    ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {'cap_s':1800., 'spent_s':0., 'sessions':[]}
+    assert ledger['spent_s'] < ledger['cap_s']
+    try:
+        for path in [OLD / 'gpu-writer.lock', W / 'gpu-writer.lock']:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, json.dumps({'pid': os.getpid(), 'mode': 'efficientnet-data-scaling', 'time': time.time()}).encode())
+            os.close(fd)
+            locks.append(path)
+        check_inputs(full=True)
+        before = sha(__file__)
+        exp.require_gpu()
+        exp.DEADLINE = time.monotonic() + ledger['cap_s'] - ledger['spent_s']
+        monitor = exp.GPUMonitor(W)
+        with exp.keep_windows_awake():
+            yield
+        check_inputs(full=True)
+        assert sha(__file__) == before
+    finally:
+        if monitor is not None:
+            telemetry = monitor.close()
+            elapsed = time.monotonic() - start
+            ledger['spent_s'] += elapsed
+            ledger['sessions'].append({'elapsed_s':elapsed, 'adapter_sha256':before,
+                'gpu_telemetry':telemetry, 'gpu':exp.torch.cuda.get_device_name(0), 'time':time.time()})
+            save(ledger_path, ledger)
+        exp.DEADLINE = None
+        for path in reversed(locks):
+            path.unlink()
+
+def main():
+    global ACTIVE_N
+    exp.Data = restricted_data
+    exp.quality_gate = quality_gate
+    results = []
+    with exclusive_session(), exp.execution_policy(exp.EXACT_GELU):
+        for n in [5000, 10000]:
+            ACTIVE_N = n
+            for seed in [42, 123]:
+                config = {'name':f'efficientnet_b0_n{n}_224_bicubic_lr0.001_seed{seed}',
+                    'architecture':'efficientnet_b0', 'size':224, 'interpolation':'bicubic',
+                    'lr':.001, 'seed':seed, 'batch':64, 'horizon':20, 'epochs':20, 'train_size':n}
+                check_inputs()
+                folder = W / 'runs' / config['name']
+                inputs = {'config':config, 'adapter_sha256':sha(__file__),
+                    'protocol_sha256':sha(W / 'protocol.json'),
+                    'folds_sha256':sha(W / 'folds.npz'),
+                    'data_ready_sha256':sha(W / 'data-ready.json'),
+                    'original_training_core_sha256':sha(OLD / 'experiment.py')}
+                binding = folder / 'scaling-inputs.json'
+                if binding.exists():
+                    assert json.loads(binding.read_text()) == inputs, 'Resume input provenance changed'
+                else:
+                    assert not folder.exists() or not any(folder.iterdir()), 'Existing artifacts lack immutable scaling inputs'
+                    save(binding, inputs)
+                t = time.monotonic()
+                result = exp.run(config)
+                assert json.loads(binding.read_text()) == inputs
+                receipt = {'train_size':n, 'seed':seed, 'result_sha256':sha(folder / 'result-e0020.json'),
+                    'adapter_sha256':sha(__file__), 'protocol_sha256':sha(W / 'protocol.json'),
+                    'membership_sha256':sha(W / 'folds.npz'), 'data_ready_sha256':sha(W / 'data-ready.json'),
+                    'original_training_core_sha256':sha(OLD / 'experiment.py'), 'elapsed_s':time.monotonic()-t,
+                    'scaling_inputs_sha256':sha(binding),
+                    'no_confirmation_or_official_test_access':True, 'actual_windows_cuda_gpu':result['cuda_gpu']}
+                save(folder / 'scaling-receipt.json', receipt)
+                results.append(receipt)
+                save(W / 'progress.json', {'complete':False, 'completed_new_jobs':results, 'time':time.time()})
+        ready = check_inputs()
+    save(W / 'complete.json', {'complete':True, 'new_jobs':results, 'reused_19994_jobs':ready['reuse'],
+        'adapter_sha256':sha(__file__), 'protocol_sha256':sha(W / 'protocol.json'),
+        'budget_ledger_sha256':sha(W / 'budget-ledger.json'), 'no_confirmation_or_official_test_access':True})
+    print('Four new jobs complete; exact original20k references preserved.', flush=True)
+
+if __name__ == '__main__':
+    main()
