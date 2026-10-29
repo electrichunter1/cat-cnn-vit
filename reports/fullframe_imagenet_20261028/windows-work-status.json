@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:31:35.577473+00:00",
+  "checked_at_utc": "2026-10-29T03:36:11.890754+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -24,7 +24,7 @@
     }
   },
   "quality_training_started": true,
-  "corrected_quality_runs_completed": 7,
+  "corrected_quality_runs_completed": 8,
   "preparation_review": {
     "status": "GO for preparation only",
     "reviewers": [
@@ -199,7 +199,7 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "running",
+    "stage": "eight_quality_runs_complete_audits_pending",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
@@ -220,19 +220,15 @@
     },
     "expected_minutes_from_launch": "35-45 estimate, excluding post-run replay/matrix/maps/reviews",
     "completed_run_artifacts": "quality-progress.json",
-    "latest_current_job": {
-      "model": "vit",
-      "size": 1000000,
-      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42",
-      "epochs": 10,
-      "optimizer_steps": 39070,
-      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000000 --output runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42"
-    },
-    "latest_recorded_epoch_count": 6,
+    "latest_current_job": null,
+    "latest_recorded_epoch_count": 10,
     "million_image_cnn_started": true,
     "million_start_attestation": "million-training-start-attestation.json",
     "million_image_cnn_finished": true,
-    "million_image_vit_started": true
+    "million_image_vit_started": true,
+    "million_image_vit_finished": true,
+    "all_training_jobs_complete": true,
+    "executable_source_freeze_verified_after_all8": true
   },
   "postrun_execution_plan": "postrun-execution-plan.json",
   "completed_quality_prefix_review": {

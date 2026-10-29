@@ -79,7 +79,7 @@ def map_gate(step,matrix,indices,fixed_hash):
     require(j['selected_cache_indices_in_order']==indices and j['fixed_indices_file_sha256']==fixed_hash,'Map fixed selection changed')
     require(len(j['selected_examples'])==8 and [r['index'] for r in j['selected_examples']]==indices,'Map rows differ')
     e=j['equivalence'];error=e['rollout_max_logit_abs_error']
-    require(isinstance(error,(int,float)) and math.isfinite(error) and 0<=error<=2e-5,'Map rollout parity failed')
+    require(type(error) in (int,float) and math.isfinite(error) and 0<=error<=2e-5,'Map rollout parity failed')
     require(e['saved_live_prediction_disagreements_on_examples']=={'cnn':0,'vit':0},'Map decisions disagree')
     trained=step['name'].split('trained-',1)[1].split('_tested-',1)[0];tested=step['name'].split('_tested-',1)[1]
     require(j['cache']['source_metadata_sha256']==sha(arg(step,'--source-metadata')),'Map cache audit SHA differs')
@@ -109,9 +109,9 @@ def main():
     require(sys.platform=='win32','This pipeline belongs on Windows')
     plan=read(PLAN);plan_hash=sha(PLAN);go=read(REPORT/'prelaunch-go.json');protocol=read(REPORT/'approved-protocol.json')
     review=read(REPORT/'postrun-plan-review-results.json')
-    require(review.get('passed') is True and plan_hash in json.dumps(review),'Plan does not match independent conditional review')
+    require(review.get('passed') is True and review.get('plan_sha256')==plan_hash,'Plan does not match independent conditional review')
     own_hash=sha(__file__);executor_review=read(REPORT/'postrun-outer-executor-review-results.json')
-    require(executor_review.get('passed') is True and own_hash in json.dumps(executor_review),'Outer executor does not match independent review')
+    require(executor_review.get('passed') is True and executor_review.get('executor_sha256')==own_hash,'Outer executor does not match independent review')
     require(sha(REPORT/'postrun-outer-executor.py.txt')==own_hash,'Outer executor snapshot differs')
     require(read('work/fullframe-quality-queue-state.json')['stage']=='eight_quality_runs_complete','Quality queue has not finished')
     source_guard(go);require(go['passed'] is True and plan['approved_protocol_sha256']==go['approved_protocol_sha256'],'Protocol/GO binding differs')
@@ -145,6 +145,6 @@ def main():
         report.update(passed=True,complete=True,completed_at_utc=datetime.now(timezone.utc).isoformat(),generated_artifact_sha256=generated,external_actual_result_and_map_reviews='required before ready-for-slides')
         write(RECEIPT,report);write('work/fullframe-postrun-state.json',{'stage':'producers_complete_external_reviews_pending','pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()})
     except BaseException as error:
-        report.update(error_type=type(error).__name__,error=str(error));write(RECEIPT,report);write('work/fullframe-postrun-state.json',{'stage':'failed','error':str(error),'pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()});raise
+        report.update(passed=False,complete=False,error_type=type(error).__name__,error=str(error));write(RECEIPT,report);write('work/fullframe-postrun-state.json',{'stage':'failed','error':str(error),'pid':os.getpid(),'updated_at_utc':datetime.now(timezone.utc).isoformat()});raise
 
 if __name__=='__main__':main()

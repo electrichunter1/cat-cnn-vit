@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "executor_sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
+  "scope": "Focused CPU probes of actual AST predicates/error handler. No producer execution or GPU work.",
+  "checks": [
+    "exact_current_plan_review_accepted",
+    "historical_plan_hash_cannot_authorize_current_plan",
+    "exact_current_executor_review_accepted",
+    "historical_executor_hash_cannot_authorize_current_executor",
+    "caught_final_state_failure_resets_passed_and_complete_before_first_receipt_write"
+  ]
+}

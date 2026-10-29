@@ -1,9 +1,10 @@
 {
-  "checked_at_utc": "2026-10-29T03:27:01.373969+00:00",
+  "checked_at_utc": "2026-10-29T03:36:11.890754+00:00",
   "schema_version": "fullframe_quality_progress_v1",
   "passed": false,
   "complete": false,
-  "completed_quality_runs": 7,
+  "training_jobs_complete": true,
+  "completed_quality_runs": 8,
   "expected_quality_runs": 8,
   "runs": [
     {
@@ -78,6 +79,23 @@
     },
     {
       "model": "vit",
+      "size": 1000000,
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42",
+      "optimizer_updates": 39070,
+      "selected_epoch": 9,
+      "artifact_sha256": {
+        "best.pt": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+        "config.json": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65",
+        "gpu-telemetry.jsonl": "984cb5b87f643cc5e7146e72ef77c399e0cd1a1f074f6b58160fad99e393c63c",
+        "history.jsonl": "58bf0140af429f240c64bd5d86b039212e58b80f778627e8782f1a81447a7494",
+        "last.pt": "63d1517de26e30afef1e8af8b0f26ad486be01220da547172b02547ad2e13781",
+        "result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+        "test-predictions.csv": "92fd0560a4481fdfeaf58d7d515b72da0036446375892961af70093a9d8a650c",
+        "test-predictions.npz": "765a07f1273e37bcf07e8ca53d1a68cfd95984b35fe6d7d669bd450bd4e3eff7"
+      }
+    },
+    {
+      "model": "vit",
       "size": 100000,
       "output": "runs/imagenet_fullframe_scale_20261028/vit_100000_seed42",
       "optimizer_updates": 3910,
@@ -130,22 +148,8 @@
       }
     }
   ],
-  "current_job": {
-    "model": "vit",
-    "size": 1000000,
-    "output": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42",
-    "epochs": 10,
-    "optimizer_steps": 39070,
-    "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000000 --output runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42"
-  },
-  "current_recorded_epochs": 0,
-  "active_training_snapshot": {
-    "model": "vit",
-    "size": 1000000,
-    "epochs_recorded": 0,
-    "completed_optimizer_updates": 0,
-    "each_recorded_epoch_visits_1000000_unique_ids_once": true,
-    "recorded_train_epoch_seconds": []
-  },
-  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim."
+  "current_job": null,
+  "executable_source_freeze_preserved_across_all_runs": true,
+  "tracked_executable_files": 132,
+  "scope": "All eight quality TRAINING jobs are complete. Actual all-row replay, strict8, pairedmatrix/maps and independent final verification remain pending; no final quality claim."
 }
