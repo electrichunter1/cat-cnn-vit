@@ -1,0 +1,80 @@
+{
+  "schema_version": "postrun_outer_executor_review_v1",
+  "reviewer": "independent_windows_results_reviewer",
+  "executor_sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
+  "checked_at_utc": "2026-10-29T03:39:20.700534+00:00",
+  "passed": true,
+  "conditional_execution_go_after_queue_complete": true,
+  "final_quality_and_slide_go": false,
+  "scope": "Current exact executor source and bounded in-memory CPU guard review only; no main invocation, GPU/model work or large cache reads.",
+  "errors": [],
+  "bounded_probes": [
+    "actual_current_plan_review_accepted",
+    "explicit_noncurrent_hash_only_in_plan_history_rejected",
+    "current_executor_hash_accepted",
+    "executor_history_only_hash_rejected",
+    "actual_except_body_resets_flags_before_first_persisted_receipt",
+    "existing_output_rejected",
+    "partial_envelope_rejected",
+    "missing_complete_rejected",
+    "wrong_inventory_rejected",
+    "correct_complete_envelope_accepted",
+    "exact_map_checkpoint_csv_joins_accepted",
+    "map_bool_nonfinite_negative_excess_error_rejected",
+    "map_checkpoint_substitution_rejected",
+    "map_csv_substitution_rejected",
+    "map_decision_disagreement_rejected",
+    "valid_four_cell_label_pixel_geometry_pairing_accepted",
+    "different_same_input_pixel_hash_rejected",
+    "actual132_executable_inventory_and_approved_protocol_guard_passed"
+  ],
+  "snapshot_sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
+  "plan_sha256": "726a63bacc9ec87bcb71d94c689fbed84f5a001da74542a8554bb81cf880146e",
+  "plan_review_sha256": "33be86a7d6d6f87193be7f764413afdbacb2a387a0f6c596f21f214c1ed06727",
+  "prelaunch_go_sha256": "e0b5e657f9adef207be87985f3089dab44973dc8aeda1dc8b6080c4daa1475e9",
+  "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+  "fixed_explanation_indices_sha256": "d084dbd4abdf16157a838865b71272ed6a2aba0b6aa13fa42af38aa27db3bafd",
+  "frozen_executable_files": 132,
+  "quality_job_pairs": 8,
+  "distinct_original_artifact_paths": 48,
+  "stage_count": 7,
+  "current_queue_stage_at_review": "eight_quality_runs_complete",
+  "queue_complete_required_before_lock_or_any_subprocess": true,
+  "findings": [
+    {
+      "status": "closed",
+      "finding": "Current plan and executor review hashes are matched by exact top-level fields; history-only hashes are rejected."
+    },
+    {
+      "status": "closed",
+      "finding": "Caught exceptions reset passed/complete before the first failure receipt is persisted."
+    }
+  ],
+  "verified_implementation": [
+    "All7 outputs are checked fresh upfront and again immediately before use.",
+    "Exclusive work/fullframe-postrun.lock creation prevents a second executor writer.",
+    "Every CLI subprocess uses check=True; observed replay/strict/matrix/map guards run before advancing.",
+    "Before all4 map commands, matrix ready/schema/inventory/reference hashes and both selected-checkpoint certificates are rechecked.",
+    "Map metadata checkpoint/CSV hashes are joined to actual files and exact matrix cells; fixed8 order, raw-decision aggregate and rollout scalar are checked.",
+    "All4 map combinations must share row/label/target order, same-tested-input pixel/geometry fingerprints and full-frame filenames.",
+    "All48 original full-run artifacts and all generated output files are frozen before each stage/final; executor source is self-hash checked.",
+    "Final producer receipt explicitly leaves quality_and_slides_approved=False and requires external actual-result/map reviews."
+  ],
+  "execution_conditions": [
+    "Start only after observed queue stage eight_quality_runs_complete and no competing GPU/artifact writer.",
+    "Use exactly the reviewed executor and snapshot; keep source132, approved protocol, plan and fixed index file frozen.",
+    "A failure is terminal for that output set: preserve partial evidence and lock/receipts. A retry needs controlled stale-lock handling and a reviewed fresh-output plan.",
+    "Two independent actual-result/map audits plus genuine screenshot/hash-bound ready-for-slides evidence remain required."
+  ],
+  "limits": [
+    "No main() or subprocess producer invocation, GPU work, model forward or large cache reads were performed by this review.",
+    "The lock covers this orchestration path, not all GPU users on the machine.",
+    "The frozen producer enforces per-example native score tolerance before export; external audits must still inspect actual map NPZs, native scores, labels, geometry and rendered figures.",
+    "Future replay/matrix/map results are not pre-certified."
+  ],
+  "probe_correction": {
+    "initial_probe_result": "superseded_fixture_assumption",
+    "detail": "A first probe assumed previous_plan_sha256 differed from current, but current metadata contained equal values. The corrected test used explicit noncurrent5073... only in history; current executor rejected it. This was a probe-fixture issue, not a code failure."
+  },
+  "completed_at_utc": "2026-10-29T03:39:20.977034+00:00"
+}

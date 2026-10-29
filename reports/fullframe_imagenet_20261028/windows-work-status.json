@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:38:01.899870+00:00",
+  "checked_at_utc": "2026-10-29T03:40:07.400134+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -250,9 +250,20 @@
     "snapshot": "postrun-outer-executor.py.txt",
     "sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
     "actual_execution_started": false,
-    "independent_implementation_review": "Final exact-current executor review pending; plan review passed. All8 training jobs are finished; no producer inference/audits started yet.",
+    "independent_implementation_review": {
+      "passed": true,
+      "path": "postrun-outer-executor-review-results.json",
+      "sha256": "a85e39c08b4079c126caff548f822f7e52b97d335178c9fc445a63c612fd3de6"
+    },
     "guards": "Fresh outputs, exact reviewed self/plan/protocol/source, exclusive writer,48original artifacts and generated output freezes, complete replay196batchproof/strict8/matrix ready/cert joins before maps, actual map checkpoint/CSV/fixed8/equivalence and paired geometry checks.",
     "probe_report": "postrun-outer-executor-current-guard-probes.json",
     "probe_scope": "CURRENT exactfdc9 wrapper rerun passed14 guard-function checks plus5 exact-current review/error-handler probes. Older804 probe receipt remains historical."
+  },
+  "eight_run_saved_artifact_review": {
+    "path": "eight-run-saved-training-review.json",
+    "sha256": "ec9da9b2ec432326dd180c0ec2303ae20d4be4f03614b8eb23d42659838536a5",
+    "passed": true,
+    "actual_all_row_replay_pending": true,
+    "aggregate_final_GO": false
   }
 }
