@@ -141,5 +141,23 @@
     "tracked_executable_files": 132,
     "raw_vs_git_blob_mismatches": 0,
     "fix": "Pinned and normalized .gitattributes itself toLF. No globalGitsettingchange, silentnormalization inverifier or liveprep-source change."
+  },
+  "conditional_compute_authorization": {
+    "recorded_at_utc": "2026-10-29T01:31:21.567855+00:00",
+    "source": "Explicit conditional compute GO from the Mac coordinator in this thread, within the existing human authorization.",
+    "coordinator_thread": "01a1840b-2559-7843-8db9-173d51ce16b4",
+    "conditions_currently_met": false,
+    "conditions": [
+      "Complete pinned original source, both full cache audits, all filename/label and exact-duplicate/split/nested/quota/frozen-index checks.",
+      "Successful actual frozen1m TRAIN-only runtime report with ready_for_launch_review=true, numerical parity, once-per-ID coverage and valid telemetry.",
+      "TWO independent Windows reviewers clear the ACTUAL data and runtime receipts; code-only reviews do not satisfy this.",
+      "Commit the concrete approved protocol and clean byte-matching executable source; publish prelaunch-go.json with every artifact hash, reviewer and chosen worker before launch.",
+      "Preserve reviewed128fullframe geometry, architectures, seed42, batch256, epoch/update budgets, loss, optimizer and augmentation; only measured validated runtime options may change.",
+      "No test-score tuning or pilot-weight reuse; freeze executable sources through all8 fresh Windows CUDA jobs."
+    ],
+    "scheduling": "After all conditions pass, no additional coordinator scheduling round or human permission is needed. If any condition fails, do not launch.",
+    "planned_prelaunch_receipt": "reports/fullframe_imagenet_20261028/prelaunch-go.json",
+    "actual_data_and_runtime_reviews": "pending",
+    "final_results_and_slides": "Mac coordinator independently verifies final artifacts/results and owns Slides."
   }
 }
