@@ -1,0 +1,7 @@
+{
+  "initial_analysis_sha256": "6dd4744d636733b4506b3e525ce6ed50ec0bf3d64b0ac2cd4830d1a1d4becc87",
+  "final_analysis_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "reason": "Independent analysis review requested completed-envelope/result inventory joins, canonical label checks, neutral nonpositive-direction wording and precise interval labels. No estimator or training recipe change.",
+  "training_inputs_unchanged": true,
+  "initial_source_preserved": "reports/efficientnet_data_scaling_20261029/analyze_scaling.py.txt"
+}

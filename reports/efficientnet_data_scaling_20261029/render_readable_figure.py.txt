@@ -1,0 +1,37 @@
+"""Render existing primary results only; no new metrics or model calls."""
+from pathlib import Path
+import hashlib
+import json
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+W=Path(__file__).resolve().parent
+OUT=W.parents[1]/'reports/efficientnet_data_scaling_20261029'
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+r=json.loads((OUT/'results.json').read_text())
+x=[0,1,2]
+fig,ax=plt.subplots(figsize=(9,4.8))
+for seed,color in [(42,'#8da4b7'),(123,'#91b6a4')]:
+    rows=[v for v in r['runs'] if v['seed']==seed]
+    ax.plot(x,[v['primary_last3_tuning_BA']*100 for v in rows],'o--',color=color,lw=1.6,label=f'Seed {seed}')
+means=[g['primary_last3_BA_mean']*100 for g in r['groups']]
+ax.plot(x,means,'o-',color='#176799',lw=3,markersize=7,label='Mean of both seeds')
+for a,b in zip(x,means):
+    ax.annotate(f'{b:.2f}%',(a,b),xytext=(0,13),textcoords='offset points',ha='center',fontweight='bold',color='#145376')
+ax.set_xticks(x,['5,000 photos\n1,000 cats','10,000 photos\n2,000 cats','19,994 photos*\n3,997 cats'])
+ax.set_ylim(68,86)
+ax.set_ylabel('Validation balanced accuracy (%)')
+ax.set_xlabel('Training set size — same 20-epoch recipe')
+ax.set_title('EfficientNet-B0: performance across training set sizes',pad=12)
+ax.grid(alpha=.2)
+ax.legend(loc='upper left',fontsize=9)
+fig.text(.5,.035,'Primary measure: mean of epochs 18–20 on the same 5,996 validation photos.\n*The two completed 19,994-photo runs are reused. Same full-photo 224px bicubic preprocessing.\nUpdates per seed: 1,580 / 3,140 / 6,260. Data and compute both increase; this is exploratory validation evidence.',ha='center',fontsize=8.5)
+fig.tight_layout(rect=[0,.18,1,1])
+for suffix in ['png','pdf']:fig.savefig(OUT/f'data_scaling_readable.{suffix}',dpi=180,bbox_inches='tight')
+plt.close(fig)
+receipt={'results_sha256':sha(OUT/'results.json'),'renderer_sha256':sha(__file__),
+    'scope':'Only plots the already-computed primary scores. No numerical, selection or training changes.',
+    'figure_sha256':{f'data_scaling_readable.{s}':sha(OUT/f'data_scaling_readable.{s}') for s in ['png','pdf']}}
+(OUT/'figure-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(receipt))

@@ -1,0 +1,77 @@
+{
+  "complete": true,
+  "new_jobs": [
+    {
+      "train_size": 5000,
+      "seed": 42,
+      "result_sha256": "83aa289e18e26341851a32b8e4d1ae514ec5045264e11248ea10f2c04fca8866",
+      "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+      "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+      "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+      "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+      "original_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "elapsed_s": 118.89000000001397,
+      "scaling_inputs_sha256": "73469c292425a5f9e7858155d9d352cd23cf2f7fc41a797f9b2e121f53651477",
+      "no_confirmation_or_official_test_access": true,
+      "actual_windows_cuda_gpu": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    {
+      "train_size": 5000,
+      "seed": 123,
+      "result_sha256": "d626e0150dfe13a2f4c788102247784548b99dd911000a59c36fae99ae8789ef",
+      "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+      "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+      "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+      "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+      "original_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "elapsed_s": 113.0,
+      "scaling_inputs_sha256": "5860a92a2ee9ff8980cbc7a161c8311f63bbaee3452480c9bbd37df451211c55",
+      "no_confirmation_or_official_test_access": true,
+      "actual_windows_cuda_gpu": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    {
+      "train_size": 10000,
+      "seed": 42,
+      "result_sha256": "f07d1742b66e31cdfc13a022139b78e5ce40f4fa6bae53d31139785f8c7f02e9",
+      "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+      "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+      "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+      "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+      "original_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "elapsed_s": 179.53099999998813,
+      "scaling_inputs_sha256": "f8fead96c13f9f25746bc519fb898dd853464ca89b98a52f86b8bd31a868cab3",
+      "no_confirmation_or_official_test_access": true,
+      "actual_windows_cuda_gpu": "NVIDIA GeForce RTX 5070 Ti"
+    },
+    {
+      "train_size": 10000,
+      "seed": 123,
+      "result_sha256": "fa8ea5d7d25655ca9a4264a2b2e4d065b6576d346b925cf97f8a53d804908b29",
+      "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+      "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+      "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+      "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+      "original_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "elapsed_s": 180.10999999998603,
+      "scaling_inputs_sha256": "f1693e2e8ec4481c8efb2e55ec17fdcc980704110ede6acf9cce6e845d7e1dba",
+      "no_confirmation_or_official_test_access": true,
+      "actual_windows_cuda_gpu": "NVIDIA GeForce RTX 5070 Ti"
+    }
+  ],
+  "reused_19994_jobs": [
+    {
+      "seed": 42,
+      "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed42/result-e0020.json",
+      "result_sha256": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7"
+    },
+    {
+      "seed": 123,
+      "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed123/result-e0020.json",
+      "result_sha256": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe"
+    }
+  ],
+  "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+  "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+  "budget_ledger_sha256": "c03e55e79dc643444aa9579353c47f6c2fda1750afc09c41c93c36713d159e5d",
+  "no_confirmation_or_official_test_access": true
+}

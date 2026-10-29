@@ -1,0 +1,113 @@
+{
+  "schema_version": "supervisor_efficientnet_scaling_final_review_v1",
+  "created_at_utc": "2026-10-29T19:10:41.957424+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "final_actual_results_go": true,
+  "results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+  "scope": "Independent actual numerical and interpretation review. CPU-only reading and recomputation of six histories and saved tuning predictions, including exact reuse of the two original 20k runs. No source edits, training, GPU work, model calls, new confirmation or official-test access.",
+  "bindings": {
+    "training_complete_sha256": "93617838fcb038f817c3dcfc21c58b93950f8697a5565aa62199d87b9ef6dcba",
+    "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+    "budget_ledger_sha256": "c03e55e79dc643444aa9579353c47f6c2fda1750afc09c41c93c36713d159e5d",
+    "preferred_figure_sha256": "b84866f2e62445e0300a5ff40adad422b413d28b67c4bc5331083acf0d13b4fd",
+    "figure_receipt_sha256": "1cdc1a07b29b7b7986706b0ed048b142d52afc34055824c35db4efb456fc55ba"
+  },
+  "checks": [
+    "All 24 bound input artifact hashes match the six actual result/checkpoint/history/prediction chains. Four fresh jobs and two reused jobs form the expected inventory.",
+    "All histories have 20 epochs and the expected 79/157/313 steps per epoch, giving 1,580/3,140/6,260 updates. Primary epochs 18-20 means, per-seed differences and mean differences were independently reproduced.",
+    "Earliest best-checkpoint epochs and selected-score BA/dog FPR were reproduced from exact canonical 5,996-photo tuning IDs, primary labels, binary targets, finite FP32 logits and raw argmax decisions.",
+    "All 2,000 shared seven-stratum paired resamples for the selected-best secondary BA were independently reproduced using photo multiplicity weights. All absolute and paired intervals match within 1e-12. No secondary intervals are attached to the primary last-three-epoch means."
+  ],
+  "actual_run_checks": [
+    {
+      "train_size": 5000,
+      "seed": 42,
+      "primary_last3_BA": 0.6952760557022915,
+      "selected_BA": 0.7276879936058126,
+      "selected_epoch": 8,
+      "updates": 1580,
+      "history_sha256": "cf18d052d3f5e5c3cf7307f8ec7941518c4763030efd6999c329e92ad7ac259a",
+      "selected_prediction_sha256": "4ddcd0bab3d44c6f2709d9ed22cc33637276bc1821c3ae602e0063691b8f021a"
+    },
+    {
+      "train_size": 5000,
+      "seed": 123,
+      "primary_last3_BA": 0.7334888512647274,
+      "selected_BA": 0.7557592953571393,
+      "selected_epoch": 16,
+      "updates": 1580,
+      "history_sha256": "050331a7bd174b921679e6672d2b8aff2bb60a01a570d7e293b6265938190334",
+      "selected_prediction_sha256": "9d4ba864f7d8e49dbf40162c9a2ccebd7be5993adb9eb79fa2b1812d3234a307"
+    },
+    {
+      "train_size": 10000,
+      "seed": 42,
+      "primary_last3_BA": 0.7740200573428284,
+      "selected_BA": 0.7939213771895652,
+      "selected_epoch": 12,
+      "updates": 3140,
+      "history_sha256": "e3c600cc8b3fdbb219a1058ae16f42f76a942dd005b100eb9b851e4d8a197833",
+      "selected_prediction_sha256": "309479a64dd0c4c0db14a125162d9f6cb312f7e5776703f291797d16e2abea12"
+    },
+    {
+      "train_size": 10000,
+      "seed": 123,
+      "primary_last3_BA": 0.7680597123074793,
+      "selected_BA": 0.7928245832114013,
+      "selected_epoch": 14,
+      "updates": 3140,
+      "history_sha256": "2bbdfe4ae25803ca6775ad2f05e06864a75c35118a776abdbde5a481076a6fc0",
+      "selected_prediction_sha256": "8268c5275a3dde710dacd93d0fa645c3eddaffb16cc225dcf0e77c2da8cf8e40"
+    },
+    {
+      "train_size": 19994,
+      "seed": 42,
+      "primary_last3_BA": 0.8264942842287103,
+      "selected_BA": 0.8429702568356161,
+      "selected_epoch": 12,
+      "updates": 6260,
+      "history_sha256": "25eddcb1b0620330b8e3648d55b051b7e82d9206f0454a4dd594d27fa2611e99",
+      "selected_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae"
+    },
+    {
+      "train_size": 19994,
+      "seed": 123,
+      "primary_last3_BA": 0.8348493190732168,
+      "selected_BA": 0.8447316511150822,
+      "selected_epoch": 15,
+      "updates": 6260,
+      "history_sha256": "a4c6ccbf9ae64b723692427f69358ce1ae8240e272d3634a10f30daf02ad02c3",
+      "selected_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c"
+    }
+  ],
+  "conclusion": "Both adjacent increases, 5k to 10k and 10k to 19,994 photos, improve the preregistered primary tuning score in both seeds under this fixed 20-epoch recipe. This supports using more of this training pool under the same recipe; it does not isolate data variety from additional compute or validate an extrapolation.",
+  "primary_mean_BA_percent": [
+    71.43824534835095,
+    77.10398848251539,
+    83.06718016509636
+  ],
+  "primary_adjacent_mean_gain_pp": [
+    5.665743134164441,
+    5.9631916825809705
+  ],
+  "secondary_mean_BA_percent": [
+    74.17236444814759,
+    79.33729802004832,
+    84.38509539753491
+  ],
+  "important_qualifications": [
+    "The 20k recipe and tuning fold were previously selected and observed in HPO. These are exploratory reused-validation results, not new held-out generalization measurements.",
+    "Fixed epochs increase both unique data and updates. Warmup steps and total image/positive presentations also change; no pure unique-data-only causal claim is justified.",
+    "Only two initialization seeds and one nested membership draw are tested. Secondary paired photo intervals are conditional on those models/data and do not measure seed-population or data-selection uncertainty.",
+    "The 5k seed-42 run peaks at epoch 8 (72.77% selected BA) while its final-three-epoch primary mean is 69.53%; online training loss falls from 0.465 at epoch 8 to 0.067 at epoch 20. This is consistent with late overfitting or generalization degradation, not evidence that simply adding epochs solves the small-data case.",
+    "Not every error metric improves in every seed: seed-123 selected dog FPR rises from 26.26% at 5k to 28.51% at 10k even while BA improves. State the robust BA direction, not universal error improvement.",
+    "No 100k/1m score, 95% accuracy promise, parameter ceiling, global optimum or fresh-test claim follows from this three-size experiment."
+  ],
+  "new_GPU_process_wall_s": 602.0620000000054,
+  "remaining_material_findings": [],
+  "figure_review_status": "The preferred clean-spaced primary chart was visually inspected. All six seed points, three mean labels (71.44/77.10/83.07%), dataset/cat counts, 20-epoch setting, validation-only axis and reuse/compute caveats are readable and correct. It attaches no secondary photo intervals to the primary measure.",
+  "preferred_figure_visual_go": true
+}

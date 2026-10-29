@@ -1,0 +1,107 @@
+{
+  "schema_version": "independent_scaling_final_results_review_v1",
+  "created_at_utc": "2026-10-29T19:15:39.224Z",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "final_actual_results_go": true,
+  "results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+  "bindings": {
+    "results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+    "training_complete_sha256": "93617838fcb038f817c3dcfc21c58b93950f8697a5565aa62199d87b9ef6dcba",
+    "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "analysis_source_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+    "runner_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+    "core_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "analysis_revision_sha256": "25eb8067900a9dbf594e5d18fef82351564a56f504f230458ec793444b6b8212"
+  },
+  "scope": "Read-only actual six-run artifact/metric/2000-resample bootstrap and figure review. Four new runs plus two exact original reuses. No model/classifier forward, GPU call, image-array read, extra old inference, source/data change or new experiment by reviewer. Only this own receipt written.",
+  "checks": {
+    "completed_new_job_grid": "Exactly5000/10000 x seeds42/123; all completed-envelope, scaling-input/receipt, protocol/data-ready/membership/adapter/core and result SHA joins pass.",
+    "old19994_reuse": "Both original result/checkpoint/history/tuning-NPZ byte hashes match approved reuse commitments. No old rerun or extra evaluation.",
+    "six_run_integrity": "All checkpoint/history/prediction hashes, configs,20epoch histories,79/157/313steps per epoch, canonical5996tuning IDs/labels, finiteFP32logits, bounded softmax-consistent scores, rawargmax predictions and earliest best checkpoints pass.",
+    "primary": "Epoch18/19/20 BA verified against history confusion counts and averaged per seed then across both seeds; all reported primary means and differences match. No primary photo confidence interval.",
+    "secondary": "Selected-checkpoint BA/AUC/recall/specificity/precision/dogFPR/otherFPR independently reproduced for35976saved prediction rows.",
+    "max_metric_error": 1.1102230246251565e-16,
+    "bootstrap": "All2000paired seven-stratum resamples independently reproduced by direct binary-class photo correctness calculation, not source stratum-contribution summation. Same photo draws across six checkpoints; average per-seed metrics; fixed selected checkpoints.",
+    "max_absolute_or_paired_interval_error": 2.220446049250313e-16,
+    "budget_s": 602.0620000000054,
+    "analysis_revision": "Original6dd4744d prelaunch source snapshot preserved. Approved d7360ed6 final analysis is linked by analysis-revision.json; training/protocol/membership unchanged.",
+    "figures": "Original two-panel figure and preferred primary-only readable figure inspected. Points, seed lines, counts, reuse/validation/compute captions and secondary-only interval labels correct and readable.",
+    "figure_sha256": {
+      "data_scaling.png": "19281e92ecac174571d32cfc09e2c9e41ca45cfb01eadd6320f474a2de94894a",
+      "data_scaling_readable.png": "b84866f2e62445e0300a5ff40adad422b413d28b67c4bc5331083acf0d13b4fd",
+      "data_scaling_readable.pdf": "f382675a77fb802735ee0e533ebf3d5a52b5e464d41795cc9ca53950b6dd9ad5"
+    }
+  },
+  "primary_last3_tuning_BA_means": [
+    {
+      "training_photos": 5000,
+      "mean": 0.7143824534835095
+    },
+    {
+      "training_photos": 10000,
+      "mean": 0.7710398848251538
+    },
+    {
+      "training_photos": 19994,
+      "mean": 0.8306718016509635
+    }
+  ],
+  "both_adjacent_primary_gains_positive_in_both_seeds": true,
+  "primary_adjacent_mean_differences": [
+    0.056657431341644415,
+    0.059631916825809705
+  ],
+  "secondary_selected_BA_means": [
+    {
+      "training_photos": 5000,
+      "mean": 0.7417236444814759
+    },
+    {
+      "training_photos": 10000,
+      "mean": 0.7933729802004832
+    },
+    {
+      "training_photos": 19994,
+      "mean": 0.8438509539753491
+    }
+  ],
+  "secondary_paired_BA_intervals": [
+    {
+      "smaller": 5000,
+      "larger": 10000,
+      "mean_difference": 0.05164933571900732,
+      "photo95": [
+        0.04251692774220093,
+        0.0607856325310671
+      ]
+    },
+    {
+      "smaller": 10000,
+      "larger": 19994,
+      "mean_difference": 0.05047797377486596,
+      "photo95": [
+        0.041965830716567565,
+        0.058485632612459496
+      ]
+    },
+    {
+      "smaller": 5000,
+      "larger": 19994,
+      "mean_difference": 0.10212730949387328,
+      "photo95": [
+        0.09217956717521894,
+        0.111390270107587
+      ]
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "This supports a positive data-size trend under this fixed EfficientNet recipe in these two seeds. Fixed20epochs also increase updates1580/3140/6260, so unique-data-only causality is unsupported.",
+    "These are exploratory reused-tuning results, not a new heldout test; the recipe and20kendpoint were previously selected/observed on this tuning fold.",
+    "Photo intervals apply only to selected-best checkpoint secondary BA, conditional on fixed seeds and this nested membership. They do not correct tuning/epoch selection bias or estimate seed/dataset-draw population uncertainty.",
+    "No primary-last3photo CI, new threshold selection, parameter-ceiling/global-optimum conclusion or100k/1mforecast is supported."
+  ]
+}

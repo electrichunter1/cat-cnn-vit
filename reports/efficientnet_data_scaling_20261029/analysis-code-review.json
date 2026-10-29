@@ -1,0 +1,102 @@
+{
+  "schema_version": "independent_scaling_analysis_code_review_v1",
+  "created_at_utc": "2026-10-29T19:04:50.252549+00:00",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "analysis_code_go": true,
+  "actual_result_go": false,
+  "analysis_source_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "bindings": {
+    "analysis_source_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+    "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "statistics_design_review_sha256": "87b7cb2563e1d8f6e4a29a88decf802132049bd5bef38f1e5fcd4f3d19e620a3"
+  },
+  "scope": "Bounded static source and synthetic CPU/AST review only. No actual new scaling result/prediction/history inspected, no classifier/model/GPU calls, no image reads, training/data/source changes or extra experiment. Only this own review output written; completed prelaunch review preserved.",
+  "verdict": "CODE GO. Correct primary/secondary separation and paired-bootstrap estimand; initial provenance and nonpositive-wording/CI-label findings are closed. Actual six-run aggregate, including four new jobs and exact two old reuses, requires later result audit.",
+  "primary": {
+    "checks": "Each immutable history must contain epochs1..20, correct79/157/313steps per epoch; selected epoch is earliest exact maximum BA. Primary is mean history BA at18/19/20, matched to promotion score; per-seed and two-seed means/deltas are separate from selected checkpoint outputs.",
+    "CI_limit": "No primary photo CI is generated because old19994last3raw predictions are absent. Three serial epochs are not independent replicates. No seed-population CI from two seeds.",
+    "references": [
+      "analyze_scaling.py:105-138",
+      "analyze_scaling.py:163-180"
+    ]
+  },
+  "secondary": {
+    "checks": "Shared seven-stratum bootstrap uses one photo draw per stratum/replicate for all six fixed checkpoints; class denominators are total1997cat/3999negative counts, preserving pooled binary BA rather than equal-weighting cat breeds. Each seed metric is computed first, then averaged; paired size differences subtract the same resamples. Selected checkpoints stay fixed, with no bootstrap epoch reselection or score ensemble.",
+    "interpretation": "Exploratory tuning-selected checkpoint photo intervals conditional on fixed seeds/membership, not selection-corrected fresh-test inference, multiplicity-adjusted significance or population-seed uncertainty.",
+    "references": [
+      "analyze_scaling.py:139-170",
+      "protocol.json:secondary"
+    ]
+  },
+  "closed_findings": [
+    {
+      "id": "completed_manifest_and_reuse_joins",
+      "status": "closed",
+      "references": [
+        "analyze_scaling.py:48-93"
+      ],
+      "closure": "Quality-go/data-ready/protocol/folds/adapter/core bindings; exact4newN-seed grid and2reuse commitments; actual completed-job receipt/result/input hashes and approved old result SHA joins."
+    },
+    {
+      "id": "canonical_labels_and_scores",
+      "status": "closed",
+      "references": [
+        "analyze_scaling.py:68-73",
+        "analyze_scaling.py:94-129"
+      ],
+      "closure": "Canonical IDs/labels pinned to original metadata hashes; horizon/epochs/source/official-test flags; finiteFP32rawlogits, bounded softmax-consistent scores, rawargmax decisions; independent metric reproduction."
+    },
+    {
+      "id": "nonpositive_outcome_wording",
+      "status": "closed",
+      "references": [
+        "analyze_scaling.py:171-175"
+      ],
+      "closure": "Not-all-positive is neutrally described rather than incorrectly calling allnegative or flat outcomes mixed."
+    },
+    {
+      "id": "absolute_CI_plot_label_and_endpoints",
+      "status": "closed",
+      "references": [
+        "analyze_scaling.py:195-208"
+      ],
+      "closure": "Exact vertical low/high bounds independent of point, absolute stratified-photo intervals correctly labeled; paired differences separate; left primary has no photo-CI bars."
+    }
+  ],
+  "CPU_fixtures": {
+    "tie_metric_cases": 31,
+    "metric_reference": "All positive-negative score pairs with half tie credit, plus independent rawargmax BA; actualmetrics function agrees within1e-12, including constant scores.",
+    "synthetic_bootstrap_resamples": 2000,
+    "same_prediction_case": "Identical selected predictions across sizes yield nonzero absolute CI[.6,.9] but exactzero paired difference CIs, while distinct primary means[.605,.625,.635] remain descriptive without CI.",
+    "unequal_strata_reference": {
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        11
+      ],
+      "method": "Independent direct per-photo binary-class BA calculation on the identical generated photo draws; no source bootstrap summation formula reused.",
+      "max_error": 2.220446049250313e-16
+    },
+    "inventory_probes": [
+      "Valid exact4job/2reuse accepted",
+      "Missing job rejected",
+      "Duplicate job rejected",
+      "Wrong size rejected",
+      "Wrong seed rejected",
+      "Changed approved reuse commitment rejected"
+    ],
+    "allnegative_and_flat_primary_cases": "Both retain false consistent-positive flag and neutral nonpositive wording, never mislabeled mixed.",
+    "actual_new_results_or_GPU_access": false
+  },
+  "remaining_actual_checks": [
+    "After all four new jobs finish, verify exact complete envelope and immutableinput/source hashes, all six result/CP/history/tuning NPZjoins, raw metrics/AUC, epochs/ties/last3means/updates, old20kbyte-identical reuse and all same-photo/seeds comparisons.",
+    "Independently check actual secondary bootstrap intervals and rendered plots/CSV values. Do not attach those intervals to primary last3mean points.",
+    "Retain the fixed20epoch compute confound, historical20kHPO/tuning-selection bias, one nested training draw and two-seed limits; no new heldout scoring or threshold optimization."
+  ]
+}

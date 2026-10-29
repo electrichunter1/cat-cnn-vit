@@ -1,0 +1,331 @@
+{
+  "schema": "efficientnet_scaling_actual_final_training_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T19:12:45.148016+00:00",
+  "passed": true,
+  "results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+  "actual_training_artifacts_go": true,
+  "live_model_forward_or_GPU_work_performed_by_reviewer": false,
+  "image_cache_rehashed_by_reviewer": false,
+  "confirmation_or_official_test_used": false,
+  "scope": "Actual four new5k/10k runs plus two exact reused19994 references; saved model/optimizer/RNG tensors, predictions, receipts/provenance, telemetry and reported point estimates. CUDA_VISIBLE_DEVICES=-1 and one Torch CPU thread; no model construction or forward, GPU work or image data read.",
+  "artifact_bindings_sha256": {
+    "complete.json": "93617838fcb038f817c3dcfc21c58b93950f8697a5565aa62199d87b9ef6dcba",
+    "budget-ledger.json": "c03e55e79dc643444aa9579353c47f6c2fda1750afc09c41c93c36713d159e5d",
+    "training.log": "557c312a40a7c8698fe0f0526b19d43b2e230c41ae91cef66d8e130a47f2e5da",
+    "gpu-telemetry.jsonl": "c65e3862250209d4dda2b11b13aa8847439fd533d0c5878a97adcd8ec20211fb",
+    "training-environment.json": "9c04344ea35d34299cb8a9df3fc3fcf12ec356c0377b5aae27e5a3be054baa9b",
+    "run_scaling.py": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+    "protocol.json": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+    "folds.npz": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "data-ready.json": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+    "quality-go.json": "c1948f039e51612f1b767c96d0861a1a3fcc6158c29d3900362ded90b0c55989",
+    "training-code-review.json": "32c345b1e3a53db2425c4c76baa9a50dabfd8ebd41cad0e498b380db227eaf6e"
+  },
+  "six_runs": [
+    {
+      "train_size": 5000,
+      "seed": 42,
+      "reused": false,
+      "epochs": 20,
+      "updates": 1580,
+      "selected_epoch": 8,
+      "primary_last3_BA": 0.6952760557022915,
+      "primary_last3_AUC": 0.8063580742456521,
+      "selected_BA": 0.7276879936058126,
+      "selected_AUC": 0.8116947864908141,
+      "selected_dog_FPR": 0.4197098549274637,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        1580
+      ],
+      "selected_BN_counters": [
+        632
+      ],
+      "optimizer_step_values": [
+        1580
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "518dd55a4c47ae3c686bac14371a2f58805e77ce74eaff11c7e5ade063d7d62b",
+        "cuda_rng": "6f5f2df9a89b5ff903fedf451702981de1e2c440ce92ddecc3e77d2ec0848dd7",
+        "augmentation_rng": "38d56dc9b0efd5aa17f34c03f39ed66fd9b0833d42685ece7fbcf729a1abdcd0"
+      },
+      "artifact_sha256": {
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\result-e0020.json": "83aa289e18e26341851a32b8e4d1ae514ec5045264e11248ea10f2c04fca8866",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\history-e0020.jsonl": "cf18d052d3f5e5c3cf7307f8ec7941518c4763030efd6999c329e92ad7ac259a",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\best-e0020.pt": "b3e09425ed82773ee42451faa296f2cfba2279a0de07392ff84ed1361a41a45f",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\selected-tune-e0020.npz": "4ddcd0bab3d44c6f2709d9ed22cc33637276bc1821c3ae602e0063691b8f021a"
+      }
+    },
+    {
+      "train_size": 5000,
+      "seed": 123,
+      "reused": false,
+      "epochs": 20,
+      "updates": 1580,
+      "selected_epoch": 16,
+      "primary_last3_BA": 0.7334888512647274,
+      "primary_last3_AUC": 0.8307350372896177,
+      "selected_BA": 0.7557592953571393,
+      "selected_AUC": 0.8363305147769167,
+      "selected_dog_FPR": 0.26263131565782893,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        1580
+      ],
+      "selected_BN_counters": [
+        1264
+      ],
+      "optimizer_step_values": [
+        1580
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "fdbfb2c395c4db7f4553560a36178013d23dcf9411f7af938350bceed1de6d18",
+        "cuda_rng": "9ccbf8c6da3862910f05f4734bc2e4a8c14132ddbd12665326799c786f64235f",
+        "augmentation_rng": "4aff9523a7db63e797244d0e822f4e996209e9335c019cda69b14dbe74d2792a"
+      },
+      "artifact_sha256": {
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\result-e0020.json": "d626e0150dfe13a2f4c788102247784548b99dd911000a59c36fae99ae8789ef",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\history-e0020.jsonl": "050331a7bd174b921679e6672d2b8aff2bb60a01a570d7e293b6265938190334",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\best-e0020.pt": "79dd214a8945f38f1e2cf9aa7e7b43af89d7efd71ce438546b3eaa8731e39c51",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\selected-tune-e0020.npz": "9d4ba864f7d8e49dbf40162c9a2ccebd7be5993adb9eb79fa2b1812d3234a307"
+      }
+    },
+    {
+      "train_size": 10000,
+      "seed": 42,
+      "reused": false,
+      "epochs": 20,
+      "updates": 3140,
+      "selected_epoch": 12,
+      "primary_last3_BA": 0.7740200573428284,
+      "primary_last3_AUC": 0.8618806554417774,
+      "selected_BA": 0.7939213771895652,
+      "selected_AUC": 0.8745234631141512,
+      "selected_dog_FPR": 0.21860930465232617,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        3140
+      ],
+      "selected_BN_counters": [
+        1884
+      ],
+      "optimizer_step_values": [
+        3140
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "518dd55a4c47ae3c686bac14371a2f58805e77ce74eaff11c7e5ade063d7d62b",
+        "cuda_rng": "a1df2981c30985bf6be7882e969e1e5f966e53b4774f1b87599f5eb4064271d6",
+        "augmentation_rng": "6bd89d0b0b792e5d9a4a6ffef877303a71ad67846aedbd6c9d2e0b52414a3b6a"
+      },
+      "artifact_sha256": {
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\result-e0020.json": "f07d1742b66e31cdfc13a022139b78e5ce40f4fa6bae53d31139785f8c7f02e9",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\history-e0020.jsonl": "e3c600cc8b3fdbb219a1058ae16f42f76a942dd005b100eb9b851e4d8a197833",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\best-e0020.pt": "fa697a3f21b0d7d4c97c1380a030e32ccad771f919a62d67a8c29696cebb53d7",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\selected-tune-e0020.npz": "309479a64dd0c4c0db14a125162d9f6cb312f7e5776703f291797d16e2abea12"
+      }
+    },
+    {
+      "train_size": 10000,
+      "seed": 123,
+      "reused": false,
+      "epochs": 20,
+      "updates": 3140,
+      "selected_epoch": 14,
+      "primary_last3_BA": 0.7680597123074793,
+      "primary_last3_AUC": 0.8586309279706841,
+      "selected_BA": 0.7928245832114013,
+      "selected_AUC": 0.8722867997920862,
+      "selected_dog_FPR": 0.2851425712856428,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        3140
+      ],
+      "selected_BN_counters": [
+        2198
+      ],
+      "optimizer_step_values": [
+        3140
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "fdbfb2c395c4db7f4553560a36178013d23dcf9411f7af938350bceed1de6d18",
+        "cuda_rng": "148626d580890a684a27c0a4e1e3400b20b5aead0f995febb68ee8a63a116623",
+        "augmentation_rng": "ae9392b691c8d33e98edfc781b8b3d54818ff516fc8164f8e9876f88b7d918ef"
+      },
+      "artifact_sha256": {
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\result-e0020.json": "fa8ea5d7d25655ca9a4264a2b2e4d065b6576d346b925cf97f8a53d804908b29",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\history-e0020.jsonl": "2bbdfe4ae25803ca6775ad2f05e06864a75c35118a776abdbde5a481076a6fc0",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\best-e0020.pt": "6ecc79a8805389f988b2f463dd56dbd1e7c00ade0f5a33a6b2ff34d0130bf6e2",
+        "work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\selected-tune-e0020.npz": "8268c5275a3dde710dacd93d0fa645c3eddaffb16cc225dcf0e77c2da8cf8e40"
+      }
+    },
+    {
+      "train_size": 19994,
+      "seed": 42,
+      "reused": true,
+      "epochs": 20,
+      "updates": 6260,
+      "selected_epoch": 12,
+      "primary_last3_BA": 0.8264942842287103,
+      "primary_last3_AUC": 0.9173557786041403,
+      "selected_BA": 0.8429702568356161,
+      "selected_AUC": 0.9208594086428468,
+      "selected_dog_FPR": 0.16758379189594796,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        6260
+      ],
+      "selected_BN_counters": [
+        3756
+      ],
+      "optimizer_step_values": [
+        6260
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "518dd55a4c47ae3c686bac14371a2f58805e77ce74eaff11c7e5ade063d7d62b",
+        "cuda_rng": "a64ad95515128986c5d60360db4b5eb1aa36d2a0e0234ce4ccaaa3ef03777a96",
+        "augmentation_rng": "593bdf5866419bda018566f7afce2184b7e720235d31d8426cfe00f7976dd854"
+      },
+      "artifact_sha256": {
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\result-e0020.json": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\history-e0020.jsonl": "25eddcb1b0620330b8e3648d55b051b7e82d9206f0454a4dd594d27fa2611e99",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\selected-tune-e0020.npz": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae"
+      }
+    },
+    {
+      "train_size": 19994,
+      "seed": 123,
+      "reused": true,
+      "epochs": 20,
+      "updates": 6260,
+      "selected_epoch": 15,
+      "primary_last3_BA": 0.8348493190732168,
+      "primary_last3_AUC": 0.9207998669672426,
+      "selected_BA": 0.8447316511150822,
+      "selected_AUC": 0.922812012467313,
+      "selected_dog_FPR": 0.18509254627313657,
+      "canonical_tune_rows": 5996,
+      "finite_float32_logits_shape": [
+        5996,
+        2
+      ],
+      "source_expected_eval_batches": 94,
+      "model_optimizer_tensors_finite": true,
+      "last_BN_counters": [
+        6260
+      ],
+      "selected_BN_counters": [
+        4695
+      ],
+      "optimizer_step_values": [
+        6260
+      ],
+      "optimizer_state_entries": 213,
+      "RNG_state_sha256": {
+        "torch_rng": "fdbfb2c395c4db7f4553560a36178013d23dcf9411f7af938350bceed1de6d18",
+        "cuda_rng": "2fbf08ca11e4197940ffdbf1c495f0c7ae48f1bbd97a7a56cfc8aef1cb39f471",
+        "augmentation_rng": "b7f477da859ff813c22d0db1d421657c363ae2312c9f6898a336a2be443d7262"
+      },
+      "artifact_sha256": {
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\result-e0020.json": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\history-e0020.jsonl": "a4c6ccbf9ae64b723692427f69358ce1ae8240e272d3634a10f30daf02ad02c3",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+        "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\selected-tune-e0020.npz": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c"
+      }
+    }
+  ],
+  "actual_checks": {
+    "exact4_new_plus2_reused20epoch_inventory": true,
+    "all_config_inputs_receipt_result_history_checkpoint_prediction_hash_joins_match": true,
+    "all20epoch_histories_update_counts_LR_formula_newbest_earliestties_last3means_match": true,
+    "all6_same_frozen5996_ID_target_sourceclass_order": true,
+    "all_logits_float32_5996_by2_finite_and_rawargmax_matches": true,
+    "BA_AUC_AP_confusion_recall_specificity_precision_FPR_independently_recomputed": true,
+    "CE_recomputed_float64_within1e_6": true,
+    "max_saved_softmax_recompute_error": 1.1920928955078125e-07,
+    "max_analysis_vs_producer_AUC_roundoff": 1.1102230246251565e-16,
+    "all_reported_group_means_and_primary_seed_deltas_recomputed": true,
+    "all_results_input_artifact_hashes_match": true,
+    "all_model_optimizer_tensors_finite_CPU": true,
+    "all_last_and_selected_BN_counters_match_updates_at_their_epoch": true,
+    "all_last_optimizer_steps_match1580_3140_6260": true,
+    "all_RNG_states_present_and_distinct_between_seeds": true,
+    "all_historical132_small_sources_independently_rehashed_match": true,
+    "all147_noncache_dataready_bindings_independently_rehashed_match": true,
+    "both_reused20k_chains_and_prior_study_complete_unchanged": true,
+    "current_and_recorded_environment_versions_match_prior_study": true,
+    "no_leftover_old_or_new_writer_locks": true,
+    "checked_run_files_unchanged_at_end": true
+  },
+  "telemetry": {
+    "samples": 290,
+    "session_wall_s": 602.0620000000054,
+    "sample_window_s": 597.6209349632263,
+    "first_edge_s": 4.409024477005005,
+    "last_edge_s": 0.03204059600830078,
+    "maximum_gap_s": 2.2376110553741455,
+    "mean_utilization_percent": 78.75862068965517,
+    "maximum_vram_mib": 11247,
+    "scope": "Device-wide sampled utilization, not kernel occupancy or inference throughput."
+  },
+  "source_and_cache_gate_evidence": "Bound run_scaling.exclusive_session calls check_inputs(full=True) before GPU setup and after all four jobs; full means every inherited binding including7GB224bicubic pixel cache. complete.json is written only after successful context exit; training.log ends with the completion message. This is retained producer-control-flow/completion evidence, not an independent cache rehash or separately retained start/end hash listing.",
+  "freshness_evidence": "Frozen core seeds all RNGs and constructs fresh weights=None EfficientNet/AdamW per config. Exact configs, scratch flags, finite saved states, size-specific update/BN counters and distinct seed RNG states agree. No initialization snapshot or live initialization replay retained; this is source-and-saved-state evidence, not independent reconstruction of initial weights.",
+  "canonical_GPU_output_evidence": "The immutable source uses CUDA model/input and finite FP32[B,2] checks before each export (94 batches for5996 rows); actual result receipts identifyRTX5070Ti and device telemetry shows activity. Retained output arrays cannot independently prove each live CUDA forward or its checkpoint equivalence. No second live forward/replay was run.",
+  "reported_primary_means_BA": [
+    0.7143824534835095,
+    0.7710398848251538,
+    0.8306718016509635
+  ],
+  "reported_primary_mean_adjacent_deltas_pp": [
+    5.665743134164441,
+    5.9631916825809705
+  ],
+  "both_adjacent_primary_gains_positive_in_both_seeds": true,
+  "mandatory_findings": [],
+  "limits": [
+    "Exploratory reused tuning fold and previously20k-selected pipeline; no fresh heldout or independent selection-performance claim.",
+    "Fixed20epochs allocates1580/3140/6260updates and100000/200000/399880 image presentations per seed. Data and compute co-vary; no unique-data-only causal claim.",
+    "Per-epoch ID visit streams are not retained. Coverage is source sampler/assertion plus update-count evidence, not independent actual visit-order reconstruction.",
+    "Primary means epochs18-20 BA; no retained last3 per-photo predictions for old20k and no primary photoCI. Selected-checkpoint secondary bootstrap intervals are covered by separate statistics review, not rerun here.",
+    "Two fixedseeds/single nested membership do not provide population-seedCI, a parameter ceiling/global optimum, monotonic-gain guarantee or100k/1m forecast.",
+    "GPU utilization includes pipeline waits/other device users; it is not isolated per-kernel benchmarking or model-only VRAM.",
+    "Scores are uncalibrated and primary labels do not verify any-visible-cat annotation."
+  ],
+  "decision": "PASS for actual training/provenance artifacts and the bound primary point estimates. No remaining training-integrity blocker; retain exploratory/compute/uncertainty limits and separate statistics approval for interval implementation."
+}

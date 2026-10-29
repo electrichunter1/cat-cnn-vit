@@ -1,0 +1,44 @@
+[
+  {
+    "train_size": 5000,
+    "seed": 42,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "b3e09425ed82773ee42451faa296f2cfba2279a0de07392ff84ed1361a41a45f",
+    "reused_prior_run": false
+  },
+  {
+    "train_size": 5000,
+    "seed": 123,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "79dd214a8945f38f1e2cf9aa7e7b43af89d7efd71ce438546b3eaa8731e39c51",
+    "reused_prior_run": false
+  },
+  {
+    "train_size": 10000,
+    "seed": 42,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "fa697a3f21b0d7d4c97c1380a030e32ccad771f919a62d67a8c29696cebb53d7",
+    "reused_prior_run": false
+  },
+  {
+    "train_size": 10000,
+    "seed": 123,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "6ecc79a8805389f988b2f463dd56dbd1e7c00ade0f5a33a6b2ff34d0130bf6e2",
+    "reused_prior_run": false
+  },
+  {
+    "train_size": 19994,
+    "seed": 42,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+    "reused_prior_run": true
+  },
+  {
+    "train_size": 19994,
+    "seed": 123,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+    "reused_prior_run": true
+  }
+]

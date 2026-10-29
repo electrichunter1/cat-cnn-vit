@@ -1,0 +1,11 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "torch": "2.14.1+cu132",
+    "torchvision": "0.29.1+cu132",
+    "numpy": "2.5.3",
+    "Pillow": "12.3.0"
+  },
+  "device_claim_scope": "Actual CUDA device and activity are separately recorded in per-run receipts and GPU telemetry."
+}

@@ -1,0 +1,18 @@
+{
+  "cap_s": 1800.0,
+  "spent_s": 602.0620000000054,
+  "sessions": [
+    {
+      "elapsed_s": 602.0620000000054,
+      "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+      "gpu_telemetry": {
+        "samples": 290,
+        "mean_gpu_utilization_percent": 78.75862068965517,
+        "maximum_vram_mib": 11247,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "time": 1793300823.2710726
+    }
+  ]
+}

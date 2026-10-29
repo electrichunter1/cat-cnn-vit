@@ -1,0 +1,14 @@
+{
+  "train_size": 5000,
+  "seed": 123,
+  "result_sha256": "d626e0150dfe13a2f4c788102247784548b99dd911000a59c36fae99ae8789ef",
+  "adapter_sha256": "a3ca325d4c890b343a45df2700b21fca847127fd5f999a92d1bf53ec377e636c",
+  "protocol_sha256": "bc9766290b52b6fe927ecefce64bc038ad08abaf346f55fae7b0263ed074620d",
+  "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+  "data_ready_sha256": "ce461d085da42e3ea367db7438d17616b8f4bf42dc2923c4ca80a2acd0021eb7",
+  "original_training_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "elapsed_s": 113.0,
+  "scaling_inputs_sha256": "5860a92a2ee9ff8980cbc7a161c8311f63bbaee3452480c9bbd37df451211c55",
+  "no_confirmation_or_official_test_access": true,
+  "actual_windows_cuda_gpu": "NVIDIA GeForce RTX 5070 Ti"
+}

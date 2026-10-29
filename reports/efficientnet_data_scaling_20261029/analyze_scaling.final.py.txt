@@ -1,0 +1,214 @@
+"""CPU-only prospective analysis of the frozen EfficientNet data-size study."""
+from pathlib import Path
+import csv
+import json
+import hashlib
+import math
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+W = Path(__file__).resolve().parent
+ROOT = W.parents[1]
+OLD = ROOT / 'work/subset-search-20261029'
+OUT = ROOT / 'reports/efficientnet_data_scaling_20261029'
+
+def sha(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def read(p):
+    return json.loads(Path(p).read_text())
+
+def save(p, obj):
+    Path(p).write_text(json.dumps(obj, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+
+def metrics(y, z, scores, labels):
+    p = z.argmax(1)
+    cat, neg = y == 1, y == 0
+    dog = (labels >= 151) & (labels <= 268)
+    other = neg & ~dog
+    # Independent tie-aware Mann-Whitney rank AUC.
+    order = np.argsort(scores, kind='stable')
+    ss, yy = scores[order], y[order]
+    ends = np.r_[np.flatnonzero(ss[1:] != ss[:-1]) + 1, len(ss)]
+    starts = np.r_[0, ends[:-1]]
+    rank_sum = sum(float(yy[a:b].sum()) * (a + 1 + b) / 2 for a, b in zip(starts, ends))
+    auc = (rank_sum - cat.sum() * (cat.sum() + 1) / 2) / (cat.sum() * neg.sum())
+    tp, fp = int((p[cat] == 1).sum()), int((p[neg] == 1).sum())
+    return {'balanced_accuracy':float(((p[cat] == 1).mean() + (p[neg] == 0).mean()) / 2),
+        'roc_auc':float(auc), 'recall':float((p[cat] == 1).mean()),
+        'specificity':float((p[neg] == 0).mean()), 'precision':tp/max(tp+fp,1),
+        'dog_false_positive_rate':float((p[dog] == 1).mean()),
+        'other_false_positive_rate':float((p[other] == 1).mean())}
+
+def main():
+    complete = read(W / 'complete.json')
+    ready = read(W / 'data-ready.json')
+    assert complete['complete'] is True
+    go = read(W/'quality-go.json')
+    assert go['data_ready_sha256'] == sha(W/'data-ready.json')
+    assert ready['protocol_sha256'] == complete['protocol_sha256']
+    assert ready['folds_sha256'] == sha(W/'folds.npz')
+    assert complete['adapter_sha256'] == go['adapter_sha256'] == sha(W/'run_scaling.py')
+    assert complete['protocol_sha256'] == sha(W / 'protocol.json')
+    assert complete['reused_19994_jobs'] == ready['reuse']
+    assert len(ready['reuse']) == 2 and {r['seed'] for r in ready['reuse']} == {42,123}
+    jobs = {(r['train_size'],r['seed']):r for r in complete['new_jobs']}
+    assert len(complete['new_jobs']) == len(jobs) == 4
+    assert set(jobs) == {(n,s) for n in [5000,10000] for s in [42,123]}
+    core_sha = sha(OLD/'experiment.py')
+    for r in jobs.values():
+        assert r['data_ready_sha256'] == sha(W/'data-ready.json')
+        assert r['protocol_sha256'] == sha(W/'protocol.json')
+        assert r['adapter_sha256'] == sha(W/'run_scaling.py')
+        assert r['membership_sha256'] == sha(W/'folds.npz')
+        assert r['original_training_core_sha256'] == core_sha
+    assert sha(ROOT / 'reports/subset_architecture_hpo_20261029/study-complete.json') == ready['prior_study_sha256']
+    source_ids = np.load(OLD/'selected-ids.npy')
+    source_labels = np.load(OLD/'selected-source-labels.npy')
+    for p in [OLD/'selected-ids.npy',OLD/'selected-source-labels.npy']:
+        assert sha(p) == ready['bindings'][p.relative_to(ROOT).as_posix()]
+    canonical_tune = np.load(W/'folds.npz')['tune']
+    canonical_labels = source_labels[np.searchsorted(source_ids,canonical_tune)]
+    runs, arrays, dependencies = [], {}, {}
+    tune_ids, tune_labels, tune_y = None, None, None
+    for n in [5000, 10000, 19994]:
+        for seed in [42, 123]:
+            folder = (OLD / 'runs' / f'efficientnet_b0_224_bicubic_lr0.001_seed{seed}') if n == 19994 else (W / 'runs' / f'efficientnet_b0_n{n}_224_bicubic_lr0.001_seed{seed}')
+            rpath = folder / 'result-e0020.json'
+            result = read(rpath)
+            if n == 19994:
+                reuse = next(r for r in ready['reuse'] if r['seed'] == seed)
+                assert rpath.relative_to(ROOT).as_posix() == reuse['result']
+                assert sha(rpath) == reuse['result_sha256']
+            else:
+                job = jobs[n,seed]
+                assert read(folder/'scaling-receipt.json') == job
+                assert sha(rpath) == job['result_sha256']
+                assert sha(folder/'scaling-inputs.json') == job['scaling_inputs_sha256']
+                inputs = read(folder/'scaling-inputs.json')
+                assert inputs == {'config':result['config'],'adapter_sha256':sha(W/'run_scaling.py'),
+                    'protocol_sha256':sha(W/'protocol.json'),'folds_sha256':sha(W/'folds.npz'),
+                    'data_ready_sha256':sha(W/'data-ready.json'),'original_training_core_sha256':core_sha}
+            assert result['trained_epochs'] == 20 and result['params'] == 4010110
+            assert result['source_sha256'] == core_sha and result['official_test_access'] is False
+            assert result['config']['horizon'] == result['config']['epochs'] == 20
+            assert result['config']['seed'] == seed and result['config']['architecture'] == 'efficientnet_b0'
+            assert result['config']['size'] == 224 and result['config']['interpolation'] == 'bicubic'
+            assert result['config']['lr'] == .001 and result['config']['batch'] == 64
+            for key, digest in [('checkpoint_path','checkpoint_sha256'),('history_path','history_sha256'),('selected_tune_path','selected_tune_sha256')]:
+                p = folder / result[key]
+                assert sha(p) == result[digest]
+                dependencies[p.relative_to(ROOT).as_posix()] = result[digest]
+            dependencies[rpath.relative_to(ROOT).as_posix()] = sha(rpath)
+            with (folder / result['history_path']).open() as f:
+                history = [json.loads(s) for s in f]
+            assert [h['epoch'] for h in history] == list(range(1,21))
+            assert all(h['steps'] == math.ceil(n/64) for h in history)
+            best = max(history, key=lambda h:h['tune']['balanced_accuracy'])
+            assert best['epoch'] == result['selected_epoch']
+            assert best['tune']['balanced_accuracy'] == result['tune']['balanced_accuracy']
+            a = np.load(folder / result['selected_tune_path'])
+            y, z, scores, labels, ids = (a[k] for k in ['targets','logits','scores','source_labels','raw_ids'])
+            assert z.dtype == np.float32 and z.shape == (5996,2) and np.isfinite(z).all()
+            assert np.isfinite(scores).all() and ((scores>=0)&(scores<=1)).all() and len(np.unique(ids)) == 5996
+            assert np.array_equal(y,np.isin(labels,range(281,286)).astype(np.int64))
+            assert np.array_equal(z.argmax(1),a['predictions'])
+            zz = z-z.max(1,keepdims=True)
+            calculated = np.exp(zz)[:,1]/np.exp(zz).sum(1)
+            assert np.allclose(calculated,scores,atol=2e-7,rtol=2e-6)
+            if tune_ids is None:
+                tune_ids, tune_labels, tune_y = ids.copy(), labels.copy(), y.copy()
+            assert np.array_equal(ids,tune_ids) and np.array_equal(labels,tune_labels) and np.array_equal(y,tune_y)
+            assert np.array_equal(ids,canonical_tune) and np.array_equal(labels,canonical_labels)
+            actual = metrics(y,z,scores,labels)
+            for key, value in actual.items():
+                assert abs(value-result['tune'][key]) < 1e-12, (n,seed,key)
+            primary = float(np.mean([h['tune']['balanced_accuracy'] for h in history[-3:]]))
+            assert primary == result['promotion_score']['balanced_accuracy']
+            runs.append({'train_size':n, 'seed':seed, 'cats':ready['counts'][str(n)]['cats'],
+                'epochs':20, 'optimizer_updates':sum(h['steps'] for h in history),
+                'total_image_presentations':n*20, 'primary_last3_tuning_BA':primary,
+                'primary_last3_tuning_AUC':float(np.mean([h['tune']['roc_auc'] for h in history[-3:]])),
+                'selected_epoch':result['selected_epoch'], 'selected_checkpoint_tuning':actual,
+                'train_audit_BA':result['endpoint_train_audit']['balanced_accuracy'],
+                'reused_prior_run':n==19994, 'reported_run_elapsed_s':result['elapsed_s']})
+            arrays[n,seed] = (z.argmax(1)==y).astype(float)
+    # One shared same-photo bootstrap for all models; five cat breeds, dogs, other.
+    strata = np.where(tune_y==1,tune_labels,np.where((tune_labels>=151)&(tune_labels<=268),-1,-2))
+    rng = np.random.default_rng(20261029)
+    keys = [(n,s) for n in [5000,10000,19994] for s in [42,123]]
+    correct = np.stack([arrays[k] for k in keys])
+    boot = np.zeros((2000,len(keys)))
+    for stratum in np.unique(strata):
+        ids = np.flatnonzero(strata==stratum)
+        positive = stratum in range(281,286)
+        denominator = int((tune_y==int(positive)).sum())
+        for begin in range(0,2000,50):
+            drawn = rng.integers(0,len(ids),size=(min(50,2000-begin),len(ids)))
+            boot[begin:begin+len(drawn)] += correct[:,ids[drawn]].sum(2).T/(2*denominator)
+    groups = []
+    for i,n in enumerate([5000,10000,19994]):
+        rows = [r for r in runs if r['train_size']==n]
+        selected = np.mean([r['selected_checkpoint_tuning']['balanced_accuracy'] for r in rows])
+        groups.append({'train_size':n, 'cats':rows[0]['cats'], 'optimizer_updates_per_seed':rows[0]['optimizer_updates'],
+            'primary_last3_BA_mean':float(np.mean([r['primary_last3_tuning_BA'] for r in rows])),
+            'primary_last3_AUC_mean':float(np.mean([r['primary_last3_tuning_AUC'] for r in rows])),
+            'secondary_selected_BA_mean':float(selected),
+            'secondary_selected_BA_photo_bootstrap95':np.quantile(boot[:,2*i:2*i+2].mean(1),[.025,.975]).tolist(),
+            'secondary_selected_AUC_mean':float(np.mean([r['selected_checkpoint_tuning']['roc_auc'] for r in rows])),
+            'secondary_dog_FPR_mean':float(np.mean([r['selected_checkpoint_tuning']['dog_false_positive_rate'] for r in rows]))})
+    comparisons = []
+    for small,large in [(5000,10000),(10000,19994),(5000,19994)]:
+        a,b = [5000,10000,19994].index(small),[5000,10000,19994].index(large)
+        per_seed = {str(s):next(r['primary_last3_tuning_BA'] for r in runs if r['train_size']==large and r['seed']==s)-next(r['primary_last3_tuning_BA'] for r in runs if r['train_size']==small and r['seed']==s) for s in [42,123]}
+        diff = boot[:,2*b:2*b+2].mean(1)-boot[:,2*a:2*a+2].mean(1)
+        comparisons.append({'smaller':small,'larger':large,'primary_BA_delta_by_seed':per_seed,
+            'primary_BA_delta_mean':float(np.mean(list(per_seed.values()))),
+            'secondary_selected_BA_delta_mean':groups[b]['secondary_selected_BA_mean']-groups[a]['secondary_selected_BA_mean'],
+            'secondary_selected_BA_delta_photo_bootstrap95':np.quantile(diff,[.025,.975]).tolist()})
+    consistent = all(v>0 for c in comparisons[:2] for v in c['primary_BA_delta_by_seed'].values())
+    result = {'scope':'Exploratory same-settings fixed20epoch Windows CUDA data-size comparison on the reused tuning fold; no new confirmation or official test.',
+        'groups':groups,'runs':runs,'comparisons':comparisons,
+        'consistent_positive_primary_adjacent_gains_both_seeds':consistent,
+        'interpretation':('Both adjacent data-size increases improve the primary score in both seeds under this recipe.' if consistent else 'Primary adjacent-size gains are not consistently positive in both seeds; inspect the reported per-seed directions.'),
+        'limitations':['Data size and training updates co-vary at fixed20epochs; not a unique-data-only causal effect.',
+            'EfficientNet recipe was selected at20k on this same tuning fold; comparisons are exploratory and selection-biased.',
+            'Bootstrap intervals apply ONLY to selected-best checkpoint secondary scores, conditional on these two fixed seeds and one nested membership; no primary-last3 interval, population-seed interval or multiplicity-adjusted significance claim.',
+            'Primary-class cat labels are not verified any-visible-cat annotations. Class-weighted scores are uncalibrated.',
+            'No score forecast for100k/1m, parameter ceiling, global optimum or fresh-test performance claim.'],
+        'input_artifact_sha256':dependencies, 'analysis_source_sha256':sha(__file__),
+        'protocol_sha256':sha(W/'protocol.json'), 'data_ready_sha256':sha(W/'data-ready.json'),
+        'training_complete_sha256':sha(W/'complete.json')}
+    OUT.mkdir(exist_ok=True)
+    save(OUT/'results.json',result)
+    with (OUT/'per-seed-results.csv').open('w',newline='',encoding='utf-8') as f:
+        flat = [{k:v for k,v in r.items() if not isinstance(v,dict)}|{'selected_BA':r['selected_checkpoint_tuning']['balanced_accuracy'],'selected_AUC':r['selected_checkpoint_tuning']['roc_auc'],'selected_dog_FPR':r['selected_checkpoint_tuning']['dog_false_positive_rate']} for r in runs]
+        writer=csv.DictWriter(f,fieldnames=flat[0]);writer.writeheader();writer.writerows(flat)
+    fig,axes=plt.subplots(1,2,figsize=(11,4.7))
+    x=np.array([5000,10000,19994])
+    for seed,color in [(42,'#94a7b5'),(123,'#93b8a8')]:
+        rows=[r for r in runs if r['seed']==seed]
+        axes[0].plot(x,[100*r['primary_last3_tuning_BA'] for r in rows],'o--',label=f'Seed {seed}',color=color)
+    axes[0].plot(x,[100*g['primary_last3_BA_mean'] for g in groups],'o-',lw=2.5,label='Mean of two seeds',color='#226b9e')
+    means=np.array([g['secondary_selected_BA_mean'] for g in groups])*100
+    ci=np.array([g['secondary_selected_BA_photo_bootstrap95'] for g in groups])*100
+    axes[1].plot(x,means,'o-',color='#36836d')
+    axes[1].vlines(x,ci[:,0],ci[:,1],color='#36836d')
+    axes[1].hlines(ci[:,0],x-200,x+200,color='#36836d')
+    axes[1].hlines(ci[:,1],x-200,x+200,color='#36836d')
+    axes[0].set_title('Primary: mean of epochs18–20')
+    axes[1].set_title('Secondary: selected-best checkpoint')
+    axes[0].legend(fontsize=8)
+    for ax in axes:
+        ax.set_xticks(x,['5k\n1,000 cats','10k\n2,000 cats','20k*\n3,997 cats'])
+        ax.set_xlabel('Unique training photos');ax.set_ylabel('Tuning balanced accuracy (%)');ax.grid(alpha=.2)
+    fig.suptitle('EfficientNet-B0: same recipe,20epochs,two seeds',fontsize=13)
+    fig.text(.5,.015,'*20k =19,994 audited photos; its two completed runs are reused. Same fixed5,996 tuning photos.\nUpdates per seed:1,580 /3,140 /6,260. More data also means more compute.\nRight:95% stratified photo intervals, conditional on fixed seeds; exploratory tuning evidence, not fresh-test scores.\nPaired-difference intervals are reported separately in results.json.',ha='center',fontsize=8)
+    fig.tight_layout(rect=[0,.19,1,.94])
+    for suffix in ['png','pdf']:fig.savefig(OUT/f'data_scaling.{suffix}',dpi=180,bbox_inches='tight')
+    plt.close(fig)
+    print(json.dumps({'groups':groups,'comparisons':comparisons,'consistent':consistent},indent=2))
+
+if __name__=='__main__':main()
