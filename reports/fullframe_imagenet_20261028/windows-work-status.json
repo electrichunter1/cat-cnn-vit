@@ -1,22 +1,22 @@
 {
-  "checked_at_utc": "2026-10-29T00:10:23.303155+00:00",
+  "checked_at_utc": "2026-10-29T00:21:55.965919+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_download": {
-    "verified_files": 133,
+    "verified_files": 149,
     "expected_files": 326,
-    "verified_bytes": 63915822161,
+    "verified_bytes": 71368951835,
     "expected_bytes": 153248194711,
-    "verified_parquet_files": 131,
+    "verified_parquet_files": 147,
     "completed": false
   },
   "prepared_prefix": {
     "train": {
-      "verified_prepared_shards": 102,
-      "rows": 421566
+      "verified_prepared_shards": 147,
+      "rows": 607551
     },
     "validation": {
       "verified_prepared_shards": 0,
@@ -38,8 +38,8 @@
     "strict_verifier": "Independent review findings closed: canonical cache binding and exact executable receipt coverage. Actual full-data/run certification still pending.",
     "maps": "Independent actual-letterbox fixture verified pixel-derived photo bounds, filename export, fixed slide order and native/rollout equivalence. Three selection/wording edge cases subsequently fixed.",
     "full_test_suite": {
-      "tests": 115,
-      "passed": 113,
+      "tests": 119,
+      "passed": 117,
       "skipped": 2,
       "skip_scope": "Windows symlink fixtures",
       "actual_cuda_tests_ran": true
@@ -71,12 +71,32 @@
     "evaluation/verify_cross_domain_results.py": "f7460399d062719aa28ca063824335643f47c4e61aee5df786f7dbcf7afb7805",
     "evaluation/imagenet_explain.py": "7b346966a3189391465d5701edb009574a0ef08f644e3d92853677a28e6c9967",
     "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
-    "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f"
+    "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+    "evaluation/profile_fullframe_runtime.py": "740aa098227f3fb16d904a01e45802878bf5c6169baf762b0f59a9b1e27e3a06",
+    "evaluation/test_fullframe_runtime.py": "97fbe631804b92f1a93fb274b7c981d37a9b4f3b77725afc3a937d185652844c"
   },
   "progress_pdf": {
     "path": "reports/progress_update_20261028/Progress-Update.pdf",
     "sha256": "7c70e036e09e1a9b7566a2b24d4faaf10cd24b640b040fb48693aa514a001801",
     "both_computer_hash_match": true,
     "scope": "Separate historical progress snapshot; corrected quality results remain pending"
-  }
+  },
+  "runtime_profile_code": {
+    "module": "evaluation.profile_fullframe_runtime",
+    "independent_review": "GO for planned workers2/4 after complete data/frozen receipts and clean source commit; actual GPU timing not run yet",
+    "cpu_telemetry_tests_passed": 4,
+    "runtime_options": {
+      "workers": [
+        2,
+        4
+      ],
+      "trials_per_model_worker": 3,
+      "unique_training_photos_per_trial": 1000000
+    },
+    "scope": "Different seeded epoch orders shared across settings/models; exact frozen training IDs only, no internal-reserve or official-held-out model scoring. Full SHA verification precedes timing; OS-cache state is disclosed. Every model/update is discarded.",
+    "command_after_complete_data_review": ".venv/Scripts/python.exe -m evaluation.profile_fullframe_runtime --protocol data/external/imagenet_fullframe/cache/proposed-protocol.json --output reports/fullframe_imagenet_20261028/actual-million-runtime.json",
+    "telemetry": "Actual selected-GPU samples must be finite, ordered and cover the full measurement window before ready_for_launch_review=true",
+    "quality_go": false
+  },
+  "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows."
 }
