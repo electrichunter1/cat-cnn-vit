@@ -1,0 +1,259 @@
+{
+  "schema_version": "external_legend_figure_review_v1",
+  "created_at_utc": "2026-10-29T04:01:40.041039+00:00",
+  "passed": true,
+  "external_legend_artifact_go": true,
+  "preferred_optional_slide_figures_approved_as_artifacts": true,
+  "final_slides_approved": false,
+  "scope": "Bounded independent review of8presentation-only case2/1340 strips, their immutable sourceNPZ/methodJSON bindings, exact allowed renderer transformation, signed numeric range and external legend placement. Original32case spatial audit is preserved and not repeated. No new model inference, GPU job, full-corpus hash or executable edit.",
+  "render_receipt_sha256": "47e0b7e9bbb386fc7dfad5ee712d25c1c7bf6897c59ac691290d71cd37fcfad3",
+  "original_spatial_review_sha256": "62493a488938c67f946d0317f7d720347c9f399bfb2a556f23e7929a8601446e",
+  "parent_postrun_receipt_sha256": "46e2d06c64deb0ab8fab813155b7dc4b8c00bb131602d7395c67127f219a2f26",
+  "original_producer_artifacts_checked_unchanged": 119,
+  "source_npzs_checked": 8,
+  "source_methods_jsons_checked": 4,
+  "actual_new_pngs_visually_reviewed": 8,
+  "renderer_review": {
+    "exact_allowlisted_source_transformation": true,
+    "original_function_sha256": "75cd08826ca651739c4a4ad0368dadc1c349c09633a72f88d91990313aed61cf",
+    "layout_function_sha256": "84a73554553ad4cfe501d2ca2ee527be74b19c43b358facd7143f57c4fccb360",
+    "driver_sha256": "65c306547a45d8563d68803b35348e532e34179a3591edfc39a0b4a537d1bba6",
+    "canvas_pixels": [
+      3456,
+      640
+    ],
+    "five_equal_square_image_panels": true,
+    "nominal_panel_width_pixels": 633.088,
+    "last_panel_right_pixels": 3196.544,
+    "colorbar_left_pixels": 3262.464,
+    "colorbar_gap_pixels": 65.92000000000007,
+    "normalization_interpolation_colormaps_alpha_and_cyan_geometry_unchanged": true,
+    "shared_signed_range_recomputed_exactly_from_each_source_npz": true
+  },
+  "figures": [
+    {
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "index": 2,
+      "source_npz_sha256": "9317ebaf7619d2d14ab9001fb26a541aab1a8cf5d04e696a3b8a4a341c264c6e",
+      "methods_sha256": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+      "input_pixel_sha256": "92dcc9052eb38bbf54117579b7484eda4c57827eba84a04812caf53106c2b0f2",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-crop_case1.png",
+      "output_sha256": "2e2414a4e99d6e97ced8143b3e4d4c0ba726350545f70daecda8187f73994a3e",
+      "shared_signed_occlusion_limit": 0.12075638771057129,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.0008638501167297363,
+          0.008826255798339844
+        ],
+        "vit": [
+          -0.008367419242858887,
+          0.12075638771057129
+        ]
+      },
+      "cyan_pixels_per_panel": null,
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "index": 1340,
+      "source_npz_sha256": "d4345ea4fc8d8a68699808d44ecd7ab52bb2ad995fee2b9b4390b3425783029f",
+      "methods_sha256": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+      "input_pixel_sha256": "98724b81df182325057a7f174d326f47f210c3fa568defc0993422ee42990285",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-crop_case2.png",
+      "output_sha256": "08b4a9a5fc096000b3ccdd255b12969709a7313bd909290421328fe205332e6b",
+      "shared_signed_occlusion_limit": 0.05359995365142822,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.00039696821477264166,
+          0.0005932728527113795
+        ],
+        "vit": [
+          -0.05359995365142822,
+          0.013094168156385422
+        ]
+      },
+      "cyan_pixels_per_panel": null,
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 2,
+      "source_npz_sha256": "11319d4ab62e7b2bd7010fb6f45196d672cd90edec895e95c1cf512c7fea204f",
+      "methods_sha256": "c90815055cb8cf89cc49dcc78658f749708ede72c88816716888ba198e24b4e1",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case1.png",
+      "output_sha256": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c",
+      "shared_signed_occlusion_limit": 0.16178202629089355,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.007203638553619385,
+          0.04469609260559082
+        ],
+        "vit": [
+          -0.016609370708465576,
+          0.16178202629089355
+        ]
+      },
+      "cyan_pixels_per_panel": [
+        3547,
+        3491,
+        3510,
+        3543,
+        3540
+      ],
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "source_npz_sha256": "67637c3e9b50d1c90ae139276a6a4fe21cd888ad5433f56d87a69e87a20da5e7",
+      "methods_sha256": "c90815055cb8cf89cc49dcc78658f749708ede72c88816716888ba198e24b4e1",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case2.png",
+      "output_sha256": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db",
+      "shared_signed_occlusion_limit": 0.05302223563194275,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.0013201190158724785,
+          0.002123844576999545
+        ],
+        "vit": [
+          -0.04684695601463318,
+          0.05302223563194275
+        ]
+      },
+      "cyan_pixels_per_panel": [
+        3541,
+        3506,
+        3515,
+        3531,
+        3534
+      ],
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "index": 2,
+      "source_npz_sha256": "4bd2800576deeddc5a3ef436daf7a266d056a652d211559b199a31efc9060def",
+      "methods_sha256": "3517393a3ff0b7a5ca0919f09f58929b2e7c2b9f0cf564ca3732f7a334a36e5d",
+      "input_pixel_sha256": "92dcc9052eb38bbf54117579b7484eda4c57827eba84a04812caf53106c2b0f2",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-crop_case1.png",
+      "output_sha256": "1adc9a6b6479f3d0c25621c7ece5b5179677729e68bc109f37b73f0b3aa65369",
+      "shared_signed_occlusion_limit": 0.02640712261199951,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.00016742944717407227,
+          0.001277148723602295
+        ],
+        "vit": [
+          -0.00925534963607788,
+          0.02640712261199951
+        ]
+      },
+      "cyan_pixels_per_panel": null,
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "index": 1340,
+      "source_npz_sha256": "2c7eb7a1ab258bf6d048a4e626fd1e06e1acfe559f386f068a75749d2263c91d",
+      "methods_sha256": "3517393a3ff0b7a5ca0919f09f58929b2e7c2b9f0cf564ca3732f7a334a36e5d",
+      "input_pixel_sha256": "98724b81df182325057a7f174d326f47f210c3fa568defc0993422ee42990285",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-crop_case2.png",
+      "output_sha256": "01c7efd360b75750034c4dca54bb55d8bbe941c6f41e13da78ad2c2bedaacde3",
+      "shared_signed_occlusion_limit": 0.08808518946170807,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.0014467526925727725,
+          0.0005974791711196303
+        ],
+        "vit": [
+          -0.08808518946170807,
+          0.06999891996383667
+        ]
+      },
+      "cyan_pixels_per_panel": null,
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 2,
+      "source_npz_sha256": "8c5c5d51b31d1293749abfa881362094e522026161469d241db4a0e860da628c",
+      "methods_sha256": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case1.png",
+      "output_sha256": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10",
+      "shared_signed_occlusion_limit": 0.04091823101043701,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.0006383657455444336,
+          0.006799042224884033
+        ],
+        "vit": [
+          -0.004558086395263672,
+          0.04091823101043701
+        ]
+      },
+      "cyan_pixels_per_panel": [
+        3547,
+        3496,
+        3501,
+        3542,
+        3538
+      ],
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "source_npz_sha256": "7cfca84efce4485383eec7453947742aa8c0a94457d3fd33fc33e5a9f2d18627",
+      "methods_sha256": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "output": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case2.png",
+      "output_sha256": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b",
+      "shared_signed_occlusion_limit": 0.10730376839637756,
+      "raw_signed_occlusion_ranges": {
+        "cnn": [
+          -0.023573949933052063,
+          0.03040207177400589
+        ],
+        "vit": [
+          -0.10366570949554443,
+          0.10730376839637756
+        ]
+      },
+      "cyan_pixels_per_panel": [
+        3541,
+        3507,
+        3514,
+        3534,
+        3534
+      ],
+      "visually_reviewed": true,
+      "legend_outside_all_five_panels": true
+    }
+  ],
+  "concrete_issues": [],
+  "resolved_nonblocking_issue": "The previous lower-right ViT occlusion overlap is removed. Colorbar and labels occupy the additional white strip outside all five panels.",
+  "interpretation_requirements": [
+    "Use external slide labels in the unchanged five-panel order: actual input, CNN Grad-CAM, class-agnostic ViT rollout, signed CNN occlusion, signed ViT occlusion.",
+    "Retain class-agnostic, signed masking, padding and uncalibrated-score caveats from the source methods. Brightness does not establish semantic object location or positive cat evidence.",
+    "Colorbars share CNN/ViT signed range within each strip; ranges differ between strips and must not be treated as a common cross-case scale.",
+    "Final slide composition/content review remains external."
+  ]
+}

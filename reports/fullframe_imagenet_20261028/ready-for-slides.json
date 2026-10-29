@@ -1,0 +1,170 @@
+{
+  "schema_version": "windows_ready_for_slides_v1",
+  "created_at_utc": "2026-10-29T04:03:41.222885+00:00",
+  "windows_run_and_audit_go": true,
+  "ready_for_mac_slide_review": true,
+  "final_deck_approved": false,
+  "full_user_request_complete": false,
+  "host": "BuzzPC Windows RTX5070Ti",
+  "prepared_from_commit": "2bfed5be8ce7fccd6c14b2bc11c081da343c631b",
+  "source_freeze": {
+    "tracked_executable_files": 132,
+    "same_bytes_as_prelaunch_and_actual_runtime": true,
+    "fresh_strict_Git_blob_verification": true
+  },
+  "completed_evidence": {
+    "quality_training_runs": 8,
+    "seed": 42,
+    "sizes": [
+      1000,
+      10000,
+      100000,
+      1000000
+    ],
+    "all_row_cuda_replay_runs": 8,
+    "rows_each": 50000,
+    "finite_FP32_raw_batches_each": 196,
+    "prediction_disagreements": 0,
+    "maximum_score_error": 0.0,
+    "matrix_cells": 8,
+    "same_selected_checkpoint_joins_verified": true,
+    "explanation_checkpoint_input_combinations": 4,
+    "fixed_cases_each": 8,
+    "all_original_run_artifacts_rehashed": 48,
+    "all_original_generated_artifacts_rehashed": 119
+  },
+  "independent_actual_reviews": {
+    "final-actual-training-review.json": {
+      "sha256": "2de0f7551e568be8c0f488b40dcf1aca797f04a2655ca6ed4811ba6032db9040",
+      "passed": true
+    },
+    "final-actual-results-review.json": {
+      "sha256": "bba0ccbcb4f6a2b8045193be673c00a2b2dc51a08c2e0f88ae3c18c000557adb",
+      "passed": true
+    },
+    "final-actual-spatial-review.json": {
+      "sha256": "62493a488938c67f946d0317f7d720347c9f399bfb2a556f23e7929a8601446e",
+      "passed": true
+    },
+    "external-legend-figure-review.json": {
+      "sha256": "19aab786b253add2e1b3d6f6493fc180207732e8cf6451e6f3832cbdf260cd92",
+      "passed": true
+    }
+  },
+  "plain_same_fullframe_input_results": [
+    {
+      "model": "cnn",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 75.2964824120603,
+      "new_fullframe_training_BA_percent": 78.88643216080402,
+      "change_percentage_points": 3.58994974874372,
+      "previous_AUC": 0.8412290653266332,
+      "new_AUC": 0.8635163819095477
+    },
+    {
+      "model": "vit",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 70.6643216080402,
+      "new_fullframe_training_BA_percent": 69.81105527638191,
+      "change_percentage_points": -0.8532663316582898,
+      "previous_AUC": 0.7901262713567839,
+      "new_AUC": 0.7592258894472362
+    }
+  ],
+  "frozen_prior_failure_examples": {
+    "indices": [
+      2,
+      1340
+    ],
+    "both_models_predictions_remain_wrong_in_all_four_cells": true,
+    "claim_limit": "Illustrative prior errors, not prevalence or corrected-case evidence."
+  },
+  "preferred_readable_map_strips": [
+    {
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "index": 2,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-crop_case1.png",
+      "sha256": "2e2414a4e99d6e97ced8143b3e4d4c0ba726350545f70daecda8187f73994a3e"
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "index": 1340,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-crop_case2.png",
+      "sha256": "08b4a9a5fc096000b3ccdd255b12969709a7313bd909290421328fe205332e6b"
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 2,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case1.png",
+      "sha256": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c"
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case2.png",
+      "sha256": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db"
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "index": 2,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-crop_case1.png",
+      "sha256": "1adc9a6b6479f3d0c25621c7ece5b5179677729e68bc109f37b73f0b3aa65369"
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "index": 1340,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-crop_case2.png",
+      "sha256": "01c7efd360b75750034c4dca54bb55d8bbe941c6f41e13da78ad2c2bedaacde3"
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 2,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case1.png",
+      "sha256": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10"
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case2.png",
+      "sha256": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b"
+    }
+  ],
+  "artifact_sha256": {
+    "approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "prelaunch-go.json": "e0b5e657f9adef207be87985f3089dab44973dc8aeda1dc8b6080c4daa1475e9",
+    "actual-million-runtime.json": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+    "runtime-trace-index.json": "d0e5cb2a02ed1b8ef6200c8c558433e7dc84edc4edd8fa559a51bcad5ee7a875",
+    "all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "eight-run-verification.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "postrun-execution-receipt.json": "46e2d06c64deb0ab8fab813155b7dc4b8c00bb131602d7395c67127f219a2f26",
+    "paired-preprocessing-matrix/ready-for-review.json": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
+    "paired-preprocessing-matrix/matrix.json": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+    "paired-preprocessing-matrix/matrix-verification.json": "1bb7ccddfd477bdbf30c72aa405537af20d384d1d35970f19d81c84ea26a2440",
+    "paired-preprocessing-matrix/crop-selection-certificate.json": "70405ba1d448e625bcdd9d53fa9ff46eb87bdf7ba8d5131fe7117a737b21d11f",
+    "paired-preprocessing-matrix/full_frame-selection-certificate.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "plain-results-for-slides.json": "11dde642d52f8178c4606a8d07564d5f662347c7b21ef674d02dbc76947211a5",
+    "portable-review-inputs/portable-metadata-receipt.json": "da8b9a388c7a5d98647367dc83a4feafa45b317035ced3d6309fcdcaaa0ac8ad",
+    "figures/github-desktop-windows-completed-runs.jpg": "5f9c53401d3c1c5c01a5527387ef0796d5fe68ad003523ea345437561934e6bc",
+    "figures/github-desktop-windows-completed-runs.capture.json": "bf4a3edea5e6bba8b636df07633c930751cb37d110dcefcd16090ecd4edbf97c",
+    "figures/external-legend-controls/render-receipt.json": "47e0b7e9bbb386fc7dfad5ee712d25c1c7bf6897c59ac691290d71cd37fcfad3",
+    "pilot-internal-reserve-disclosure.json": "1ae8fae5240545d7c7ba182485d99102d36b60f4fcc589b6eef54f612facd319"
+  },
+  "next_owner": {
+    "thread_id": "01a1840b-2559-7843-8db9-173d51ce16b4",
+    "host": "remote-control:env_e_6a07abedced48333bdf0450bc96a4894",
+    "task": "Review ready artifacts, update existing final native Google Slides deck in at most6readable slides, preserve separate progress snapshot, export/inspect all slides and publish final export hash."
+  },
+  "final_deck_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit",
+  "preserve_progress_snapshot_url": "https://docs.google.com/presentation/d/17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU/edit",
+  "windows_slide_writes_performed": false,
+  "both_computer_final_export_verification": "pending actual Mac final export; Windows must independently match published PDF/artifact SHA before completion",
+  "note": "The plain-summary draft creation-status field predates final approvals; the exact unchanged numerical artifact is approved by both final review receipts above. Presentation-only external legends are separately reviewed; original producer artifacts are preserved."
+}

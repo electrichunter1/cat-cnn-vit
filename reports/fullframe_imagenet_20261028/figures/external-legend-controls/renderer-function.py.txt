@@ -1,0 +1,52 @@
+def external_legend_figure(pixels, maps, path, caption=None, content_rectangle=None):
+    """Five equal square panels; slide versions have no baked-in narrative labels."""
+    require_finite("figure pixels/maps", pixels, maps)
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import TwoSlopeNorm
+    from matplotlib.patches import FancyBboxPatch, Rectangle
+
+    title_space = 0.0 if caption is None else 0.20
+    fig = plt.figure(figsize=(17.28, 3.2 * (1 + title_space)), facecolor="white")
+    image_height = 1 / (1 + title_space)
+    axes = [fig.add_axes([i / 5.4 + .001, .002, 1 / 5.4 - .002, image_height - .004]) for i in range(5)]
+    rgb = pixels.transpose(1, 2, 0)
+    for ax in axes:
+        ax.imshow(rgb)
+        ax.axis("off")
+        ax.set_aspect("equal")
+    cam = F.interpolate(torch.tensor(normalize(maps["cnn_gradcam"]))[None, None],
+                        size=(128, 128), mode="bilinear", align_corners=False)[0, 0].numpy()
+    axes[1].imshow(cam, cmap="inferno", alpha=.55, vmin=0, vmax=1)
+    axes[2].imshow(normalize(maps["vit_rollout"]), extent=(-.5, 127.5, 127.5, -.5),
+                   cmap="inferno", alpha=.55, vmin=0, vmax=1, interpolation="nearest")
+    limit = max(float(np.abs(maps[name + "_occlusion"]).max()) for name in ("cnn", "vit")) or .01
+    for ax, name in zip(axes[3:], ("cnn", "vit")):
+        color_image = ax.imshow(maps[name + "_occlusion"], extent=(-.5, 127.5, 127.5, -.5),
+                               cmap="RdBu_r", alpha=.7,
+                               norm=TwoSlopeNorm(vmin=-limit, vcenter=0, vmax=limit), interpolation="nearest")
+    if content_rectangle is not None:
+        g = content_rectangle
+        if any(g[key] for key in ("left", "top", "right", "bottom")):
+            for ax in axes:
+                ax.add_patch(Rectangle((g["left"] - .5, g["top"] - .5),
+                                       g["resized_width"], g["resized_height"],
+                                       fill=False, edgecolor="cyan", linewidth=1, linestyle="--", zorder=3))
+            axes[0].text(.02, .02, "Cyan: photo bounds", transform=axes[0].transAxes,
+                         fontsize=8, color="black", bbox=dict(facecolor="white", alpha=.85, edgecolor="none"))
+    cax = fig.add_axes([.944, .27, .008, .46])
+    cax.set_zorder(5)
+    bar = fig.colorbar(color_image, cax=cax, ticks=[-limit, 0, limit])
+    bar.ax.set_yticklabels([f"{-limit:.3f}", "0", f"+{limit:.3f}"])
+    bar.ax.tick_params(labelsize=8, length=2, pad=2)
+    bar.ax.set_ylabel("ΔP(cat)", fontsize=8, labelpad=2)
+    bar.outline.set_linewidth(.5)
+    if caption is not None:
+        titles = ("Cached 128 × 128 input", "CNN Grad-CAM: cat margin", "ViT rollout: class agnostic",
+                  "CNN patch occlusion", "ViT patch occlusion")
+        for ax, title in zip(axes, titles):
+            ax.set_title(title, fontsize=10, pad=7)
+        fig.suptitle(caption, fontsize=11, y=.985)
+    fig.savefig(path, dpi=200)
+    plt.close(fig)

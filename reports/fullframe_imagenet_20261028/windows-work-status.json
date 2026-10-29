@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:51:41.133179+00:00",
+  "checked_at_utc": "2026-10-29T04:03:41.222885+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -199,7 +199,7 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "all_training_and_producers_complete_external_reviews_pending",
+    "stage": "windows_complete_ready_for_mac_final_slides",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
@@ -307,7 +307,13 @@
     "capture_receipt": "figures/github-desktop-windows-completed-runs.capture.json",
     "scope": "Genuine unmodified Windows GitHubDesktop screenshot of private cat-cnn-vit/main and completed8job commit628b78f, withactualViT1m result.json. Does not itself certify final audits."
   },
-  "ready_for_slides": false,
+  "ready_for_slides": {
+    "path": "ready-for-slides.json",
+    "sha256": "dd482222669a5de4e08ce1c78bee84074896a9155cd54b796ceb8d4ceb2ddad8",
+    "windows_run_and_audit_go": true,
+    "ready_for_mac_slide_review": true,
+    "final_deck_approved": false
+  },
   "paired_matrix_actual": {
     "ready_receipt": "paired-preprocessing-matrix/ready-for-review.json",
     "sha256": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
@@ -334,5 +340,25 @@
     "producer_equivalence_passed": true,
     "parent_viewed_fullframe_slide_cases_and_prior_model_same_input_controls": true,
     "independent_actual_reviews": "Two final full-result reviewers and an additional spatial reviewer active."
-  }
+  },
+  "final_actual_reviews": {
+    "final-actual-training-review.json": {
+      "sha256": "2de0f7551e568be8c0f488b40dcf1aca797f04a2655ca6ed4811ba6032db9040",
+      "passed": true
+    },
+    "final-actual-results-review.json": {
+      "sha256": "bba0ccbcb4f6a2b8045193be673c00a2b2dc51a08c2e0f88ae3c18c000557adb",
+      "passed": true
+    },
+    "final-actual-spatial-review.json": {
+      "sha256": "62493a488938c67f946d0317f7d720347c9f399bfb2a556f23e7929a8601446e",
+      "passed": true
+    },
+    "external-legend-figure-review.json": {
+      "sha256": "19aab786b253add2e1b3d6f6493fc180207732e8cf6451e6f3832cbdf260cd92",
+      "passed": true
+    }
+  },
+  "preferred_external_legend_figures": "figures/external-legend-controls/render-receipt.json",
+  "mac_handoff": "Mac coordinator readable/active at latest check; final nativeSlides and both-computer export verification remain pending."
 }

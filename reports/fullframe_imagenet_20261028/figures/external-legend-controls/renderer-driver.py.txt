@@ -1,0 +1,21 @@
+from pathlib import Path
+import sys,inspect,json,hashlib
+import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import evaluation.imagenet_explain as original
+root=Path('reports/fullframe_imagenet_20261028');out=root/'figures/external-legend-controls';out.mkdir(exist_ok=False)
+h=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();before=json.loads((root/'postrun-execution-receipt.json').read_text())['generated_artifact_sha256'];assert all(h(p)==d for p,d in before.items())
+source=inspect.getsource(original.figure);render=source.replace('def figure(', 'def external_legend_figure(',1)
+assert 'figsize=(16, 3.2 * (1 + title_space))' in render
+render=render.replace('figsize=(16, 3.2 * (1 + title_space))','figsize=(17.28, 3.2 * (1 + title_space))',1)
+render=render.replace('i * .2 + .001, .002, .198, image_height - .004','i / 5.4 + .001, .002, 1 / 5.4 - .002, image_height - .004',1)
+a=render.index('    axes[4].add_patch(FancyBboxPatch(');b=render.index('    cax.set_zorder(5)',a);render=render[:a]+'    cax = fig.add_axes([.944, .27, .008, .46])\n'+render[b:]
+namespace=dict(vars(original));exec(compile(render,'<external-legend-layout>','exec'),namespace);(out/'renderer-function.py.txt').write_text(render,encoding='utf-8')
+records=[]
+for trained in ['crop','full_frame']:
+ for tested in ['crop','full_frame']:
+  folder=root/f'explanations_trained-{trained}_tested-{tested}';method=folder/'methods_and_equivalence.json';j=json.loads(method.read_text())
+  for slot,idx in enumerate([2,1340],1):
+   row=next(r for r in j['selected_examples'] if r['index']==idx);p=folder/row['arrays'];data=np.load(p,allow_pickle=False);pixels=data['input_rgb_uint8'];maps={k:data[k] for k in ['cnn_gradcam','vit_rollout','cnn_occlusion','vit_occlusion']};assert hashlib.sha256(pixels.tobytes()).hexdigest()==row['input_pixel_sha256'];target=out/f'trained-{trained}_tested-{tested}_case{slot}.png';namespace['external_legend_figure'](pixels,maps,target,None,row['content_rectangle_and_padding']);records.append({'trained_on':trained,'tested_on':tested,'index':idx,'source_npz':p.as_posix(),'source_npz_sha256':h(p),'methods_sha256':h(method),'input_pixel_sha256':row['input_pixel_sha256'],'output':target.as_posix(),'output_sha256':h(target),'shared_signed_occlusion_limit':max(float(np.abs(maps[k]).max()) for k in ['cnn_occlusion','vit_occlusion']) or .01})
+assert all(h(p)==d for p,d in before.items())
+r={'passed':True,'scope':'Presentation-only re-render of audited numeric grids; no new model forward or raster editing. Original119producer artifacts unchanged.','renderer_script_sha256':h(Path(__file__)),'original_figure_function_sha256':hashlib.sha256(source.encode()).hexdigest(),'layout_function_sha256':hashlib.sha256(render.encode()).hexdigest(),'numeric_changes':None,'layout_changes':['Move signed-occlusion colorbar outside all five image panels','Expand canvas from16 to17.28inches while retaining five equal square panels','Keep exact source function normalization, interpolation, alpha, colormaps, signed shared range and cyan geometry'],'figures':records,'independent_visual_review':'pending'};(out/'render-receipt.json').write_text(json.dumps(r,indent=2,allow_nan=False)+'\n',encoding='utf-8');print('Rendered8 actual-data figures with external legends; all119original producer hashes unchanged.')
