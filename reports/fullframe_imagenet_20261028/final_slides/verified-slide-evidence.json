@@ -1,0 +1,386 @@
+{
+  "independent_final_evidence_passed": true,
+  "strict_eight_run_certificate_passed": true,
+  "all_row_cuda_replay_passed": true,
+  "paired_matrix_and_checkpoint_joins_passed": true,
+  "actual_maps_and_padding_audit_passed": true,
+  "review_sha256": {
+    "work/fullframe-final-artifact-audit.json": "b14e63b59eab31c142e7e771cdc72246faebea6ce7dabf2b2a73c24adc3f2c81",
+    "work/gpu-eight-quality-runs-independent-review.json": "82e0ff0aa198d268adf5efa58e461f41843eeda8cfcb5833dd3fa6d82bdcfbba",
+    "work/uncropped-source-audit/final-map-audit-2bfed5b/summary.json": "e8658f3147994e965557b618fc0de4d0464569530030deda2447954c1384a059"
+  },
+  "ready_for_slides_sha256": "dd482222669a5de4e08ce1c78bee84074896a9155cd54b796ceb8d4ceb2ddad8",
+  "comparison": {
+    "title": "Did keeping the full photo help?",
+    "subtitle": "One-million-photo models · all bars use the same 50,000 full-photo test inputs.",
+    "figure": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/common-fullframe-quality-change.png",
+    "main_finding": "CNN gained 3.59 percentage points; ViT lost 0.85 points. The fix is not a guaranteed accuracy gain.",
+    "limitation": "The whole view keeps context but shrinks object detail. One seed; framing, encoding and numerical policy also differ."
+  },
+  "table_rows": [
+    [
+      "Images",
+      "Model",
+      "Accuracy",
+      "Balanced acc.",
+      "Cat F1",
+      "Macro F1",
+      "ROC AUC"
+    ],
+    [
+      "1,000",
+      "CNN",
+      "51.96%",
+      "61.53%",
+      "0.0146",
+      "0.3485",
+      "0.6616"
+    ],
+    [
+      "1,000",
+      "ViT",
+      "91.51%",
+      "51.16%",
+      "0.0121",
+      "0.4839",
+      "0.5451"
+    ],
+    [
+      "10,000",
+      "CNN",
+      "77.27%",
+      "63.90%",
+      "0.0217",
+      "0.4466",
+      "0.7009"
+    ],
+    [
+      "10,000",
+      "ViT",
+      "43.04%",
+      "59.04%",
+      "0.0130",
+      "0.3064",
+      "0.6174"
+    ],
+    [
+      "100,000",
+      "CNN",
+      "78.64%",
+      "72.75%",
+      "0.0303",
+      "0.4552",
+      "0.8025"
+    ],
+    [
+      "100,000",
+      "ViT",
+      "66.25%",
+      "61.15%",
+      "0.0163",
+      "0.4063",
+      "0.6613"
+    ],
+    [
+      "1,000,000",
+      "CNN",
+      "78.18%",
+      "78.89%",
+      "0.0352",
+      "0.4561",
+      "0.8635"
+    ],
+    [
+      "1,000,000",
+      "ViT",
+      "68.04%",
+      "69.81%",
+      "0.0219",
+      "0.4155",
+      "0.7592"
+    ]
+  ],
+  "table_actual_details": [
+    {
+      "model": "cnn",
+      "size": 1000,
+      "selected_epoch": 13,
+      "optimizer_updates": 500,
+      "metrics": {
+        "accuracy": 0.51958,
+        "balanced_accuracy": 0.6153065326633166,
+        "cat_precision": 0.007377626725245575,
+        "cat_recall": 0.712,
+        "not_cat_recall": 0.5186130653266332,
+        "cat_f1": 0.014603929933954138,
+        "not_cat_f1": 0.6823585417134999,
+        "macro_f1": 0.348481235823727,
+        "confusion_matrix": [
+          [
+            25801,
+            23949
+          ],
+          [
+            72,
+            178
+          ]
+        ],
+        "roc_auc": 0.6616456281407035,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.756601015625
+      },
+      "checkpoint_sha256": "0a3646ef86d1a99ad34ca53af6a28add84ca955606ce6a546437feb7e4b410a5"
+    },
+    {
+      "model": "vit",
+      "size": 1000,
+      "selected_epoch": 25,
+      "optimizer_updates": 500,
+      "metrics": {
+        "accuracy": 0.9151,
+        "balanced_accuracy": 0.5115879396984925,
+        "cat_precision": 0.006424511984185817,
+        "cat_recall": 0.104,
+        "not_cat_recall": 0.919175879396985,
+        "cat_f1": 0.01210146613916686,
+        "not_cat_f1": 0.9556440236983167,
+        "macro_f1": 0.48387274491874177,
+        "confusion_matrix": [
+          [
+            45729,
+            4021
+          ],
+          [
+            224,
+            26
+          ]
+        ],
+        "roc_auc": 0.5451204422110553,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.21149548828125
+      },
+      "checkpoint_sha256": "264571b40d141c404663745b9196cfcce2dc94019db80e25e5d46263f44ddde6"
+    },
+    {
+      "model": "cnn",
+      "size": 10000,
+      "selected_epoch": 12,
+      "optimizer_updates": 520,
+      "metrics": {
+        "accuracy": 0.77274,
+        "balanced_accuracy": 0.6390452261306533,
+        "cat_precision": 0.011086669599648042,
+        "cat_recall": 0.504,
+        "not_cat_recall": 0.7740904522613066,
+        "cat_f1": 0.021696082651743435,
+        "not_cat_f1": 0.871437461107654,
+        "macro_f1": 0.4465667718796987,
+        "confusion_matrix": [
+          [
+            38511,
+            11239
+          ],
+          [
+            124,
+            126
+          ]
+        ],
+        "roc_auc": 0.700863959798995,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.430479296875
+      },
+      "checkpoint_sha256": "bab45519a22202c04fddcba397b2e0e00ee535bc38f37f1d088f426bda3f61b4"
+    },
+    {
+      "model": "vit",
+      "size": 10000,
+      "selected_epoch": 13,
+      "optimizer_updates": 520,
+      "metrics": {
+        "accuracy": 0.4304,
+        "balanced_accuracy": 0.590391959798995,
+        "cat_precision": 0.006572047822135217,
+        "cat_recall": 0.752,
+        "not_cat_recall": 0.42878391959798995,
+        "cat_f1": 0.013030219018574993,
+        "not_cat_f1": 0.5996851456201506,
+        "macro_f1": 0.30635768231936283,
+        "confusion_matrix": [
+          [
+            21332,
+            28418
+          ],
+          [
+            62,
+            188
+          ]
+        ],
+        "roc_auc": 0.617404824120603,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.958161484375
+      },
+      "checkpoint_sha256": "1cd16d9fd1b7b3c5e444623d550617a02d45e9ff1f5e0ec86314c2c5322ee242"
+    },
+    {
+      "model": "cnn",
+      "size": 100000,
+      "selected_epoch": 7,
+      "optimizer_updates": 3910,
+      "metrics": {
+        "accuracy": 0.78642,
+        "balanced_accuracy": 0.7275075376884422,
+        "cat_precision": 0.015516120040880795,
+        "cat_recall": 0.668,
+        "not_cat_recall": 0.7870150753768844,
+        "cat_f1": 0.030327794424770727,
+        "not_cat_f1": 0.8799937069459584,
+        "macro_f1": 0.45516075068536455,
+        "confusion_matrix": [
+          [
+            39154,
+            10596
+          ],
+          [
+            83,
+            167
+          ]
+        ],
+        "roc_auc": 0.8024631557788945,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.48236015625
+      },
+      "checkpoint_sha256": "3b413dc820c1f47279a293de710d00237472a3d7bce7a92c0517cca536d83e8a"
+    },
+    {
+      "model": "vit",
+      "size": 100000,
+      "selected_epoch": 9,
+      "optimizer_updates": 3910,
+      "metrics": {
+        "accuracy": 0.66254,
+        "balanced_accuracy": 0.6115276381909548,
+        "cat_precision": 0.008282553392888836,
+        "cat_recall": 0.56,
+        "not_cat_recall": 0.6630552763819095,
+        "cat_f1": 0.016323675158864338,
+        "not_cat_f1": 0.7963354134730286,
+        "macro_f1": 0.4063295443159465,
+        "confusion_matrix": [
+          [
+            32987,
+            16763
+          ],
+          [
+            110,
+            140
+          ]
+        ],
+        "roc_auc": 0.6612723216080402,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5658766796875
+      },
+      "checkpoint_sha256": "017bd59cb116a96eb0bbb9b51612173a5b9a870248e7a37e7f023050dbd39146"
+    },
+    {
+      "model": "cnn",
+      "size": 1000000,
+      "selected_epoch": 7,
+      "optimizer_updates": 39070,
+      "metrics": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7888643216080402,
+        "cat_precision": 0.017996020980285767,
+        "cat_recall": 0.796,
+        "not_cat_recall": 0.7817286432160804,
+        "cat_f1": 0.03519632118853909,
+        "not_cat_f1": 0.8769900329229243,
+        "macro_f1": 0.4560931770557317,
+        "confusion_matrix": [
+          [
+            38891,
+            10859
+          ],
+          [
+            51,
+            199
+          ]
+        ],
+        "roc_auc": 0.8635163819095477,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5413708203125
+      },
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc"
+    },
+    {
+      "model": "vit",
+      "size": 1000000,
+      "selected_epoch": 9,
+      "optimizer_updates": 39070,
+      "metrics": {
+        "accuracy": 0.6804,
+        "balanced_accuracy": 0.6981105527638191,
+        "cat_precision": 0.011126305320735953,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.6802211055276381,
+        "cat_f1": 0.02191210674501163,
+        "not_cat_f1": 0.808993330305276,
+        "macro_f1": 0.4154527185251438,
+        "confusion_matrix": [
+          [
+            33841,
+            15909
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.7592258894472362,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.6177075390625
+      },
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17"
+    }
+  ],
+  "table_main_finding": "At 1m, only 1.80% of CNN “cat” flags and 1.11% of ViT flags are real cats on this rare-cat test.",
+  "notes": {
+    "input": "What I found: the old ImageNet128 provider had already cut a centered square from each photo before either model saw it. There was no hidden instruction telling the models to use only the middle16×16 pixels. The displayed example is actual original validation photo129, a450×342 Persian cat. A centered342×342 square drops24% of its area. The old panel uses the archived actual cropped pixels; the new panel uses the full original photo. What I changed: apply camera orientation, convert to red/green/blue, shrink while keeping the width-to-height ratio, then add plain mean-color bands to fit128×128. The exact fill isRGB124,116,104. No cropping or stretching is used. A pixel is one colored square: resizing blends nearby colors into fewer squares. The whole view survives, but fine detail and object size can shrink. For example, a500×375 photo becomes128×96, with16 pixels of padding above and below. Each color value is divided by255 and normalized using stored channel means and standard deviations. The CNN slides learned pattern detectors over the whole canvas. Pooling reduces feature grids to64×64,32×32 and16×16; those are feature grids, not a central16×16 photo crop. It averages all final locations. Its final local receptive field is22×22 input pixels, a limitation. The ViT divides the full128×128 canvas into64 non-overlapping tiles, each16×16 RGB pixels. Each tile becomes128 numbers plus its location. Four attention blocks let the tiles exchange information. A learned summary token, which is not an image patch, produces the final class scores. Both models receive the identical pixel canvas. The full source has1,281,167 training and50,000 official-validation photos. All original filenames/labels were compared to the historical mirror; frozen training and reserve membership bytes are identical. Exact cached-pixel duplicates/conflicts/cross-test matches were excluded from eligible training. Near duplicates remain untested; test duplicate correlation is disclosed. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. ",
+    "gpu": "The screenshot is a genuine, unmodified GitHub Desktop capture on BuzzPC after all eight corrected runs were committed. It shows the private cat-cnn-vit repository, main history and a completed million-image result. The Mac and Windows clones and GitHub Desktop were configured and bidirectional push/pull was verified. The workflow is pull before editing, commit a useful change, push it, then pull on the other computer. The plotted speed uses the actual full million-photo TRAIN-only performance measurement: three complete randomized epochs per model at two workers. Each epoch visits all1,000,000 frozen training IDs once and makes3,907 successful optimizer updates. Median throughput is9,843 CNN and21,243 ViT images/second. Median sampled GPU busy during those trials is97% and87%. Those trials selected two loader workers; four workers were within2%, so the simpler option won. Startup was measured separately; the full-cache audit warmed the operating-system cache, so these are not cold-storage timings. Actual quality jobs then took17.00 minutes CNN and8.08 minutes ViT at1m, including validation, checkpoints and final testing. Their training-epoch sums were16.67/7.83 minutes, with aggregate throughput9,997/21,294 images/second. Whole-job sampled device GPU median97%/87%, means93.91%/82.17%, includes startup and validation/saving/test waits and other applications. GPU busy and occupied memory do not prove theoretical maximum efficiency. Allocated tensor peaks1.656/.562GiB differ from whole-device memory peaks7,690/4,626MiB. Independent reviewers checked all132 frozen source files, actual CUDA profiler kernels, coverage, numerical parity, IEEE/exact-GELU policy, BF16 training, fused AdamW and the selected safe finite-check/normalization optimizations. Across eight quality runs:316 epochs,88,000 successful updates and22,510,000 image presentations. The earlier51,200-photo timing pilot is separate; its76 internal-reserve overlaps were disclosed, no quality score selected settings, and pilot weights were discarded. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. ",
+    "comparison": "This graph makes a common-input comparison: each model was trained on1,000,000 distinct photos, and all four checkpoints are tested on exactly the same50,000 full-frame padded photos. Only the training pipeline/checkpoint differs between bars within an architecture. CNN balanced accuracy goes75.2964824→78.8864322%, a+3.5899497 percentage-point change. ViT goes70.6643216→69.8110553%, a−0.8532663-point change. The corresponding AUCs are.8412291→.8635164 CNN and.7901263→.7592259 ViT. Preserving image edges did not improve this ViT. The complete control uses both training types and both test input types. CNN: crop→crop79.6663317%, crop→full75.2964824%, full→crop77.9185930%, full→full78.8864322%. ViT: crop→crop73.4643216%, crop→full70.6643216%, full→crop71.0783920%, full→full69.8110553%. The arrows mean training view→test view. Comparing each pipeline on its own native view instead gives79.6663→78.8864 CNN and73.4643→69.8111 ViT; those are different test pixels. Thus the correction is not a general accuracy win, and choosing the common full-frame basis does not erase the old native results. Training-photo membership, architectures, seed, batch256 and the controlled optimization recipe are fixed. Framing, resampling/encoding and canonical numerical policy differ, including the historical ViT fused/tanh-GELU versus new exact-GELU path; this is not an isolated crop-only causal experiment. The selected checkpoint SHAs join the original runs, full CUDA replay and all paired cells. All eight paired50k CSVs were independently recomputed and replayed with finite FP32 raw logits in196 batches, no decision disagreements and zero score error. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. ",
+    "table": "Every table row is a corrected full-frame model tested on the same natural50,000-row official held-out set:250 cat labels and49,750 other labels. Accuracy is the fraction of all photos labeled correctly. Always saying not cat scores99.5% accuracy here while finding no cats. Balanced accuracy averages cat recall and non-cat recall, giving each group equal weight. For the1m CNN that is(79.6%+78.17286%)/2=78.88643%. F1 balances finding actual cats against raising false alarms; CatF1 is for the cat class, MacroF1 averages the two class F1 values. F1 is shown on a0–1 scale. AUC measures how well scores rank cats above other photos:0.5 is chance,1 perfect. At1m, only1.7996% CNN cat flags and1.1126% ViT cat flags are correct on this rare-cat test. The1m CNN finds199/250 cats but falsely flags10,859/49,750 negatives; ViT finds179/250 and falsely flags15,909 negatives. Class-weighted training makes the raw softmax scores uncalibrated: a99% cat score is not99% certainty of correctness. The fixed balanced500 view is a subset of this same test, not an independent test; it is not used for this table. Training epochs are125,13,10,10 and successful updates500,520,3910,39070 at increasing sizes. Ten predeclared balanced-validation looks chose the earliest best checkpoint without using test scores. AdamW learning rate.0003, weight decay.0001, gradient clip1.0; BF16, batch256; class weightsN/(2class_count), horizontal flips and mild color jitter, no crop augmentation. Source/config/history/coverage/optimizer states, all50k CSV and NPZ rows, pairwise tie-aware AUC, checkpoint hashes and actual CUDA replay were independently checked. All scientific artifact hashes match directly across hosts. Four generated README text files useCRLF on Windows andLF through Git; exactCRLF reconstruction matches their receipt hashes, a documented text-transport exception. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. "
+  },
+  "cases": {
+    "2": {
+      "title": "A dog still fools both models",
+      "old_strip": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-crop-native-strip.png",
+      "new_strip": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-full_frame-native-strip.png",
+      "old_caption": "Before (cropped): CNN 98.8%; ViT 88.9%. Both call this dog “cat”.",
+      "new_caption": "After (full photo): CNN 99.3%; ViT 88.5%. Both still wrong; cyan marks photo edges.",
+      "notes": "Actual fixed case2. Top row: original crop-trained million-image checkpoints on old cropped input. Bottom row: corrected full-frame-trained million-image checkpoints on new full input. This before/after example changes both training and test representation; all four control combinations are retained in GitHub and all four give the same wrong decisions here. This is a Shetland sheepdog, source class230, original filenameILSVRC2012_val_00000003_n02105855.JPEG. The old and new CNN maps brighten the head and fur, but both classify the dog as cat. A plausible-looking animal heatmap does not prove the category is correct. With corrected weights on full input, the positive-CAM padding proxy is7.57% and ViT class-agnostic padding routing4.01%, although padding covers25% of the canvas. Hiding a pure-padding tile changes CNN probability by less than.009 percentage points and ViT by at most.270 points in this example. The persistent error cannot simply be described as attention aimed at gray bars. Both original photos are500×375, fitted to128×96 with16-pixel top and bottom bands. There are16 fully padded and48 photo tiles. Cyan dashed lines mark the photo rectangle; they do not mark a detected animal. Grad-CAM backpropagates the cat-minus-not-cat logit margin to the last CNN features; bright regions estimate positive support for a cat decision. Attention rollout combines mean-head attention with residual identity over four ViT layers toward its learned summary token. It is class-agnostic routing, not positive cat evidence or a causal localization result. Hiding each16×16 tile with fixed normalized mean-color input is a perturbation test: red lowers P(cat), blue raises it. Artificial masks can create unfamiliar inputs. CAM and rollout use separate min–max display scales; signed masking shares a symmetric CNN/ViT scale within a row. Separate rows can have different scales; do not compare brightness as absolute magnitude. The positive-CAM padding percentage is a spatial/interpolation proxy, not a causal fraction. Routing percentage is attention mass, not a share of a class decision. All32 actual NPZ maps have finite pixels/attention/outputs, hash-bound source identities and independently checked geometry. Stored-attention reconstruction differs by at most3.86e-8; native/instrumented logits by at most8.35e-7, within the original2e-5 tolerance. These two earlier failures were frozen before corrected training, not selected to advertise success. Eight illustrative examples do not measure the frequency of a behavior. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. "
+    },
+    "1340": {
+      "title": "A cat is still missed",
+      "old_strip": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-crop-native-strip.png",
+      "new_strip": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-full_frame-native-strip.png",
+      "old_caption": "Before (cropped): CNN 0.2%; ViT 5.7%. Both miss the cat.",
+      "new_caption": "After (full photo): CNN 8.0%; ViT 30.0%. Both still miss it; 25% of the canvas is padding.",
+      "notes": "Actual fixed case1340. Top row: original crop-trained million-image checkpoints on old cropped input. Bottom row: corrected full-frame-trained million-image checkpoints on new full input. This before/after example changes both training and test representation; all four control combinations are retained in GitHub and all four give the same wrong decisions here. This is a tabby cat on a desk, source class281, original filenameILSVRC2012_val_00001341_n02123045.JPEG. Both corrected scores rise, but remain below the raw-logit decision boundary, so the actual cat is still missed. The CNN map includes the animal/head and surrounding desk; the ViT routing is mixed between the animal and context. For the corrected ViT, hiding the body tile(row3,column4, zero-based) raises P(cat)29.96→40.33%, while hiding desk tile(row6,column6) lowers29.96→19.23%. That shows context-sensitive, mixed evidence rather than a clean cat detector; it does not prove which semantic feature the network learned. The positive-CAM padding proxy is7.83% and ViT class-agnostic padding routing2.89%, versus25% canvas padding. Pure-padding tile changes are below.009 percentage points for CNN and at most.823 points for ViT here. Both original photos are500×375, fitted to128×96 with16-pixel top and bottom bands. There are16 fully padded and48 photo tiles. Cyan dashed lines mark the photo rectangle; they do not mark a detected animal. Grad-CAM backpropagates the cat-minus-not-cat logit margin to the last CNN features; bright regions estimate positive support for a cat decision. Attention rollout combines mean-head attention with residual identity over four ViT layers toward its learned summary token. It is class-agnostic routing, not positive cat evidence or a causal localization result. Hiding each16×16 tile with fixed normalized mean-color input is a perturbation test: red lowers P(cat), blue raises it. Artificial masks can create unfamiliar inputs. CAM and rollout use separate min–max display scales; signed masking shares a symmetric CNN/ViT scale within a row. Separate rows can have different scales; do not compare brightness as absolute magnitude. The positive-CAM padding percentage is a spatial/interpolation proxy, not a causal fraction. Routing percentage is attention mass, not a share of a class decision. All32 actual NPZ maps have finite pixels/attention/outputs, hash-bound source identities and independently checked geometry. Stored-attention reconstruction differs by at most3.86e-8; native/instrumented logits by at most8.35e-7, within the original2e-5 tolerance. These two earlier failures were frozen before corrected training, not selected to advertise success. Eight illustrative examples do not measure the frequency of a behavior. This is an experiment comparing two separate models trained from random starting weights, not a combined CNN–ViT network. The CNN has93,730 parameters and the ViT900,482. All actual training, full test replay and explanation generation used the Windows RTX5070Ti CUDA GPU. No dataset training occurred on the Mac. Seed42 and the same nested training-photo identities were retained. The training pools contain5,50,500 and5,000 domestic-cat primary labels at1k,10k,100k and1m photos. The five positive source classes are281–285; other primary labels are negatives but do not prove there is no incidental cat in a scene. There is one seed and one fixed recipe, so this does not establish a universal architecture ranking. "
+    }
+  }
+}

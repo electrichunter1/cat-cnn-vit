@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "presentation": {
+    "id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+    "title": "FYS 54I Max Nguyen — CNN and ViT full-photo audit — six slides — October 29, 2026",
+    "revisionId": "qjtcbkrr-Z16Hg",
+    "slideCount": 6
+  },
+  "snapshotSha256": "a221a1b3db6de12cfbeb56cda648f4f817dbc617a4e968a16b025fb63db34eba",
+  "summary": {
+    "totalIssues": 0,
+    "reportedIssues": 0,
+    "truncated": false,
+    "bySeverity": {},
+    "byCode": {}
+  },
+  "issues": []
+}

@@ -1,0 +1,325 @@
+{
+  "matrix_sha256": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+  "ready_sha256": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
+  "graph": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/common-fullframe-quality-change.png",
+  "graph_sha256": "c1d03f755a42a4f572526846eb3ae7dc73d6b7db967a5b33bebb568a8b021bd5",
+  "basis": "All four compared models use one-million-image training pools and the identical50000full-frame test inputs; old/current numerical and training-input differences remain.",
+  "models": {
+    "cnn": {
+      "old_crop_trained": 75.2964824120603,
+      "new_fullframe_trained": 78.88643216080402,
+      "change_percentage_points": 3.58994974874372
+    },
+    "vit": {
+      "old_crop_trained": 70.6643216080402,
+      "new_fullframe_trained": 69.81105527638191,
+      "change_percentage_points": -0.8532663316582898
+    }
+  },
+  "all_eight_cell_metrics": [
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "metrics": {
+        "accuracy": 0.87652,
+        "balanced_accuracy": 0.7966633165829146,
+        "cat_precision": 0.028494110156001274,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.8773266331658292,
+        "cat_f1": 0.05480710349050827,
+        "not_cat_f1": 0.9339453074849147,
+        "macro_f1": 0.49437620548771144,
+        "confusion_matrix": [
+          [
+            43647,
+            6103
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.8721460904522613,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.30905763671875
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "metrics": {
+        "accuracy": 0.85688,
+        "balanced_accuracy": 0.7529648241206031,
+        "cat_precision": 0.022406639004149378,
+        "cat_recall": 0.648,
+        "not_cat_recall": 0.857929648241206,
+        "cat_f1": 0.04331550802139037,
+        "not_cat_f1": 0.922654561175962,
+        "macro_f1": 0.4829850345986762,
+        "confusion_matrix": [
+          [
+            42682,
+            7068
+          ],
+          [
+            88,
+            162
+          ]
+        ],
+        "roc_auc": 0.8412290653266332,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.3588970703125
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "metrics": {
+        "accuracy": 0.83382,
+        "balanced_accuracy": 0.7791859296482412,
+        "cat_precision": 0.021493884336777104,
+        "cat_recall": 0.724,
+        "not_cat_recall": 0.8343718592964824,
+        "cat_f1": 0.0417483565909353,
+        "not_cat_f1": 0.9090212309343144,
+        "macro_f1": 0.4753847937626249,
+        "confusion_matrix": [
+          [
+            41510,
+            8240
+          ],
+          [
+            69,
+            181
+          ]
+        ],
+        "roc_auc": 0.8555025125628141,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.4450108984375
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "metrics": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7888643216080402,
+        "cat_precision": 0.017996020980285767,
+        "cat_recall": 0.796,
+        "not_cat_recall": 0.7817286432160804,
+        "cat_f1": 0.03519632118853909,
+        "not_cat_f1": 0.8769900329229243,
+        "macro_f1": 0.4560931770557317,
+        "confusion_matrix": [
+          [
+            38891,
+            10859
+          ],
+          [
+            51,
+            199
+          ]
+        ],
+        "roc_auc": 0.8635163819095477,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5413708203125
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "metrics": {
+        "accuracy": 0.72934,
+        "balanced_accuracy": 0.734643216080402,
+        "cat_precision": 0.013550135501355014,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.729286432160804,
+        "cat_f1": 0.02661296123138891,
+        "not_cat_f1": 0.8428168228858148,
+        "macro_f1": 0.43471489205860186,
+        "confusion_matrix": [
+          [
+            36282,
+            13468
+          ],
+          [
+            65,
+            185
+          ]
+        ],
+        "roc_auc": 0.8080492864321608,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.560365546875
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "metrics": {
+        "accuracy": 0.76866,
+        "balanced_accuracy": 0.706643216080402,
+        "cat_precision": 0.013832803505455795,
+        "cat_recall": 0.644,
+        "not_cat_recall": 0.7692864321608041,
+        "cat_f1": 0.027083859029354868,
+        "not_cat_f1": 0.8687224069639432,
+        "macro_f1": 0.447903132996649,
+        "confusion_matrix": [
+          [
+            38272,
+            11478
+          ],
+          [
+            89,
+            161
+          ]
+        ],
+        "roc_auc": 0.7901262713567839,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.5010930078125
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "metrics": {
+        "accuracy": 0.63038,
+        "balanced_accuracy": 0.7107839195979899,
+        "cat_precision": 0.010629731035593493,
+        "cat_recall": 0.792,
+        "not_cat_recall": 0.6295678391959799,
+        "cat_f1": 0.020977909625470147,
+        "not_cat_f1": 0.7721854467906759,
+        "macro_f1": 0.39658167820807305,
+        "confusion_matrix": [
+          [
+            31321,
+            18429
+          ],
+          [
+            52,
+            198
+          ]
+        ],
+        "roc_auc": 0.7844269346733669,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.69161296875
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "metrics": {
+        "accuracy": 0.6804,
+        "balanced_accuracy": 0.6981105527638191,
+        "cat_precision": 0.011126305320735953,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.6802211055276381,
+        "cat_f1": 0.02191210674501163,
+        "not_cat_f1": 0.808993330305276,
+        "macro_f1": 0.4154527185251438,
+        "confusion_matrix": [
+          [
+            33841,
+            15909
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.7592258894472362,
+        "images": 50000,
+        "cat_count": 250,
+        "negative_count": 49750,
+        "loss": 0.6177075390625
+      }
+    }
+  ],
+  "heatmap_strips": [
+    {
+      "domain": "crop",
+      "case": 2,
+      "method_sha256": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+      "source_arrays": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/example_00000002.npz",
+      "source_sha256": "9317ebaf7619d2d14ab9001fb26a541aab1a8cf5d04e696a3b8a4a341c264c6e",
+      "output": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-crop-native-strip.png",
+      "output_sha256": "6ab5e1a10a283aec3363230998dfd945803eb340a1e2f3ef30c5fc64ad148747",
+      "input_pixel_sha256": "92dcc9052eb38bbf54117579b7484eda4c57827eba84a04812caf53106c2b0f2",
+      "occlusion_shared_symmetric_limit": 0.12075638771057129,
+      "content_rect_xyxy": null,
+      "display_scope": "Actual stored arrays. CAM/rollout each min-max normalized; masking shares a symmetric CNN/ViT scale within this row. Separate rows may have different scales. No model inference or map alteration."
+    },
+    {
+      "domain": "crop",
+      "case": 1340,
+      "method_sha256": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+      "source_arrays": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/example_00001340.npz",
+      "source_sha256": "d4345ea4fc8d8a68699808d44ecd7ab52bb2ad995fee2b9b4390b3425783029f",
+      "output": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-crop-native-strip.png",
+      "output_sha256": "11119df5ee1599392e408283c0bfa7b2c2a895afd5914787ba673576e474a0d7",
+      "input_pixel_sha256": "98724b81df182325057a7f174d326f47f210c3fa568defc0993422ee42990285",
+      "occlusion_shared_symmetric_limit": 0.05359995365142822,
+      "content_rect_xyxy": null,
+      "display_scope": "Actual stored arrays. CAM/rollout each min-max normalized; masking shares a symmetric CNN/ViT scale within this row. Separate rows may have different scales. No model inference or map alteration."
+    },
+    {
+      "domain": "full_frame",
+      "case": 2,
+      "method_sha256": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082",
+      "source_arrays": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/example_00000002.npz",
+      "source_sha256": "8c5c5d51b31d1293749abfa881362094e522026161469d241db4a0e860da628c",
+      "output": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-full_frame-native-strip.png",
+      "output_sha256": "f9da4051d8dc8903faf4ba250f3f42a53453b8a43ea6114f4cda0835fd26ba6c",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "occlusion_shared_symmetric_limit": 0.04091823101043701,
+      "content_rect_xyxy": [
+        0,
+        16,
+        128,
+        112
+      ],
+      "display_scope": "Actual stored arrays. CAM/rollout each min-max normalized; masking shares a symmetric CNN/ViT scale within this row. Separate rows may have different scales. No model inference or map alteration."
+    },
+    {
+      "domain": "full_frame",
+      "case": 1340,
+      "method_sha256": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082",
+      "source_arrays": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/example_00001340.npz",
+      "source_sha256": "7cfca84efce4485383eec7453947742aa8c0a94457d3fd33fc33e5a9f2d18627",
+      "output": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-full_frame-native-strip.png",
+      "output_sha256": "19bdca9afb07ea6f13f1a201600959857e7aa5f82cb1c1059737c5ac391aedd3",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "occlusion_shared_symmetric_limit": 0.10730376839637756,
+      "content_rect_xyxy": [
+        0,
+        16,
+        128,
+        112
+      ],
+      "display_scope": "Actual stored arrays. CAM/rollout each min-max normalized; masking shares a symmetric CNN/ViT scale within this row. Separate rows may have different scales. No model inference or map alteration."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "ready_sha256": "dd482222669a5de4e08ce1c78bee84074896a9155cd54b796ceb8d4ceb2ddad8",
+  "artifacts_checked": 18,
+  "independent_actual_review_hashes_checked": 4,
+  "scope": "Copied receipts and actual result/map files on Mac, not a repeat full-corpus byte scan."
+}

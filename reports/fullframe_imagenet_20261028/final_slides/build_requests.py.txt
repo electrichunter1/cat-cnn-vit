@@ -1,0 +1,201 @@
+"""Build native edits only after the final evidence bundle is independently clear.
+
+Run after duplicate-and-order-requests.json has been applied and a fresh complete
+native read saved as raw-six-slides.json. This script itself makes no cloud edit.
+"""
+import argparse
+import json
+from pathlib import Path
+
+W = Path(__file__).resolve().parent
+TASK = W.parents[1]
+REPO = Path('/Users/maxnguyen/Developer/cat-cnn-vit')
+NAVY = {'red': 37 / 255, 'green': 50 / 255, 'blue': 59 / 255}
+TEAL = {'red': 0, 'green': 122 / 255, 'blue': 128 / 255}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--evidence', type=Path, required=True)
+    args = parser.parse_args()
+    evidence = json.loads(args.evidence.read_text())
+    assert evidence['independent_final_evidence_passed'] is True
+    assert evidence['strict_eight_run_certificate_passed'] is True
+    assert evidence['all_row_cuda_replay_passed'] is True
+    assert evidence['paired_matrix_and_checkpoint_joins_passed'] is True
+    assert evidence['actual_maps_and_padding_audit_passed'] is True
+    raw = json.loads((W / 'raw-six-slides.json').read_text())
+    native = raw.get('structuredContent', raw)
+    order = json.loads((W / 'order.json').read_text())
+    assert [s['objectId'] for s in native['slides']] == order
+    slides = {s['objectId']: s for s in native['slides']}
+    elements = {e['objectId']: e for s in native['slides'] for e in s.get('pageElements', [])}
+    requests, images, speaker_notes = [], [], []
+
+    def add(key, **value):
+        requests.append({key: value})
+
+    def replace_text(oid, value, cell=None):
+        assert isinstance(value, str) and value.strip()
+        extra = {'cellLocation': cell} if cell is not None else {}
+        add('deleteText', objectId=oid, textRange={'type': 'ALL'}, **extra)
+        add('insertText', objectId=oid, insertionIndex=0, text=value, **extra)
+
+    def text_style(oid, pt, color=NAVY, bold=False, align='START', cell=None):
+        extra = {'cellLocation': cell} if cell is not None else {}
+        add('updateTextStyle', objectId=oid, textRange={'type': 'ALL'},
+            style={'fontFamily': 'Georgia', 'fontSize': {'magnitude': pt, 'unit': 'PT'},
+                   'foregroundColor': {'opaqueColor': {'rgbColor': color}}, 'bold': bold},
+            fields='fontFamily,fontSize,foregroundColor,bold', **extra)
+        add('updateParagraphStyle', objectId=oid, textRange={'type': 'ALL'},
+            style={'alignment': align, 'lineSpacing': 100,
+                   'spaceAbove': {'magnitude': 0, 'unit': 'PT'},
+                   'spaceBelow': {'magnitude': 0, 'unit': 'PT'}},
+            fields='alignment,lineSpacing,spaceAbove,spaceBelow', **extra)
+
+    def frame(oid, x, y, width, height):
+        size = elements[oid]['size']
+        def pt(dim):
+            return dim['magnitude'] / (12700 if dim['unit'] == 'EMU' else 1)
+        add('updatePageElementTransform', objectId=oid, applyMode='ABSOLUTE',
+            transform={'scaleX': width / pt(size['width']), 'scaleY': height / pt(size['height']),
+                       'translateX': x, 'translateY': y, 'unit': 'PT'})
+
+    def box(oid, value, x, y, width, height, pt=13, color=NAVY):
+        replace_text(oid, value)
+        frame(oid, x, y, width, height)
+        text_style(oid, pt, color)
+
+    def image(oid, path, x, y, width, height):
+        path = Path(path).resolve(strict=True)
+        frame(oid, x, y, width, height)
+        images.append({'path': str(path), 'request': {'replaceImage': {
+            'imageObjectId': oid, 'url': str(path), 'imageReplaceMethod': 'CENTER_INSIDE'}}})
+
+    def trim(page, keep):
+        for element in slides[page]['pageElements']:
+            if element['objectId'] not in keep:
+                add('deleteObject', objectId=element['objectId'])
+
+    def note(page, text):
+        replace_text(slides[page]['slideProperties']['notesPage']['notesProperties']['speakerNotesObjectId'], text)
+        speaker_notes.append((page, text))
+
+    def mapped(page, old):
+        return old if page in ('audit_20261028_1', 'audit_20261028_3') else page + '_' + old
+
+    def input_family(page, number, title, subtitle):
+        prefix = 'audit_20261028_1_'
+        def oid(suffix):
+            return mapped(page, prefix + suffix)
+        keep = {oid(k) for k in ('title', 'subtitle', 'baseline', 'next', 'footer')}
+        keep.add(mapped(page, 'scale_input128'))
+        trim(page, keep)
+        box(oid('title'), f'{number}. {title}', 32, 17, 656, 40, 30)
+        box(oid('subtitle'), subtitle, 32, 57, 656, 30, 12.5)
+        return oid
+
+    # 1. Scientific input illustration, independently bound to actual source.
+    page = order[0]
+    oid = input_family(page, 1, 'What I found—and changed',
+                       'The old provider cut away image edges. I now shrink the whole photo and pad the gaps.')
+    image('scale_input128', TASK / 'work/fullframe-preview/framing-comparison-129.png',
+          32, 91, 656, 656 * 702 / 2016)
+    box(oid('baseline'),
+        'CNN filters scan the canvas, then compress features into a 16 × 16 grid.\n'
+        'ViT uses all 64 tiles (16 × 16 pixels each), then mixes their information.',
+        32, 323, 656, 36, 12.5)
+    box(oid('next'), '128 × 128 means fewer color squares: less detail, but the full view is kept.',
+        32, 360, 656, 23, 12.5, TEAL)
+    box(oid('footer'), 'Same model architectures and frozen photo identities; full-frame inputs replace provider crops.',
+        32, 383, 656, 21, 9)
+    note(page, evidence['notes']['input'])
+
+    # 2. Authentic app screenshot and measured useful throughput.
+    page = order[1]
+    oid = input_family(page, 2, 'One project, two computers, one GPU',
+                       'GitHub keeps the work in sync. All eight corrected models trained on the Windows RTX 5070 Ti.')
+    shot = mapped(page, 'scale_input128')
+    image(shot, REPO / 'reports/fullframe_imagenet_20261028/figures/github-desktop-windows-completed-runs.jpg',
+          32, 106, 318, 318 * 688 / 996)
+    # Reuse a second image exemplar retained by this family only for this slide.
+    second = mapped(page, 'scale_vit64tiles')
+    requests[:] = [r for r in requests if r != {'deleteObject': {'objectId': second}}]
+    image(second, TASK / 'work/fullframe-final-figures/actual-million-throughput.png',
+          370, 106, 318, 318 * 720 / 972)
+    box(oid('baseline'), 'Pull → edit → commit → push → pull\non the other computer.',
+        32, 338, 318, 39, 12.5)
+    box(oid('next'), 'Measured on real million-photo epochs.\nSpeed is separate from recognition quality.',
+        370, 348, 318, 35, 12, TEAL)
+    box(oid('footer'), 'Three timed epochs per model at two workers. GPU busy is an observed reading, not a theoretical maximum.',
+        32, 383, 656, 21, 9)
+    note(page, evidence['notes']['gpu'])
+
+    # 3. Common-input control avoids conflating changed test pixels with gain.
+    page = order[2]
+    graph = evidence['comparison']
+    oid = input_family(page, 3, graph['title'], graph['subtitle'])
+    image(mapped(page, 'scale_input128'), graph['figure'], 32, 92, 656, 222)
+    box(oid('baseline'), graph['main_finding'], 32, 320, 656, 25, 13)
+    box(oid('next'), graph['limitation'], 32, 346, 656, 35, 11.5, TEAL)
+    box(oid('footer'), 'One seed; both training pipelines tested on the same 50,000 full-frame inputs. Scores at raw-logit argmax.',
+        32, 383, 656, 21, 9)
+    note(page, evidence['notes']['comparison'])
+
+    # 4. Preserve the user's native, editable prior-format table.
+    page = order[3]
+    prefix = page + '_'
+    box(prefix + 'title', '4. Results at every training size', 32, 17, 656, 40, 30)
+    box(prefix + 'subtitle', 'Corrected full-frame models · 50,000 test photos: 250 cats and 49,750 other labels.',
+        32, 57, 656, 25, 12.5)
+    rows = evidence['table_rows']
+    assert len(rows) == 9 and all(len(r) == 7 for r in rows)
+    assert rows[0] == ['Images', 'Model', 'Accuracy', 'Balanced acc.', 'Cat F1', 'Macro F1', 'ROC AUC']
+    for row_index, row in enumerate(rows):
+        for column_index, value in enumerate(row):
+            cell = {'rowIndex': row_index, 'columnIndex': column_index}
+            replace_text('scale_results_table', str(value), cell)
+            text_style('scale_results_table', 11, TEAL if row_index == 0 else NAVY,
+                       row_index == 0, 'CENTER', cell)
+    box(prefix + 'baseline', evidence['table_main_finding'], 32, 333, 656, 22, 11.5)
+    box(prefix + 'next',
+        'Balanced accuracy averages cat/non-cat recall. F1 balances misses and false alarms.\n'
+        'Macro F1 averages both classes. AUC measures ranking: 0.5 is chance; 1.0 is perfect.',
+        32, 355, 656, 32, 11.5, TEAL)
+    box(prefix + 'footer', 'Training cats: 5 / 50 / 500 / 5,000. Larger sets also received more updates; this is one seed and recipe.',
+        32, 381, 656, 22, 9)
+    note(page, evidence['notes']['table'])
+
+    # 5–6. Predeclared old failure cases; tell the actual new outcome.
+    for number, page, case_id in [(5, order[4], '2'), (6, order[5], '1340')]:
+        case = evidence['cases'][case_id]
+        def hid(old):
+            return mapped(page, old)
+        box(hid('audit_20261028_3_title'), f'{number}. {case["title"]}', 32, 15, 656, 37, 29)
+        box(hid('audit_20261028_3_subtitle'),
+            'Grad-CAM estimates CNN regions supporting “cat”. Rollout traces information\n'
+            'flow to the ViT summary; it is not cat-specific. Bright maps can still be wrong.',
+            32, 54, 656, 38, 12)
+        image(hid('audit_20261028_3_scaling_chart'), case['old_strip'], 110, 120, 500, 100)
+        image(hid('scale_heatmap_second'), case['new_strip'], 110, 249, 500, 100)
+        box(hid('scale_heatmap_caption1'), case['old_caption'], 32, 221, 656, 24, 11.5)
+        box(hid('scale_heatmap_caption2'), case['new_caption'], 32, 350, 656, 24, 11.5)
+        box(hid('audit_20261028_3_footer'),
+            'Hide a tile: red lowers the cat score; blue raises it. Padding is artificial. Masks and scores can mislead.',
+            32, 378, 656, 24, 10.5)
+        note(page, case['notes'])
+
+    (W / 'author-requests.json').write_text(json.dumps(requests, ensure_ascii=False, separators=(',', ':')))
+    (W / 'image-requests.json').write_text(json.dumps(images, ensure_ascii=False, indent=2))
+    notes_text = '# CNN and ViT — corrected full-photo results\n\n' + '\n\n'.join(
+        f'## Slide {i + 1}\n\n{text}' for i, (_, text) in enumerate(speaker_notes)) + '\n'
+    (W / 'speaker-notes.md').write_text(notes_text)
+    (W / 'prepared-authoring.json').write_text(json.dumps({
+        'prepared_only': True, 'requests': len(requests), 'images': len(images),
+        'native_revision': native['revisionId'], 'order': order,
+        'evidence_path': str(args.evidence.resolve()), 'cloud_mutations': 0}, indent=2))
+    print(json.dumps({'requests': len(requests), 'images': len(images), 'cloud_mutations': 0}))
+
+
+if __name__ == '__main__':
+    main()

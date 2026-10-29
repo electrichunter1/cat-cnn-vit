@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "native_presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "native_revision": "qjtcbkrr-Z16Hg",
+  "native_title": "FYS 54I Max Nguyen \u2014 CNN and ViT full-photo audit \u2014 six slides \u2014 October 29, 2026",
+  "slides": 6,
+  "native_editable_table_rows": 8,
+  "exact_table_readback": true,
+  "speaker_notes_all_six": true,
+  "all_six_final_pages_visually_inspected": true,
+  "final_render_dpi": 120,
+  "material_layout_repair": "White table-header text restored; six pages re-exported and re-inspected. Plain wording polished.",
+  "native_issue_checker_total_issues": 0,
+  "pdf_sha256": "97b83ef42b009b26ddd934feed88568a682eea88728320daa80f5a5a9f29b05b",
+  "pdf_bytes": 840648,
+  "scientific_evidence": {
+    "work/fullframe-final-artifact-audit.json": "b14e63b59eab31c142e7e771cdc72246faebea6ce7dabf2b2a73c24adc3f2c81",
+    "work/gpu-eight-quality-runs-independent-review.json": "82e0ff0aa198d268adf5efa58e461f41843eeda8cfcb5833dd3fa6d82bdcfbba",
+    "work/uncropped-source-audit/final-map-audit-2bfed5b/summary.json": "e8658f3147994e965557b618fc0de4d0464569530030deda2447954c1384a059"
+  },
+  "ready_for_slides_sha256": "dd482222669a5de4e08ce1c78bee84074896a9155cd54b796ceb8d4ceb2ddad8",
+  "maps_in_portable_gallery": 32,
+  "gallery_map_sha256": [
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000002.png",
+      "sha256": "38bbc268bf8cf5dd1fdb31eba23abb9d877d0333c7bdaa09425221ee38f93c04"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00001340.png",
+      "sha256": "d2b65fa92bbbf1f5eb16b26e394cd5ada46c22d53825d16f26a21d37c7496589"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000129.png",
+      "sha256": "97ed5258224969397c7933b95833e019076262b2ce634031a21993c813ef25f8"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000000.png",
+      "sha256": "557a5eda9ef212a921bc93c34b99ceca9c09e5647f5f499ef27dc17ee45b788b"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000732.png",
+      "sha256": "ac06a9c8570cb325ad2450f982192461f5dc3a0ee49e6e508b073d2822f2c899"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000001.png",
+      "sha256": "1b8a35663fb50ec678037f9aeb3f3c332094e949d72b793ab349499157572339"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000003.png",
+      "sha256": "02965e562c98d65fbca62b7ae5f5195985adb180d4bc03057573a7c1c3a1470e"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-full_frame/example_00000004.png",
+      "sha256": "989df0364886c7a7cc827e4d3d28b7e73dfc2bcf95c74f252167791a84d8cad1"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000002.png",
+      "sha256": "0e4e15912a6ff030cfb316c8f1b16b9f808c3c10ba839e1fd1063393fba12c0d"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00001340.png",
+      "sha256": "453f4dbf73f6db922907ba8511fee77393d97fa728ad02a4efbc01eb68b5c198"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000129.png",
+      "sha256": "f739637bcf04ec9bcb6b0117382921d58dc4d7c76d37acadb701e7b46da7f30e"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000000.png",
+      "sha256": "3f162c85dce1eb86cb06124bdcfb2149b6e871d63855168d8d46df27601d705f"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000732.png",
+      "sha256": "abefdf5b3c24fecc0857be628ffb0220e23b1594da4945d51efd18ef2357ebeb"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000001.png",
+      "sha256": "0b80081ebaa53763348c21ea4d42261dbf6e0f3fbc7a92551cc7c826e5feaf4a"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000003.png",
+      "sha256": "924d589d483b100efebb9308489953c3ef18d34c3bae32762055c332e5b75215"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-crop/example_00000004.png",
+      "sha256": "28f3ac08c4ae803b8eebdcbd040e8e128d097c3d3351b58e18dd1fc93c62e574"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000002.png",
+      "sha256": "a890140eeba13dd930abcb9a3358854895f5f6880bafeb1a59173d1ad7ae516f"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00001340.png",
+      "sha256": "adb17f6ae1563ae1d9de6e469b8f1ede08de2c27cca8ed6d22376d2e4b291cfa"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000129.png",
+      "sha256": "379f5d8fa2c0155c01575797ddfe84bc022a16acfd9b35391e5497fc13572731"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000000.png",
+      "sha256": "d0cc9f3d658005dffde695d1e08b8416f7b37b137434cde070fe3e0ed91dbdc8"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000732.png",
+      "sha256": "841305d619578e973f3c37cc00c466fadafae404ba69132de03f672ff8e46f07"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000001.png",
+      "sha256": "df7db490d2e14c9c2aab61bf5d4db4c4cb737ae5aa34b2a3837fd13617bf90be"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000003.png",
+      "sha256": "109c6b4b01f472e6c834d2fc062fdc7e815de682cc0caf36dd00148fe77d483e"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-crop_tested-full_frame/example_00000004.png",
+      "sha256": "32cb76977ee319dd33d1a454c424c078b32d218804c24ce5ad4fbcbbf29df0db"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000002.png",
+      "sha256": "c684d6ed29c65d6218e40e56d994a2d8161a53b37ed2a1b5174e436732cf17ff"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00001340.png",
+      "sha256": "78365bf04efbc70cf43fc90a4a098ce2ef74f1f8a21c885770cc64149902c114"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000129.png",
+      "sha256": "dc4cf819ec0b246f6646a25142508d55780e5ab470b60286f635ab5663ae4816"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000000.png",
+      "sha256": "9d2acc6a01e2650220e5ce0df8ae78a394d54cd2f028fb214ec7b1324414739c"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000732.png",
+      "sha256": "d591523dc9fcb336de1fd625b2927837f00a212e14e1343f5163a448354de422"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000001.png",
+      "sha256": "82ca11e02b3d1fe53f865171f187a4f9749e013d1b4685f51bc9ae6c5b14f478"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000003.png",
+      "sha256": "2293ae47b54a16ed98a1ccc51e6a6cbba744d7ddc7678a33583d8246eda76047"
+    },
+    {
+      "path": "full-photo-heatmaps/trained-full_frame_tested-crop/example_00000004.png",
+      "sha256": "225dc61f38cc38293dc0b97c8f6a48215ae8632e1772adecd655fadd3f38fe90"
+    }
+  ],
+  "both_computer_final_verification": "pending_windows_pull_and_hash_readback"
+}

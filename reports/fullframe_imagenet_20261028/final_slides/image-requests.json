@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-preview/framing-comparison-129.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "scale_input128",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-preview/framing-comparison-129.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/figures/github-desktop-windows-completed-runs.jpg",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "fullframe_workflow_scale_input128",
+        "url": "/Users/maxnguyen/Developer/cat-cnn-vit/reports/fullframe_imagenet_20261028/figures/github-desktop-windows-completed-runs.jpg",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/actual-million-throughput.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "fullframe_workflow_scale_vit64tiles",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/actual-million-throughput.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/common-fullframe-quality-change.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "fullframe_comparison_scale_input128",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/common-fullframe-quality-change.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-crop-native-strip.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "audit_20261028_3_scaling_chart",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-crop-native-strip.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-full_frame-native-strip.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "scale_heatmap_second",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-2-full_frame-native-strip.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-crop-native-strip.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "fullframe_catcase_audit_20261028_3_scaling_chart",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-crop-native-strip.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  },
+  {
+    "path": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-full_frame-native-strip.png",
+    "request": {
+      "replaceImage": {
+        "imageObjectId": "fullframe_catcase_scale_heatmap_second",
+        "url": "/Users/maxnguyen/Documents/Codex/2026-10-28/my-first-year-7-on-running/work/fullframe-final-figures/matched-1340-full_frame-native-strip.png",
+        "imageReplaceMethod": "CENTER_INSIDE"
+      }
+    }
+  }
+]

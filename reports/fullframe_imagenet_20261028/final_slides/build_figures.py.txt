@@ -1,0 +1,159 @@
+"""Render real paired-control metrics and stored map arrays; never train or infer."""
+import hashlib
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.colors import TwoSlopeNorm
+from matplotlib.patches import Rectangle
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+W = Path(__file__).resolve().parent
+TASK = W.parents[1]
+REPO = Path('/Users/maxnguyen/Developer/cat-cnn-vit')
+REPORT = REPO / 'reports/fullframe_imagenet_20261028'
+OUT = TASK / 'work/fullframe-final-figures'
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['Georgia', 'DejaVu Serif'],
+                     'text.color': '#25323b', 'axes.labelcolor': '#25323b',
+                     'xtick.color': '#25323b', 'ytick.color': '#25323b'})
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def read(path):
+    def bad(value):
+        raise ValueError(value)
+    return json.loads(Path(path).read_text(), parse_constant=bad)
+
+
+def bound(base, ref):
+    path = (base / ref['path']).resolve()
+    assert path.is_file() and sha(path) == ref['sha256'], path
+    return path
+
+
+def normalize(a):
+    a = np.asarray(a, dtype=np.float32)
+    assert np.isfinite(a).all()
+    return (a - a.min()) / max(float(a.max() - a.min()), 1e-12)
+
+
+def strip(npz_path, output):
+    with np.load(npz_path, allow_pickle=False) as z:
+        a = {k: z[k] for k in z.files}
+    rgb = a['input_rgb_uint8']
+    assert rgb.shape == (3, 128, 128) and rgb.dtype == np.uint8
+    cam = normalize(a['cnn_gradcam'])
+    cam = F.interpolate(torch.tensor(cam)[None, None], size=(128, 128),
+                        mode='bilinear', align_corners=False)[0, 0].numpy()
+    rollout = normalize(a['vit_rollout'])
+    masks = [a[k + '_occlusion'] for k in ('cnn', 'vit')]
+    assert all(m.shape == (8, 8) and np.isfinite(m).all() for m in masks)
+    assert rollout.shape == (8, 8)
+    limit = max(float(np.abs(m).max()) for m in masks) or .01
+    fig = plt.figure(figsize=(16, 3.2), facecolor='white')
+    axes = [fig.add_axes([i / 5, 0, 1 / 5, 1]) for i in range(5)]
+    for ax in axes:
+        ax.imshow(rgb.transpose(1, 2, 0))
+        ax.set_aspect('equal')
+        ax.axis('off')
+    axes[1].imshow(cam, cmap='inferno', alpha=.55, vmin=0, vmax=1)
+    axes[2].imshow(rollout, extent=(-.5, 127.5, 127.5, -.5),
+                   cmap='inferno', alpha=.55, vmin=0, vmax=1, interpolation='nearest')
+    for ax, mask in zip(axes[3:], masks):
+        ax.imshow(mask, extent=(-.5, 127.5, 127.5, -.5), cmap='RdBu_r', alpha=.7,
+                  norm=TwoSlopeNorm(vmin=-limit, vcenter=0, vmax=limit), interpolation='nearest')
+    rect = a.get('content_rect_xyxy')
+    if rect is not None:
+        left, top, right, bottom = map(int, rect)
+        if (left, top, right, bottom) != (0, 0, 128, 128):
+            for ax in axes:
+                ax.add_patch(Rectangle((left - .5, top - .5), right - left, bottom - top,
+                                       fill=False, edgecolor='cyan', linewidth=1.3, linestyle='--'))
+    fig.savefig(output, dpi=160)
+    plt.close(fig)
+    return {'source_arrays': str(npz_path), 'source_sha256': sha(npz_path),
+            'output': str(output), 'output_sha256': sha(output),
+            'input_pixel_sha256': hashlib.sha256(rgb.tobytes()).hexdigest(),
+            'occlusion_shared_symmetric_limit': limit,
+            'content_rect_xyxy': None if rect is None else rect.tolist(),
+            'display_scope': 'Actual stored arrays. CAM/rollout each min-max normalized; masking shares a symmetric CNN/ViT scale within this row. Separate rows may have different scales. No model inference or map alteration.'}
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    matrix_root = REPORT / 'paired-preprocessing-matrix'
+    ready_path = matrix_root / 'ready-for-review.json'
+    ready = read(ready_path)
+    assert ready['passed'] is True and ready['complete'] is True and ready['ready_for_review'] is True
+    manifest_path = bound(matrix_root, ready['matrix'])
+    matrix = read(manifest_path)
+    assert len(matrix['cells']) == 8 and matrix['cells'] == ready['cells']
+    values = {}
+    for c in matrix['cells']:
+        path = bound(matrix_root, c['metrics'])
+        metrics = read(path)
+        assert metrics['images'] == 50000 and metrics['cat_count'] == 250 and metrics['negative_count'] == 49750
+        values[c['model'], c['trained_on'], c['tested_on']] = metrics
+    assert len(values) == 8
+    old = np.array([values[m, 'crop', 'full_frame']['balanced_accuracy'] * 100 for m in ('cnn', 'vit')])
+    new = np.array([values[m, 'full_frame', 'full_frame']['balanced_accuracy'] * 100 for m in ('cnn', 'vit')])
+    assert np.isfinite(old).all() and np.isfinite(new).all()
+    fig, ax = plt.subplots(figsize=(11, 3.72))
+    fig.subplots_adjust(left=.095, right=.99, top=.85, bottom=.14)
+    x = np.arange(2)
+    bars = [ax.bar(x - .17, old, .30, color='#b9c6cb', label='Old: trained on crops'),
+            ax.bar(x + .17, new, .30, color='#007a80', label='Corrected: trained on full photos')]
+    for containers in bars:
+        for b in containers:
+            ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.2,
+                    f'{b.get_height():.1f}%', ha='center', va='bottom', fontsize=16)
+    ax.set_ylim(0, 105)
+    ax.set_yticks([0, 25, 50, 75, 100], ['0%', '25%', '50%', '75%', '100%'], fontsize=13)
+    ax.set_ylabel('Balanced accuracy', fontsize=15)
+    ax.set_xticks(x, ['CNN', 'ViT'], fontsize=17)
+    ax.axhline(50, ls='--', color='#7652a3', linewidth=1.2, zorder=0)
+    ax.text(.98, 48.5, 'Always “not cat”: 50%', transform=ax.get_yaxis_transform(),
+            ha='right', va='top', fontsize=11, color='#7652a3',
+            bbox={'facecolor': 'white', 'alpha': .9, 'edgecolor': 'none', 'pad': 2})
+    ax.legend(loc='lower left', bbox_to_anchor=(0, 1.01), ncol=2, frameon=False, fontsize=13)
+    ax.grid(axis='y', color='#dce4e7', linewidth=.7)
+    ax.set_axisbelow(True)
+    for side in ('top', 'right'):
+        ax.spines[side].set_visible(False)
+    for side in ('left', 'bottom'):
+        ax.spines[side].set_color('#aabac1')
+    graph = OUT / 'common-fullframe-quality-change.png'
+    fig.savefig(graph, dpi=220)
+    plt.close(fig)
+    proof = {'matrix_sha256': sha(manifest_path), 'ready_sha256': sha(ready_path),
+             'graph': str(graph), 'graph_sha256': sha(graph),
+             'basis': 'All four compared models use one-million-image training pools and the identical50000full-frame test inputs; old/current numerical and training-input differences remain.',
+             'models': {m: {'old_crop_trained': float(old[i]), 'new_fullframe_trained': float(new[i]),
+                            'change_percentage_points': float(new[i] - old[i])} for i, m in enumerate(('cnn', 'vit'))},
+             'all_eight_cell_metrics': [{'model': m, 'trained_on': t, 'tested_on': i, 'metrics': v}
+                                        for (m, t, i), v in values.items()], 'heatmap_strips': []}
+    for domain in ('crop', 'full_frame'):
+        folder = REPORT / f'explanations_trained-{domain}_tested-{domain}'
+        method = read(folder / 'methods_and_equivalence.json')
+        assert method['selected_cache_indices_in_order'][:2] == [2, 1340]
+        for index in (2, 1340):
+            row = next(r for r in method['selected_examples'] if r['index'] == index)
+            npz = folder / row['arrays']
+            output = OUT / f'matched-{index}-{domain}-native-strip.png'
+            proof['heatmap_strips'].append({'domain': domain, 'case': index,
+                                           'method_sha256': sha(folder / 'methods_and_equivalence.json'),
+                                           **strip(npz, output)})
+    (OUT / 'paired-quality-and-map-figure-evidence.json').write_text(json.dumps(proof, indent=2, allow_nan=False) + '\n')
+    print(json.dumps({'models': proof['models'], 'actual_array_strips': len(proof['heatmap_strips']),
+                      'scope': 'Local candidate figures; independent actual-results/map review still required before delivery.'}))
+
+
+if __name__ == '__main__':
+    main()

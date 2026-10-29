@@ -1,0 +1,167 @@
+"""Package the inspected native export, actual maps and independent evidence."""
+import hashlib
+import html
+import json
+import shutil
+from pathlib import Path
+
+W = Path(__file__).resolve().parent
+TASK = W.parents[1]
+OUT = TASK / 'outputs'
+REPO = Path('/Users/maxnguyen/Developer/cat-cnn-vit')
+REPORT = REPO / 'reports/fullframe_imagenet_20261028'
+DEST = REPORT / 'final_slides'
+DEST.mkdir(exist_ok=True)
+def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def read(p): return json.loads(Path(p).read_text())
+evidence = read(W/'verified-slide-evidence.json')
+native = read(W/'native-final.json')['structuredContent']
+assert len(native['slides']) == 6
+table = next(e['table'] for s in native['slides'] for e in s['pageElements'] if e['objectId']=='scale_results_table')
+actual = [[''.join(t.get('textRun',{}).get('content','') for t in c['text']['textElements']).strip()
+           for c in r['tableCells']] for r in table['tableRows']]
+assert actual == evidence['table_rows']
+assert read(W/'output-issues.json')['summary']['totalIssues'] == 0
+pdf = OUT/'CNN-ViT-Full-Photo-Six-Slides.pdf'
+shutil.copy2(W/'render-final/presentation.pdf',pdf)
+notes = OUT/'CNN-ViT-Full-Photo-Speaker-Notes.md'
+shutil.copy2(W/'speaker-notes.md',notes)
+
+historical = OUT/'gallery-cropped-baseline.html'
+if not historical.exists():
+    text=(OUT/'gallery.html').read_text()
+    text=text.replace('Correction in progress:', 'Historical snapshot:')
+    text=text.replace('The original-photo download and final checks are running on Windows; corrected training results and heatmaps will follow.',
+                      'The corrected full-photo work is now complete. <a href="gallery.html">Open the corrected results and maps</a>.')
+    text=text.replace('href="https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit">Open the previous cropped-baseline slides',
+                      'href="CNN-ViT-Three-Slides.pdf">Open the preserved cropped-baseline PDF')
+    historical.write_text(text)
+
+head='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNN and ViT — corrected full-photo results</title><style>
+body{font:17px/1.5 system-ui;max-width:1500px;margin:32px auto;padding:0 24px;background:#faf9f6;color:#25323b}
+h1,h2{font-family:Georgia,serif}a{color:#007a80}p{max-width:1100px}figure{margin:22px 0;padding:16px;background:white;border:1px solid #ddd}
+img{width:100%;height:auto}select{font:inherit;padding:10px;max-width:100%}section[hidden]{display:none}figcaption{margin-top:8px}small{color:#475760}</style>
+<h1>CNN and ViT: corrected full-photo results</h1>
+<p><a href="https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit">Open the final six slides</a> ·
+<a href="CNN-ViT-Full-Photo-Six-Slides.pdf">Download PDF</a> · <a href="CNN-ViT-Full-Photo-Speaker-Notes.md">Speaker notes</a> ·
+<a href="https://github.com/electrichunter1/cat-cnn-vit">GitHub project</a></p>
+<p>All eight corrected runs finished on the Windows RTX 5070 Ti GPU: CNN and ViT at 1,000, 10,000, 100,000 and 1,000,000 distinct training photos.
+On the same full-photo test inputs, the million-photo CNN changed from 75.30% to 78.89% balanced accuracy (+3.59 points); ViT changed from 70.66% to 69.81% (−0.85 points).
+Keeping the full view is a data correction, not a guarantee of higher accuracy. The historical crop-native scores are preserved separately.</p>
+<p>Grad-CAM estimates CNN regions supporting the cat decision. Attention rollout traces information flow to the ViT summary and is not cat-specific.
+Hiding one tile: red lowers the cat score; blue raises it. Cyan outlines the photo inside artificial padding. Separate maps have separate display scales.
+Scores are uncalibrated, masks can create artifacts, and the eight preselected examples are illustrative rather than representative.</p>
+<label for="view"><strong>Training and input view: </strong></label><select id="view" onchange="for(const s of document.querySelectorAll('section[data-view]'))s.hidden=s.dataset.view!==this.value">
+'''
+combos=[('full_frame','full_frame','Corrected training + full-photo inputs'),
+        ('crop','crop','Previous training + cropped inputs'),
+        ('crop','full_frame','Previous training + full-photo inputs (control)'),
+        ('full_frame','crop','Corrected training + cropped inputs (control)')]
+text=head+''.join(f'<option value="{t}-{i}">{html.escape(label)}</option>' for t,i,label in combos)+'</select>'
+map_copies=[]
+for pos,(trained,tested,label) in enumerate(combos):
+    folder=REPORT/f'explanations_trained-{trained}_tested-{tested}'
+    method=read(folder/'methods_and_equivalence.json')
+    relative=Path('full-photo-heatmaps')/f'trained-{trained}_tested-{tested}'
+    (OUT/relative).mkdir(parents=True,exist_ok=True)
+    text+=f'<section data-view="{trained}-{tested}"'+(' hidden' if pos else '')+f'><h2>{html.escape(label)}</h2>'
+    for row in method['selected_examples']:
+        source=folder/row['figure'];target=OUT/relative/row['figure'];shutil.copy2(source,target)
+        truth='cat' if row['target'] else 'other primary class'
+        caption=f'Photo {row["index"]} · Ground-truth label: {truth}. '
+        for m,title in [('cnn','CNN'),('vit','ViT')]:
+            predicted='cat' if row[m+'_live_prediction'] else 'not cat'
+            correct='correct' if row[m+'_live_prediction']==row['target'] else 'wrong'
+            caption+=f'{title}: {predicted} ({correct}); cat score {row[m+"_live_cat_score"]*100:.2f}%. '
+        text+=f'<figure><img loading="lazy" src="{(relative/row["figure"]).as_posix()}" alt="{html.escape(caption,quote=True)}"><figcaption>{html.escape(caption)}</figcaption></figure>'
+        map_copies.append({'path':str(relative/row['figure']),'sha256':sha(target)})
+    text+='</section>'
+text+='''<p><a href="gallery-cropped-baseline.html">Preserved cropped-baseline gallery</a> ·
+<a href="https://docs.google.com/presentation/d/17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU/edit">Earlier progress snapshot</a></p>
+<p><small>One seed and fixed recipe. Five domestic-cat primary labels versus other classes; other labels do not verify absence of incidental cats.
+The official test includes 250 cats and 49,750 negatives. Exact duplicate handling was checked; near duplicates were not assessed.</small></p></html>'''
+(OUT/'gallery.html').write_text(text)
+(OUT/'full-photo-heatmaps.html').write_text(text)
+
+matrix=read(REPORT/'plain-results-for-slides.json')
+summary='''# CNN and ViT: what changed and what the experiment found
+
+The input bug was upstream: the old provider had already center-cropped photographs. The replacement shrinks the entire original photo to fit a128×128 canvas, preserving aspect ratio and filling the remaining bands with a fixed mean color. This retains the scene but reduces detail. The CNN scans all pixels; the ViT uses all64 tiles, not only a center16×16 crop.
+
+All eight fresh experiments ran on the Windows RTX5070Ti. Original filenames, labels, exact-duplicate exclusions and frozen training/reserve IDs were checked. The same1k/10k/100k/1m pools contained5/50/500/5000 domestic-cat labels. One million images is not one million cats.
+
+On identical full-photo test inputs, the million-photo CNN improved75.30→78.89% balanced accuracy (+3.59 percentage points); ViT fell70.66→69.81% (−0.85 points). Comparing each pipeline on its own native test view instead gives79.67→78.89% CNN and73.46→69.81% ViT. The correction therefore does not establish an overall accuracy win. Framing, interpolation/encoding and numerical policy also changed; one seed does not isolate causes.
+
+## Corrected results, same50,000 test photos
+
+'''
+summary+='| '+' | '.join(evidence['table_rows'][0])+' |\n|'+'|'.join(['---']*7)+'|\n'
+summary+=''.join('| '+' | '.join(row)+' |\n' for row in evidence['table_rows'][1:])
+summary+='''
+Balanced accuracy averages cat recall and non-cat recall. Accuracy alone is misleading: always predicting not cat achieves99.5% here. At1m, only1.80% of CNN cat flags and1.11% of ViT cat flags are correct because false alarms are common among49,750 negatives. Scores are uncalibrated.
+
+The preselected dog and desk-cat failures remain wrong for both models. Grad-CAM can highlight an animal's head while the decision is wrong. Attention rollout is class-agnostic routing. For the missed-cat ViT, hiding a body tile increases the cat score29.96→40.33%; hiding a desk tile reduces it29.96→19.23%. The evidence mixes animal and context. Their errors are not explained simply by attention to padding: the two corrected ViT padding-routing shares are4.01% and2.89% versus25% canvas padding. These are illustrative diagnostics, not prevalence or causal localization measurements.
+
+Independent agents checked source/preprocessing, all132 executable files, training/selection/optimizer/coverage logic, GPU timing, all8 saved prediction sets and actual CUDA replays, all8 paired control cells, and32 actual map arrays. Each50k CUDA replay checked196 finite FP32 raw-logit batches and reproduced decisions and scores exactly. Maps reproduce stored attention and native forwards within the original tolerance.
+
+Million-photo jobs took17.00 minutes CNN and8.08 minutes ViT including validation/checkpoints/testing. Whole-job device GPU sample medians were97%/87%; measured utilization is not proof of theoretical maximum efficiency. All real training and explanation inference were on Windows.
+
+The remaining scientific limitations are class imbalance, small from-scratch architectures, reduced object detail at128pixels, one seed and fixed recipe, exact-duplicate rather than near-duplicate control, possible incidental cats in negative-label scenes, artificial masking, and uncalibrated scores. More targeted cat data, higher resolution, pretrained weights or validation-selected threshold/recipe changes would need separately labeled experiments; those improvements are not claimed as completed here.
+
+The original cropped runs and progress snapshot are preserved. Four generated README text files are normalized from WindowsCRLF to GitLF; their exactCRLF reconstructions match the Windows receipt. All scientific artifact hashes match directly. No Mac corpus byte rescan or Mac training is claimed.
+
+Final native slides: https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit
+Repository: https://github.com/electrichunter1/cat-cnn-vit
+'''
+(OUT/'CNN-ViT-Full-Photo-Results.md').write_text(summary)
+(OUT/'CNN-ViT-Full-Photo-Results.json').write_text(json.dumps({'table_rows':evidence['table_rows'],
+    'actual_results':evidence['table_actual_details'],'all_eight_paired_cells':matrix['all_eight_matrix_cells'],
+    'same_input_comparison':matrix['primary_same_input_comparison']},indent=2)+'\n')
+
+for source,name in [(pdf,'Full-Photo-Six-Slides.pdf'),(notes,'speaker-notes.md'),
+                    (OUT/'CNN-ViT-Full-Photo-Results.md','results-summary.md'),
+                    (OUT/'CNN-ViT-Full-Photo-Results.json','results.json')]:shutil.copy2(source,DEST/name)
+for name in ('native-final.json','verified-slide-evidence.json','output-issues.json','author-requests.json',
+             'image-requests.json','layout-repair-requests.json','windows-ready-root-hash-check.json'):
+    shutil.copy2(W/name,DEST/name)
+for name in ('build_evidence.py','build_figures.py','build_requests.py','package_deliverables.py'):
+    shutil.copy2(W/name,DEST/(name+'.txt'))
+for sub in ('figures','slide-previews','independent-reviews'): (DEST/sub).mkdir(exist_ok=True)
+for source in (TASK/'work/fullframe-final-figures').glob('*'):
+    if source.is_file(): shutil.copy2(source,DEST/'figures'/source.name)
+for source in (W/'render-final').glob('slide-*.png'):shutil.copy2(source,DEST/'slide-previews'/source.name)
+review_sources=[TASK/'work/fullframe-final-artifact-audit.md',TASK/'work/fullframe-final-artifact-audit.json',
+                TASK/'work/gpu-eight-quality-runs-independent-review.md',TASK/'work/gpu-eight-quality-runs-independent-review.json',
+                TASK/'work/uncropped-source-audit/FINAL-ACTUAL-MAP-PADDING-REVIEW.md',
+                TASK/'work/uncropped-source-audit/final-map-audit-2bfed5b/summary.json']
+for source in review_sources:shutil.copy2(source,DEST/'independent-reviews'/source.name)
+gallery_dest=DEST/'gallery';gallery_dest.mkdir(exist_ok=True)
+shutil.copytree(OUT/'full-photo-heatmaps',gallery_dest/'full-photo-heatmaps',dirs_exist_ok=True)
+shutil.copy2(OUT/'full-photo-heatmaps.html',gallery_dest/'index.html')
+# Keep the report gallery's navigation portable inside the repository.
+p=gallery_dest/'index.html';s=p.read_text().replace('href="CNN-ViT-Full-Photo-Six-Slides.pdf"','href="../Full-Photo-Six-Slides.pdf"').replace('href="CNN-ViT-Full-Photo-Speaker-Notes.md"','href="../speaker-notes.md"').replace('href="gallery-cropped-baseline.html"','href="../../../imagenet128_scale_20261028/Seminar-Three-Slides.pdf"');p.write_text(s)
+
+verification={'passed':True,'native_presentation_id':native['presentationId'],'native_revision':native['revisionId'],
+    'native_title':native['title'],'slides':6,'native_editable_table_rows':8,'exact_table_readback':True,
+    'speaker_notes_all_six':True,'all_six_final_pages_visually_inspected':True,'final_render_dpi':120,
+    'material_layout_repair':'White table-header text restored; six pages re-exported and re-inspected. Plain wording polished.',
+    'native_issue_checker_total_issues':0,'pdf_sha256':sha(pdf),'pdf_bytes':pdf.stat().st_size,
+    'scientific_evidence':evidence['review_sha256'],'ready_for_slides_sha256':evidence['ready_for_slides_sha256'],
+    'maps_in_portable_gallery':len(map_copies),'gallery_map_sha256':map_copies,
+    'both_computer_final_verification':'pending_windows_pull_and_hash_readback'}
+(W/'verification.json').write_text(json.dumps(verification,indent=2)+'\n')
+(DEST/'verification.json').write_text(json.dumps(verification,indent=2)+'\n')
+(DEST/'README.md').write_text('''# Corrected full-photo CNN and ViT final slides
+
+Six native editable slides with actual input comparison, Windows GitHub Desktop screenshot, measured GPU throughput, common-full-input quality graph, eight-row result table and two predeclared failure-case heatmaps. All six PDF pages were rendered and visually inspected; exact native table and notes were read back. See verification.json and independent-reviews/ for evidence and limits.
+
+Native deck: https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit
+
+Full-Photo-Six-Slides.pdf is the final export. speaker-notes.md explains preprocessing, training, metrics, all2×2control cells, maps, padding diagnostics and limitations. gallery/index.html opens32actual heatmaps offline. Previous cropped runs and the separate progress snapshot are preserved.
+
+Scientific source executables remain the original132 frozen files. Authoring helper snapshots use.py.txt as documentary sources and were not part of model training. Four generated model-map README files underwent documentedCRLF/LFtext normalization; scientific artifacts match directly.
+''')
+manifest={str(p.relative_to(DEST)):sha(p) for p in sorted(DEST.rglob('*')) if p.is_file() and p.name!='files.json'}
+(DEST/'files.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print(json.dumps({'pdf':str(pdf),'sha256':sha(pdf),'slides':6,'gallery_maps':len(map_copies),'report_files':len(manifest)}))

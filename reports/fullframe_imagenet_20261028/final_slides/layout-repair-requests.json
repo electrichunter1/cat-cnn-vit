@@ -1,0 +1,252 @@
+[
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 0
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 1
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 2
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 3
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 4
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 5
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "scale_results_table",
+      "cellLocation": {
+        "rowIndex": 0,
+        "columnIndex": 6
+      },
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 1,
+              "green": 1,
+              "blue": 1
+            }
+          }
+        },
+        "bold": true
+      },
+      "fields": "foregroundColor,bold"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "audit_20261028_1_footer",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "audit_20261028_1_footer",
+      "insertionIndex": 0,
+      "text": "Both models kept the same design and training-photo lists; the input now keeps the full scene."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "fullframe_workflow_audit_20261028_1_footer",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "fullframe_workflow_audit_20261028_1_footer",
+      "insertionIndex": 0,
+      "text": "Actual 1m jobs: CNN 17.0 min; ViT 8.1 min, including validation and testing. GPU busy is measured use, not a maximum."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "fullframe_comparison_audit_20261028_1_next",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "fullframe_comparison_audit_20261028_1_next",
+      "insertionIndex": 0,
+      "text": "Keeping the full view shrinks object detail. One seed; image formatting and arithmetic settings also changed."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "fullframe_comparison_audit_20261028_1_footer",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "fullframe_comparison_audit_20261028_1_footer",
+      "insertionIndex": 0,
+      "text": "One seed; both training pipelines tested on the same 50,000 full-photo inputs. The higher class score determines the label."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "audit_20261028_2_baseline",
+      "textRange": {
+        "type": "ALL"
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "audit_20261028_2_baseline",
+      "insertionIndex": 0,
+      "text": "Always “not cat”: 99.5% accuracy. At 1m, correct cat flags: CNN 1.80%; ViT 1.11%."
+    }
+  }
+]

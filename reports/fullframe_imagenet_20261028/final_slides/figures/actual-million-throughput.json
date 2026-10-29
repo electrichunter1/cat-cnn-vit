@@ -1,0 +1,18 @@
+{
+  "source_sha256": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+  "rows": [
+    {
+      "model": "cnn",
+      "images_per_second": 9843.144676285963,
+      "gpu_busy_percent": 97.0,
+      "epoch_seconds": 101.59354889999668
+    },
+    {
+      "model": "vit",
+      "images_per_second": 21243.12178253542,
+      "gpu_busy_percent": 87.0,
+      "epoch_seconds": 47.074060500002815
+    }
+  ],
+  "scope": "Median of three complete million-photo TRAIN epochs per model,2workers. Startup excluded and separately measured. GPU busy shown as median of per-trial medians. Performance models discarded; this is not final model quality or theoretical maximum."
+}
