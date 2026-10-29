@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:48:02.495156+00:00",
+  "checked_at_utc": "2026-10-29T03:51:41.133179+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -199,7 +199,7 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "eight_quality_runs_complete_postrun_producers_running",
+    "stage": "all_training_and_producers_complete_external_reviews_pending",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
@@ -264,7 +264,10 @@
     "execution_receipt": "postrun-execution-receipt.json",
     "launch_attestation": "postrun-launch-attestation.json",
     "stage_at_launch": "all_row_cuda_replay",
-    "current_stage": "paired_matrix"
+    "current_stage": "producers_complete_external_reviews_pending",
+    "passed": true,
+    "complete": true,
+    "execution_receipt_sha256": "46e2d06c64deb0ab8fab813155b7dc4b8c00bb131602d7395c67127f219a2f26"
   },
   "eight_run_saved_artifact_review": {
     "path": "eight-run-saved-training-review.json",
@@ -304,5 +307,32 @@
     "capture_receipt": "figures/github-desktop-windows-completed-runs.capture.json",
     "scope": "Genuine unmodified Windows GitHubDesktop screenshot of private cat-cnn-vit/main and completed8job commit628b78f, withactualViT1m result.json. Does not itself certify final audits."
   },
-  "ready_for_slides": false
+  "ready_for_slides": false,
+  "paired_matrix_actual": {
+    "ready_receipt": "paired-preprocessing-matrix/ready-for-review.json",
+    "sha256": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
+    "passed": true,
+    "complete": true,
+    "cells": 8,
+    "same_selected_checkpoint_sha_joins_passed": true,
+    "external_quality_review": "in progress"
+  },
+  "paired_explanation_actual": {
+    "combinations": 4,
+    "cases_per_combination": 8,
+    "fixed_indices": [
+      2,
+      1340,
+      129,
+      0,
+      732,
+      1,
+      3,
+      4
+    ],
+    "fullframe_padding_visible": true,
+    "producer_equivalence_passed": true,
+    "parent_viewed_fullframe_slide_cases_and_prior_model_same_input_controls": true,
+    "independent_actual_reviews": "Two final full-result reviewers and an additional spatial reviewer active."
+  }
 }

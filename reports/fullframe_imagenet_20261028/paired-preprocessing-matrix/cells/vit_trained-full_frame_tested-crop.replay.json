@@ -1,0 +1,64 @@
+{
+  "model": "vit",
+  "trained_on": "full_frame",
+  "tested_on": "crop",
+  "training_images": 1000000,
+  "rows": 50000,
+  "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+  "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+  "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+  "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+  "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+  "cross_preprocessing_override": true,
+  "execution_semantics": {
+    "version": "exact_gelu_ieee_v1",
+    "mha_fastpath_enabled": false,
+    "gelu_approximation": "none",
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false
+  },
+  "generation_raw_logit_validation": {
+    "batches_checked": 196,
+    "all_finite": true,
+    "dtype": "float32",
+    "shape": "[batch,2]",
+    "validation_point": "before loss, softmax and argmax"
+  },
+  "generation_execution_policy": {
+    "mha_fastpath_enabled": false,
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false,
+    "precision": "float32",
+    "batch_size": 256
+  },
+  "same_input_original_csv_comparison": null,
+  "schema_version": "prediction_replay_v1",
+  "device": "cuda",
+  "decision_rule": "raw_logit_argmax",
+  "predictions_sha256": "2516db251da580861f4285aeda308fd8791053f1f05ab2606233d3d53de4bc59",
+  "batch_size": 256,
+  "workers": 2,
+  "raw_logit_validation": {
+    "batches_checked": 196,
+    "all_finite": true,
+    "dtype": "float32",
+    "shape": "[batch,2]",
+    "validation_point": "before loss, softmax and argmax"
+  },
+  "actual_execution_policy": {
+    "mha_fastpath_enabled": false,
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false,
+    "precision": "float32",
+    "batch_size": 256
+  },
+  "all_rows_in_order": true,
+  "prediction_disagreements": 0,
+  "max_score_abs_error": 0.0,
+  "first_disagreement_indices": [],
+  "maximum_score_error_index": 0,
+  "passed": true
+}

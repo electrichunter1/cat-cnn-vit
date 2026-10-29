@@ -1,0 +1,297 @@
+{
+  "passed": true,
+  "complete": true,
+  "mode": "paired_preprocessing_matrix",
+  "matrix": [
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "metrics": {
+        "accuracy": 0.87652,
+        "balanced_accuracy": 0.7966633165829146,
+        "cat_precision": 0.028494110156001274,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.8773266331658292,
+        "cat_f1": 0.05480710349050827,
+        "not_cat_f1": 0.9339453074849147,
+        "macro_f1": 0.49437620548771144,
+        "confusion_matrix": [
+          [
+            43647,
+            6103
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.8721460904522613
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "5f764c015f93ec47277a4d4ad9ed486148051f5b12072421207f70668642cc00"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "metrics": {
+        "accuracy": 0.85688,
+        "balanced_accuracy": 0.7529648241206031,
+        "cat_precision": 0.022406639004149378,
+        "cat_recall": 0.648,
+        "not_cat_recall": 0.857929648241206,
+        "cat_f1": 0.04331550802139037,
+        "not_cat_f1": 0.922654561175962,
+        "macro_f1": 0.4829850345986762,
+        "confusion_matrix": [
+          [
+            42682,
+            7068
+          ],
+          [
+            88,
+            162
+          ]
+        ],
+        "roc_auc": 0.8412290653266332
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "4d7033fbe2f1dd5361a013a96365f5e7d8054be83dc4e83592651466cdaec875"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "metrics": {
+        "accuracy": 0.83382,
+        "balanced_accuracy": 0.7791859296482412,
+        "cat_precision": 0.021493884336777104,
+        "cat_recall": 0.724,
+        "not_cat_recall": 0.8343718592964824,
+        "cat_f1": 0.0417483565909353,
+        "not_cat_f1": 0.9090212309343144,
+        "macro_f1": 0.4753847937626249,
+        "confusion_matrix": [
+          [
+            41510,
+            8240
+          ],
+          [
+            69,
+            181
+          ]
+        ],
+        "roc_auc": 0.8555025125628141
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "9ec1aa9223761298eec811211597f3cc96a39b0a7a42e4fe00a59acce18ee3c0"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "metrics": {
+        "accuracy": 0.7818,
+        "balanced_accuracy": 0.7888643216080402,
+        "cat_precision": 0.017996020980285767,
+        "cat_recall": 0.796,
+        "not_cat_recall": 0.7817286432160804,
+        "cat_f1": 0.03519632118853909,
+        "not_cat_f1": 0.8769900329229243,
+        "macro_f1": 0.4560931770557317,
+        "confusion_matrix": [
+          [
+            38891,
+            10859
+          ],
+          [
+            51,
+            199
+          ]
+        ],
+        "roc_auc": 0.8635163819095477
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "3bf212e4418deec438978944a48659bf92c7fe7454040ed54bb5c0b5b014af65"
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "metrics": {
+        "accuracy": 0.72934,
+        "balanced_accuracy": 0.734643216080402,
+        "cat_precision": 0.013550135501355014,
+        "cat_recall": 0.74,
+        "not_cat_recall": 0.729286432160804,
+        "cat_f1": 0.02661296123138891,
+        "not_cat_f1": 0.8428168228858148,
+        "macro_f1": 0.43471489205860186,
+        "confusion_matrix": [
+          [
+            36282,
+            13468
+          ],
+          [
+            65,
+            185
+          ]
+        ],
+        "roc_auc": 0.8080492864321608
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "1ecd54ba3cf8d31547a871bd1b1d58dc06a0529ac283b8110cb12dd21a668261"
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "metrics": {
+        "accuracy": 0.76866,
+        "balanced_accuracy": 0.706643216080402,
+        "cat_precision": 0.013832803505455795,
+        "cat_recall": 0.644,
+        "not_cat_recall": 0.7692864321608041,
+        "cat_f1": 0.027083859029354868,
+        "not_cat_f1": 0.8687224069639432,
+        "macro_f1": 0.447903132996649,
+        "confusion_matrix": [
+          [
+            38272,
+            11478
+          ],
+          [
+            89,
+            161
+          ]
+        ],
+        "roc_auc": 0.7901262713567839
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "c4ccbcd0eb1f3b69920629dd0e82449294ab988bbc30c51b9a130ac39144e3dc"
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "metrics": {
+        "accuracy": 0.63038,
+        "balanced_accuracy": 0.7107839195979899,
+        "cat_precision": 0.010629731035593493,
+        "cat_recall": 0.792,
+        "not_cat_recall": 0.6295678391959799,
+        "cat_f1": 0.020977909625470147,
+        "not_cat_f1": 0.7721854467906759,
+        "macro_f1": 0.39658167820807305,
+        "confusion_matrix": [
+          [
+            31321,
+            18429
+          ],
+          [
+            52,
+            198
+          ]
+        ],
+        "roc_auc": 0.7844269346733669
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "2516db251da580861f4285aeda308fd8791053f1f05ab2606233d3d53de4bc59"
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "available_checks_passed": true,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "metrics": {
+        "accuracy": 0.6804,
+        "balanced_accuracy": 0.6981105527638191,
+        "cat_precision": 0.011126305320735953,
+        "cat_recall": 0.716,
+        "not_cat_recall": 0.6802211055276381,
+        "cat_f1": 0.02191210674501163,
+        "not_cat_f1": 0.808993330305276,
+        "macro_f1": 0.4154527185251438,
+        "confusion_matrix": [
+          [
+            33841,
+            15909
+          ],
+          [
+            71,
+            179
+          ]
+        ],
+        "roc_auc": 0.7592258894472362
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "predictions_sha256": "2aa50119729db90a5c1624f5c8afdb4314322a858ba587feb7d507aded6ae6ec"
+    }
+  ],
+  "matrix_cells_verified": 8,
+  "missing_cells": [],
+  "source_rows_paired": 50000,
+  "matrix_manifest_sha256": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+  "scope": "Supplied fixed-checkpoint matrix; source-identity derivation and full-test CUDA raw-logit replay receipts are hash-bound. No live decoding/inference or training-selection certification.",
+  "limitations": [
+    "Crop/full-frame inputs also change object scale, padding and interpolation.",
+    "Recorded execution policies may differ between historical and corrected checkpoints; not a cropping-only causal claim.",
+    "One seed and reused test data; source-primary negatives do not prove cat absence."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "dataset": "benjamin-paine/imagenet-1k-128x128",
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "split": "validation",
+  "rows": 50000,
+  "cache_audit_sha256": "6031b70d58055e1a83e75ba3371e81705189ff14a4b7153cc467ea6b1302b208",
+  "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+  "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+  "all_rows_verified": true,
+  "method": "exact filenames/labels from pinned source",
+  "shards": [
+    {
+      "path": "../../../data/external/imagenet128/data/validation-00000-of-00001.parquet",
+      "sha256": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+      "bytes": 216663606,
+      "global_start": 0,
+      "rows": 50000,
+      "independently_verified_lfs_sha256": true,
+      "cache_audit_shard_join": {
+        "path": "data/validation-00000-of-00001.parquet",
+        "sha256": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+        "rows": 50000,
+        "global_start": 0
+      },
+      "columns_read": [
+        "image.path",
+        "label"
+      ]
+    }
+  ],
+  "source_tree": {
+    "path": "../../../data/external/imagenet128/source-tree.json",
+    "sha256": "5de0fcee61263f0c5980973bace0968b373e5d16d1f9054ec0bf0c06799be5a3"
+  },
+  "download_provenance": {
+    "path": "../../../data/external/imagenet128/download-provenance.json",
+    "sha256": "a7a48ccd8b0467cbda2d1641924da020a5fd26fe289f991be434c19463e8a14f"
+  },
+  "source_tree_sha256": "5de0fcee61263f0c5980973bace0968b373e5d16d1f9054ec0bf0c06799be5a3",
+  "download_provenance_sha256": "a7a48ccd8b0467cbda2d1641924da020a5fd26fe289f991be434c19463e8a14f"
+}

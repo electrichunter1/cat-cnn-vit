@@ -1,0 +1,574 @@
+{
+  "passed": true,
+  "complete": true,
+  "mode": "final_artifact_verification",
+  "completed_runs_verified": 8,
+  "expected_runs": 8,
+  "missing_pairs": [],
+  "runs": {
+    "cnn_1000000_seed42": {
+      "available_checks_passed": true,
+      "model": "cnn",
+      "training_images": 1000000,
+      "updates": 39070,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 10000000,
+      "selected_epoch": 6,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.87652,
+          "balanced_accuracy": 0.7966633165829146,
+          "cat_precision": 0.028494110156001274,
+          "cat_recall": 0.716,
+          "not_cat_recall": 0.8773266331658292,
+          "cat_f1": 0.05480710349050827,
+          "not_cat_f1": 0.9339453074849147,
+          "macro_f1": 0.49437620548771144,
+          "confusion_matrix": [
+            [
+              43647,
+              6103
+            ],
+            [
+              71,
+              179
+            ]
+          ],
+          "roc_auc": 0.8721460904522613,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.30905763671875
+        },
+        "balanced_test": {
+          "accuracy": 0.796,
+          "balanced_accuracy": 0.796,
+          "cat_precision": 0.8523809523809524,
+          "cat_recall": 0.716,
+          "not_cat_recall": 0.876,
+          "cat_f1": 0.7782608695652173,
+          "not_cat_f1": 0.8111111111111111,
+          "macro_f1": 0.7946859903381642,
+          "confusion_matrix": [
+            [
+              219,
+              31
+            ],
+            [
+              71,
+              179
+            ]
+          ],
+          "roc_auc": 0.876656,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 33
+    },
+    "cnn_100000_seed42": {
+      "available_checks_passed": true,
+      "model": "cnn",
+      "training_images": 100000,
+      "updates": 3910,
+      "checkpoint_sha256": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 1000000,
+      "selected_epoch": 3,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.77032,
+          "balanced_accuracy": 0.7512562814070352,
+          "cat_precision": 0.01577586206896552,
+          "cat_recall": 0.732,
+          "not_cat_recall": 0.7705125628140703,
+          "cat_f1": 0.030886075949367087,
+          "not_cat_f1": 0.8697220646625071,
+          "macro_f1": 0.4503040703059371,
+          "confusion_matrix": [
+            [
+              38333,
+              11417
+            ],
+            [
+              67,
+              183
+            ]
+          ],
+          "roc_auc": 0.820060824120603,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.4643803125
+        },
+        "balanced_test": {
+          "accuracy": 0.744,
+          "balanced_accuracy": 0.744,
+          "cat_precision": 0.75,
+          "cat_recall": 0.732,
+          "not_cat_recall": 0.756,
+          "cat_f1": 0.7408906882591093,
+          "not_cat_f1": 0.7470355731225297,
+          "macro_f1": 0.7439631306908194,
+          "confusion_matrix": [
+            [
+              189,
+              61
+            ],
+            [
+              67,
+              183
+            ]
+          ],
+          "roc_auc": 0.828496,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 33
+    },
+    "cnn_10000_seed42": {
+      "available_checks_passed": true,
+      "model": "cnn",
+      "training_images": 10000,
+      "updates": 520,
+      "checkpoint_sha256": "e293586e3125fecfa0802adb32093ff3828329a17f598324c665ac7038bb9589",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 130000,
+      "selected_epoch": 12,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.74876,
+          "balanced_accuracy": 0.6707738693467337,
+          "cat_precision": 0.011738578680203046,
+          "cat_recall": 0.592,
+          "not_cat_recall": 0.7495477386934674,
+          "cat_f1": 0.023020687509721575,
+          "not_cat_f1": 0.8558444837162332,
+          "macro_f1": 0.4394325856129774,
+          "confusion_matrix": [
+            [
+              37290,
+              12460
+            ],
+            [
+              102,
+              148
+            ]
+          ],
+          "roc_auc": 0.7422433366834171,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.4734359765625
+        },
+        "balanced_test": {
+          "accuracy": 0.688,
+          "balanced_accuracy": 0.688,
+          "cat_precision": 0.7326732673267327,
+          "cat_recall": 0.592,
+          "not_cat_recall": 0.784,
+          "cat_f1": 0.6548672566371682,
+          "not_cat_f1": 0.7153284671532847,
+          "macro_f1": 0.6850978618952264,
+          "confusion_matrix": [
+            [
+              196,
+              54
+            ],
+            [
+              102,
+              148
+            ]
+          ],
+          "roc_auc": 0.766496,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 33
+    },
+    "cnn_1000_seed42": {
+      "available_checks_passed": true,
+      "model": "cnn",
+      "training_images": 1000,
+      "updates": 500,
+      "checkpoint_sha256": "023404af65321ffc056e9fccbca4e62232b42796ee8775653fccd33f000aeb20",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 125000,
+      "selected_epoch": 13,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.6196,
+          "balanced_accuracy": 0.6595979899497487,
+          "cat_precision": 0.009152719665271966,
+          "cat_recall": 0.7,
+          "not_cat_recall": 0.6191959798994975,
+          "cat_f1": 0.018069179143004648,
+          "not_cat_f1": 0.7641076522386209,
+          "macro_f1": 0.39108841569081276,
+          "confusion_matrix": [
+            [
+              30805,
+              18945
+            ],
+            [
+              75,
+              175
+            ]
+          ],
+          "roc_auc": 0.7049547336683417,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.679080546875
+        },
+        "balanced_test": {
+          "accuracy": 0.674,
+          "balanced_accuracy": 0.6739999999999999,
+          "cat_precision": 0.6653992395437263,
+          "cat_recall": 0.7,
+          "not_cat_recall": 0.648,
+          "cat_f1": 0.682261208576998,
+          "not_cat_f1": 0.6652977412731006,
+          "macro_f1": 0.6737794749250493,
+          "confusion_matrix": [
+            [
+              162,
+              88
+            ],
+            [
+              75,
+              175
+            ]
+          ],
+          "roc_auc": 0.725696,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 33
+    },
+    "vit_1000000_seed42": {
+      "available_checks_passed": true,
+      "model": "vit",
+      "training_images": 1000000,
+      "updates": 39070,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 10000000,
+      "selected_epoch": 10,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.72934,
+          "balanced_accuracy": 0.734643216080402,
+          "cat_precision": 0.013550135501355014,
+          "cat_recall": 0.74,
+          "not_cat_recall": 0.729286432160804,
+          "cat_f1": 0.02661296123138891,
+          "not_cat_f1": 0.8428168228858148,
+          "macro_f1": 0.43471489205860186,
+          "confusion_matrix": [
+            [
+              36282,
+              13468
+            ],
+            [
+              65,
+              185
+            ]
+          ],
+          "roc_auc": 0.8080492864321608,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.560365546875
+        },
+        "balanced_test": {
+          "accuracy": 0.736,
+          "balanced_accuracy": 0.736,
+          "cat_precision": 0.7341269841269841,
+          "cat_recall": 0.74,
+          "not_cat_recall": 0.732,
+          "cat_f1": 0.7370517928286853,
+          "not_cat_f1": 0.7349397590361446,
+          "macro_f1": 0.7359957759324149,
+          "confusion_matrix": [
+            [
+              183,
+              67
+            ],
+            [
+              65,
+              185
+            ]
+          ],
+          "roc_auc": 0.820464,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 168
+    },
+    "vit_100000_seed42": {
+      "available_checks_passed": true,
+      "model": "vit",
+      "training_images": 100000,
+      "updates": 3910,
+      "checkpoint_sha256": "c3d2801196f96a6d15728852ffff5ce80da3aaed01702d71d796c87d94a700f9",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 1000000,
+      "selected_epoch": 9,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.69358,
+          "balanced_accuracy": 0.6689145728643215,
+          "cat_precision": 0.010459299681673489,
+          "cat_recall": 0.644,
+          "not_cat_recall": 0.6938291457286432,
+          "cat_f1": 0.020584286901489484,
+          "not_cat_f1": 0.8183790319712649,
+          "macro_f1": 0.4194816594363772,
+          "confusion_matrix": [
+            [
+              34518,
+              15232
+            ],
+            [
+              89,
+              161
+            ]
+          ],
+          "roc_auc": 0.7407822713567839,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.5694540625
+        },
+        "balanced_test": {
+          "accuracy": 0.672,
+          "balanced_accuracy": 0.6719999999999999,
+          "cat_precision": 0.6822033898305084,
+          "cat_recall": 0.644,
+          "not_cat_recall": 0.7,
+          "cat_f1": 0.6625514403292181,
+          "not_cat_f1": 0.6809338521400778,
+          "macro_f1": 0.671742646234648,
+          "confusion_matrix": [
+            [
+              175,
+              75
+            ],
+            [
+              89,
+              161
+            ]
+          ],
+          "roc_auc": 0.744032,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 168
+    },
+    "vit_10000_seed42": {
+      "available_checks_passed": true,
+      "model": "vit",
+      "training_images": 10000,
+      "updates": 520,
+      "checkpoint_sha256": "0601075949ba2e7b7e376da2632dc322a997a03433256742eade8e1e4abb52e9",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 130000,
+      "selected_epoch": 11,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.39206,
+          "balanced_accuracy": 0.6188844221105527,
+          "cat_precision": 0.006934676654345622,
+          "cat_recall": 0.848,
+          "not_cat_recall": 0.3897688442211055,
+          "cat_f1": 0.013756854092988546,
+          "not_cat_f1": 0.5606036513971002,
+          "macro_f1": 0.2871802527450444,
+          "confusion_matrix": [
+            [
+              19391,
+              30359
+            ],
+            [
+              38,
+              212
+            ]
+          ],
+          "roc_auc": 0.6597454472361809,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.936201953125
+        },
+        "balanced_test": {
+          "accuracy": 0.592,
+          "balanced_accuracy": 0.592,
+          "cat_precision": 0.5608465608465608,
+          "cat_recall": 0.848,
+          "not_cat_recall": 0.336,
+          "cat_f1": 0.6751592356687898,
+          "not_cat_f1": 0.45161290322580644,
+          "macro_f1": 0.5633860694472981,
+          "confusion_matrix": [
+            [
+              84,
+              166
+            ],
+            [
+              38,
+              212
+            ]
+          ],
+          "roc_auc": 0.627488,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 168
+    },
+    "vit_1000_seed42": {
+      "available_checks_passed": true,
+      "model": "vit",
+      "training_images": 1000,
+      "updates": 500,
+      "checkpoint_sha256": "a5b8e16b9474048a33c1e26a42a386b85010a34362a18c3f2a847042aca75f2b",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "image_presentations": 125000,
+      "selected_epoch": 38,
+      "metrics": {
+        "natural_test": {
+          "accuracy": 0.97954,
+          "balanced_accuracy": 0.5041708542713568,
+          "cat_precision": 0.007643312101910828,
+          "cat_recall": 0.024,
+          "not_cat_recall": 0.9843417085427135,
+          "cat_f1": 0.011594202898550725,
+          "not_cat_f1": 0.9896630121760218,
+          "macro_f1": 0.5006286075372862,
+          "confusion_matrix": [
+            [
+              48971,
+              779
+            ],
+            [
+              244,
+              6
+            ]
+          ],
+          "roc_auc": 0.46997672361809045,
+          "images": 50000,
+          "cat_count": 250,
+          "negative_count": 49750,
+          "loss": 0.099660693359375
+        },
+        "balanced_test": {
+          "accuracy": 0.504,
+          "balanced_accuracy": 0.504,
+          "cat_precision": 0.6,
+          "cat_recall": 0.024,
+          "not_cat_recall": 0.984,
+          "cat_f1": 0.046153846153846156,
+          "not_cat_f1": 0.6648648648648648,
+          "macro_f1": 0.3555093555093555,
+          "confusion_matrix": [
+            [
+              246,
+              4
+            ],
+            [
+              244,
+              6
+            ]
+          ],
+          "roc_auc": 0.4736,
+          "images": 500,
+          "cat_count": 250,
+          "negative_count": 250
+        }
+      },
+      "rounding_boundary": {
+        "float32_half_boundary_rows": [],
+        "rounding_ambiguous_decision_rows": [],
+        "scope": "Boundary rows require raw-logit replay; softmax alone does not resolve argmax."
+      },
+      "checkpoint_predictions_replay_receipt_verified": false,
+      "source_files_verified": 4,
+      "serialized_cuda_optimizer_storages": 168
+    }
+  },
+  "errors": {},
+  "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+  "dataset": "benjamin-paine/imagenet-1k-128x128",
+  "revision": "dd3adfd6ecfb3ef3ae26205733bf5d9d5410643b",
+  "data_verification": {
+    "cache_files_rehashed": 6,
+    "test_rows": 50000,
+    "test_unique_pixel_hashes": 49971,
+    "near_duplicate_detection": false
+  },
+  "replay_required_for_final": false,
+  "scope": "Saved-artifact audit; no live inference. Full-frame final status requires separately hash-bound raw-logit CUDA replay receipts."
+}

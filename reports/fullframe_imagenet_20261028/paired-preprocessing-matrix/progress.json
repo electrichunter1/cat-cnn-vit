@@ -1,0 +1,417 @@
+{
+  "schema_version": "paired_preprocessing_matrix_progress_v1",
+  "passed": false,
+  "complete": false,
+  "created_at_utc": "2026-10-29T03:42:40.655993+00:00",
+  "cells": [
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/cnn_trained-crop_tested-crop.csv",
+        "sha256": "5f764c015f93ec47277a4d4ad9ed486148051f5b12072421207f70668642cc00"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-crop_tested-crop.metrics.json",
+        "sha256": "61535e85c3f3bef344255c4d888f3feb208d3c17083774b0706096f676f5470a"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-crop_tested-crop.replay.json",
+        "sha256": "fe856af00253325b6cc60cb346f1670efd382c0934b35435927e45534352b693"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.csv",
+        "sha256": "4d7033fbe2f1dd5361a013a96365f5e7d8054be83dc4e83592651466cdaec875"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.metrics.json",
+        "sha256": "e49f171bf8f386861bf962448c884ca5ed9ea653cb3f00bfae19e0d4fc316a69"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.replay.json",
+        "sha256": "6006ba88ec8c816dec9e78d90e8ba09436a2d11a41d386b71ff24b0233af3252"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.csv",
+        "sha256": "9ec1aa9223761298eec811211597f3cc96a39b0a7a42e4fe00a59acce18ee3c0"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.metrics.json",
+        "sha256": "d099e41786ba2080cb1f399ef20a6678dafc289d82b561f775466e1f1b6b7bbd"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.replay.json",
+        "sha256": "4c9cde8bad17b9cd45edc29709a820550814a164dfbd24c4f5460c5f9dc248a0"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.csv",
+        "sha256": "3bf212e4418deec438978944a48659bf92c7fe7454040ed54bb5c0b5b014af65"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.metrics.json",
+        "sha256": "35736d0e6dac7d9f561a46a94fe1e2d37147fe42269c6a6b4f99fe6d63665d15"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.replay.json",
+        "sha256": "dca13a7fead9b4ad0e5b8264b61f6fe6cd45e963c2e5689a3d4db524f85774de"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/vit_trained-crop_tested-crop.csv",
+        "sha256": "1ecd54ba3cf8d31547a871bd1b1d58dc06a0529ac283b8110cb12dd21a668261"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-crop_tested-crop.metrics.json",
+        "sha256": "6f4a273f6170273a35563a33fce15dbd0af30c6761f73ddf9d487d692c0bddc4"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-crop_tested-crop.replay.json",
+        "sha256": "63b487b1acde32a98023cc2e7914939576680d705f171fb047d63b1158cb05a7"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/vit_trained-crop_tested-full_frame.csv",
+        "sha256": "c4ccbcd0eb1f3b69920629dd0e82449294ab988bbc30c51b9a130ac39144e3dc"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-crop_tested-full_frame.metrics.json",
+        "sha256": "6088ea1d46bc31bc822599c8577b6744f172966168ad00a4cfa2087e6becf0fd"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-crop_tested-full_frame.replay.json",
+        "sha256": "655859668aef56ba8be9fdb3ad07d6018f4ed15d6e40e3385583df90f492586f"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/vit_trained-full_frame_tested-crop.csv",
+        "sha256": "2516db251da580861f4285aeda308fd8791053f1f05ab2606233d3d53de4bc59"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-full_frame_tested-crop.metrics.json",
+        "sha256": "187b9854173096b88582cdd39901384d83c4ba67fbfd23a06b502c3521060075"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-full_frame_tested-crop.replay.json",
+        "sha256": "ff1507fef20d6d48bac616556da37cb87abb479c5d4649d05985a17b7c2c008d"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.csv",
+        "sha256": "2aa50119729db90a5c1624f5c8afdb4314322a858ba587feb7d507aded6ae6ec"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.metrics.json",
+        "sha256": "dffb250c1015665603676c5d8744e8b05f8f03eaa8d0aae99a3678f3b2b60beb"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.replay.json",
+        "sha256": "0873953766d6da491cd577e965bba82fafe7469f1d31003f56d17b692fdea9af"
+      }
+    }
+  ],
+  "stage": "ready_for_external_review",
+  "limitations": [
+    "One seed (42); no new training, threshold selection, calibration or checkpoint selection.",
+    "Crop/full-frame inputs change object scale, framing, padding and interpolation; these controls do not isolate cropping alone.",
+    "Historical native-GELU/MHA-fastpath execution and corrected canonical execution differ and are recorded per pass.",
+    "Scores are uncalibrated softmax values. The fixed decision rule is raw-logit argmax.",
+    "Five domestic-cat primary classes versus other primary classes; negatives are not verified absence of incidental cats.",
+    "The official test rows are reused for fixed controls; this certificate does not approve final quality claims or slides."
+  ],
+  "ready_certificate": {
+    "path": "ready-for-review.json",
+    "sha256": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c"
+  }
+}

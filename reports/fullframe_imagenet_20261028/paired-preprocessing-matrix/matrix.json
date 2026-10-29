@@ -1,0 +1,811 @@
+{
+  "schema_version": "paired_preprocessing_matrix_v1",
+  "inputs": {
+    "crop": {
+      "cache_audit": {
+        "path": "../../../data/external/imagenet128/cache/cache-audit.json",
+        "sha256": "6031b70d58055e1a83e75ba3371e81705189ff14a4b7153cc467ea6b1302b208"
+      },
+      "images": {
+        "path": "../../../data/external/imagenet128/cache/validation-images.npy",
+        "sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d"
+      },
+      "labels": {
+        "path": "../../../data/external/imagenet128/cache/validation-labels.npy",
+        "sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8"
+      },
+      "source_ids": {
+        "path": "crop-source-identities.npy",
+        "sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215"
+      },
+      "source_identity_receipt": {
+        "path": "crop-source-identity-receipt.json",
+        "sha256": "f8658151b498a4a45767ab572eb6d20b7cc18d844245f54aeafbcb748ed88a95"
+      }
+    },
+    "full_frame": {
+      "cache_audit": {
+        "path": "../../../data/external/imagenet_fullframe/cache/cache-audit.json",
+        "sha256": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1"
+      },
+      "images": {
+        "path": "../../../data/external/imagenet_fullframe/cache/validation-images.npy",
+        "sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b"
+      },
+      "labels": {
+        "path": "../../../data/external/imagenet_fullframe/cache/validation-labels.npy",
+        "sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8"
+      },
+      "source_ids": {
+        "path": "../../../data/external/imagenet_fullframe/cache/validation-source-identities.npy",
+        "sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215"
+      },
+      "source_identity_receipt": {
+        "path": "full_frame-source-identity-receipt.json",
+        "sha256": "6cfe2c71b1b3b1bad1e4ee332670c863aa2ec997ecb847e2b9b3d28130eb9a40"
+      }
+    }
+  },
+  "checkpoints": {
+    "cnn:crop": {
+      "checkpoint": {
+        "path": "../../../runs/imagenet128_scale_20261028/cnn_1000000_seed42/best.pt",
+        "sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397"
+      },
+      "config": {
+        "path": "../../../runs/imagenet128_scale_20261028/cnn_1000000_seed42/config.json",
+        "sha256": "2e12795cbbbbd2c1707cdf5f0c6f638c3e7b93311b4801bcb14dd1dd093c7c35"
+      },
+      "protocol": {
+        "path": "../../imagenet128_scale_20261028/approved-protocol.json",
+        "sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5"
+      }
+    },
+    "vit:crop": {
+      "checkpoint": {
+        "path": "../../../runs/imagenet128_scale_20261028/vit_1000000_seed42/best.pt",
+        "sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7"
+      },
+      "config": {
+        "path": "../../../runs/imagenet128_scale_20261028/vit_1000000_seed42/config.json",
+        "sha256": "a51ca082cbdb28d2fb9882ebe7407d96d5f14bab04412b7f3cbc76ef41834bd4"
+      },
+      "protocol": {
+        "path": "../../imagenet128_scale_20261028/approved-protocol.json",
+        "sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5"
+      }
+    },
+    "cnn:full_frame": {
+      "checkpoint": {
+        "path": "../../../runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/best.pt",
+        "sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc"
+      },
+      "config": {
+        "path": "../../../runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/config.json",
+        "sha256": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36"
+      },
+      "protocol": {
+        "path": "../approved-protocol.json",
+        "sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8"
+      }
+    },
+    "vit:full_frame": {
+      "checkpoint": {
+        "path": "../../../runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/best.pt",
+        "sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17"
+      },
+      "config": {
+        "path": "../../../runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/config.json",
+        "sha256": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65"
+      },
+      "protocol": {
+        "path": "../approved-protocol.json",
+        "sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8"
+      }
+    }
+  },
+  "cells": [
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/cnn_trained-crop_tested-crop.csv",
+        "sha256": "5f764c015f93ec47277a4d4ad9ed486148051f5b12072421207f70668642cc00"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-crop_tested-crop.metrics.json",
+        "sha256": "61535e85c3f3bef344255c4d888f3feb208d3c17083774b0706096f676f5470a"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-crop_tested-crop.replay.json",
+        "sha256": "fe856af00253325b6cc60cb346f1670efd382c0934b35435927e45534352b693"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.csv",
+        "sha256": "4d7033fbe2f1dd5361a013a96365f5e7d8054be83dc4e83592651466cdaec875"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.metrics.json",
+        "sha256": "e49f171bf8f386861bf962448c884ca5ed9ea653cb3f00bfae19e0d4fc316a69"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-crop_tested-full_frame.replay.json",
+        "sha256": "6006ba88ec8c816dec9e78d90e8ba09436a2d11a41d386b71ff24b0233af3252"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.csv",
+        "sha256": "9ec1aa9223761298eec811211597f3cc96a39b0a7a42e4fe00a59acce18ee3c0"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.metrics.json",
+        "sha256": "d099e41786ba2080cb1f399ef20a6678dafc289d82b561f775466e1f1b6b7bbd"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-full_frame_tested-crop.replay.json",
+        "sha256": "4c9cde8bad17b9cd45edc29709a820550814a164dfbd24c4f5460c5f9dc248a0"
+      }
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.csv",
+        "sha256": "3bf212e4418deec438978944a48659bf92c7fe7454040ed54bb5c0b5b014af65"
+      },
+      "metrics": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.metrics.json",
+        "sha256": "35736d0e6dac7d9f561a46a94fe1e2d37147fe42269c6a6b4f99fe6d63665d15"
+      },
+      "replay_receipt": {
+        "path": "cells/cnn_trained-full_frame_tested-full_frame.replay.json",
+        "sha256": "dca13a7fead9b4ad0e5b8264b61f6fe6cd45e963c2e5689a3d4db524f85774de"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/vit_trained-crop_tested-crop.csv",
+        "sha256": "1ecd54ba3cf8d31547a871bd1b1d58dc06a0529ac283b8110cb12dd21a668261"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-crop_tested-crop.metrics.json",
+        "sha256": "6f4a273f6170273a35563a33fce15dbd0af30c6761f73ddf9d487d692c0bddc4"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-crop_tested-crop.replay.json",
+        "sha256": "63b487b1acde32a98023cc2e7914939576680d705f171fb047d63b1158cb05a7"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "protocol_sha256": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": null,
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": true,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/vit_trained-crop_tested-full_frame.csv",
+        "sha256": "c4ccbcd0eb1f3b69920629dd0e82449294ab988bbc30c51b9a130ac39144e3dc"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-crop_tested-full_frame.metrics.json",
+        "sha256": "6088ea1d46bc31bc822599c8577b6744f172966168ad00a4cfa2087e6becf0fd"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-crop_tested-full_frame.replay.json",
+        "sha256": "655859668aef56ba8be9fdb3ad07d6018f4ed15d6e40e3385583df90f492586f"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": true,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": null,
+      "predictions": {
+        "path": "cells/vit_trained-full_frame_tested-crop.csv",
+        "sha256": "2516db251da580861f4285aeda308fd8791053f1f05ab2606233d3d53de4bc59"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-full_frame_tested-crop.metrics.json",
+        "sha256": "187b9854173096b88582cdd39901384d83c4ba67fbfd23a06b502c3521060075"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-full_frame_tested-crop.replay.json",
+        "sha256": "ff1507fef20d6d48bac616556da37cb87abb479c5d4649d05985a17b7c2c008d"
+      }
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "training_images": 1000000,
+      "rows": 50000,
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_ids_sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "cross_preprocessing_override": false,
+      "execution_semantics": {
+        "version": "exact_gelu_ieee_v1",
+        "mha_fastpath_enabled": false,
+        "gelu_approximation": "none",
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false
+      },
+      "generation_raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "generation_execution_policy": {
+        "mha_fastpath_enabled": false,
+        "cuda_matmul_fp32_precision": "ieee",
+        "cudnn_conv_fp32_precision": "ieee",
+        "cudnn_benchmark": false,
+        "precision": "float32",
+        "batch_size": 256
+      },
+      "same_input_original_csv_comparison": {
+        "rows": 50000,
+        "all_rows_in_order": true,
+        "prediction_disagreements": 0,
+        "max_score_abs_error": 0.0,
+        "first_disagreement_indices": [],
+        "maximum_score_error_index": 0,
+        "passed": true
+      },
+      "predictions": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.csv",
+        "sha256": "2aa50119729db90a5c1624f5c8afdb4314322a858ba587feb7d507aded6ae6ec"
+      },
+      "metrics": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.metrics.json",
+        "sha256": "dffb250c1015665603676c5d8744e8b05f8f03eaa8d0aae99a3678f3b2b60beb"
+      },
+      "replay_receipt": {
+        "path": "cells/vit_trained-full_frame_tested-full_frame.replay.json",
+        "sha256": "0873953766d6da491cd577e965bba82fafe7469f1d31003f56d17b692fdea9af"
+      }
+    }
+  ],
+  "seed": 42,
+  "decision_rule": "raw_logit_argmax",
+  "score_tolerance": 2e-05,
+  "training_photo_membership": "paired",
+  "paired_training_photo_membership": true,
+  "frozen_membership_sha256": {
+    "crop": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "full_frame": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61"
+  },
+  "training_membership_audit": {
+    "path": "../../../data/external/imagenet_fullframe/cache/identity-audit.json",
+    "sha256": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6"
+  },
+  "limitations": [
+    "One seed (42); no new training, threshold selection, calibration or checkpoint selection.",
+    "Crop/full-frame inputs change object scale, framing, padding and interpolation; these controls do not isolate cropping alone.",
+    "Historical native-GELU/MHA-fastpath execution and corrected canonical execution differ and are recorded per pass.",
+    "Scores are uncalibrated softmax values. The fixed decision rule is raw-logit argmax.",
+    "Five domestic-cat primary classes versus other primary classes; negatives are not verified absence of incidental cats.",
+    "The official test rows are reused for fixed controls; this certificate does not approve final quality claims or slides."
+  ],
+  "platform": "Windows",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.14.1+cu132",
+  "host": "BuzzPC",
+  "cuda_version": "13.2",
+  "batch_size": 256,
+  "workers": 2,
+  "default_execution_policy": {
+    "mha_fastpath_enabled": true,
+    "cuda_matmul_fp32_precision": "ieee",
+    "cudnn_conv_fp32_precision": "ieee",
+    "cudnn_benchmark": false,
+    "precision": "float32"
+  },
+  "run_artifact_sha256": {
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\config.json": "2e12795cbbbbd2c1707cdf5f0c6f638c3e7b93311b4801bcb14dd1dd093c7c35",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\history.jsonl": "72bc842b3e7c8838051210fcfb01294f9442f8438227824b08bd35a981ae9d67",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\result.json": "a93465a86ac578f021f503fb6cb1a1463f46a014cb069ecb65b967f49cdadf03",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\best.pt": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\last.pt": "803dd47c0a5d013beed606727f22d493e8a43b0ef702df908c048cfab6ec12e6",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\test-predictions.csv": "e1f26795ccafe1c450ff45c1f7b2997607e1f8b7a3b8617c458546c2df29364b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\config.json": "58977a804a20dbae76e91908e5b96bc87e0294b92b0b1ec1546afa29174e0341",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\history.jsonl": "bc14dca0a0dc5f5afc9e8208b1862f9ec8ee71bd7c1ed89df8a70f2a5d809045",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\result.json": "522d6512aec1c92d069cf55f6652798861c7d47380c92497f6ba0d599a594b0a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\best.pt": "7b91d51124a67d0f4172b37552925c6c7b36d65a086b3c24267b96de002ca318",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\last.pt": "14c7e5bdf05b3b0c0c119d2e72250da9e2cd519be709a161c42c8cc21afd0997",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_100000_seed42\\test-predictions.csv": "0654cd677f7276084ea5014101da1aeb2b73ea5e6d21dab21f064e1239c445a8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\config.json": "14e46ff0a236e136bdf0d9605967836892daa229c20851cf09a99ace2742b8bc",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\history.jsonl": "d74a56f7ec337d5f9c2972064061fc750f91cd9ae1209b572cae61c861d4fd71",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\result.json": "af8a90e0c8d4958a18d98024c1fbe61097ce08d5a041f08f128e0362abc7c8eb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\best.pt": "e293586e3125fecfa0802adb32093ff3828329a17f598324c665ac7038bb9589",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\last.pt": "8a30b603a6d7970efb7d096067ccefe2e4a7c6f49178a71d556dd1e6e40f3320",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_10000_seed42\\test-predictions.csv": "75a70c8ec1b446411515a10e390ff04d1cc5f7a7cfec5894ad59fe3a69362460",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\config.json": "24f4838027df53f51751bbb69574eee2c61f2a720826d5460ab8e80e1c93f96f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\history.jsonl": "c5ec6b208ab4c6370ba6b925c4064846cd98e7529d107f5c8a876b4bb1977495",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\result.json": "061e0c62b377fa34dff0afb50f0296c46de208bd6cccbb3e1a86060f6944f5f1",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\best.pt": "023404af65321ffc056e9fccbca4e62232b42796ee8775653fccd33f000aeb20",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\last.pt": "997a9ab86ee450c4e2f472fce3ac2b811478597b16b342aa162bcecb5dc11223",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000_seed42\\test-predictions.csv": "8bd50c6733bfd9c6b7ffb3cfea57c5d51b215ec81de0be77b8265a6f2fa385e5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\config.json": "a51ca082cbdb28d2fb9882ebe7407d96d5f14bab04412b7f3cbc76ef41834bd4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\history.jsonl": "4c5dc438e90e140ef43767c482735191518581194e8beaf6584d654f8427f105",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\result.json": "ca8dab2caf0911774cda753b0fad011686ada1ee95f13b79fb65c32b28aeb56f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\last.pt": "75d627b39b1102d809fee36a6018c94213ff8be96e7f49d325a182470af5b904",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\test-predictions.csv": "2db2b8e7ee20f5acd03b94b9a0ec52647b14052cd552951e80ffb379738dd5e0",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\config.json": "adc5dc8fbff6eddd1455ddbe3e0acd0296e12d38404d055e970da787dafef245",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\history.jsonl": "89063901e3a69d0d312e59346c0f3eb6e544a522e336c68630ab9fc6bbfb5c74",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\result.json": "cc6675a911417bb0d012925091fbd1b7839d2f8b52486220656d31c5b2e6f0cb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\best.pt": "c3d2801196f96a6d15728852ffff5ce80da3aaed01702d71d796c87d94a700f9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\last.pt": "5aad4bfa96f3b037463ec6bdc5d8b588ed1fbfffbbc308707fd189c3d2a9f972",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_100000_seed42\\test-predictions.csv": "a508a6df8cb34054084757a6ef30d3ce996d830027e4f8e947baa58497d666f9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\config.json": "f4ffcd2bfb2b6f8d961d0c10ab1b1085a03c8c251c7906b4bac7edd9752ed18e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\history.jsonl": "5df7a5fc42e0bfddffb504ed53d830e1045791e70d1d428cc450c169d3de3726",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\result.json": "966838439f638569b5bdb470a77ecbbd9e4f98d5b1447b2e20256b0ddf3f882c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\best.pt": "0601075949ba2e7b7e376da2632dc322a997a03433256742eade8e1e4abb52e9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\last.pt": "33c172614364eca78850145272adc0467b4dfbc927250fd3894b9f3636798776",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_10000_seed42\\test-predictions.csv": "ef67fa9bd786152fa1ec959ca90125c82328611e74e56c8081f5f6e898708b7f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\config.json": "c92e77d05068103dfcb3d8543d25679ef22ac1d518b1066c118f64b686325500",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\history.jsonl": "569af78d54874deadbda5e426fef405120345d01922e715b45c3f6a459b18fc4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\result.json": "22254aa7bb707237ce17d9e474da6f49c20f852885c00cb0765d84913bce772c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\best.pt": "a5b8e16b9474048a33c1e26a42a386b85010a34362a18c3f2a847042aca75f2b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\last.pt": "8b68f444cb1e35a2d025ecc3159f6617ec584d8b1579fd9413c4c1a5f76ba91a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000_seed42\\test-predictions.csv": "a53e0dfa5fb7b572a4e02eac00785b5e113400663afaa89374dd496aa4a37d84",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\config.json": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\history.jsonl": "6b09681fb49ca1a19f2b6e9e9988bb21128fdf2c00ef365b400b1216c2f5fe4e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\last.pt": "146fe562e2812403b0ce9c97c03670cfca4df890b7e61a40f126a0058f6819a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\test-predictions.csv": "ac854aa72f4fab00ee4638a4943be1013f76f73f5f52098a35c910615e2c8d92",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\config.json": "54c6fd0486fe7d44f1ffe5b61560833b2dcc187cb72fb8ecde276dca77e9cf4c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\history.jsonl": "2085843c7fd05be6d3f2e44c58cb6306e4599a961f25e30d9e55303bd3e56d67",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\result.json": "6cab66626d6c57903207ab94fc7961ea165d3884d4ea642107b0334c347af4a4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\best.pt": "3b413dc820c1f47279a293de710d00237472a3d7bce7a92c0517cca536d83e8a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\last.pt": "798ef17aa8c56fa3145efb35a7501551f2a15aec60d9f948f59a3b7c41f18add",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_100000_seed42\\test-predictions.csv": "3e8133acc9d9b9839e20d7ec22fa893a516fc735522baaa9f233d2a6d6820a65",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\config.json": "71de06e2dd9754529a4ef7624ba581a35f65a541c33302e6a781a0d655b67451",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\history.jsonl": "6b2d9310640bdab492679bc786e7dbfdac65926bf793a0f00f08192534ae82ed",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\result.json": "2c8cee3a2f4e5077cbc651328f292cf6de719e5502fbd0ae9a3946c103697b70",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\best.pt": "bab45519a22202c04fddcba397b2e0e00ee535bc38f37f1d088f426bda3f61b4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\last.pt": "21f003cd1451c51d756702f2f3ee1496e14990d897512c809a9830c553f03fe5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_10000_seed42\\test-predictions.csv": "b131e1a5732c7ae7d90f14bf06eddd077fec63a74fe4b0d42039c3a4eaee9ce4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\config.json": "d79c0e34f6de358354928646080067dc92b83193c410b9d68d8d90611802744a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\history.jsonl": "9033cbc9029fc3a474c14473711172b0df8cda50dbc115fdb6e3f761952fc9fa",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\result.json": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\best.pt": "0a3646ef86d1a99ad34ca53af6a28add84ca955606ce6a546437feb7e4b410a5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\last.pt": "dcb03eb142b9c6e531969ce9b76eca3a32b7fada8f632a849bc4b1d47112af8f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000_seed42\\test-predictions.csv": "920669d72e29ddd93ea742fe689d3b2fb1ef99fc30a52d90b2f333d15807d7bd",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\config.json": "58fb1716e46757bbfae2c4e3a78c978df8e448b8a3f4ffccb6be611b274d2c65",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\history.jsonl": "58bf0140af429f240c64bd5d86b039212e58b80f778627e8782f1a81447a7494",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\last.pt": "63d1517de26e30afef1e8af8b0f26ad486be01220da547172b02547ad2e13781",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\test-predictions.csv": "92fd0560a4481fdfeaf58d7d515b72da0036446375892961af70093a9d8a650c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\config.json": "6edd5268b3838ea99a4be400258f74237004d2fe6c4771045d1dfb68f0a3555f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\history.jsonl": "ec56be0e9c7bcb6e009cf02d802aea7616fceceb8765fdce3e06c7250838e2bc",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\result.json": "608e87ad1c7ced94e452ded2847fa68321b1b04f0e4d1b6dbad92babb7e59058",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\best.pt": "017bd59cb116a96eb0bbb9b51612173a5b9a870248e7a37e7f023050dbd39146",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\last.pt": "0f0eef33c0e3b6e382de777a1d2eed52a528ca4c13a75f9f3ea7dbe52296349b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_100000_seed42\\test-predictions.csv": "6e83cb09d15a84ac5726d1ce2fb41ba840fe3048f0be21e5a0f70802770933a9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\config.json": "c0e84d9719d3a03d02b04b24eecc97a7cf70466e20236b5ab95ca680a9a9719c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\history.jsonl": "2b5ba0bb668bce0d45e9aa2961864521ac64f51593296e8f1f0b6544e02a0722",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\result.json": "117950efd64ee97e1dbbe9bd5f5f93f0ca9ab038ba060ec3e262805fabb358b4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\best.pt": "1cd16d9fd1b7b3c5e444623d550617a02d45e9ff1f5e0ec86314c2c5322ee242",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\last.pt": "b4511f43fb2ddeadfd6b83af2d9d5ff2c5c56a8ec5eb6a6fff0915224ca80310",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_10000_seed42\\test-predictions.csv": "49dca2b1ed9617aa80eeb31c468f106a450a98863cf9e30d75adaa706ef04a60",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\config.json": "e13997527db92abc603d52cbdae9486319d0cc90d03db647bba752cd7679b2b8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\history.jsonl": "334358566e167d96b3df2a2b46958c960cf1697be5e138c450efc42d4c7b376c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\result.json": "415339677eda56dc63bb52f2ea24a0cb4e490bc3154c398aa1909016876021bf",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\best.pt": "264571b40d141c404663745b9196cfcce2dc94019db80e25e5d46263f44ddde6",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\last.pt": "31a14953402b20e2e02f1c29b277035e8819b2f9a797e8e8a65b9c023a02d555",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000_seed42\\test-predictions.csv": "225351808584ed4748d59ec8703e01ec47de4738b44453d71adb15ec22a33fed"
+  },
+  "input_binding_sha256": {
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\cache-audit.json": "6031b70d58055e1a83e75ba3371e81705189ff14a4b7153cc467ea6b1302b208",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\identity-audit.json": "e6ae7e6f87c032c90bd00c0cb4c3c4a95dfdc1f523dfa6a540ba4d0090ca2e06",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-images.npy": "13d0febf2142175567062ac1372d1eacdf5a9b711b9d3076a0bd2c2eb700b70d",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-labels.npy": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\data\\validation-00000-of-00001.parquet": "86cd7452777bda7e907c9a68e6079f16371b4f4c304cf710084e692d0a2fc943",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\download-provenance.json": "a7a48ccd8b0467cbda2d1641924da020a5fd26fe289f991be434c19463e8a14f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\source-tree.json": "5de0fcee61263f0c5980973bace0968b373e5d16d1f9054ec0bf0c06799be5a3",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\cache-audit.json": "5a887fb26bf6550a1786dee47bfb4e9f50419215e341ded00f503762544746e1",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\frozen-indices.npz": "4bb6fef4c40cb94c5cfc7d672547fc1d2ae27ea35ac028b2ab8496cecee26a61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\identity-audit.json": "f3eb52b7cee08c7f7275af748fb5d5845610d0d264f0f3c1e9b08bc03ff859d6",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-images.npy": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-labels.npy": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-identities.npy": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00000-of-00014.parquet": "d6c34e2ca504b2aa6bb45bfbd7bfb1ca6abc4b3a17e31dce9bdac10ff8e13f1e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00001-of-00014.parquet": "35dc418ad545654aa133b0e6140253af2f20464063668590334edf63197bab64",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00002-of-00014.parquet": "d95424c43bbced040594eb760e6239a7bacac3e49ab1f94347d8762dda7b4fb7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00003-of-00014.parquet": "66f05828df6c54801ed1094924d40e2051f6cd22e18740d5ac06858fa043e402",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00004-of-00014.parquet": "3e9d723a4fa8fd698f334a0624d7b2d6972fe5a10bc1b3a08039ff30958c97a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00005-of-00014.parquet": "84f537ac707ff0f2e1c20bc846a2b97d1404e4f38be952def1cb5d5836dbb0ef",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00006-of-00014.parquet": "2e70e10469fa5b9b1af9e018a7107cd68408232f3274d953202f30070a3ff552",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00007-of-00014.parquet": "38d651b89e62377896d0e0cbbda5b9a39006d9c2802d20a2145c015ac84d5e2c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00008-of-00014.parquet": "019b573c017e747c509998a409030d07cd2718f1a8e7d9bf7c21b08d2c30e67b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00009-of-00014.parquet": "9679ad2b3f718875f17dfe0da8aa857547bf3e7932fcec5eeb0b703bdf750a8e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00010-of-00014.parquet": "1cf9cc52d07248515fff20f08c43a7c4955231ee65930daac9ac0268308ec370",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00011-of-00014.parquet": "4afa53fea2754e8e9e9247821aada191656376b401846b745ead3e76904a9a57",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00012-of-00014.parquet": "0befb09cdc32acdf213727a94af51a21d496cb69a276b52f3f3cf71b518c4efe",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\data\\validation-00013-of-00014.parquet": "f8bc62fc49fed165e87b6ecba0eb8b67ed4aca7e9ecc1eda7166108c7aa61832",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\download-provenance.json": "511c065ae69802d38deee9ddc39a482990468e78bc427c58909fedbecfcb8423",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\source-tree.json": "e697e40c5732186c8fa1b2ed43f55699088c3d5d395004cfbc4367ebc6665fe1",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\imagenet128_scale_20261028\\approved-protocol.json": "50921cc8d2b8c5563a2e8edaa0a2353a0137e5134bacc96ed7df99100b0c1ed5"
+  },
+  "executable_sha256": {
+    ".gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+    "data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "data/cat_data.py": "7f3b71a9aada7d9978f18f5b70665b0040989044a374e305f4de66cb3984ee4f",
+    "data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "data/imagenet128_source.py": "aec26bab58a5d5d1c17f739c7a1c60f2824108cd159674ebd94de7633b9786ac",
+    "data/imagenet_fullframe.py": "1a9b3242d32fe7fbd7267f497f335a3f30fdfdd904d2ad7b8684be2d7e0e63b8",
+    "data/imagenet_fullframe_source.py": "463c113733bb003bb9b48a40213e43b6f3f28bb8e92232dead208a9645d88497",
+    "data/legacy/__init__.py": "67c800d1adeb8866c9b949b7e0cc38660d0389bbbaf5fea234e7c0b81721d07f",
+    "data/legacy/downloader.py": "771ab363e0723efac8cd46ed59ecf9fe08aead782aa365f2fb5caf593e6da9c9",
+    "data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "docs/diagrams/build_architecture_poster.py": "44d5e9f25918907a05e890e03e86aa636c8d83082308b2d808e9516dd637230d",
+    "docs/evaluation_update_20261014/build_update.py": "a996fe61ee014b700ab0c04682a8ec52bc7865a3fd9031ca60e861d1da8d274c",
+    "docs/weekly_progress_20261007/build_drafts.py": "85fcc109a5e673365087b3f663698ee73b7cb046869a221c228d620df7b24954",
+    "docs/weekly_progress_20261014/build_week.py": "9c93d93f068b271f03dca9c5f14fc908cabb441ae9572bf371a4fdf0551f6af9",
+    "evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "evaluation/audit_saved_runs.py": "dc40c9e6d1add54d6300310f622c210dfe748ccb035ebb9e46de0ac4443f1e1c",
+    "evaluation/benchmark_fullframe_gpu.py": "072cb437e5c9b2b09c2c833013d6e7b0694fa499a8d3f488894c5696f4c06dab",
+    "evaluation/build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+    "evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+    "evaluation/imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
+    "evaluation/interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+    "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "evaluation/profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+    "evaluation/replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+    "evaluation/show_fullframe_preprocessing.py": "1f97e313489e1f1c6de1b813e7939edd4d5045deb19b629de4a71582811966a8",
+    "evaluation/test_architecture_audit.py": "9615c7cf5f5ea51ed54b0bc50b820d7604d1efe5bcbff00f9f86c21b79c233b2",
+    "evaluation/test_dataset_restore.py": "f1d218777c33e7420f0ced3f83247c0f74f3abac65d5902c39e9a2c08f341b22",
+    "evaluation/test_full_frame.py": "562545ff34c67f2f3513f65ef41ac4f59dcc834ad72d171e359bceac834d9611",
+    "evaluation/test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
+    "evaluation/test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+    "evaluation/test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+    "evaluation/test_fullframe_streaming.py": "22915426abbf470bad69ee927844650dc1a6fe3e206d11cf91c1be05e1da9f3b",
+    "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+    "evaluation/test_imagenet_scale.py": "57b6a36711094c73ec24095108fc8ea2ad1e2ad7e02ae6dd1228d33199aa901f",
+    "evaluation/test_interpret.py": "d2f02a8f3cec2eb9c7864a78ab97787072f9f407594a5488d9129c7680bd7133",
+    "evaluation/test_manifest_selection.py": "a921801a4408be85bda4d279adab5011b68e8bb98d31bdfdc2b9a3ba76f0500c",
+    "evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "evaluation/test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a",
+    "evaluation/verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+    "evaluation/verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
+    "inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "inference/predict.py": "9ca8326aba1bb25c58ed152df25bf58c2af5f6b069ef1e0888547f04dfa852c7",
+    "models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "reports/cnn_vs_vit_100000_20261013/build_negative_sources.py": "b22e630edecb6374a6b17976ef065aadff9d6bc8d345e528c62d349e50980ceb",
+    "reports/cnn_vs_vit_100000_20261013/download_training_images.py": "bea3c2310e839fef2745f21610e13ca7f19c781a305ab730d8459d0392dcd27e",
+    "reports/cnn_vs_vit_100000_20261013/finish_pipeline.py": "fd7adff6a4c59476540c7579ab8d63db4e26d68a58eec3ec14aef16123c11886",
+    "reports/cnn_vs_vit_100000_20261013/run_experiment.py": "b5da28307e6ab2f9ff8920142dcd0a50a30b965cc43bd97e92845b91a58aa0ee",
+    "reports/cnn_vs_vit_100000_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "reports/cnn_vs_vit_100000_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "reports/cnn_vs_vit_100000_20261013/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+    "reports/cnn_vs_vit_100000_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "reports/cnn_vs_vit_100000_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "reports/cnn_vs_vit_100000_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+    "reports/cnn_vs_vit_100000_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "reports/cnn_vs_vit_100000_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "reports/cnn_vs_vit_100000_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "reports/cnn_vs_vit_100000_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "reports/cnn_vs_vit_100000_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "reports/cnn_vs_vit_100000_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "reports/cnn_vs_vit_100000_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "reports/cnn_vs_vit_100000_20261013/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+    "reports/cnn_vs_vit_100000_20261013/summarize_experiment.py": "002237a8a20fd1468f07de73ddbf5a67049dd4dc510e8878f7130ca4af5f7517",
+    "reports/cnn_vs_vit_all_images_20261014/run_experiment.py": "94028211c5a9613298525101246e59ad28864871f0808202ccda72be5975fffc",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "reports/cnn_vs_vit_all_images_20261014/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+    "reports/cnn_vs_vit_all_images_20261014/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "reports/cnn_vs_vit_all_images_20261014/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "reports/cnn_vs_vit_all_images_20261014/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "reports/cnn_vs_vit_all_images_20261014/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "reports/cnn_vs_vit_all_images_20261014/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "reports/cnn_vs_vit_all_images_20261014/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "reports/cnn_vs_vit_all_images_20261014/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "reports/cnn_vs_vit_all_images_20261014/source/training/train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+    "reports/cnn_vs_vit_all_images_20261014/summarize_experiment.py": "84968ed3eacae98da0ea50327b232489fff59d7fbf6c8f661cbfe5c377c3a896",
+    "reports/cnn_vs_vit_scaling_20261013/run_experiment.py": "86038718a9b89f2c268bf902c036f3e35a8e191d65303cd274a8443dcbe8904f",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "reports/cnn_vs_vit_scaling_20261013/source/data/recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "reports/cnn_vs_vit_scaling_20261013/source/evaluation/__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "reports/cnn_vs_vit_scaling_20261013/source/evaluation/compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+    "reports/cnn_vs_vit_scaling_20261013/source/evaluation/evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "reports/cnn_vs_vit_scaling_20261013/source/evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "reports/cnn_vs_vit_scaling_20261013/source/evaluation/test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "reports/cnn_vs_vit_scaling_20261013/source/inference/__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "reports/cnn_vs_vit_scaling_20261013/source/inference/predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "reports/cnn_vs_vit_scaling_20261013/source/models/__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "reports/cnn_vs_vit_scaling_20261013/source/models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "reports/cnn_vs_vit_scaling_20261013/source/models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "reports/cnn_vs_vit_scaling_20261013/source/training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "reports/cnn_vs_vit_scaling_20261013/source/training/train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+    "reports/cnn_vs_vit_scaling_20261013/summarize_experiment.py": "a10b1a50508c2fc95616443f172b3a1b1a37a9decd6c471362a5290877bb6a29",
+    "reports/interpretability_20261028/build_seminar_figures.py": "a0d8eaf498ab91508278a6235f0c22c483bf6bfb73d8f3b93204b88bbd3656b2",
+    "requirements-analysis.txt": "72e714d4c3a90f884c7447e83682325947842ac8b186c1047b237130cf03b27a",
+    "requirements-fullframe.txt": "93a200e76430f8e897a500a1af3f9d2361fd7d931cd2e87a9d49f8b1fdc6a80e",
+    "requirements-imagenet.txt": "1ad43c6de1411e621fdce72254fe26f6bd3cc5f770691b8cf9e697ead9a5af56",
+    "requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a",
+    "requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+    "scripts/audit_dataset_archive.py": "d1beb7c92b4c5cabd7627a711296916c990eb24f4b675a5167c35f2d90f5dab7",
+    "scripts/audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+    "scripts/await_fullframe_preparation.py": "4123fb73150d6a28b31e63c2e8b4fc4bf1392b3a75575b3be66607dba3e8512c",
+    "scripts/prepare_fullframe_benchmark.py": "ea4442089f2194c79627374fc8cf5449c532244582ae6c26270afe390bb41062",
+    "scripts/prepare_fullframe_imagenet.py": "c224312aa890886f87d1a88f7a38ebf71612a1bcd7190617e8416fbb44364cd4",
+    "scripts/prepare_imagenet128.py": "baa78a643170815de50d259aef0deef42616dd1705d0e3c6d914a39c81ab46c4",
+    "scripts/restore_dataset.py": "b1e1c62788c8fc9e6df6ebebd3aabb6cf723b23e159e439cfcbf9819f402dab0",
+    "training/__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "training/imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
+  },
+  "full_run_live_replays": {
+    "path": "../all-row-cuda-replay.json",
+    "sha256": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d"
+  }
+}
