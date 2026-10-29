@@ -1,0 +1,32 @@
+{
+  "phase": "quality_training_running",
+  "time": 1793310881.1050465,
+  "repository": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit",
+  "work_directory": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\long-horizon-vit-20261029",
+  "source_commit": "47e4259475e17b9d7e7611e80b201b9faf04b0e1",
+  "quality_session_id": 20906,
+  "writer_pid": 43800,
+  "quality_log": "quality.log",
+  "inventory": "protocol.json",
+  "actual_status": "active-status.json",
+  "projected_full_inventory_hours_with25percent_margin": 9.645974749360546,
+  "cap_s": 43200,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "quality_go_sha256": "a41830abc7b766f5f0d2c729b65ca41302df54a7a8a64cce3f1b588fde3e18f8",
+  "prelaunch_git_parity_sha256": "b892b02480b46bc2b9cf4aa0189f26a2fac4f3a0eb846a9e365a03f74d5f83ca",
+  "reviews": {
+    "runtime-review.json": "34ff5435ae926916510ace49f9e61a184536601b24a017bbbd67ace12a7cdea3",
+    "supervisor-runtime-review.json": "550bfa5db3d224fb3310be67a0bcf3d56b9bc1f46662423c6bc9ec32da7422d1"
+  },
+  "remaining": [
+    "Completeall12fresh300epochtrajectorieswithoutchangingfrozeninputs",
+    "Independentanalysis-codeandall-outputartifactaudit",
+    "Genuineall5996-rowFP32CUDAselected-checkpointreplayforall12",
+    "Pairedprimary-windowBAanalysisandreadablefigures",
+    "Twoindependentactualfinalresult/fairnessreviews",
+    "PublishhashboundcompletereportonGitHub"
+  ],
+  "rules": "OneGPUwriter;doNOTrestarthealthy/completedjobsoreditany468frozenfiles;preservepriorstudies;nonewconfirm/testscore;rawmodelonly;reportincompletefailures.",
+  "automation_id": "finish-300-epoch-windows-model-study",
+  "quiet_check_interval_minutes": 10
+}

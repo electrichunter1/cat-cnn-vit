@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "source_commit": "47e4259475e17b9d7e7611e80b201b9faf04b0e1",
+  "origin_main_same": true,
+  "clean_tracked_tree": true,
+  "published_file_count": 29,
+  "all_published_blobs_byte_equal": true,
+  "all_five_executable_snapshots_equal": true
+}
