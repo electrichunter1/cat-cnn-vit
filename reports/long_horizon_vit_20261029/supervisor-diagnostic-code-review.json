@@ -1,0 +1,84 @@
+{
+  "schema": "long_horizon_supervisor_diagnostic_code_review_v1",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "diagnostic_code_go": true,
+  "quality_training_go": false,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8"
+  },
+  "scope": "Independent read-only review of the final frozen preparation, common helpers, trainer and diagnostic/orchestrator. Approval is limited to discarded training-ID diagnostics. Reviewer performed no model construction/forward, GPU work or classifier scoring, and edited no executable or completed-study artifact.",
+  "verified_inventory": {
+    "trajectories": 12,
+    "epochs_per_trajectory": 300,
+    "seeds": [
+      42,
+      123
+    ],
+    "training_sizes": [
+      5000,
+      10000,
+      19994
+    ],
+    "total_training_updates": 658800,
+    "shared_validation_looks": 40,
+    "primary_milestones": [
+      20,
+      50,
+      100,
+      200,
+      300
+    ],
+    "cumulative_wall_cap_s": 43200
+  },
+  "verified_design": [
+    "The exact original nested fold file remains byte-identical. Six new scratch DeiT and six preserved-recipe scratch EfficientNet runs are prelisted; no extra legacy-DeiT ablation, LR search, EMA, teacher, pretraining or new confirmation/test access.",
+    "The DeiT implementation uses official Tiny structure, batch-scaled6.25e-5 peak LR, .05 decay with exhaustive bias/norm/position/class-token exclusions, .1 stochastic depth, five-epoch warmup, fixed300 cosine and documented whole-image mixup with photometric augmentation only.",
+    "Source-example class importance is applied to each once-smoothed source target before mixing, then averaged over batch size. This matches the historical hard-label reduction in its epsilon0/lambda1 limit; no target-mass normalization is silently introduced.",
+    "EfficientNet retains its family LR, all-parameter decay, native regularization, historical augmentation and hard-label weighted objective, with a prospectively stretched300 schedule. Claims remain pipeline comparisons, not architecture-only or causal duration effects.",
+    "Both families retain all63/64-row batches and every unique training photo exactly once per epoch. Main training explicitly verifies coverage, global update counts, finite raw logits/loss and gradient norms.",
+    "Forty fixed shared evaluation looks save exact canonical5996-row finite FP32 CUDA raw-logit predictions. Five primary metrics average the same trailing three epochs; secondary best selection is strict-greater with earliest ties.",
+    "Acknowledged atomic checkpoint/history artifacts bind config, all source/provenance bytes, optimizer group order, every RNG stream, step and fixed scheduler horizon. Resume rejects changed or unacknowledged scientific files rather than truncating or restarting the schedule.",
+    "The final result trained_epochs producer alias and consumer join are consistent, and the orchestrator checks the exact unique12-job inventory and returned config.",
+    "The interpreter executable, actual Python/platform/package versions and frozen files are rechecked; four exclusive writer locks and a single cumulative wall ledger protect the shared GPU pipeline.",
+    "Quality admission requires two actual source-bound quality reviews plus exact diagnostic/profile/immutable-ledger/telemetry joins. The current code review cannot substitute for that future actual-runtime approval."
+  ],
+  "diagnostic_scope_and_safety": [
+    "Per family,80 discarded training updates are bounded, with70 synchronized measured updates including63/64-row batches. All forward image IDs are from the training fold; the timing-only FP32 loop uses94 training-ID batches and produces no quality metric.",
+    "Atomic full-state checkpoint timing uses the actual trainer fsync/replace helper plus SHA and acknowledgement work, rather than timing a different serialization path.",
+    "The actual63-row next-step resume probe restores model/optimizer and Python, NumPy, CPU/CUDA, augmentation, permutation and Beta RNG states. It requires equal raw logits, loss and every model parameter/buffer, then discards the profile weights.",
+    "Projection covers329400 updates per family,40 evaluations per trajectory, per-epoch state commits and extra selection/milestone IO, startup allowance and25percent safety. Quality cannot start until an actual profile fits the43200second cap with600seconds reserve.",
+    "Diagnostic budget and GPU telemetry are snapshotted to immutable files before quality appends to the live cumulative files. Session deadlines include setup/source-hashing time."
+  ],
+  "resolved_findings": [
+    "Rechecked runtime environment rather than only hashing its description.",
+    "Exact runtime-profile/diagnostic/source joins added before quality.",
+    "Immutable diagnostic ledger/telemetry snapshots preserve historical hashes.",
+    "Session deadline is measured from session start.",
+    "Trainer result key and orchestrator consumer now agree.",
+    "Diagnostic checkpoint timing now uses the real atomic helper."
+  ],
+  "independent_checks_this_pass": [
+    "Parsed all five frozen Python files with AST without importing training modules.",
+    "Independently recomputed canonical12-job inventory,40-look set and658800update total.",
+    "Checked final file hashes against data-ready frozen source entries and protocol/fold/environment hash joins.",
+    "Read the complete common, preparation, diagnostic/orchestrator and trainer implementations, including the new resume probe.",
+    "Read final trainer CPU helper receipt:10passed, exact final trainer SHA, synthetic CPU serialization/group/inventory tests without model/GPU work."
+  ],
+  "trainer_cpu_helper_receipt_sha256": "dde270964e3e6535ca1ebc6ff7b4ab7b742b7fb8207a872b350f924a922f7a8b",
+  "common_test_note": "At review time common-unit-test-results.json referenced an earlier common.py SHA. This review does not claim that receipt tested final common bytes. The results reviewer is refreshing it; the reviewer independently read the frozen numeric helpers and runtime guard changes. No source change is required by this note.",
+  "remaining_actual_gates": [
+    "Root-owned discarded training-only diagnostics must actually succeed with finite numerical behavior, next-step resume parity, measured GPU memory and complete measured budget bound.",
+    "Two independent actual-runtime reviews must bind the exact profile, completed diagnostic snapshots, ready receipt and all final source hashes before quality training.",
+    "After all12runs, audit actual full coverage, saved outputs/checkpoints, primary paired analysis and final interpretation before claiming completion or improvement."
+  ],
+  "material_findings_remaining": [],
+  "limitations": "This is code/design approval for diagnostics, not actual runtime or quality-result approval. A300-epoch adapted recipe may improve or worsen performance. The reused tuning fold, two fixed seeds, one nested draw, family recipe differences and prior HPO histories remain explicit."
+}

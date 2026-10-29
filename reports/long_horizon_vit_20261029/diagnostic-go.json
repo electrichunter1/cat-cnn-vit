@@ -1,0 +1,10 @@
+{
+  "approved": true,
+  "stage": "discarded-training-only-diagnostics",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+  "reviews": {
+    "code-review.json": "e2f0225f07d598263bb955efa38dacf4ef548948cf6b0abaa9d57a1c6b71452f",
+    "supervisor-diagnostic-code-review.json": "52277f6aef625c7b83c4651387f2d856e8c03a3dda898a2bdd8b02ffc9c56537"
+  }
+}

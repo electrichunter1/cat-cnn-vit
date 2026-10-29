@@ -1,0 +1,163 @@
+"""Prospectively frozen helpers for the twelve-trajectory long-horizon study."""
+from pathlib import Path
+import hashlib
+import json
+import math
+import sys
+import platform
+import importlib.metadata as metadata
+import numpy as np
+
+W = Path(__file__).resolve().parent
+ROOT = W.parents[1]
+OLD = ROOT / 'work/subset-search-20261029'
+EFF = ROOT / 'work/efficientnet-data-scaling-20261029'
+ADV = ROOT / 'work/advanced-vit-scaling-20261029'
+sys.path.insert(0, str(OLD))
+import experiment as exp
+import torch
+from torch import nn
+from torch.nn import functional as F
+import timm
+
+MILESTONES = [20, 50, 100, 200, 300]
+LOOKS = sorted(set(range(10, 301, 10)) | {m-d for m in MILESTONES for d in (1, 2)})
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda: f.read(8*1024*1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+def save(path, value):
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    q = p.with_suffix(p.suffix + '.tmp')
+    q.write_text(json.dumps(value, indent=2, allow_nan=False) + '\n', encoding='utf-8')
+    q.replace(p)
+
+def config(arch, n, seed):
+    assert arch in ('deit_tiny', 'efficientnet_b0') and n in (5000, 10000, 19994) and seed in (42, 123)
+    return {'name': f'{arch}_n{n}_seed{seed}_long300', 'architecture': arch,
+            'train_size': n, 'seed': seed, 'size': 224, 'interpolation': 'bicubic',
+            'batch': 64, 'horizon': 300, 'epochs': 300,
+            'lr': 6.25e-5 if arch == 'deit_tiny' else .001}
+
+def data_for(n):
+    assert n in (5000, 10000, 19994)
+    previous = exp.W
+    exp.W = OLD
+    try:
+        data = exp.Data(224, 'bicubic', False)
+    finally:
+        exp.W = previous
+    with np.load(W/'folds.npz') as folds:
+        wanted = folds[f'train_{n}']
+        mask = np.isin(data.fold_ids['train'], wanted)
+        assert np.array_equal(data.fold_ids['train'][mask], wanted)
+        assert np.array_equal(data.fold_ids['tune'], folds['tune'])
+        for name in ('fold_ids', 'fold_loc', 'class_by_fold', 'y_by_fold'):
+            getattr(data, name)['train'] = getattr(data, name)['train'][mask]
+    assert len(data.fold_ids['train']) == n
+    return data
+
+def make_model(arch, size=224):
+    assert size == 224
+    if arch == 'efficientnet_b0':
+        return exp.model_for(arch, size)
+    assert arch == 'deit_tiny' and timm.__version__ == '1.0.30'
+    model = timm.create_model('deit_tiny_patch16_224', pretrained=False,
+                              num_classes=2, drop_rate=0., drop_path_rate=.1)
+    model.head = nn.Linear(192, 2)
+    for block in model.blocks:
+        block.attn.fused_attn = False
+    assert len(model.blocks) == 12 and model.embed_dim == 192
+    assert sum(p.numel() for p in model.parameters()) == 5524802
+    assert not hasattr(model, 'dist_token') and not hasattr(model, 'head_dist')
+    return model
+
+def optimizer_for(model, cfg_or_arch):
+    arch = cfg_or_arch['architecture'] if isinstance(cfg_or_arch, dict) else cfg_or_arch
+    peak = 6.25e-5 if arch == 'deit_tiny' else .001
+    named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
+    if arch == 'deit_tiny':
+        exclusions = set(model.no_weight_decay())
+        zero = [(n,p) for n,p in named if p.ndim <= 1 or n.endswith('.bias') or n in exclusions]
+        zero_names = {n for n,_ in zero}
+        decay = [(n,p) for n,p in named if n not in zero_names]
+        groups = [{'params': [p for _,p in decay], 'weight_decay': .05, 'parameter_names': [n for n,_ in decay]},
+                  {'params': [p for _,p in zero], 'weight_decay': 0., 'parameter_names': [n for n,_ in zero]}]
+    else:
+        assert arch == 'efficientnet_b0'
+        groups = [{'params': [p for _,p in named], 'weight_decay': 1e-4, 'parameter_names': [n for n,_ in named]}]
+    seen = [id(p) for group in groups for p in group['params']]
+    assert len(seen) == len(set(seen)) == len(named)
+    assert set(seen) == {id(p) for _,p in named}
+    # Fused mode is used only on CUDA; CPU unit probes use the same optimizer math.
+    return torch.optim.AdamW(groups, lr=peak, betas=(.9,.999), eps=1e-8,
+                              fused=next(model.parameters()).is_cuda)
+
+def learning_rate(cfg_or_arch, epoch_index, batch_index=0, steps_per_epoch=1):
+    arch = cfg_or_arch['architecture'] if isinstance(cfg_or_arch, dict) else cfg_or_arch
+    assert steps_per_epoch > 0
+    t = epoch_index + batch_index/steps_per_epoch
+    assert 0 <= t <= 300
+    if arch == 'deit_tiny':
+        warm, start, peak, floor = 5., 1e-6, 6.25e-5, 1e-5
+    else:
+        assert arch == 'efficientnet_b0'
+        warm, start, peak, floor = 2., 1e-4, .001, 1e-4
+    if t < warm:
+        return start + (peak-start)*t/warm
+    return floor + (peak-floor)*.5*(1+math.cos(math.pi*(t-warm)/(300-warm)))
+
+def augment(data, locations, arch, generator):
+    """Full canvas hflip + B/C/S jitter; no crop, geometry, cutout or erase."""
+    assert arch in ('deit_tiny', 'efficientnet_b0')
+    if arch == 'efficientnet_b0':
+        return data.x(locations, True, generator)
+    index = torch.as_tensor(locations, device='cuda', dtype=torch.int64)
+    x = data.images[index].float().div_(255)
+    r = torch.rand((len(x),4), device='cuda', generator=generator)
+    x = torch.where((r[:,0]<.5)[:,None,None,None], x.flip(-1), x)
+    for op in torch.randperm(3, device='cuda', generator=generator).tolist():
+        factor = (.7+.6*r[:,op+1])[:,None,None,None]
+        if op == 0:
+            x = (x*factor).clamp_(0,1)
+        else:
+            gray = (x*x.new_tensor([.2989,.587,.114])[None,:,None,None]).sum(1,keepdim=True)
+            baseline = gray.mean((-2,-1),keepdim=True) if op == 1 else gray
+            x = (factor*x+(1-factor)*baseline).clamp_(0,1)
+    return ((x-data.mean)/data.std).contiguous(memory_format=torch.channels_last), data.labels[index]
+
+def weighted_soft_loss(z, y, yp, lam, weights, epsilon):
+    """Source-example importance weights before smoothing/mixing; denominator B."""
+    assert z.ndim == 2 and z.shape == (len(y),2) and z.dtype == torch.float32
+    assert len(y)>0 and yp.shape == y.shape and weights.shape == (2,)
+    assert 0 <= lam <= 1 and 0 <= epsilon <= 1
+    assert torch.isfinite(z).all() and torch.isfinite(weights).all() and (weights > 0).all()
+    a = F.one_hot(y,2).to(z.dtype)*(1-epsilon)+epsilon/2
+    b = F.one_hot(yp,2).to(z.dtype)*(1-epsilon)+epsilon/2
+    target_mass = lam*weights[y,None]*a + (1-lam)*weights[yp,None]*b
+    return -(target_mass*F.log_softmax(z,1)).sum(1).mean()
+
+def check_inputs(full=False):
+    r = read(W/'data-ready.json')
+    assert r['complete'] and r['folds_sha256'] == sha(W/'folds.npz')
+    assert r['protocol_sha256'] == sha(W/'protocol.json')
+    assert r['environment_sha256'] == sha(W/'environment.json')
+    env = read(W/'environment.json')
+    assert sys.version == env['python'] and platform.platform() == env['platform']
+    assert {n:metadata.version(n) for n in env['packages']} == env['packages']
+    assert sha(sys.executable) == env['interpreter_sha256']
+    for name,digest in r['frozen_files'].items():
+        if full or not name.endswith('.npy'):
+            assert sha(ROOT/name) == digest, name
+    return r
+
+def provenance_hash():
+    return sha(W/'data-ready.json')

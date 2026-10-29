@@ -1,0 +1,387 @@
+"""Raw-model, fixed-300-horizon training; GPU/session ownership belongs to caller.
+
+Only acknowledged epoch boundaries may resume. Interrupted writes deliberately
+fail closed: this module never truncates history or removes unacknowledged files.
+"""
+from pathlib import Path
+import gc
+import hashlib
+import json
+import math
+import os
+import random
+import time
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+
+from common import (
+    ROOT, W, OLD, sha, read, save, exp, data_for,
+    config as canonical_config, make_model, optimizer_for, learning_rate,
+    augment, weighted_soft_loss, provenance_hash, check_inputs,
+)
+
+
+MILESTONES = (20, 50, 100, 200, 300)
+LOOKS = tuple(sorted(set(range(10, 301, 10)) |
+                     {m - offset for m in MILESTONES for offset in (1, 2)}))
+assert len(LOOKS) == 40
+
+
+def _deadline(deadline):
+    if time.monotonic() >= deadline:
+        raise TimeoutError("Fixed-horizon training deadline reached")
+
+
+def _atomic_bytes(path, content):
+    path = Path(path)
+    temporary = path.with_name(path.name + ".partial")
+    assert not temporary.exists(), f"Unacknowledged temporary artifact: {temporary}"
+    with temporary.open("xb") as handle:
+        handle.write(content)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def _atomic_torch(path, obj, immutable=False):
+    path = Path(path)
+    if immutable:
+        assert not path.exists(), f"Immutable checkpoint already exists: {path}"
+    temporary = path.with_name(path.name + ".partial")
+    assert not temporary.exists(), f"Unacknowledged temporary checkpoint: {temporary}"
+    with temporary.open("xb") as handle:
+        torch.save(obj, handle)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+def _history_bytes(history):
+    return ("".join(json.dumps(row, allow_nan=False, sort_keys=True) + "\n"
+                    for row in history)).encode("utf-8")
+
+
+def _owned_files(folder):
+    fixed = {"inputs.json", "config.json", "history.jsonl", "best.pt",
+             "last.pt", "last-ack.json", "result.json"}
+    prefixes = ("predictions-e", "look-e", "model-e", "fullstate-e")
+    return {p.name for p in folder.iterdir() if p.is_file() and
+            (p.name in fixed or p.name.startswith(prefixes) or
+             p.name.endswith((".partial", ".tmp")))}
+
+
+def _group_manifest(model, optimizer):
+    names = {id(parameter): name for name, parameter in model.named_parameters()
+             if parameter.requires_grad}
+    seen = []
+    groups = []
+    for group in optimizer.param_groups:
+        member_names = []
+        for parameter in group["params"]:
+            assert id(parameter) in names, "Optimizer contains a foreign/frozen parameter"
+            seen.append(id(parameter))
+            member_names.append(names[id(parameter)])
+        # LR changes by update; the remaining group options must remain identical.
+        options = {key: value for key, value in group.items()
+                   if key not in ("params", "lr", "initial_lr")}
+        options = json.loads(json.dumps(options, allow_nan=False, sort_keys=True))
+        groups.append({"parameter_names": member_names, "options": options})
+    assert len(seen) == len(set(seen)) and set(seen) == set(names), \
+        "Optimizer groups must cover every trainable parameter exactly once"
+    return groups
+
+
+def _rng_state(augmentation_rng, permutation_rng, beta_rng):
+    return {"python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
+            "torch_rng": torch.get_rng_state(),
+            "cuda_rng_all": torch.cuda.get_rng_state_all(),
+            "augmentation_rng": augmentation_rng.get_state(),
+            "mixup_permutation_rng": permutation_rng.get_state(),
+            "mixup_beta_rng": beta_rng.bit_generator.state}
+
+
+def _restore_rng(state, augmentation_rng, permutation_rng, beta_rng):
+    random.setstate(state["python_rng"])
+    np.random.set_state(state["numpy_rng"])
+    torch.set_rng_state(state["torch_rng"].cpu())
+    torch.cuda.set_rng_state_all([value.cpu() for value in state["cuda_rng_all"]])
+    augmentation_rng.set_state(state["augmentation_rng"].cpu())
+    permutation_rng.set_state(state["mixup_permutation_rng"].cpu())
+    beta_rng.bit_generator.state = state["mixup_beta_rng"]
+
+
+def _validate_files(folder, manifest):
+    for name, digest in manifest.items():
+        assert Path(name).name == name and name not in (".", "..")
+        assert sha(folder / name) == digest, f"Acknowledged artifact changed: {name}"
+
+
+def _evaluate(model, data, folder, epoch, deadline):
+    target = folder / f"predictions-e{epoch:04d}.npz"
+    temporary = folder / f"predictions-e{epoch:04d}.partial.npz"
+    assert not target.exists() and not temporary.exists()
+    batch_sizes = []
+
+    def raw_output_guard(module, inputs, output):
+        _deadline(deadline)
+        assert isinstance(output, torch.Tensor)
+        assert output.device.type == "cuda" and output.dtype == torch.float32
+        assert output.shape == (len(inputs[0]), 2)
+        batch_sizes.append(len(output))
+
+    handle = model.register_forward_hook(raw_output_guard)
+    try:
+        # The frozen evaluator checks finite raw CUDA logits in every batch before
+        # softmax/argmax. The hook independently counts its actual device batches.
+        metrics = exp.evaluate(model, data, "tune", 64, output=temporary)
+    finally:
+        handle.remove()
+    expected_rows = len(data.fold_ids["tune"])
+    assert expected_rows == 5996
+    assert batch_sizes == [64] * (expected_rows // 64) + [expected_rows % 64]
+    with np.load(temporary, allow_pickle=False) as values:
+        z, y = values["logits"], values["targets"]
+        assert z.dtype == np.float32 and z.shape == (expected_rows, 2)
+        assert np.isfinite(z).all() and np.isfinite(values["scores"]).all()
+        assert np.array_equal(values["raw_ids"], data.fold_ids["tune"])
+        assert np.array_equal(y, data.y_by_fold["tune"])
+        assert np.array_equal(values["source_labels"], data.class_by_fold["tune"])
+        assert np.array_equal(values["predictions"], z.argmax(1))
+    os.replace(temporary, target)
+    return metrics, target.name, {
+        "all_finite": True, "dtype": "float32", "shape": [expected_rows, 2],
+        "device": "cuda", "rows": expected_rows, "batch_size": 64,
+        "batches": len(batch_sizes), "actual_batch_sizes": batch_sizes,
+        "semantics": "Raw logits checked before loss/softmax/argmax; raw argmax predictions.",
+    }
+
+
+def train(cfg, deadline):
+    """Run/resume exactly one canonical 300-epoch trajectory and return its receipt."""
+    assert isinstance(deadline, (int, float)) and math.isfinite(deadline)
+    assert cfg == canonical_config(cfg["architecture"], cfg["train_size"], cfg["seed"])
+    assert cfg["epochs"] == cfg["horizon"] == 300 and cfg["batch"] == 64
+    assert cfg["train_size"] in (5000, 10000, 19994) and cfg["seed"] in (42, 123)
+    assert cfg["architecture"] in ("deit_tiny", "efficientnet_b0")
+    assert Path(cfg["name"]).name == cfg["name"] and cfg["name"] not in (".", "..")
+    _deadline(deadline)
+    check_inputs()
+    provenance = provenance_hash()
+    trainer_sha = sha(__file__)
+    inputs = {"config": cfg, "provenance_hash": provenance, "trainer_sha256": trainer_sha,
+              "look_epochs": list(LOOKS), "milestones": list(MILESTONES)}
+    folder = W / "runs" / cfg["name"]
+    folder.mkdir(parents=True, exist_ok=True)
+    input_path = folder / "inputs.json"
+    if input_path.exists():
+        assert read(input_path) == inputs, "Resume scientific input/source binding changed"
+    else:
+        assert not any(folder.iterdir()), "Existing artifacts have no immutable input binding"
+        save(input_path, inputs)
+
+    checkpoint = None
+    if (folder / "last.pt").exists():
+        ack = read(folder / "last-ack.json")
+        assert ack["checkpoint_sha256"] == sha(folder / "last.pt"), \
+            "Checkpoint is ahead of its acknowledgement"
+        checkpoint = torch.load(folder / "last.pt", map_location="cpu", weights_only=False)
+        assert checkpoint["inputs"] == inputs
+        assert ack["epoch"] == checkpoint["epoch"] and ack["global_steps"] == checkpoint["global_steps"]
+        assert ack["history_sha256"] == checkpoint["artifacts"]["history.jsonl"]
+        _validate_files(folder, checkpoint["artifacts"])
+        allowed = set(checkpoint["artifacts"]) | {"last.pt", "last-ack.json", "result.json"}
+        assert _owned_files(folder) <= allowed, "Scientific artifacts are ahead of acknowledged state"
+    else:
+        assert _owned_files(folder) <= {"inputs.json"}, "Artifacts exist before an acknowledged checkpoint"
+
+    if (folder / "result.json").exists():
+        result = read(folder / "result.json")
+        assert checkpoint is not None and checkpoint["epoch"] == 300
+        assert result["inputs"] == inputs and result["last_checkpoint_sha256"] == sha(folder / "last.pt")
+        _validate_files(folder, result["files_sha256"])
+        return result
+
+    exp.require_gpu()
+    exp.seed_all(cfg["seed"])
+    data = data_for(cfg["train_size"])
+    assert set(data.fold_ids) == {"train", "tune"}
+    assert len(data.fold_ids["train"]) == cfg["train_size"] and len(data.fold_ids["tune"]) == 5996
+    assert len(np.unique(data.fold_ids["train"])) == cfg["train_size"]
+    assert not np.intersect1d(data.fold_ids["train"], data.fold_ids["tune"]).size
+    model = make_model(cfg["architecture"], 224).cuda().to(memory_format=torch.channels_last)
+    optimizer = optimizer_for(model, cfg)
+    groups = _group_manifest(model, optimizer)
+    augmentation_rng = torch.Generator(device="cuda").manual_seed(cfg["seed"] + 100000)
+    permutation_rng = torch.Generator(device="cuda").manual_seed(cfg["seed"] + 200000)
+    beta_rng = np.random.default_rng(cfg["seed"] + 300000)
+    count = np.bincount(data.y_by_fold["train"], minlength=2)
+    assert len(count) == 2 and (count > 0).all()
+    class_weights = torch.tensor(cfg["train_size"] / (2 * count), dtype=torch.float32, device="cuda")
+    sampler = exp.FullCoverageBatches(data.y_by_fold["train"], 64, seed=cfg["seed"])
+    parameters = sum(p.numel() for p in model.parameters())
+    start_epoch, global_steps, elapsed, history, looks, artifacts = 0, 0, 0., [], [], {}
+    best_epoch, best_score, best_hash = None, -1., None
+    if checkpoint is not None:
+        assert checkpoint["optimizer_groups"] == groups
+        model.load_state_dict(checkpoint["model"], strict=True)
+        optimizer.load_state_dict(checkpoint["optimizer"])
+        assert _group_manifest(model, optimizer) == groups
+        start_epoch = checkpoint["epoch"]
+        global_steps = checkpoint["global_steps"]
+        assert 0 < start_epoch <= 300 and global_steps == start_epoch * len(sampler)
+        elapsed, looks, artifacts = checkpoint["elapsed_s"], checkpoint["looks"], checkpoint["artifacts"]
+        history = [json.loads(line) for line in (folder / "history.jsonl").read_text().splitlines()]
+        assert [row["epoch"] for row in history] == list(range(1, start_epoch + 1))
+        assert [row["epoch"] for row in looks] == [e for e in LOOKS if e <= start_epoch]
+        if looks:
+            chosen = max(looks, key=lambda row: row["metrics"]["balanced_accuracy"])
+            best_epoch, best_score = chosen["epoch"], chosen["metrics"]["balanced_accuracy"]
+            best_hash = artifacts["best.pt"]
+            assert checkpoint["best"] == {"epoch": best_epoch, "score": best_score, "sha256": best_hash}
+        _restore_rng(checkpoint["rng"], augmentation_rng, permutation_rng, beta_rng)
+    else:
+        save(folder / "config.json", {"inputs": inputs, "parameters": parameters,
+             "optimizer_groups": groups, "class_counts": count.tolist(),
+             "class_weights": class_weights.cpu().tolist(), "scratch": True})
+        artifacts = {"inputs.json": sha(input_path), "config.json": sha(folder / "config.json")}
+    del checkpoint
+    start = time.monotonic()
+
+    def state(epoch, elapsed_s, kind="last"):
+        return {"kind": kind, "inputs": inputs, "epoch": epoch, "global_steps": global_steps,
+                "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                "optimizer_groups": groups, "elapsed_s": elapsed_s,
+                "rng": _rng_state(augmentation_rng, permutation_rng, beta_rng),
+                "looks": looks, "artifacts": dict(artifacts),
+                "best": {"epoch": best_epoch, "score": best_score, "sha256": best_hash},
+                "scheduler": {"horizon": 300, "completed_epochs": epoch,
+                              "global_steps": global_steps, "steps_per_epoch": len(sampler)},
+                "parent_ack_checkpoint_sha256": sha(folder / "last.pt")
+                if (folder / "last.pt").exists() else None}
+
+    for epoch in range(start_epoch + 1, 301):
+        _deadline(deadline)
+        model.train()
+        sampler.set_epoch(epoch - 1)
+        visited, loss_sum, norms = [], 0., []
+        train_start = time.monotonic()
+        for batch_number, batch in enumerate(sampler):
+            _deadline(deadline)
+            indices = np.asarray(batch, dtype=np.int64)
+            assert indices.ndim == 1 and 0 < len(indices) <= 64
+            assert (indices >= 0).all() and (indices < cfg["train_size"]).all()
+            lr = float(learning_rate(cfg, epoch - 1, batch_number, len(sampler)))
+            assert math.isfinite(lr) and lr >= 0
+            for group in optimizer.param_groups:
+                group["lr"] = lr * group.get("lr_scale", 1.)
+            x, y = augment(data, data.fold_loc["train"][indices], cfg["architecture"], augmentation_rng)
+            assert x.dtype == torch.float32 and x.device.type == y.device.type == "cuda"
+            assert x.shape == (len(indices), 3, 224, 224) and y.shape == (len(indices),)
+            optimizer.zero_grad(set_to_none=True)
+            if cfg["architecture"] == "deit_tiny":
+                lam = float(beta_rng.beta(.8, .8))
+                permutation = torch.randperm(len(y), device="cuda", generator=permutation_rng)
+                y_permuted = y[permutation]
+                x = lam * x + (1. - lam) * x[permutation]
+            with torch.autocast("cuda", dtype=torch.bfloat16):
+                z = model(x)
+            assert z.shape == (len(y), 2) and z.device.type == "cuda" and torch.isfinite(z).all(), \
+                "Nonfinite or malformed raw training logits before loss"
+            if cfg["architecture"] == "deit_tiny":
+                loss = weighted_soft_loss(z.float(), y, y_permuted, lam, class_weights, .1)
+            else:
+                loss = (F.cross_entropy(z.float(), y, reduction="none") * class_weights[y]).mean()
+            assert loss.dtype == torch.float32 and loss.ndim == 0 and torch.isfinite(loss)
+            loss.backward()
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
+            optimizer.step()
+            global_steps += 1
+            loss_sum += float(loss.detach()) * len(y)
+            norms.append(float(norm))
+            visited.extend(indices.tolist())
+        assert len(visited) == cfg["train_size"] and len(set(visited)) == cfg["train_size"]
+        assert global_steps == epoch * len(sampler) and len(norms) == len(sampler)
+        torch.cuda.synchronize()
+        train_seconds = time.monotonic() - train_start
+        raw_order = np.asarray(data.fold_ids["train"])[np.asarray(visited)]
+        row = {"epoch": epoch, "steps": len(norms), "global_steps": global_steps,
+               "coverage_rows": len(visited), "coverage_unique": len(set(visited)),
+               "training_ID_order_sha256": hashlib.sha256(raw_order.astype("<i8").tobytes()).hexdigest(),
+               "weighted_train_loss": loss_sum / len(visited), "gradient_norm_mean": float(np.mean(norms)),
+               "gradient_norm_max": max(norms), "clipped_batch_fraction": float(np.mean(np.asarray(norms) > 1.)),
+               "lr": lr, "train_s": train_seconds, "tune": None, "new_best": False}
+        if epoch in LOOKS:
+            metrics, prediction_name, proof = _evaluate(model, data, folder, epoch, deadline)
+            artifacts[prediction_name] = sha(folder / prediction_name)
+            improved = metrics["balanced_accuracy"] > best_score
+            if improved:
+                _atomic_torch(folder / "best.pt", {"model": model.state_dict(), "config": cfg,
+                              "epoch": epoch, "metrics": metrics, "inputs": inputs, "weight_kind": "raw"})
+                best_epoch, best_score = epoch, metrics["balanced_accuracy"]
+                best_hash = sha(folder / "best.pt")
+                artifacts["best.pt"] = best_hash
+            look = {"epoch": epoch, "metrics": metrics, "prediction_path": prediction_name,
+                    "prediction_sha256": artifacts[prediction_name], "raw_logit_proof": proof,
+                    "new_best": improved, "weight_kind": "raw"}
+            look_name = f"look-e{epoch:04d}.json"
+            assert not (folder / look_name).exists()
+            save(folder / look_name, look)
+            artifacts[look_name] = sha(folder / look_name)
+            looks.append(look)
+            row.update(tune=metrics, new_best=improved)
+        row["elapsed_s"] = elapsed + time.monotonic() - start
+        history.append(row)
+        _atomic_bytes(folder / "history.jsonl", _history_bytes(history))
+        artifacts["history.jsonl"] = sha(folder / "history.jsonl")
+        if epoch in MILESTONES:
+            model_name = f"model-e{epoch:04d}.pt"
+            _atomic_torch(folder / model_name, {"model": model.state_dict(), "config": cfg,
+                          "epoch": epoch, "inputs": inputs, "weight_kind": "raw"}, immutable=True)
+            artifacts[model_name] = sha(folder / model_name)
+            full_name = f"fullstate-e{epoch:04d}.pt"
+            _atomic_torch(folder / full_name, state(epoch, row["elapsed_s"], "milestone"), immutable=True)
+            artifacts[full_name] = sha(folder / full_name)
+        _atomic_torch(folder / "last.pt", state(epoch, row["elapsed_s"]))
+        save(folder / "last-ack.json", {"epoch": epoch, "global_steps": global_steps,
+             "checkpoint_sha256": sha(folder / "last.pt"), "history_sha256": artifacts["history.jsonl"],
+             "provenance_hash": provenance, "trainer_sha256": trainer_sha})
+        save(W / "active-status.json", {"run": cfg["name"], "epoch": epoch,
+             "target": 300, "global_steps": global_steps,
+             "elapsed_s": elapsed + time.monotonic() - start,
+             "time": time.time(), "tune": row["tune"]})
+        print(cfg["name"], "epoch", epoch, "steps", global_steps,
+              "BA", None if row["tune"] is None else round(row["tune"]["balanced_accuracy"], 6),
+              "seconds", round(row["elapsed_s"], 2), flush=True)
+
+    assert [look["epoch"] for look in looks] == list(LOOKS)
+    assert global_steps == 300 * len(sampler)
+    check_inputs()
+    assert provenance_hash() == provenance and sha(__file__) == trainer_sha
+    milestone_results = []
+    for milestone in MILESTONES:
+        selected = [look for look in looks if milestone - 2 <= look["epoch"] <= milestone]
+        assert [look["epoch"] for look in selected] == list(range(milestone - 2, milestone + 1))
+        milestone_results.append({"epoch": milestone, "primary_epochs": [x["epoch"] for x in selected],
+              "primary_last3_BA": float(np.mean([x["metrics"]["balanced_accuracy"] for x in selected])),
+              "primary_last3_AUC": float(np.mean([x["metrics"]["roc_auc"] for x in selected])),
+              "model_path": f"model-e{milestone:04d}.pt", "fullstate_path": f"fullstate-e{milestone:04d}.pt"})
+    files = dict(artifacts)
+    files.update({name: sha(folder / name) for name in ("last.pt", "last-ack.json")})
+    result = {"complete": True, "inputs": inputs, "config": cfg, "parameters": parameters,
+              "epochs": 300, "trained_epochs": 300, "optimizer_updates": global_steps,
+              "image_presentations": 300 * cfg["train_size"],
+              "look_epochs": list(LOOKS), "looks": looks, "milestones": milestone_results,
+              "best": {"epoch": best_epoch, "balanced_accuracy": best_score,
+                       "checkpoint_path": "best.pt", "checkpoint_sha256": best_hash},
+              "last_checkpoint_sha256": files["last.pt"], "files_sha256": files,
+              "elapsed_s": elapsed + time.monotonic() - start, "weight_kind": "raw", "scratch": True,
+              "cuda_gpu": torch.cuda.get_device_name(0), "torch_version": torch.__version__,
+              "no_confirmation_or_official_test_access": True}
+    _validate_files(folder, files)
+    save(folder / "result.json", result)
+    del model, optimizer, data
+    gc.collect()
+    torch.cuda.empty_cache()
+    return result

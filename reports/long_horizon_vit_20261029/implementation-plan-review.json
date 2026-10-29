@@ -1,0 +1,147 @@
+{
+  "schema": "long_horizon_vit_training_implementation_plan_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T21:38:19.296697+00:00",
+  "passed_plan_direction": true,
+  "diagnostic_go": false,
+  "quality_training_go": false,
+  "scope": "Early independent design/recipe review only. No new runner exists to certify, no model construction/forward or GPU work was performed. The original training core and all prior study artifacts must remain unchanged.",
+  "primary_sources": [
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/main.py",
+      "supports": "The reference uses AdamW, weight decay.05,5warmup epochs,drop_path.1,smoothing.1 and EMA.99996. Its overall augmentation/evaluation/task differ; these defaults do not establish appropriate settings for our small binary subsets."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/engine.py",
+      "supports": "EMA is updated after optimizer/scaler update; validation sets eval mode."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/utils/model_ema.py",
+      "local_source": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\.venv\\Lib\\site-packages\\timm\\utils\\model_ema.py",
+      "supports": "Pinned official ModelEmaV3 provides warmup, float-state interpolation, integer-state copying and an explicit exclude_buffers policy."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/data/mixup.py",
+      "local_source": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\.venv\\Lib\\site-packages\\timm\\data\\mixup.py",
+      "supports": "Stock Mixup has an even-batch assertion; target helper applies smoothing before mixing."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/optim/_param_groups.py",
+      "supports": "Optimizer grouping can exempt1D/bias and model-specific no_weight_decay names."
+    }
+  ],
+  "critical_design_findings": [
+    {
+      "priority": "must_resolve_before_code_GO",
+      "finding": "Stock timmMixup is incompatible with the inherited complete-coverage batch sizes.",
+      "evidence": "data/imagenet128.py:232-249 spreads all rows overceil(N/64), producing both63/64-row batches. timm/data/mixup.py:210+ asserts even batch length.",
+      "odd63_batches_each_epoch": {
+        "5000": 56,
+        "10000": 48,
+        "19994": 38
+      },
+      "recommendation": "Use a small odd-safe permutation mixer, scalar batchlambda or per-examplelambda declared in advance. Preserve all rows, including fixed points; no drop_last/duplicate-padding to satisfy Mixup. Out-of-place source tensor/permutation must prevent in-place aliasing."
+    },
+    {
+      "priority": "must_resolve_before_code_GO",
+      "finding": "A fixedEMA.99996 frominitialweights is much too sluggish at these update counts.",
+      "half_life_updates": 17328.332938080486,
+      "half_life_epochs": {
+        "5000": 219.34598655798084,
+        "10000": 110.37154737630883,
+        "19994": 55.36208606415491
+      },
+      "initialization_coefficient_after300epochs": {
+        "5000": 0.38750793208302503,
+        "10000": 0.15197523774085417,
+        "19994": 0.023375305789083776
+      },
+      "recommendation": "Predeclare official ModelEmaV3 step-based warmup, or a clearly defined epoch-normalized half-life. Do not label a different schedule as exact original DeiTEMA. Record actualdecay/updatecount; report raw model separately and predeclare primary EMA/online policy rather than choosing the better branch onvalidation."
+    },
+    {
+      "priority": "must_resolve_before_code_GO",
+      "finding": "Class weighting and label smoothing do not commute; the objective must be defined explicitly.",
+      "recommendation": "Use source-example importance weighting of each smoothed target before Mixup, if preserving the old inverse-frequency example weighting is the goal. Do not silently use post-smoothing classwise weighting or normalize away example target mass."
+    },
+    {
+      "priority": "must_resolve_before_code_GO",
+      "finding": "EMA buffer behavior matters for the matched EfficientNet control.",
+      "recommendation": "Prefer a named ModelEmaV3 policy over ad hoc state_dict arithmetic. Copy integer buffers such as num_batches_tracked exactly; never average them. Explicitly choose averaging floating BN buffers(defaultV3) or copying online buffers(exclude_buffers=True). EMA parameters plus copied online BN stats can be mismatched; averaged BN stats can lag. Do not recalibrate with tune data. If training-only BN recalibration is added, freeze and report its extra passes and preserve the original online model."
+    }
+  ],
+  "proposed_weighted_mixup_objective": {
+    "C": 2,
+    "weights": "w_c=N/(2*N_c), derived from actual frozen training membership, fixed for the run.",
+    "smoothed_target": "t(y)_c=(1-epsilon)*1[c=y]+epsilon/C",
+    "mixed_weighted_target": "A_i,c=lambda_i*w[y_i]*t(y_i)_c + (1-lambda_i)*w[y_perm_i]*t(y_perm_i)_c",
+    "loss": "mean_i(-sum_c A_i,c*log_softmax(logits.float(),dim=1)_i,c)",
+    "normalization": "Use fixed per-example mean. A_i need not sum to1: its mass=lambda_i*w[y_i]+(1-lambda_i)*w[y_perm_i] carries importance. Do not divide each row by its mass and do not divide batch loss by sumweights.",
+    "smoothing_once": "Mixer or loss constructs smoothing once; avoid passing already smoothed targets to an additionally smoothed criterion.",
+    "boundary_identities": [
+      "epsilon0 -> ordinary inverse-example-weightedMixup",
+      "lambda1 -> w_y times whole smoothed-exampleCE",
+      "unit classweights -> ordinaryMixup+smoothing",
+      "equal-source pair -> correct sourceweighted smoothedCE",
+      "swap source pair and replace lambda with1-lambda -> same target and image"
+    ],
+    "difference_from_classwise_weighted_smoothing": "Applying w_c to the final smoothed class distribution is a different objective. With p(cat)=.2,epsilon=.1,w=[.625,2.5], expected classwise weightedtarget mass becomes[.48125,.575], not equalclassmass. Source-example weighting instead preserves equal expected balancedclass contribution after symmetric smoothing.",
+    "example": {
+      "y_a": 0,
+      "y_b": 1,
+      "lambda": 0.3,
+      "epsilon": 0.1,
+      "weights": [
+        0.625,
+        2.5
+      ],
+      "A": [
+        0.265625,
+        1.671875
+      ],
+      "mass": 1.9375
+    },
+    "numerics": "Compute targets/logsoftmax/loss inFP32 after BF16forward; requirefinite rawlogits,targetweights,loss and gradient norm. Targets nonnegative, lambda in[0,1], masspositive. Log objective definition inprotocol and checkpoint."
+  },
+  "EMA_and_optimizer_requirements": [
+    "Create model/head on targetdevice before deepcopy EMA; keep EMA external to optimizer/model parameter tree, eval-mode,FP32,no_grad. Update exactly once AFTER each successful AdamWstep, not perepoch/eval. Save EMAupdatecount/warmup configuration and shadow state alongside online state.",
+    "Explicit no-decay groups: requires_grad params only; ndim<=1 or .bias plus model.no_weight_decay names such as ViTpos_embed/cls_token getdecay0; remaining matrices/convs get.05. Include all parameters exactlyonce byidentity and persist ordered parameter-name lists/group hashes. A rank-only rule misses3Dpositional/class tokens.",
+    "Rebuild same group order before optimizer.load_state_dict; reject name/shape/group-count changes. Use same declared grouping policy forEfficientNet, with its BN/bias exempt. Binary head weight decays unless explicitly/predeclared otherwise.",
+    "EMA-versus-raw output identity must be labeled in checkpoint/prediction/metric filenames and hashes. Keep fixed-milestone snapshots distinct from best-so-far selected checkpoint metrics.",
+    "No pretrained/distillation teacher is introduced by EMA; EMA is an inference-weight average. No EMA branch or BN-state policy may be selected retrospectively for a better tuning score."
+  ],
+  "scheduler_and_resume_requirements": [
+    "Fresh runs for the new300epoch schedule. Never continue old20epoch cosine checkpoints and call that a300epoch training curve. All milestones20/50/100/200/300 belong to the SAME fixed300horizon trajectory;20of300 differs from a separately optimized20epoch schedule.",
+    "Define scheduler from acknowledged globalupdate or(epoch,batch_index), with explicit warmup5epochs,baseLR,minLR and exact horizon/endpoint convention. Warmup and cosine must not restart at milestones or resume. Record actual LR each epoch and unit-test selected boundaries without model construction.",
+    "Freeze equal LR-selection opportunity and screen fidelity for both families. Newwd.05/Mixup/smoothing may change useful LRs; old20epoch winners are not established long-recipe optima. Bound any screen prospectively; no per-size or test-based adaptive tuning.",
+    "Checkpoint model,EMA,optimizer,globalstep,epoch/samplerposition,scheduleconfig,Python/NumPy/torchCPU/CUDA RNGs, independentaugmentationgenerator andMixupBeta/permutationgenerator states. Same per-seed/epoch dataorder and independentaugmentation/Mixup streams should be shared across families.",
+    "Avoid torch.distributions.Beta as an untracked global RNG if generator-controlled sampling is required. A dedicated NumPyGenerator Beta draw plus stored bit_generator.state is simple; pairperm RNG must also be separately saved. Consume exactly the same draws afterresume.",
+    "Bind source/factory/objective/EMA/grouping/protocol/membership/environment hashes in immutable perruninputs before any checkpoint load. Resume cannot silently change any scientific setting. Requested stoppingmilestone can vary, fixedhorizon cannot.",
+    "Atomic full-state checkpoint plus acknowledged generation/manifest pointer should avoid treating partially written history/best files as committed. Prefer epoch-boundaryresume from last acknowledged state; no complicated mid-epoch recovery without a complete sampler/RNG design. Do not overwrite immutable milestone artifacts.",
+    "Retain onlylast/prior fullstate generations plus declared milestone snapshots, not300fulloptimizer files perrun. Save parent/continuation checkpointSHA at milestones if later exactresume provenance must be independently audited."
+  ],
+  "coverage_and_evaluation_requirements": [
+    "Exactsame5k/10k/19994IDs andfixed5996tune reused; no confirmation/officialtest scoring. Fullcoverage includes odd-sized batches and neverduplicates/drops rows forMixup.",
+    "Mixup is training-only after declared flip/colorjitter and normalization; interpolation commutes with affine normalization but transform order must befixed. It blends complete paddedcanvases and introduces compositepadding patterns; it is not a rawphotograph at training time.",
+    "Validate only predeclared milestones or label extra validationlooks separately;300looks and5looks create different selection opportunities. Both longEff/ViT controls need matched horizon,eligiblemilestones,primary weightbranch and classmixture. Report allmilestone rawandEMA results ifboth were predeclared.",
+    "Milestone curves should use exactepoch snapshots. Best-so-far checkpoint is a separate statistic with its eligiblelooks/earliesttie rule; no accidental replacement by latestbest when requesting an earlier milestone.",
+    "CanonicalFP32IEEE finite[B,2] beforeloss/softmax/argmax; save rawlogits for each declaredmilestone/branch onall5996 canonical IDs, enabling paired comparisons and primary uncertainty without newGPUreplay.",
+    "Do not infer an any-visible-cat label or calibration from weighted binaryprimarylabel scores. Newrecipe differences prevent a causal attribution solely to moreepochs."
+  ],
+  "historical_runtime_projection": {
+    "method": "Read only actual20epoch history.train_s/steps from sixDeiT and sixEfficientNet runs; extrapolate size-specific cost to300epochs/twoseeds. No newmodel/GPUprofile.",
+    "updates_per_family": 329400,
+    "updates_both_families": 658800,
+    "DeiT_train_only_hours": 2.9305541666668433,
+    "EfficientNet_train_only_hours": 4.205329166667192,
+    "both_train_only_hours": 7.135883333334035,
+    "with25percent_margin_hours": 8.919854166667543,
+    "limits": "These figures exclude newEMA/Mixup overhead,LRscreen,validation,checkpoint/diskhash work and interruptions. Use a fresh root-owned discarded-model profile coveringweightedMixup/backward/EMA+FP32rawandEMAeval, with actualbatchsizes and residentcache, before a hardwallbudgetGO. Extra matchedcontrols or morefrequentvalidation increase cost. No9h guarantee."
+  },
+  "bound_prior_evidence": {
+    "frozen_core_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "advanced_results_sha256": "9c6765acfa2203b6127e3a7a6c16968dc2984aa2c77afe6b669834131da12f45",
+    "EfficientNet_scaling_results_sha256": "bd42bd8acb0188ad1f35d226bd00ff73cecec077475fe77e87a376edbeca4d5b",
+    "membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f"
+  },
+  "decision": "Direction supported as a new auditable prospective experiment, not a launch approval. Resolve odd-batchMixup,explicitobjective,EMAdecay/bufferpolicy,selection/horizon and budget before implementation/runtimeGO. Preserve oldsources and oldscientificartifacts."
+}

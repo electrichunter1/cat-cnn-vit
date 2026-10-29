@@ -1,0 +1,222 @@
+"""Single Windows CUDA writer: train-only profile, then reviewed fixed inventory."""
+from common import *
+import os
+import gc
+import time
+import argparse
+import traceback
+import shutil
+from contextlib import contextmanager
+
+def gate(name):
+    r=read(W/name)
+    assert r['approved'] and r['data_ready_sha256']==sha(W/'data-ready.json')
+    assert r['runner_sha256']==sha(__file__)
+    assert len(r['reviews'])>=2
+    for file,digest in r['reviews'].items():
+        assert sha(W/file)==digest
+        review=read(W/file)
+        assert review['passed'] is True and review['data_ready_sha256']==sha(W/'data-ready.json')
+        flag='diagnostic_code_go' if name=='diagnostic-go.json' else 'quality_training_go'
+        assert review[flag] is True
+        for source in ('common.py','long_train.py','run_study.py','prepare_study.py','test_common.py'):
+            assert review['source_sha256'][source]==sha(W/source)
+        if name=='quality-go.json':
+            assert review['runtime_profile_sha256']==sha(W/'runtime-profile.json')
+            assert review['diagnostics_sha256']==sha(W/'diagnostics-complete.json')
+    return r
+
+@contextmanager
+def session(mode):
+    locks=[];monitor=None;start=time.monotonic()
+    p=W/'budget-ledger.json'
+    ledger=read(p) if p.exists() else {'cap_s':43200.,'spent_s':0.,'sessions':[]}
+    assert ledger['cap_s']==43200. and ledger['spent_s']<ledger['cap_s']
+    try:
+        for folder in (OLD,EFF,ADV,W):
+            lock=folder/'gpu-writer.lock'
+            fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+            os.write(fd,json.dumps({'pid':os.getpid(),'mode':mode,'time':time.time()}).encode())
+            os.close(fd);locks.append(lock)
+        check_inputs(full=True);exp.require_gpu()
+        deadline=start+ledger['cap_s']-ledger['spent_s']
+        assert time.monotonic()<deadline
+        exp.DEADLINE=deadline
+        monitor=exp.GPUMonitor(W)
+        with exp.keep_windows_awake(),exp.execution_policy(exp.EXACT_GELU):
+            yield deadline
+        check_inputs(full=True)
+    finally:
+        if monitor is not None:
+            telemetry=monitor.close();elapsed=time.monotonic()-start
+            ledger['spent_s']+=elapsed
+            ledger['sessions'].append({'mode':mode,'elapsed_s':elapsed,'runner_sha256':sha(__file__),'gpu_telemetry':telemetry,'time':time.time()})
+            save(p,ledger)
+        exp.DEADLINE=None
+        for lock in reversed(locks):lock.unlink()
+
+def diagnostics():
+    from long_train import _atomic_torch, _rng_state, _restore_rng
+    gate('diagnostic-go.json')
+    assert not (W/'diagnostics-complete.json').exists(),'Preserve completed diagnostics'
+    trials=[]
+    with session('diagnostics') as deadline:
+        t=time.monotonic();data=data_for(19994);torch.cuda.synchronize();load_s=time.monotonic()-t
+        sampler=exp.FullCoverageBatches(data.y_by_fold['train'],64,seed=20261029)
+        batches=list(sampler)
+        assert set(map(len,batches))=={63,64}
+        for arch in ('deit_tiny','efficientnet_b0'):
+            exp.seed_all(20261029)
+            model=make_model(arch).cuda().to(memory_format=torch.channels_last)
+            opt=optimizer_for(model,arch)
+            groups=[{'weight_decay':g['weight_decay'],'parameter_names':g['parameter_names'],
+                     'numel':sum(p.numel() for p in g['params'])} for g in opt.param_groups]
+            aug=torch.Generator(device='cuda').manual_seed(44)
+            perm=torch.Generator(device='cuda').manual_seed(45)
+            beta=np.random.default_rng(46)
+            count=np.bincount(data.y_by_fold['train'],minlength=2)
+            weights=torch.tensor(19994/(2*count),dtype=torch.float32,device='cuda')
+            model.train();times=[];sizes=[];torch.cuda.reset_peak_memory_stats()
+            for i,batch in enumerate(batches[:80]):
+                assert time.monotonic()<deadline
+                t=time.monotonic()
+                x,y=augment(data,data.fold_loc['train'][batch],arch,aug)
+                if arch=='deit_tiny':
+                    lam=float(beta.beta(.8,.8));j=torch.randperm(len(y),device='cuda',generator=perm)
+                    x=lam*x+(1-lam)*x[j];yp=y[j]
+                opt.zero_grad(set_to_none=True)
+                with torch.autocast('cuda',dtype=torch.bfloat16):z=model(x)
+                z=z.float()
+                assert z.shape==(len(y),2) and torch.isfinite(z).all()
+                loss=weighted_soft_loss(z,y,yp,lam,weights,.1) if arch=='deit_tiny' else (F.cross_entropy(z,y,reduction='none')*weights[y]).mean()
+                assert torch.isfinite(loss)
+                loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True);opt.step()
+                torch.cuda.synchronize()
+                if i>=10:times.append(time.monotonic()-t);sizes.append(len(y))
+            assert set(sizes)=={63,64}
+            model.eval();torch.cuda.synchronize();t=time.monotonic()
+            with torch.inference_mode():
+                for i in range(94):
+                    loc=data.fold_loc['train'][i*64:i*64+64]
+                    x,_=data.x(loc);z=model(x)
+                    assert z.dtype==torch.float32 and z.shape==(len(x),2) and torch.isfinite(z).all()
+                    # Include host transfer and metric-array IO equivalent in the timing window.
+                    z.detach().cpu().numpy()
+                repeat=model(x)
+                assert torch.equal(z,repeat),'FP32 evaluation not repeatable'
+            torch.cuda.synchronize();eval_s=(time.monotonic()-t)*94/95
+            probe=W/f'discarded-profile-{arch}.pt'
+            assert not probe.exists(),'Preserve unexpected prior profile checkpoint'
+            t=time.monotonic()
+            _atomic_torch(probe,{'model':model.state_dict(),'optimizer':opt.state_dict(),'rng':_rng_state(aug,perm,beta)})
+            probe_bytes=probe.stat().st_size
+            ack=probe.with_suffix('.ack.json')
+            save(ack,{'checkpoint_sha256':sha(probe),'profile_only':True})
+            write_s=time.monotonic()-t
+            def next_step():
+                model.train()
+                batch=next(b for b in batches if len(b)==63)
+                x,y=augment(data,data.fold_loc['train'][batch],arch,aug)
+                if arch=='deit_tiny':
+                    coefficient=float(beta.beta(.8,.8))
+                    order=torch.randperm(len(y),device='cuda',generator=perm)
+                    x=coefficient*x+(1-coefficient)*x[order];paired=y[order]
+                opt.zero_grad(set_to_none=True)
+                with torch.autocast('cuda',dtype=torch.bfloat16):raw=model(x)
+                assert raw.shape==(63,2) and torch.isfinite(raw).all()
+                value=weighted_soft_loss(raw.float(),y,paired,coefficient,weights,.1) if arch=='deit_tiny' else (F.cross_entropy(raw.float(),y,reduction='none')*weights[y]).mean()
+                assert torch.isfinite(value)
+                value.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1,error_if_nonfinite=True);opt.step()
+                return raw.detach().float().cpu(),float(value.detach())
+            reference_logits,reference_loss=next_step()
+            reference_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
+            restored=torch.load(probe,map_location='cpu',weights_only=False)
+            model.load_state_dict(restored['model']);opt.load_state_dict(restored['optimizer'])
+            _restore_rng(restored['rng'],aug,perm,beta)
+            replay_logits,replay_loss=next_step()
+            assert torch.equal(reference_logits,replay_logits) and reference_loss==replay_loss,'Next-step RNG/loss resume mismatch'
+            assert all(torch.equal(v,model.state_dict()[k].detach().cpu()) for k,v in reference_state.items()),'Next-step parameter/buffer resume mismatch'
+            resume_proof={'passed':True,'batch':63,'finite_logits':True,'zero_logit_error':True,
+                          'identical_loss':True,'all_parameter_and_buffer_bytes_equal':True,
+                          'scope':'Train-only discarded next step, restored optimizer plus all Python/NumPy/Torch/augmentation/mixup RNG states; no quality score.'}
+            del restored,reference_state,reference_logits,replay_logits
+            # These train-ID profile weights have no quality role and are deliberately discarded.
+            probe.unlink()
+            ack.unlink()
+            trials.append({'architecture':arch,'training_step_mean_s':float(np.mean(times)),
+                           'training_step_p95_s':float(np.quantile(times,.95)),
+                           'measured_training_steps':len(times),'batch_sizes':sorted(set(sizes)),
+                           'train_only_5996_row_equivalent_FP32_eval_s':eval_s,
+                           'atomic_full_state_write_s':write_s,'full_state_bytes':probe_bytes,
+                           'peak_allocated_bytes':torch.cuda.max_memory_allocated(),
+                           'parameters':sum(p.numel() for p in model.parameters()),'optimizer_groups':groups,
+                           'resume_next_step_check':resume_proof,
+                           'discarded_weights':True,'quality_scores_recorded':False})
+            print(json.dumps({'profile':trials[-1]['architecture'],'step_s':trials[-1]['training_step_mean_s'],'evaluation_s':eval_s,'checkpoint_s':write_s}),flush=True)
+            del model,opt,x,y,z,loss,repeat;gc.collect();torch.cuda.empty_cache()
+        per_family_updates=329400
+        train_s=sum(t['training_step_mean_s']*per_family_updates for t in trials)
+        eval_s=sum(t['train_only_5996_row_equivalent_FP32_eval_s']*40*6 for t in trials)
+        # Every epoch full-state write, plus selected and milestone model IO; .25s minimum/write.
+        io_s=sum(max(t['atomic_full_state_write_s'],.25)*(300+40+5)*6 for t in trials)
+        overhead_s=12*load_s+300.
+        bound=1.25*(train_s+eval_s+io_s+overhead_s)
+        profile={'complete':True,'trials':trials,'dataset_load_s':load_s,
+                 'estimated_training_s':train_s,'estimated_validation_s':eval_s,
+                 'estimated_checkpoint_s':io_s,'estimated_other_s':overhead_s,
+                 'projected_full_inventory_s_with25percent_margin':bound,
+                 'cap_s':43200,'fits_cap':bool(bound<43200-600),
+                 'inventory_count':12,'updates':658800,'looks_per_run':40,
+                 'actual_GPU':torch.cuda.get_device_name(0),'runner_sha256':sha(__file__),
+                 'trainer_sha256':sha(W/'long_train.py'),'data_ready_sha256':sha(W/'data-ready.json')}
+        save(W/'runtime-profile.json',profile)
+        assert profile['fits_cap'],'Actual measured runtime exceeds prospective budget; no quality launch'
+        del data;gc.collect();torch.cuda.empty_cache()
+    shutil.copyfile(W/'budget-ledger.json',W/'diagnostic-budget-ledger.json')
+    shutil.copyfile(W/'gpu-telemetry.jsonl',W/'diagnostic-gpu-telemetry.jsonl')
+    save(W/'diagnostics-complete.json',{'complete':True,'profile_sha256':sha(W/'runtime-profile.json'),
+         'data_ready_sha256':sha(W/'data-ready.json'),'runner_sha256':sha(__file__),
+         'budget_ledger_sha256':sha(W/'diagnostic-budget-ledger.json'),'gpu_telemetry_sha256':sha(W/'diagnostic-gpu-telemetry.jsonl')})
+    print(json.dumps({'diagnostics_complete':True,'projected_hours_with_margin':bound/3600}),flush=True)
+
+def quality():
+    go=gate('quality-go.json')
+    assert go['diagnostics_sha256']==sha(W/'diagnostics-complete.json')
+    diagnostic=read(W/'diagnostics-complete.json')
+    assert diagnostic['complete'] and diagnostic['profile_sha256']==sha(W/'runtime-profile.json')
+    assert diagnostic['data_ready_sha256']==sha(W/'data-ready.json') and diagnostic['runner_sha256']==sha(__file__)
+    assert diagnostic['budget_ledger_sha256']==sha(W/'diagnostic-budget-ledger.json')
+    assert diagnostic['gpu_telemetry_sha256']==sha(W/'diagnostic-gpu-telemetry.jsonl')
+    profile=read(W/'runtime-profile.json')
+    assert profile['fits_cap'] and profile['runner_sha256']==sha(__file__)
+    assert profile['trainer_sha256']==sha(W/'long_train.py') and profile['data_ready_sha256']==sha(W/'data-ready.json')
+    assert not (W/'complete.json').exists(),'All quality trajectories already complete'
+    inventory=read(W/'protocol.json')['inventory']
+    expected=[config(a,n,s) for n in (5000,10000,19994) for s in (42,123) for a in ('deit_tiny','efficientnet_b0')]
+    assert inventory==expected and len({c['name'] for c in inventory})==12
+    from long_train import train
+    with session('quality') as deadline:
+        receipts=[]
+        for cfg in inventory:
+            check_inputs()
+            r=train(cfg,deadline)
+            assert r['complete'] and r['trained_epochs']==300
+            assert r['config']==cfg and r['inputs']['config']==cfg
+            receipts.append({'config':cfg,'result_sha256':sha(W/'runs'/cfg['name']/'result.json')})
+            save(W/'inventory-progress.json',{'complete':False,'finished':len(receipts),'total':12,'runs':receipts})
+        assert len(receipts)==12
+        save(W/'quality-runs-complete.json',{'complete':True,'runs':receipts,'data_ready_sha256':sha(W/'data-ready.json'),'quality_go_sha256':sha(W/'quality-go.json')})
+    save(W/'complete.json',{'complete':True,'quality_runs_sha256':sha(W/'quality-runs-complete.json'),
+         'budget_ledger_sha256':sha(W/'budget-ledger.json'),'gpu_telemetry_sha256':sha(W/'gpu-telemetry.jsonl'),
+         'analysis_complete':False,'independent_final_reviews_complete':False})
+    print('All twelve 300-epoch quality trajectories completed; analysis/reviews remain.',flush=True)
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['diagnostics','quality']);a=p.parse_args()
+    try:
+        (diagnostics if a.mode=='diagnostics' else quality)()
+    except BaseException as exc:
+        save(W/'failure.json',{'time':time.time(),'mode':a.mode,'type':type(exc).__name__,'message':str(exc),'traceback':traceback.format_exc()})
+        raise
+
+if __name__=='__main__':main()

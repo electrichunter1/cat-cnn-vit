@@ -1,0 +1,77 @@
+"""Freeze memberships, complete recipe, source bytes and prior-result provenance."""
+from common import *
+import importlib.metadata as metadata
+import platform
+import shutil
+
+def main():
+    assert not (W/'data-ready.json').exists(), 'Already frozen; preserve it'
+    prior = read(ADV/'data-ready.json')
+    for name,digest in prior['frozen_files'].items():
+        assert sha(ROOT/name) == digest, name
+    complete = read(ROOT/'reports/advanced_vit_comparison_20261029/study-complete.json')
+    assert complete['complete']
+    for name,digest in complete['files_sha256'].items():
+        assert sha(ROOT/'reports/advanced_vit_comparison_20261029'/name) == digest, name
+    shutil.copyfile(EFF/'folds.npz', W/'folds.npz')
+    assert sha(W/'folds.npz') == '3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f'
+    with np.load(W/'folds.npz') as f:
+        ids = np.load(OLD/'selected-ids.npy')
+        labels = np.load(OLD/'selected-source-labels.npy')
+        counts = {}
+        for n in (5000,10000,19994):
+            a = f[f'train_{n}']
+            assert len(a) == len(np.unique(a)) == n
+            assert not np.intersect1d(a,f['tune']).size
+            c = labels[np.searchsorted(ids,a)]
+            cats = np.isin(c,range(281,286)); dogs = (c>=151)&(c<=268)
+            counts[str(n)] = {'cats':int(cats.sum()),'dogs':int(dogs.sum()),'other':int((~(cats|dogs)).sum())}
+        assert not np.setdiff1d(f['train_5000'], f['train_10000']).size
+        assert not np.setdiff1d(f['train_10000'], f['train_19994']).size
+        assert len(f['tune']) == 5996
+    inventory = [config(a,n,s) for n in (5000,10000,19994) for s in (42,123) for a in ('deit_tiny','efficientnet_b0')]
+    protocol = {
+      'schema':'long_horizon_whole_photo_v1',
+      'authorization':'Human selected Full300-epoch study after seeing12 fresh runs (both families,3sizes,2seeds), provisional8–10GPUhours, actual runtime to be confirmed before launch.',
+      'inventory':inventory, 'inventory_count':12, 'milestones':MILESTONES,'validation_epochs':LOOKS,
+      'data':'Exactly prior nested5000/10000/19994 unique train photos,5996 previously exposed tuning photos; unchanged primary-source class labels, dedup/pHash quarantine and fold ordering. Never access confirmation/official test for this study.',
+      'data_counts':counts,'training_updates_per_epoch':{'5000':79,'10000':157,'19994':313},
+      'total_training_updates':658800,
+      'input':'224bicubic EXIF-oriented full-photo aspect fit/letterbox from original source; no crop/stretch/resize-from128. Same meanRGB padding and normalization as prior. Horizontalflip0.5; photometric-only jitter changes padding too, disclosed. Mixup superposes complete canvases, creates no new unique photos.',
+      'initialization':'Fresh scratch all12. Native trunks and same established fresh fan-in binary linear heads; no pretraining,teacher,distillation,externalphotos or prior20epoch weight reuse.',
+      'common_training':'B64 fullcoverage everyuniqueIDonceperepoch; redistributed63/64batches retained. BF16training,finiteFP32logits/loss,clipnorm1,error_if_nonfinite,AdamWbetas.9/.999eps1e-8,fusedCUDA,exactGELU/IEEEFP32canonicaleval. NoEMA. No mixed-image accuracy claims.',
+      'DeiT':{'architecture':'timm1.0.30 deit_tiny_patch16_224,5524802parameters,12blocks,width192,3heads;explicit attention,fused_attnFalse',
+               'optimizer':'AdamWwd.05;zero bias,1Dnorm,cls_token,pos_embed andmodel-declaredno-decay;emit exhaustive groups',
+               'effective_peak_lr':6.25e-5,'lr_reason':'Officialbase5e-4scaledbyglobalB64/512; no new LR search',
+               'schedule':'Step-indexed5epochlinearwarmup1e-6to6.25e-5; cosineoverremaining295to1e-5at300. Noextra cooldown/reset.',
+               'augmentation':'IndependentperphotoB/C/Sfactorsuniform[.7,1.3],randomsharedoperationorder,hflip.5; wholecanvasMixup everybatch,scalarBeta(.8,.8),independentfull randompermutationincludingoddbatches. Smoothing.1once.',
+               'loss':'mean_B[-sum_c((lambda*w[y]*q.1(y)+(1-lambda)*w[yp]*q.1(yp))*log_softmax(z)_c)],q.1(y)=.9onehot+.05,w=N/(2classcount).No targetmass/batchweight renormalization.',
+               'dropout':0.,'drop_path':.1},
+      'EfficientNet':{'architecture':'torchvisionEfficientNetB0,4010110binaryparameters;native dropout.2/stochasticdepth.2configuration',
+                      'optimizer':'Preserve selected own recipe: LR.001,wd1e-4allparameters,AdamW',
+                      'schedule':'Step-indexed2epochlinearwarmup.0001to.001; cosineoverremaining298to.0001at300',
+                      'augmentation':'Exactoldcore hflip.5and B/C/Sfactorsuniform[.9,1.1]; noMixup/smoothing',
+                      'loss':'Historical source-exampleweightedhardCE(reductionnone)*w[y],mean_B,w=N/(2actualclasscount)'},
+      'adaptation':'Inspired by official DeiT300epochrecipe, not literal reproduction: binaryweightedobjective,smallsubsets,wholephoto,photometricjitteronly,noRandAuggeometry/CutMix/erase/repeatedaugmentationtruncation,rawonlyandclip1.300 is a fixed test horizon, not a proven optimum.',
+      'primary':'At20/50/100/200/300,perseedmeanrawmodeltuningBAofepochsM-2,M-1,M;thenmeanoftwoseedmetrics. All40looks savecanonicalperphotoFP32logits. EndpointAUC/recall/dogFPR separate; fixedargmax/thresholdpolicy.',
+      'secondary':'EarliestbestBA among exactly40predeclaredlooks perrun;selectonlystrictgreater,notEMAorposthocmetric. Selectedbestincreasinglookbias; nevercallitfresh-testaccuracy.',
+      'analysis':'Perseed andbothseedmean raw fixedwindow trajectories,pairedNandhorizonchanges;conditional7stratumphoto-bootstrap2000/seed20261029 fornewwindowBAchangesandbetweenfamilycontrast. Sharedresamplingofsame5996IDs acrossallmodels/epochs. TwofixedseedsnotseedpopulationCI;reusedtuning/notmultiplicityadjusted/noheldoutclaims.',
+      'fairness':'BothfamiliesreceiveexactmatchedN,seeds,B64,fullphoto224pixels,300epochsand40scoringlooks. Eachfamilyhasitsownfrozenrecipe. Compare testedpipelines,notarchitecture-onlyorequalFLOPs/wall/parameters/globallyoptimalsettings. AcrossNmoreepochsmeansmoreupdates;reportcosts.',
+      'causality':'Old20vsnew300bundlesduration/scheduleandDeiTrecipechanges;cannotattributegainsolelyepochs. Withinnewfixed300trajectorymilestonesmeasureobservedlongertraining,notindependenthorizonoptimizedruns.',
+      'stop_rule':'All12complete300regardlessofquality,nooutcomepruning/restarts/LRtuning. Stoponlynumericalhealth,provenancefailure,hardware/resourcefailureorprospectivewallcap. Publish incomplete cells rather than omit failures. Anyresumecontinuesexactstate/schedule/RNG andallhistoricalartifacts.',
+      'resource_gate':'Actualtrain-onlybothfamilynewrecipeGPUprofile,evaluationandatomiccheckpointIOtiming,discardedweights/noqualityscores; conservativefull12projectionwith25percentmarginmustfit12hourcumulativeGPUprocesswallcap.',
+      'wall_cap_s':43200,'sources':['https://arxiv.org/abs/2012.12877','https://github.com/facebookresearch/deit/blob/main/main.py','https://arxiv.org/abs/1710.09412'],
+      'limits':'Onefrozentrainingdraw,twofixedseeds,alreadyobservedtuning,primaryclasslabelsnotverifiedanyvisiblecat,paddinganddetailtradeoffs,uncalibratedscores,noextrapolation/guaranteedimprovement.'}
+    save(W/'protocol.json',protocol)
+    env={'python':sys.version,'platform':platform.platform(),'packages':{n:metadata.version(n) for n in ('torch','torchvision','numpy','Pillow','timm','safetensors')},'interpreter_sha256':sha(sys.executable),'runtime_repair_sha256':sha(ADV/'runtime-repair.json')}
+    save(W/'environment.json',env)
+    frozen=dict(prior['frozen_files'])
+    for name in ('common.py','long_train.py','run_study.py','prepare_study.py','test_common.py','protocol.json'):
+        frozen[(W/name).relative_to(ROOT).as_posix()]=sha(W/name)
+    for name in ('results.json','study-complete.json'):
+        p=ROOT/'reports/advanced_vit_comparison_20261029'/name
+        frozen[p.relative_to(ROOT).as_posix()]=sha(p)
+    save(W/'data-ready.json',{'complete':True,'folds_sha256':sha(W/'folds.npz'),'protocol_sha256':sha(W/'protocol.json'),'environment_sha256':sha(W/'environment.json'),'frozen_files':frozen,'counts':counts,'prior_advanced_complete_sha256':sha(ROOT/'reports/advanced_vit_comparison_20261029/study-complete.json')})
+    print(json.dumps({'ready':True,'bindings':len(frozen),'runs':len(inventory),'looks_per_run':len(LOOKS),'updates':protocol['total_training_updates']}),flush=True)
+
+if __name__=='__main__':main()

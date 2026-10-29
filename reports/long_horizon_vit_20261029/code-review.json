@@ -1,0 +1,82 @@
+{
+  "schema_version": "long_horizon_independent_diagnostic_code_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "diagnostic_code_go": true,
+  "quality_training_go": false,
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8"
+  },
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "environment_sha256": "5fec00d0aaa4a990de38ea9eac8b0c056510857d3abc56992c9c083c4cb02f5d",
+  "scope": "Independent final-byte static review of preparation/helpers/trainer/wrapper,15independent CPUunit tests and bounded actual-AST gate/inventory probes. CUDA disabled for unit process; actualCPUmodel factories constructed without forward. No GPU, actualimages/cache/corpus reads, new classifier inference, confirmation/test access or production-source modifications by this reviewer.",
+  "closed_findings": [
+    {
+      "issue": "Wrapper required trained_epochs but trainer emitted only epochs.",
+      "closure": "Frozen trainer now emits trained_epochs300 and wrapper requires complete300 plus exact returned config/inputconfig joins."
+    },
+    {
+      "issue": "Length12 alone could allow duplicate/reused cells.",
+      "closure": "Wrapper compares the full ordered inventory with all12 canonical family/N/seed configurations before entering the quality session, with12unique names."
+    },
+    {
+      "issue": "Generic passed receipts could be reused across launch modes/sources.",
+      "closure": "Gate now requires mode-specific diagnostic_code_go or quality_training_go, matching dataready and allfive exactsource hashes; quality also binds actual runtimeprofile/diagnostics hashes."
+    }
+  ],
+  "checks": [
+    "Frozen dataready contains468bindings and matches allfive reviewed source files,protocol/environment receipts and exact previously frozen nested membership. Preparation inherits prior audited source/cache hashes and preserves oldstudies; protocol declares12fresh runs,40sharedlooks,658800updates and43200s cumulativeprocesswallcap.",
+    "Helpers preserve wholephoto224bicubic inputs; Deit uses officialscaled6.25e-5,photometricBCS/hflip,odd-safe permutationmixup/sourceweighted smoothing; Effretains its own legacy recipe. NoEMA/teacher/pretraining/newtestaccess. Sourceweighted loss/gradients and optimizer grouping passed independent CPUchecks.",
+    "Fresh canonical300horizon; schedules are absolute epoch+batch progress with fixed warmup/floor. Samefrozen seed/N sampler yields wholetraincoverage with63/64batches, no drops or duplicates. Independent augmentation/permutation/Beta streams are checkpointed alongside globalPython/NumPy/TorchCPU/CUDARng.",
+    "Trainer validates immutable input/source bindings before resume,acknowledged lastcheckpoint SHA,artifactmanifest/history SHA,contiguous epochs/globalupdates,exact eligiblelooks,earliestbest and optimizername/group options. Partial/ahead artifact states failclosed. Atomic fsync+replace checkpoint/history operations and immutablemilestone states are explicit.",
+    "Only train/tune folds are instantiated; canonical evaluation uses rawFP32CUDA logits,exact94batch coverage(93x64+44),finite core checks before loss/softmax/argmax and actualID/label/rawargmax joins. All40look predictions persist. Primary is exactmilestone-2/-1/milestone rawmetricmean; selectedbest is a separate earlieststrictgreater statistic.",
+    "Wrapper uses exclusive locks across prior/currentstudies,finite deadline,source/environment pre/postchecks,telemetry and cumulativebudget ledger. Diagnostic runs use trainIDs/discardedweights only,include odd63update/fullstateIO and actualnext-step optimizer/model/RNG parity. Quality remains blocked pending two actualruntime reviews."
+  ],
+  "independent_CPU_tests": {
+    "passed": true,
+    "test_count": 15,
+    "receipt_sha256": "331f9afec1fb0bfc3f1bd9f712b0b075aae896ec590c3a69d51016dd8dc2646f",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "model_forwards": 0,
+    "GPU_work": false
+  },
+  "independent_AST_probes": {
+    "passed": true,
+    "receipt_sha256": "9cdba5d86cbe76939e4021d6706c0e9914ec01e2bda1f48a7bda97b4cc8dc2a2",
+    "gate_rejects": [
+      "passedfalse",
+      "wrongmodeflag",
+      "wrongdataready",
+      "changedsource",
+      "genericunitreceipt"
+    ],
+    "inventory_rejects": [
+      "empty",
+      "partial",
+      "duplicate",
+      "wrongconfiguration"
+    ],
+    "producer_consumer_schema": true
+  },
+  "author_helper_evidence": {
+    "attributed_to_trainer_author": true,
+    "test_count": 10,
+    "receipt_sha256": "dde270964e3e6535ca1ebc6ff7b4ab7b742b7fb8207a872b350f924a922f7a8b",
+    "reviewer_independently_reran_author_tests": false,
+    "note": "Source-inspected atomicserialization/hash/grouping/40look paths; author receipt is supporting evidence, not substituted for this independent review."
+  },
+  "findings": [],
+  "limits": [
+    "Diagnostic-only approval. No measured CUDA memory,finitegradients,actualnextsteprestore or wallprojection is certified yet. Read actual diagnostic receipts before permitting any qualityrun.",
+    "The train-only94batch timing proxy uses fullbatches and omits actual heldout scoring; interpret it as runtime approximation, not qualityevidence. Metric/NPZ and sourcecheck overhead must remain covered conservatively in actual remainingbudget admission.",
+    "Failclosed interrupted writes may require preserving/quarantining incomplete artifacts before any manual recovery; the code does not repair or truncate aheadstate. Automatic resume uses currentlast.pt plusack,not arbitrary historicalmilestones.",
+    "Twelve long matched-horizon pipelines have different frozen familyrecipes. Old20versusnew300 bundles duration/schedule/Deitregularization; no epochs-only causal claim or convergence/accuracy guarantee. Allresults stillrequire independentactualreview."
+  ],
+  "conclusion": "Final frozen code clears the short root-owned train-only diagnostic. Qualitytraining remains unapproved until actualruntime and state-parity receipts receive independent review."
+}

@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "authorization": "Human selected full300-epoch12-trajectory study; two independent actual-runtime reviewers clear this frozen inventory. No additional confirmation required.",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+  "diagnostics_sha256": "bfbdd24602b63be1fabab4e5b991b47a150aa8083b53224aa29a95a443c69391",
+  "runtime_profile_sha256": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+  "reviews": {
+    "runtime-review.json": "34ff5435ae926916510ace49f9e61a184536601b24a017bbbd67ace12a7cdea3",
+    "supervisor-runtime-review.json": "550bfa5db3d224fb3310be67a0bcf3d56b9bc1f46662423c6bc9ec32da7422d1"
+  },
+  "time": 1793310805.410872
+}

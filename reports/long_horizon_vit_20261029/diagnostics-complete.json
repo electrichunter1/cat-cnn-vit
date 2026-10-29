@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "profile_sha256": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+  "budget_ledger_sha256": "40b22f23b7fc56cb68179d920bec9265aaea89a601a886aae57a2d9344ed13f9",
+  "gpu_telemetry_sha256": "9c266c345bb11cada4b67ec824ecc048358d4e45dc24fd837ebcaf6fd34d47f4"
+}

@@ -1,0 +1,205 @@
+{
+  "schema": "long_horizon_vit_supervisor_prospective_design_v2",
+  "passed": true,
+  "design_recommendation_go": true,
+  "quality_training_go": false,
+  "scope": "Prospective design and resource recommendation only. Root is the sole writer of implementation and GPU work. This review does not authorize a specific uninspected runner or unmeasured final recipe.",
+  "recommendation": "Run exactly 12 fresh trajectories: adapted DeiT and preserved-recipe EfficientNet, each at all three exact training sizes and two seeds, each with a fixed 300-epoch horizon. No extra architecture, learning-rate or ablation jobs.",
+  "requested_data": {
+    "exact_fold_file": "work/efficientnet-data-scaling-20261029/folds.npz",
+    "expected_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+    "train_sizes": [
+      5000,
+      10000,
+      19994
+    ],
+    "seeds": [
+      42,
+      123
+    ],
+    "tune_rows": 5996,
+    "constraints": "Reuse the exact nested source-photo memberships, labels, verified full-photo 224 bicubic cache and fixed tuning fold. Do not read or score the former confirmation fold or official ImageNet test. Preserve all completed studies and sources."
+  },
+  "arms": [
+    {
+      "name": "adapted_deit_long",
+      "architecture": "Official non-distilled timm DeiT-Tiny, fresh from scratch",
+      "sizes": [
+        5000,
+        10000,
+        19994
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "epochs": 300,
+      "jobs": 6,
+      "role": "Main long-horizon DeiT scaling curve."
+    },
+    {
+      "name": "legacy_efficientnet_long",
+      "architecture": "Frozen scratch EfficientNet-B0",
+      "sizes": [
+        5000,
+        10000,
+        19994
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "epochs": 300,
+      "jobs": 6,
+      "role": "Matched data, seed and duration controls at every sample size. Retain its previously frozen selected recipe and native regularization; extend its scheduler horizon prospectively."
+    }
+  ],
+  "schedule": {
+    "initialization": "Every trajectory is fresh. Do not resume the completed 20-epoch schedule and reset or extend its decayed learning rate.",
+    "horizon": 300,
+    "reporting_milestones": [
+      20,
+      50,
+      100,
+      200,
+      300
+    ],
+    "execution": "Execute exactly the 12 prelisted jobs sequentially, with common milestone progress reports. Resume only a trajectory's own exact optimizer, scaler, sampler and RNG state. Its scheduler remains horizon300 throughout. No score-based promotion or pruning, no extra legacy-DeiT jobs.",
+    "stopping": "No stopping, extra trials, recipe changes or duration extension based on winning, significance, validation slope or desired accuracy. Abort only for numerical nonfinite values, input/source provenance failure, hardware fault, or the predeclared cumulative wall cap. Preserve incomplete checkpoints and report incomplete cells honestly; never label a partial grid complete.",
+    "validation_epochs": [
+      10,
+      18,
+      19,
+      20,
+      30,
+      40,
+      48,
+      49,
+      50,
+      60,
+      70,
+      80,
+      90,
+      98,
+      99,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      190,
+      198,
+      199,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250,
+      260,
+      270,
+      280,
+      290,
+      298,
+      299,
+      300
+    ],
+    "number_of_shared_looks": 40
+  },
+  "adapted_deit_recipe": {
+    "status": "Concrete recommendation for implementation review, not a claim of literal ImageNet recipe reproduction.",
+    "batch": 64,
+    "adamw": {
+      "learning_rate": 6.25e-05,
+      "weight_decay": 0.05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "epsilon": 1e-08,
+      "notes": "Official base LR .0005 is scaled by global batch/512; B64 yields actual .0000625. Freeze this literature-derived value without outcome-based retuning."
+    },
+    "decay_groups": "No weight decay for biases, one-dimensional normalization parameters, and the model's explicit positional/class-token exclusions. Check every trainable parameter occurs exactly once; retain a named parameter-group receipt.",
+    "schedule": "5-epoch warmup from 1e-6 to peak; cosine to minimum 1e-5 through epoch 300. Explicitly serialize the full formula and first/last update convention before launch. This is a transparent adaptation; do not imply an exact historical timm scheduler reproduction.",
+    "drop_path": 0.1,
+    "dropout": 0,
+    "augmentation": "Full-photo aspect-fit bicubic letterbox remains unchanged. Horizontal flip .5; hue-free brightness/contrast/saturation jitter .3. No crop, stretch, erasing, CutMix, geometric RandAugment or repeated augmentation. Batch mixup coefficient sampled from Beta(.8,.8), smoothing .1, with an independently audited source-label-weighted soft-target loss and dedicated augmentation RNG. Whole images are blended without spatial cropping; disclose the blending.",
+    "weighted_soft_target_loss": "For each original hard source label y, define smoothed CE(y)=-sum(((1-epsilon)*onehot(y)+epsilon/2)*log_softmax(z)). Compute mean(lambda*w[y]*CE(y)+(1-lambda)*w[y_perm]*CE(y_perm)). The denominator is batch size, matching the actual frozen historical implementation (per-example hard CE times w[y], then mean) when epsilon=0 and lambda=1. Do not divide by sum of weights or apply weights only from one of the two source labels. Do not replace source-label weights by per-soft-class weights after smoothing, since that defines a different loss.",
+    "mixup_guards": "Prelaunch bounded CPU probes cover lambda0/1, permutation symmetry, epsilon0, unit and unequal class weights, exact reduction to the historical weighted per-example batch mean, singleton/odd final batches, and finite loss/gradients. The augmentation RNG is independent of initialization/model RNG; every actual training ID appears once per epoch with no hidden repeated exposure.",
+    "EMA": "Use the ordinary raw model for primary metrics. Official DeiT main.py maintains EMA but validates and selects the ordinary model. EMA .99996 has a ~17,328-update half-life, approximately 219 epochs at 5k versus 55 at 20k; copying it as the main small-data scorer would impose unequal lag. Omit EMA scoring, or declare an entirely separate diagnostic without selecting whichever scorer wins.",
+    "precision": "Retain audited BF16 training with finite loss and strict finite FP32 raw-logit evaluation; one Windows CUDA writer and visible telemetry."
+  },
+  "statistics": {
+    "primary": "For every milestone, retain individual FP32 raw-logit predictions for epochs milestone-2, milestone-1 and milestone; compute each seed's mean of those three BA metrics, then the mean of the two seed metrics. This is a mean of scores, not a prediction ensemble.",
+    "fixed_looks": "Forty shared validation looks: every tenth epoch, plus the two preceding epochs for each primary milestone20/50/100/200/300. Primary metrics are fixed trailing-three milestone means. A secondary earliest-best checkpoint may be chosen only among these same40 scheduled endpoints for both families. Do not present best-of40 versus historical best-of20 as an unbiased improvement estimate.",
+    "comparisons": "Predeclare adapted DeiT minus preserved-recipe long EfficientNet at each N and milestone, within-arm milestone changes, and adjacent-size changes. Show both seed values and their mean. There is no legacy-DeiT long ablation in this authorized12-run study.",
+    "intervals": "A predeclared shared seven-stratum paired-photo bootstrap may estimate uncertainty for new milestone predictions, using identical resampled photo IDs across models, epochs and the fixed seed pair. If reproducing the previous 2,000-replicate convention, preserve its RNG seed and quantile definition. These intervals are conditional on the trained models, two fixed seeds, one nested data draw and reused tuning fold; do not claim seed-population uncertainty or independent final-test significance.",
+    "old_results": "The historical20-epoch endpoint used a different horizon and the new DeiT recipe also changes optimizer grouping, regularization, augmentation and LR. Its contrast with the new result is a recipe/schedule-plus-duration comparison, not a causal duration effect. New epoch20 to300 describes progress within each fixed prospective schedule.",
+    "fairness": "DeiT uses an adapted literature recipe; EfficientNet retains its previously selected family recipe with a new300 horizon. Equal exact data, seed and duration coverage supports a bounded optimized-pipeline comparison, not architecture-only causality. LR, regularization, augmentation, loss and prior HPO history differ. No claim of global convergence, matchedFLOPs/wall or a universally superior family. Without a legacy-DeiT long arm this study cannot separate recipe from duration relative to the old20-epoch DeiT result."
+  },
+  "resource_estimate": {
+    "empirical_sources": [
+      "work/advanced-vit-scaling-20261029/runtime-profile.json",
+      "work/subset-search-20261029/runtime-profile.json"
+    ],
+    "deit_training_update_s": 0.03280000000086147,
+    "efficientnet_224_training_update_s": 0.053899999998975545,
+    "updates_per_epoch_by_N": {
+      "5000": 79,
+      "10000": 157,
+      "19994": 313
+    },
+    "primary_updates_per_family": 329400,
+    "total_updates": 658800,
+    "estimated_training_s": 28558.979999946314,
+    "milestone_evaluation_count": 480,
+    "conservative_evaluation_s": 1072.8,
+    "saving_loading_diagnostics_allowance_s": 500,
+    "estimate_with_25_percent_margin_s": 37664.72499993289,
+    "proposed_cumulative_GPU_process_wall_cap_s": null,
+    "interpretation": "Historical measurements predict about7.93hours training and8.37hours including40-look evaluation plus500seconds startup/saving allowance. A25% safety margin gives10.46hours. These are extrapolations, not actual adapted-recipe timings or an ETA guarantee. The root must report the revised measured estimate and hard cap before launch.",
+    "runtime_admission": "Profile the exact adapted DeiT and preserved EfficientNet recipes on training IDs, discard profile weights, measure synchronized update timing,40-look FP32 evaluation cost, memory/startup/saving and recompute all658800updates. Validate the complete12-run bound plus safety fits the frozen cumulative cap. No outcome-driven removal or extra jobs.",
+    "cap_status": "Final cumulative cap is conditional on the actual final-recipe diagnostic. A12-hour cap is a reasonable provisional envelope if the empirical whole-grid bound fits; if it requires12-14hours, freeze that justified cap before quality, without changing the authorized12-job scope."
+  },
+  "required_actual_prelaunch_gates": [
+    "Final immutable12-job protocol, runner, factories, dependencies, fold/cache/historical baseline hashes, shared40-look inventory and actual wall-cap estimate.",
+    "Independent implementation review of scheduler horizon, no-decay grouping, mixup/smoothing/class weights, augmentation RNG, full-coverage final batches, FP32 evaluation, source locks and resume continuity.",
+    "Actual training-only runtime and memory profile with a full-grid bound under the declared cap.",
+    "Two independent reviewers' hash-bound actual launch receipts; no quality launch follows this design-only recommendation.",
+    "Predeclared prediction/checkpoint inventory and milestone metrics, no raw/EMA or last/best selector after outcomes."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/abs/2012.12877",
+      "role": "Original DeiT research; ImageNet recipe and data-efficient training are motivation, not a performance guarantee for this binary small-data task."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/main.py",
+      "role": "300 epochs, AdamW .05, drop path .1, warmup5, base LR scaling by globalbatch/512, smoothing/mixup defaults, and ordinary-model validation despite maintained EMA."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/README_deit.md",
+      "role": "Official reproduction command uses four GPUs with batch256 each and distinguishes non-distilled Tiny from teacher-distilled variants."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/datasets.py",
+      "role": "Official crop-based transforms differ deliberately from this user's preserved whole-photo constraint."
+    }
+  ],
+  "limitations": "Longer training and a stronger adapted recipe may help DeiT, but cannot be guaranteed. This12-run study tests complete long pipelines on the exact existing tuning fold. It does not isolate duration from recipe relative to historical20-epoch runs and does not access new confirmation/test data.",
+  "revision_note": "Human selected the complete 12-trajectory option. No extra legacy-recipe ablation is authorized in this protocol. Corrected the historical loss reduction after reading experiment.py line239: mean of source-label-weighted per-example CE, denominator batch size. The previous prospective recommendation is preserved as supervisor-design-review.v1.json.",
+  "efficientnet_recipe": {
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "decay_groups": "All trainable parameters retain weight decay, matching the historical recipe. Do not silently apply DeiT no-decay groups.",
+    "warmup": "2 epochs from .1 times peak to peak.",
+    "cosine": "Fixed300 horizon to .1 times peak; serialize exact step conventions.",
+    "augmentation": "Same frozen whole-photo cache, hflip.5 and historical hue-free jitter.1.",
+    "loss": "Historical mean of inverse-actual-count class-weighted per-example hard-label CE.",
+    "native_regularization": "Retain frozen native dropout/stochastic-depth defaults, with explicit structural receipts."
+  }
+}

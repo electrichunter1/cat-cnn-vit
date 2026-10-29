@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8"
+  },
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "checks": {
+    "all_five_sources_parse_and_match_frozen_receipt": true,
+    "frozen_file_bindings": 468,
+    "actual_gate_valid_accepted": true,
+    "actual_gate_mutations_rejected": [
+      "passed",
+      "flag",
+      "ready",
+      "source",
+      "unit_only"
+    ],
+    "actual_inventory12_accepted": true,
+    "actual_inventory_mutations_rejected": [
+      "empty",
+      "partial",
+      "duplicate",
+      "wrong_config"
+    ],
+    "trained_epochs300_producer_consumer_schema_agrees": true
+  },
+  "scope": "Independent AST/fake-metadata CPU probes only; no imported trainer/model/cache/GPU."
+}

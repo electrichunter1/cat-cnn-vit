@@ -1,0 +1,68 @@
+{
+  "schema": "long_horizon_supervisor_actual_runtime_review_v1",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "quality_training_go": true,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8"
+  },
+  "runtime_profile_sha256": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+  "diagnostics_sha256": "bfbdd24602b63be1fabab4e5b991b47a150aa8083b53224aa29a95a443c69391",
+  "reviewed_artifact_sha256": {
+    "runtime-profile.json": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+    "diagnostics-complete.json": "bfbdd24602b63be1fabab4e5b991b47a150aa8083b53224aa29a95a443c69391",
+    "diagnostic-budget-ledger.json": "40b22f23b7fc56cb68179d920bec9265aaea89a601a886aae57a2d9344ed13f9",
+    "diagnostic-gpu-telemetry.jsonl": "9c266c345bb11cada4b67ec824ecc048358d4e45dc24fd837ebcaf6fd34d47f4",
+    "diagnostic-go.json": "58f9c558af87365026f748d4fc02aed299b00bb816ee7790e87b5adae7ddd855",
+    "common-unit-test-results.json": "331f9afec1fb0bfc3f1bd9f712b0b075aae896ec590c3a69d51016dd8dc2646f",
+    "trainer-cpu-helper-tests.json": "dde270964e3e6535ca1ebc6ff7b4ab7b742b7fb8207a872b350f924a922f7a8b",
+    "environment.json": "5fec00d0aaa4a990de38ea9eac8b0c056510857d3abc56992c9c083c4cb02f5d",
+    "protocol.json": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+    "folds.npz": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f"
+  },
+  "frozen_files_rehashed": 468,
+  "scope": "Independent CPU-only audit of actual root-owned training-only diagnostics and the exact frozen12-run launch. No GPU work, model construction, model forward, classifier scoring, test access or executable edits by the reviewer.",
+  "verified_actual": {
+    "diagnostic_session_s": 31.187000000005355,
+    "GPU": "NVIDIA GeForce RTX 5070 Ti",
+    "telemetry_samples": 13,
+    "peak_device_utilization_percent": 97,
+    "peak_device_vram_mib": 10502,
+    "total_device_vram_mib": 16303,
+    "per_family_updates": {
+      "deit_tiny": 329400,
+      "efficientnet_b0": 329400
+    },
+    "total_quality_updates": 658800,
+    "training_step_means_s": {
+      "deit_tiny": 0.03147142857155164,
+      "efficientnet_b0": 0.04598571428546815
+    },
+    "estimated_training_s": 25514.38285710232,
+    "estimated_validation_s": 894.088421055949,
+    "estimated_checkpoint_s": 1035.0,
+    "estimated_other_s": 336.9360000001034,
+    "whole_inventory_bound_with25percent_margin_s": 34725.50909769796,
+    "remaining_cumulative_wall_s": 43168.812999999995,
+    "headroom_after_bound_s": 8443.303902302032,
+    "required_additional_reserve_s": 600
+  },
+  "checks": [
+    "Rehashed all468frozen files, including the full7GBbicubic cache and inherited source/checkpoint artifacts; all matched.",
+    "Exact nested source-photo memberships, class counts, tune disjointness and identical prior-fold ordering checked. Current interpreter executable/Python/platform/package versions match the frozen environment.",
+    "All five current source hashes match the approved diagnostic code; actual diagnostic/profile/immutable ledger/telemetry joins match. The refreshed15common-helper tests and10trainer-helper tests refer to final source bytes.",
+    "Both actual family profiles include70measured synchronized63/64-row training updates, finite FP32 training-photo evaluation, real atomic checkpointIO and discarded weights with no quality score.",
+    "Both63-row next-step resume proofs passed exact logits, loss and every parameter/buffer equality. The independently reviewed producer restores optimizer and all model/augmentation/mixup RNG streams before replay.",
+    "Actual optimizer manifests cover unique parameters exactly once with expected DeiT .05/0groups and unchanged EfficientNet all-parameter .0001decay.",
+    "Independently recomputed all12canonical300epoch jobs,658800updates,480scheduled evaluations and the complete time bound. The34725.509s projection plus600s reserve fits43168.813s remaining in the12hour cap.",
+    "Device telemetry shows actual CUDA activity up to97percent and10502MiBpeak of16303MiB. No discarded model files, current writer lock or quality-run outputs remain from diagnostics."
+  ],
+  "decision": "GO for exactly the frozen twelve quality trajectories after the second independent actual-runtime approval is also bound by the quality gate. Do not modify code/protocol/recipes or add quality jobs.",
+  "material_findings_remaining": [],
+  "limitations": "The timing bound is a measured extrapolation with25percent margin and a hard cumulative stop, not a guaranteed finish time. The discarded profile provides numerical/resource readiness, not a model-quality estimate. Result claims still require complete actual training and final independent numerical/interpretation audits; reused tuning, two fixed seeds and differing recipes limit causal/generalization claims."
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "long_horizon_actual_runtime_independent_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "quality_training_go": true,
+  "diagnostic_code_go": true,
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8"
+  },
+  "runtime_profile_sha256": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+  "diagnostics_sha256": "bfbdd24602b63be1fabab4e5b991b47a150aa8083b53224aa29a95a443c69391",
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "environment_sha256": "5fec00d0aaa4a990de38ea9eac8b0c056510857d3abc56992c9c083c4cb02f5d",
+  "artifact_sha256": {
+    "diagnostic_go": "58f9c558af87365026f748d4fc02aed299b00bb816ee7790e87b5adae7ddd855",
+    "code_review": "e2f0225f07d598263bb955efa38dacf4ef548948cf6b0abaa9d57a1c6b71452f",
+    "diagnostic_budget_ledger": "40b22f23b7fc56cb68179d920bec9265aaea89a601a886aae57a2d9344ed13f9",
+    "diagnostic_gpu_telemetry": "9c266c345bb11cada4b67ec824ecc048358d4e45dc24fd837ebcaf6fd34d47f4",
+    "diagnostics_log": "84a3728159c6a78b548807e63ff40fe2d1beff72482846cce6c8d251d94ea952",
+    "folds": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f"
+  },
+  "scope": "Read-only independent actual-receipt/source/hash/math/metadata review. No GPU, model construction/forward, new inference, image/cache/corpus read or heldout scoring. Discarded diagnostic weights are intentionally absent; exact next-step parity is a frozen-producer measured proof, not an independent repeated CUDA replay.",
+  "checks": [
+    "Both actual family profiles and parameter/group inventories match frozen factories;70timedsteps each include63/64batches;source executes finite rawlogit/loss/gradient guards. Both actual63rownext-step restore proofs pass for logits,loss and allparameters/buffers with separately restored RNGstreams.",
+    "Allfive exactsource hashes match468bindingdataready and both prior codeapprovals. Protocol/environment/folds/priorID-label hashes join; exact12unique family/N/seed configs and40looks/658800updates reconstructed. No confirmation/officialtest or qualityrun artifacts exist.",
+    "Actualprofile,complete,immutableledger/telemetrysnapshots anddiagnostic-go links are byteconsistent. Single diagnostic session charged31.187seconds;liveledger/telemetry still equal frozen snapshots. Exclusive locks/probeweights were cleaned up.",
+    "Independently recomputed every costcomponent,total25percent-marginprojection,remainingbudget andheadroom. Devicewide telemetry supports activeGPU use and observedmemoryfit; it does not provide per-model/PID attribution."
+  ],
+  "resource_calculations": {
+    "cap_s": 43200,
+    "diagnostics_charged_s": 31.187000000005355,
+    "remaining_s": 43168.812999999995,
+    "training_updates_per_family": 329400,
+    "total_updates": 658800,
+    "estimated_training_s": 25514.38285710232,
+    "estimated_validation_s": 894.088421055949,
+    "estimated_checkpoint_s": 1035.0,
+    "estimated_other_s": 336.9360000001034,
+    "projection_with25percent_margin_s": 34725.50909769796,
+    "projection_hours": 9.645974749360546,
+    "remaining_after_projection_s": 8443.303902302032,
+    "remaining_after_projection_hours": 2.3453621950838976,
+    "telemetry_samples": 13,
+    "maximum_device_utilization_percent": 97,
+    "maximum_device_vram_mib": 10502,
+    "total_device_vram_mib": 16303,
+    "observed_device_vram_headroom_mib": 5801,
+    "allocator_peak_bytes_by_family": {
+      "deit_tiny": 5768488960,
+      "efficientnet_b0": 6946332672
+    }
+  },
+  "actual_measurements": [
+    {
+      "architecture": "deit_tiny",
+      "training_step_mean_s": 0.03147142857155164,
+      "training_step_p95_s": 0.046999999991385266,
+      "atomic_full_state_write_s": 0.1409999999741558,
+      "parameters": 5524802,
+      "peak_allocated_bytes": 5768488960,
+      "resume_next_step_check": {
+        "passed": true,
+        "batch": 63,
+        "finite_logits": true,
+        "zero_logit_error": true,
+        "identical_loss": true,
+        "all_parameter_and_buffer_bytes_equal": true,
+        "scope": "Train-only discarded next step, restored optimizer plus all Python/NumPy/Torch/augmentation/mixup RNG states; no quality score."
+      }
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "training_step_mean_s": 0.04598571428546815,
+      "training_step_p95_s": 0.0629999999946449,
+      "atomic_full_state_write_s": 0.125,
+      "parameters": 4010110,
+      "peak_allocated_bytes": 6946332672,
+      "resume_next_step_check": {
+        "passed": true,
+        "batch": 63,
+        "finite_logits": true,
+        "zero_logit_error": true,
+        "identical_loss": true,
+        "all_parameter_and_buffer_bytes_equal": true,
+        "scope": "Train-only discarded next step, restored optimizer plus all Python/NumPy/Torch/augmentation/mixup RNG states; no quality score."
+      }
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Admission estimate is9.646hours,not a completion guarantee. Short train-only timings do not establish sustained thermal/IO performance over300epochs. The fixed12hourdeadline and failclosed provenance/numerical checks remain mandatory.",
+    "The94full-batch train-only eval proxy covers6016trainrows,approximately the5996row/94batchcanonicaltune cost; it is not actualtuning/qualityevidence and does not individually benchmark rankmetric/NPZpublication overhead. Conservativefloor,otheroverhead and25percentmargin are included.",
+    "No raw discardedcheckpoint is retained to recompute parity independently. The actual frozen producer reports exactnextstep equivalence;15independent CPUhelpertests and sourceaudit support interpretation. This is not a new model quality/accuracy result.",
+    "Qualityapproval is bounded to the exact12fresh300horizon pipelines,wholephoto recipe,468boundinputs,40sharedlooks and43200s cumulativecap. No adaptivequalitypruning/LRtuning,additionalmodel/testaccess or sourcechanges are covered.",
+    "Old20versusnew300bundles recipe/schedule/duration; different familyrecipes and compute preclude architecture-only or epochs-only causal claims. Actualfull results still need independent finalreview."
+  ],
+  "conclusion": "Actual diagnostics clear the bounded12trajectoryqualitylaunch,subject to the secondindependentactualruntimeapproval and unchanged frozenbindings. No final scientific or deployment approval."
+}

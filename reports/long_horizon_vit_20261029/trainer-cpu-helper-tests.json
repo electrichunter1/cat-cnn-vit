@@ -1,0 +1,22 @@
+{
+  "schema": "long_trainer_CPU_helper_verification_v1",
+  "passed": true,
+  "trainer_sha256": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+  "reviewed_at_utc": "2026-10-29T21:47:07.212619+00:00",
+  "tests": [
+    "atomic_torch_roundtrip_fsync_and_replace",
+    "acknowledged_checkpoint_atomic_replacement",
+    "immutable_checkpoint_overwrite_rejected_without_mutation",
+    "stale_partial_rejected_before_checkpoint_mutation",
+    "canonical_JSONL_atomic_history_roundtrip_and_hash_binding",
+    "acknowledged_history_tamper_rejected",
+    "ahead_prediction_partial_detected_as_owned_scientific_artifact",
+    "ordered_group_manifest_binds_parameters_decay_but_not_dynamic_LR",
+    "duplicate_or_omitted_optimizer_parameters_rejected",
+    "exact40looks_and_all_five_consecutive_three_epoch_milestones"
+  ],
+  "test_count": 10,
+  "syntax_parse": true,
+  "no_GPU_or_model_construction_or_forward": true,
+  "scope": "AST-extracted serialization/hash/inventory/group helpers only, syntheticCPU tensors and fakeparameter objects. Temporary files removed; no study artifacts modified. Live next-update RNG equivalence and actualcheckpointIO timings are root-owned diagnostics."
+}

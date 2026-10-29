@@ -1,0 +1,33 @@
+{
+  "stage": "prelaunch",
+  "final_results_complete": false,
+  "files_sha256": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "code-review.json": "e2f0225f07d598263bb955efa38dacf4ef548948cf6b0abaa9d57a1c6b71452f",
+    "common-unit-test-results.json": "331f9afec1fb0bfc3f1bd9f712b0b075aae896ec590c3a69d51016dd8dc2646f",
+    "common.py.txt": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "data-ready.json": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+    "diagnostic-budget-ledger.json": "40b22f23b7fc56cb68179d920bec9265aaea89a601a886aae57a2d9344ed13f9",
+    "diagnostic-go.json": "58f9c558af87365026f748d4fc02aed299b00bb816ee7790e87b5adae7ddd855",
+    "diagnostic-gpu-telemetry.jsonl": "9c266c345bb11cada4b67ec824ecc048358d4e45dc24fd837ebcaf6fd34d47f4",
+    "diagnostics-complete.json": "bfbdd24602b63be1fabab4e5b991b47a150aa8083b53224aa29a95a443c69391",
+    "environment.json": "5fec00d0aaa4a990de38ea9eac8b0c056510857d3abc56992c9c083c4cb02f5d",
+    "implementation-plan-review.json": "a2c3ef539e7875b8e5cef01038a5c7837f8a6e0bb1e6a09989ced89d92c485c3",
+    "independent-code-probes.json": "9cdba5d86cbe76939e4021d6706c0e9914ec01e2bda1f48a7bda97b4cc8dc2a2",
+    "long_train.py.txt": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "prelaunch-go.json": "a41830abc7b766f5f0d2c729b65ca41302df54a7a8a64cce3f1b588fde3e18f8",
+    "prepare_study.py.txt": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "protocol.json": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+    "quality-go.json": "a41830abc7b766f5f0d2c729b65ca41302df54a7a8a64cce3f1b588fde3e18f8",
+    "research-review.json": "3fd233f09a053ef5787d3647cfe646bfb7923c7a4098b65c9a28dd0735edc514",
+    "run_study.py.txt": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "runtime-profile.json": "053bcce88c80923f25028bee6c14477eb1da05fffbb8dcdbcfb65936cc740261",
+    "runtime-review.json": "34ff5435ae926916510ace49f9e61a184536601b24a017bbbd67ace12a7cdea3",
+    "supervisor-design-review.json": "d9202285fbbe5f471ba5a1919801e913b059dc29c1deeb8d03728c89d5178a03",
+    "supervisor-design-review.v1.json": "c20d076373c1ce2d22c9529f140581bd2ad15ac305dc37bf2d853d2bfb1b0c64",
+    "supervisor-diagnostic-code-review.json": "52277f6aef625c7b83c4651387f2d856e8c03a3dda898a2bdd8b02ffc9c56537",
+    "supervisor-runtime-review.json": "550bfa5db3d224fb3310be67a0bcf3d56b9bc1f46662423c6bc9ec32da7422d1",
+    "test_common.py.txt": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8",
+    "trainer-cpu-helper-tests.json": "dde270964e3e6535ca1ebc6ff7b4ab7b742b7fb8207a872b350f924a922f7a8b"
+  }
+}

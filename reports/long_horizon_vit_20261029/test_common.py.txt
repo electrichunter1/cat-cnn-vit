@@ -1,0 +1,256 @@
+"""Independent CPU contracts for the long-horizon study; no image/model forwards.
+
+Run with CUDA_VISIBLE_DEVICES=-1. Scalar math below is independent of the
+vectorized production loss and never normalizes source importance mass away.
+"""
+import importlib.util
+import math
+import os
+from pathlib import Path
+import unittest
+
+if os.environ.get('CUDA_VISIBLE_DEVICES') != '-1':
+    raise RuntimeError('These probes require CUDA_VISIBLE_DEVICES=-1 before import')
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+torch.set_num_threads(1)
+_path = Path(__file__).with_name('common.py')
+_spec = importlib.util.spec_from_file_location('long_horizon_common_test_target', _path)
+common = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(common)
+
+
+def scalar_reference(logits, y, yp, lam, weights, epsilon):
+    """Return scalar loss and analytic dL/dlogit using Python arithmetic."""
+    losses, gradients = [], []
+    for row, a, b in zip(logits, y, yp):
+        maximum = max(row)
+        exponentials = [math.exp(v - maximum) for v in row]
+        denominator = sum(exponentials)
+        log_z = maximum + math.log(denominator)
+        probabilities = [v / denominator for v in exponentials]
+        mass = [lam * weights[a] * ((1 - epsilon) * int(c == a) + epsilon / 2)
+                + (1 - lam) * weights[b] * ((1 - epsilon) * int(c == b) + epsilon / 2)
+                for c in range(2)]
+        losses.append(-sum(mass[c] * (row[c] - log_z) for c in range(2)))
+        gradients.append([(sum(mass) * probabilities[c] - mass[c]) / len(y)
+                          for c in range(2)])
+    return sum(losses) / len(y), gradients
+
+
+class WeightedSoftLossTests(unittest.TestCase):
+    def assert_reference(self, logits, y, yp, lam, weights, epsilon):
+        z = torch.tensor(logits, dtype=torch.float32, requires_grad=True)
+        targets = torch.tensor(y, dtype=torch.long)
+        paired = torch.tensor(yp, dtype=torch.long)
+        w = torch.tensor(weights, dtype=torch.float32)
+        # Use the represented FP32 inputs in the independent scalar calculation.
+        expected, gradient = scalar_reference(z.detach().tolist(), y, yp, lam,
+                                              w.tolist(), epsilon)
+        actual = common.weighted_soft_loss(z, targets, paired, lam, w, epsilon)
+        self.assertEqual(actual.ndim, 0)
+        self.assertEqual(actual.dtype, torch.float32)
+        self.assertTrue(math.isfinite(actual.item()))
+        self.assertTrue(math.isclose(actual.item(), expected, rel_tol=2e-6,
+                                     abs_tol=2e-6), (actual.item(), expected))
+        actual.backward()
+        self.assertTrue(torch.isfinite(z.grad).all().item())
+        torch.testing.assert_close(z.grad, torch.tensor(gradient, dtype=torch.float32),
+                                   rtol=3e-6, atol=2e-7)
+        return actual.item(), z.grad
+
+    def test_published_source_weighted_example_loss_and_gradient(self):
+        # A=[.265625,1.671875], sum(A)=1.9375; A is not a probability vector.
+        self.assert_reference([[.4, -.7]], [0], [1], .3, [.625, 2.5], .1)
+
+    def test_lambda_boundaries_and_no_smoothing(self):
+        for lam in (0., 1.):
+            for epsilon in (0., .1):
+                with self.subTest(lam=lam, epsilon=epsilon):
+                    self.assert_reference([[.2, -.8], [-.1, 1.3], [2., -.2]],
+                                          [0, 1, 0], [1, 0, 1], lam,
+                                          [.625, 2.5], epsilon)
+
+    def test_odd_batch_63_unequal_weights(self):
+        generator = torch.Generator(device='cpu').manual_seed(871)
+        logits = torch.randn(63, 2, generator=generator).tolist()
+        y = torch.randint(0, 2, (63,), generator=generator).tolist()
+        permutation = torch.randperm(63, generator=generator).tolist()
+        yp = [y[i] for i in permutation]
+        self.assert_reference(logits, y, yp, .37, [.31, 1.7], .1)
+
+    def test_singleton_and_equal_sources(self):
+        self.assert_reference([[1.1, -.2]], [1], [0], .6, [.625, 2.5], .1)
+        results = [self.assert_reference([[1.1, -.2]], [1], [1], lam,
+                                        [.625, 2.5], .1)[0]
+                   for lam in (0., .37, 1.)]
+        self.assertAlmostEqual(max(results), min(results), places=6)
+
+    def test_source_swap_complement_lambda(self):
+        z = [[.9, -.2], [-1., .3]]
+        a, ga = self.assert_reference(z, [0, 1], [1, 0], .27, [.625, 2.5], .1)
+        b, gb = self.assert_reference(z, [1, 0], [0, 1], .73, [.625, 2.5], .1)
+        self.assertAlmostEqual(a, b, places=6)
+        torch.testing.assert_close(ga, gb, rtol=3e-6, atol=2e-7)
+
+    def test_no_batch_or_row_mass_normalization(self):
+        z = torch.tensor([[.3, -.6], [1.2, -.1], [.2, .5]], dtype=torch.float32)
+        y = torch.ones(3, dtype=torch.long)
+        w = torch.tensor([.625, 2.5])
+        actual = common.weighted_soft_loss(z, y, y, 1., w, 0.)
+        expected = F.cross_entropy(z, y, weight=w, reduction='none').mean()
+        normalized = F.cross_entropy(z, y, weight=w, reduction='mean')
+        torch.testing.assert_close(actual, expected)
+        self.assertGreater(abs(actual.item() - normalized.item()), .5)
+        self.assert_reference(z.tolist(), y.tolist(), y.tolist(), 1., w.tolist(), 0.)
+
+    def test_smoothing_once_and_source_not_post_smoothing_class_weight(self):
+        z = torch.tensor([[.4, -.7]], dtype=torch.float32)
+        a, b = torch.tensor([0]), torch.tensor([1])
+        w = torch.tensor([.625, 2.5])
+        actual = common.weighted_soft_loss(z, a, b, .3, w, .1)
+        double_smoothed = common.weighted_soft_loss(z, a, b, .3, w, .19)
+        qa = torch.tensor([[.95, .05]])
+        qb = torch.tensor([[.05, .95]])
+        post_class_weighted = -((.3 * qa + .7 * qb) * w * F.log_softmax(z, 1)).sum()
+        self.assertGreater(abs(actual.item() - double_smoothed.item()), .001)
+        self.assertGreater(abs(actual.item() - post_class_weighted.item()), .001)
+
+    def test_unit_weights_and_extreme_finite_logits(self):
+        self.assert_reference([[.2, -.7], [-.8, .1]], [0, 1], [1, 0], .4, [1., 1.], .1)
+        self.assert_reference([[-1000., 1000.], [1000., -1000.]], [0, 1], [1, 0],
+                              .7, [.625, 2.5], .1)
+
+    def test_invalid_scalar_ranges_and_nonfinite_inputs_fail(self):
+        z = torch.tensor([[.1, -.1]], dtype=torch.float32)
+        y = torch.tensor([0])
+        w = torch.tensor([.625, 2.5])
+        for lam, epsilon in ((-.1, .1), (1.1, .1), (.5, -.1), (.5, 1.1)):
+            with self.subTest(lam=lam, epsilon=epsilon), self.assertRaises(AssertionError):
+                common.weighted_soft_loss(z, y, y, lam, w, epsilon)
+        for bad in (float('nan'), float('inf'), -float('inf')):
+            with self.subTest(value=bad), self.assertRaises(AssertionError):
+                common.weighted_soft_loss(torch.tensor([[bad, .1]]), y, y, .5, w, .1)
+        for bad_weights in ([0., 1.], [-1., 1.], [float('nan'), 1.]):
+            with self.subTest(weights=bad_weights), self.assertRaises(AssertionError):
+                common.weighted_soft_loss(z, y, y, .5, torch.tensor(bad_weights), .1)
+
+
+class ScheduleAndInventoryTests(unittest.TestCase):
+    def test_exact_endpoints_and_cosine_midpoints(self):
+        cases = [('deit_tiny', 5., 1e-6, 6.25e-5, 1e-5),
+                 ('efficientnet_b0', 2., 1e-4, .001, 1e-4)]
+        for arch, warm, start, peak, floor in cases:
+            with self.subTest(architecture=arch):
+                for progress, expected in ((0., start), (warm/2, (start+peak)/2),
+                                           (warm, peak), ((warm+300)/2, (peak+floor)/2),
+                                           (300., floor)):
+                    self.assertAlmostEqual(common.learning_rate(arch, progress), expected, places=14)
+                self.assertAlmostEqual(common.learning_rate(arch, warm-1e-8), peak, places=11)
+                self.assertAlmostEqual(common.learning_rate(arch, warm+1e-8), peak, places=11)
+                rates = [common.learning_rate(arch, warm+(300-warm)*i/100) for i in range(101)]
+                self.assertTrue(all(a >= b for a, b in zip(rates, rates[1:])))
+
+    def test_batch_progress_and_config_api_agree(self):
+        for arch in ('deit_tiny', 'efficientnet_b0'):
+            cfg = common.config(arch, 19994, 42)
+            self.assertEqual(common.learning_rate(cfg, 4, 157, 313),
+                             common.learning_rate(arch, 4+157/313))
+        for progress in (-.01, 300.01):
+            with self.assertRaises(AssertionError):
+                common.learning_rate('deit_tiny', progress)
+        with self.assertRaises(AssertionError):
+            common.learning_rate('deit_tiny', 0, 0, 0)
+
+    def test_twelve_unique_fixed_configs_and_forty_shared_looks(self):
+        configs = [common.config(arch, n, seed)
+                   for arch in ('deit_tiny', 'efficientnet_b0')
+                   for n in (5000, 10000, 19994) for seed in (42, 123)]
+        self.assertEqual(len({c['name'] for c in configs}), 12)
+        for cfg in configs:
+            self.assertEqual((cfg['horizon'], cfg['epochs'], cfg['size'], cfg['batch']),
+                             (300, 300, 224, 64))
+            self.assertEqual(cfg['interpolation'], 'bicubic')
+            self.assertEqual(cfg['lr'], 6.25e-5 if cfg['architecture']=='deit_tiny' else .001)
+        expected = sorted(set(range(10, 301, 10)) |
+                          {m-d for m in (20, 50, 100, 200, 300) for d in (1, 2)})
+        self.assertEqual(common.MILESTONES, [20, 50, 100, 200, 300])
+        self.assertEqual(common.LOOKS, expected)
+        self.assertEqual(len(common.LOOKS), 40)
+
+
+class TinyParameterFixture(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.linear = nn.Linear(4, 2)
+        self.norm = nn.LayerNorm(4)
+        self.pos_embed = nn.Parameter(torch.zeros(1, 5, 4))
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, 4))
+        self.frozen = nn.Parameter(torch.ones(4), requires_grad=False)
+
+    def no_weight_decay(self):
+        return {'pos_embed', 'cls_token'}
+
+
+class OptimizerAndModelTests(unittest.TestCase):
+    def assert_exhaustive_groups(self, model, optimizer):
+        named = {name: p for name, p in model.named_parameters() if p.requires_grad}
+        seen, by_name = [], {}
+        for group in optimizer.param_groups:
+            self.assertEqual(len(group['params']), len(group['parameter_names']))
+            for name, parameter in zip(group['parameter_names'], group['params']):
+                self.assertIs(named[name], parameter)
+                seen.append(id(parameter))
+                self.assertNotIn(name, by_name)
+                by_name[name] = group['weight_decay']
+        self.assertEqual(set(seen), {id(p) for p in named.values()})
+        self.assertEqual(len(seen), len(set(seen)))
+        return by_name
+
+    def test_deit_no_decay_groups_include_tokens_norm_bias_and_frozen_exclusion(self):
+        model = TinyParameterFixture()
+        optimizer = common.optimizer_for(model, 'deit_tiny')
+        groups = self.assert_exhaustive_groups(model, optimizer)
+        self.assertEqual(groups['linear.weight'], .05)
+        for name in ('linear.bias', 'norm.weight', 'norm.bias', 'pos_embed', 'cls_token'):
+            self.assertEqual(groups[name], 0.)
+        self.assertNotIn('frozen', groups)
+        self.assertEqual(optimizer.defaults['lr'], 6.25e-5)
+        self.assertEqual(optimizer.defaults['betas'], (.9, .999))
+        self.assertEqual(optimizer.defaults['eps'], 1e-8)
+        self.assertFalse(optimizer.defaults['fused'])
+
+    def test_eff_legacy_all_parameter_decay_is_explicit(self):
+        model = TinyParameterFixture()
+        optimizer = common.optimizer_for(model, common.config('efficientnet_b0', 5000, 42))
+        groups = self.assert_exhaustive_groups(model, optimizer)
+        self.assertEqual(set(groups.values()), {1e-4})
+        self.assertEqual(optimizer.defaults['lr'], .001)
+
+    def test_actual_cpu_factories_and_parameter_coverage_without_forward(self):
+        for arch, expected in (('deit_tiny', 5524802), ('efficientnet_b0', 4010110)):
+            with self.subTest(architecture=arch):
+                model = common.make_model(arch)
+                self.assertTrue(all(p.device.type=='cpu' for p in model.parameters()))
+                self.assertEqual(sum(p.numel() for p in model.parameters()), expected)
+                optimizer = common.optimizer_for(model, arch)
+                groups = self.assert_exhaustive_groups(model, optimizer)
+                if arch == 'deit_tiny':
+                    self.assertEqual(len(model.blocks), 12)
+                    self.assertEqual(model.embed_dim, 192)
+                    self.assertEqual(model.head.out_features, 2)
+                    self.assertFalse(hasattr(model, 'dist_token'))
+                    self.assertFalse(hasattr(model, 'head_dist'))
+                    self.assertTrue(all(not block.attn.fused_attn for block in model.blocks))
+                    self.assertEqual(groups['pos_embed'], 0.)
+                    self.assertEqual(groups['cls_token'], 0.)
+                    self.assertAlmostEqual(model.blocks[-1].drop_path1.drop_prob, .1)
+                else:
+                    self.assertEqual(set(groups.values()), {1e-4})
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

@@ -1,0 +1,18 @@
+{
+  "cap_s": 43200.0,
+  "spent_s": 31.187000000005355,
+  "sessions": [
+    {
+      "mode": "diagnostics",
+      "elapsed_s": 31.187000000005355,
+      "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+      "gpu_telemetry": {
+        "samples": 13,
+        "mean_gpu_utilization_percent": 33.61538461538461,
+        "maximum_vram_mib": 10502,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793310650.7709317
+    }
+  ]
+}

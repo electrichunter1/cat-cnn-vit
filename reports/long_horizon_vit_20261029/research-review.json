@@ -1,0 +1,186 @@
+{
+  "schema_version": "long_horizon_vit_primary_source_research_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "research_design_go": true,
+  "quality_launch_go": false,
+  "scope": "Primary papers/official code plus bounded saved-history metadata reads. No model construction/forward, GPU work, installation, source/data/deck edits or confirmation/official-test access. This is a proposal, not implementation/runtime approval.",
+  "answer": "Twenty epochs was a valid bounded comparison but cannot establish DeiT's long-run limit. A fresh longer trajectory is warranted as a measurement. Neither the official 300-epoch recipe nor our existing histories guarantee improvement, convergence or a family ranking.",
+  "verified_sources": [
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/main.py",
+      "locations": "parser defaults; LR scaling321-323; criterion328-335; resume364-379; evaluation410",
+      "facts": "Current official script defaults:300epochs, AdamW, weight_decay0.05, warmup5, baseLR0.0005 scaled by global_batch/512, minLR0.00001, drop_path0.1, EMA enabled/decay0.99996, mixup0.8, CutMix1, smoothing0.1, repeated_aug enabled. It evaluates the live model in the ordinary training loop."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/datasets.py",
+      "locations": "build_transform69-99",
+      "facts": "Default training delegates to timm augmentation; evaluation resizes then center-crops. These transforms must be replaced for the user's full-photo constraint."
+    },
+    {
+      "url": "https://github.com/facebookresearch/deit/blob/main/samplers.py",
+      "locations": "RASampler14-56",
+      "facts": "Repeated-augmentation sampler repeats3, then truncates its selection. main.py uses it only in distributed mode; nondistributed mode uses RandomSampler."
+    },
+    {
+      "url": "https://proceedings.mlr.press/v139/touvron21a/touvron21a.pdf",
+      "locations": "Table5; Table7; section6",
+      "facts": "Paper reports300-epoch ImageNet training and sensitive optimization/augmentation. EMA is an ablation, not a universal essential ingredient. Its CIFAR scratch experiment uses much longer exposure, illustrating that epochs depend on dataset size; no prescribed300-epoch optimum for our subset follows."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/optim/_param_groups.py",
+      "locations": "param_groups_weight_decay",
+      "facts": "Official helper separates one-dimensional/bias and model-declared no-decay parameters."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/loss/cross_entropy.py",
+      "locations": "SoftTargetCrossEntropy",
+      "facts": "Default soft-target loss is unweighted; importing it alone would drop our class-weighted objective."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/data/mixup.py",
+      "locations": "mixup_target20-30",
+      "facts": "Mixup combines smoothed labels; do not smooth those targets again."
+    },
+    {
+      "url": "https://github.com/huggingface/pytorch-image-models/blob/main/timm/utils/model_ema.py",
+      "locations": "ModelEma.update; ModelEmaV2.update",
+      "facts": "EMA decay is applied per optimizer update; its time scale depends on updates per epoch."
+    },
+    {
+      "url": "https://arxiv.org/abs/1710.09412",
+      "kind": "original mixup paper",
+      "facts": "Convex mixtures of input pairs and their targets provide a supported augmentation hypothesis, not proof of benefit for our task."
+    },
+    {
+      "url": "https://arxiv.org/abs/1711.05101",
+      "kind": "original AdamW paper",
+      "facts": "Decoupled weight decay differs from adding an L2 term to Adam."
+    }
+  ],
+  "source_scope_caution": "Official repository main includes later DeiT-family features. Defaults, the original paper's ablations, and our binary whole-photo adaptation are distinct. Pin actual executable/dependency bytes; do not claim an exact paper reproduction or install legacy timm0.3.2.",
+  "observed_prior_run": {
+    "results_sha256": "9c6765acfa2203b6127e3a7a6c16968dc2984aa2c77afe6b669834131da12f45",
+    "complete_sha256": "d1f9dd2936876b6f4340f22be3d9e3ea9f0bb03cf9508a51e01dfbc2ae18993a",
+    "selected_epochs": [
+      {
+        "N": 5000,
+        "seed": 42,
+        "epoch": 15
+      },
+      {
+        "N": 5000,
+        "seed": 123,
+        "epoch": 17
+      },
+      {
+        "N": 10000,
+        "seed": 42,
+        "epoch": 20
+      },
+      {
+        "N": 10000,
+        "seed": 123,
+        "epoch": 12
+      },
+      {
+        "N": 19994,
+        "seed": 42,
+        "epoch": 17
+      },
+      {
+        "N": 19994,
+        "seed": 123,
+        "epoch": 18
+      }
+    ],
+    "inference_limit": "Five of six best checkpoints precede20 and late tuning BA fluctuates. This does not prove underfitting, continued improvement or that300epochs is sufficient. Online augmented training metrics and clean tuning metrics are not an underfitting proof."
+  },
+  "recommended_bounded_study": {
+    "inventory": "12 fresh trajectories: DeiT-Tiny and EfficientNet-B0 x exact5000/10000/19994 folds x seeds42/123. All old results/checkpoints remain immutable. No new confirmation/test scoring.",
+    "horizon": 300,
+    "milestones": [
+      20,
+      50,
+      100,
+      200,
+      300
+    ],
+    "batch": 64,
+    "input": "Canonical224px whole-photo bicubic letterbox, fixed normalization and original source-derived cache.",
+    "scheduler": "Set the300-epoch horizon before first update. Warmup then cosine has one declared start/end and floor. At100 resume the SAME trajectory, optimizer, scheduler, scaler, RNG, sampler and optional EMA state. No new warmup/horizon reset. Resuming old20-decayed weights answers a different continuation question.",
+    "compute": "At79/157/313 updates per epoch,300epochs means23700/47100/93900 updates per run; fixedepochs does not match compute across sizes or families. Runtime/memory/total-budget admission must use the exact new loss/augmentation/evaluation/checkpoint path, including all12controls.",
+    "checkpointing": "Freeze12fresh300-horizon trajectories and40shared evaluation looks: every10epochs plus milestone-2/-1 for20/50/100/200/300. Save immutable rawmilestone fullstates, eligible-earliest-best snapshots and canonical predictions for everylook. Primary uses eachmilestone last3looks; selected-best has the same40eligiblelooks forbothfamilies.",
+    "continuation_gate": "Prefer completing the fixed300-epoch inventory. A staged100-epoch execution may pause for resource/numerical health, but predeclare a common, outcome-independent continuation/cap rule for all cells. Do not continue only favorable models/sizes or reset LR after seeing100. If stopping at100, publish an explicitly incomplete300 study.",
+    "questions": "Long adapted-DeiT versus long known-EfficientNet controls supports a bounded pipeline comparison. Improvement over the old20 study combines horizon/schedule and any recipe changes. A duration-only causal claim additionally requires preserving the old recipe in a fresh long-horizon arm; an expensive full factorial is not required for a practical recipe trial.",
+    "CNN_control": "Give EfficientNet the same sizes/seeds/milestones/horizon and honest total cost. A feasible primary control is its already fixed best-known recipe/LR0.001, with its long scheduler frozen prospectively. If applying the new common regularization to both families instead, call that a matched-recipe comparison; it does not make either family optimally tuned. Never compare300-epoch DeiT with only20-epoch CNN as an architecture winner."
+  },
+  "adapted_DeiT_recipe_recommendation": {
+    "architecture": "Same pinned timm1.0.30 non-distilled DeiT-Tiny, scratch/binary head, no teacher or pretrained features; preserve the established initializer unless explicitly declaring another recipe factor.",
+    "LR": "Chosen prospectively: effective LR0.0000625 at batch64, from official0.0005*64/512 on one GPU. No new quality search and no second scaling. This supersedes the earlier retained0.0001 adaptation proposal.",
+    "optimizer": "AdamW betas0.9/0.999,eps1e-8,decay0.05 on the declared decay group; zero decay for all bias/norm1D parameters and model-declared class/position tokens. Emit exhaustive name/count groups with no duplicates/omissions. This differs from old all-parameter decay0.0001.",
+    "schedule": "Five warmup epochs from effective1e-6 to chosen peak, then a fixed300-epoch cosine to1e-5. Pin exact step/epoch indexing; no hidden cooldown extension or automatic scheduler-reported horizon change.",
+    "regularization": "Dropout0, stochastic-depth rate0.1. Retain finite FP32 loss and clipnorm1 as a disclosed shared safety/recipe choice; official parser's clipping default is None.",
+    "augmentation": "Chosen DeiT policy: fullcanvas horizontal flip0.5 and randomized-order brightness/contrast/saturation factors in[0.7,1.3], plus odd-safe batchwise mixup Beta(0.8,0.8),probability1. No hue or geometric RandAugment. EfficientNet retains its exact legacy augmentation.",
+    "prohibited_geometry": "No RandomResizedCrop, center-crop evaluation, CutMix, erasing, rotation, shear, translation or off-canvas geometric RandAugment. Mixup retains the full spatial canvas but superposes photos; it is not an unchanged natural photo and creates no new unique photos.",
+    "sampler": "Preserve full coverage of every frozen training ID each epoch and the final partial batch. Do not import the official repeated-augmentation/truncation/drop-last sampler under the same full-coverage claim. Stochastic augmentation over repeated epochs is not proof that the official RA scheme was reproduced.",
+    "EMA": "Disabled for the chosen12fresh trajectories. Raw online-model snapshots/metrics are primary and selected checkpoints are raw; no posthoc raw-versus-EMA choice."
+  },
+  "weighted_soft_target_semantics": {
+    "recommended_formula": "For x_mix=lambda*x_a+(1-lambda)*x_b: L=mean_i[lambda*w[y_a]*CE(q_epsilon(y_a),p_mix)+(1-lambda)*w[y_b]*CE(q_epsilon(y_b),p_mix)], with q_epsilon(y)=(1-epsilon)*onehot(y)+epsilon/2 and epsilon0.1. Use fixed whole-fold weights w[c]=N/(2*n_c), not minibatch estimates. Loss is FP32 batchmean.",
+    "reason": "Weights stay attached to each originating hard label before smoothing/mixing. At epsilon0 this equals weighted mixed-target CE and recovers the original weighted hard CE when lambda1; smoothing/mixing must occur exactly once.",
+    "counterexample": "With exact20%cats,weights2.5/.625 andepsilon0.1, first smoothing targets then applying per-class weights to all soft mass yields nominal weighted cat mass0.5443786982 rather than0.5. This is a different objective, not automatically a bug, but must not be silently called identical class balancing.",
+    "simpler_option": "If preserving the original class-weighted objective is the priority, epsilon0 with mixup is simpler. Default unweighted SoftTargetCrossEntropy or hard-argmax labels of mixed images are not substitutes.",
+    "required_CPU_probes": "Hand-calculated mixed/smoothed losses and gradients; lambda0/1,same-class/different-class pairs,epsilon0,unequal weights,partial batch, no double smoothing/normalization. No mixed-label argmax training accuracy should be compared with natural tuning accuracy."
+  },
+  "EMA_time_scale": {
+    "official_decay": 0.99996,
+    "half_life_updates": 17328.332938080486,
+    "calculations": [
+      {
+        "N": 5000,
+        "steps_per_epoch": 79,
+        "half_life_epochs": 219.34598655798084,
+        "initial_weight_after300": 0.38750793208302503
+      },
+      {
+        "N": 10000,
+        "steps_per_epoch": 157,
+        "half_life_epochs": 110.37154737630883,
+        "initial_weight_after300": 0.15197523774085417
+      },
+      {
+        "N": 19994,
+        "steps_per_epoch": 313,
+        "half_life_epochs": 55.36208606415491,
+        "initial_weight_after300": 0.023375305789083776
+      }
+    ],
+    "assumptions": "Plain constant-decay EMA initialized from random initial weights and updated once per optimizer step, with no warmup/bias correction. These calculations warn against direct transfer; they do not measure actual EMA quality.",
+    "optional_adaptation": "If retaining secondary EMA, predeclare e.g.10-epoch half-life with d_N=exp(log(0.5)/(10*ceil(N/64))) and an explicitly audited initialization/warmup, identically interpreted for both families. Preserve FP32 shadow weights/state through resume and handle non-floating buffers explicitly. Record raw and EMA sources separately."
+  },
+  "analysis_and_claim_gates": [
+    "Freeze recipe,12trajectory inventory,wallcap,raw-only weighttarget,official-scaled fixed DeiT LR6.25e-5,EffLR.001,40sharedlooks and selection/tie rules before newquality scores.",
+    "Primary fixed-window raw tuning BA, per seed then seed mean, at every milestone; show trajectories and all failures. Selected-best metrics are separate and increasingly selection-biased with longer search.",
+    "Saved new endpoint predictions can support paired photo diagnostics, conditional on fixed trajectories/tuning and strata. Old20 last-three per-photo predictions remain unavailable; no invented old-versus-new primary CI.",
+    "Keep AUROC/ranking, BA/argmax, recall, dog/other FPR and uncalibrated precision distinct. No new test-selected thresholds, universal family superiority, extrapolation or guaranteed accuracy.",
+    "Independent code/data/runtime prelaunch review and actual all-cell raw-output/bootstrap/source/artifact review remain required. User authorization covers bounded longer work; this research receipt does not itself launch it."
+  ],
+  "frozen_membership_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+  "conclusion": "Research GO for a bounded fresh long-horizon, whole-photo study with matched long CNN controls.300epochs is a useful test horizon, not evidence of sufficiency; adaptations and causal limits must remain explicit.",
+  "revision": {
+    "supersedes_review_sha256": "f15cf0f1516f0d200dba56566d574c79f0eb6cb314e00fa1ac074879d43aef5c",
+    "reason": "Parent selected official-scaled effectiveDeiTLR6.25e-5,BCS-only/hflip/mixup without hue,raw/noEMA and40sharedlooks. This records prospective choices, not outcome-driven optimization. Old20versusnew300 changes recipe plusduration, so no epoch-only causal claim."
+  },
+  "CPU_common_probes": {
+    "passed": true,
+    "tests": 15,
+    "common_sha256": "cef03dc34c2fa9c46cc00a59f9f43f3ee90ecbc9ef7f68af6820705f2226e396",
+    "test_source_sha256": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8",
+    "command": "CUDA_VISIBLE_DEVICES=-1 .venv/Scripts/python.exe work/long-horizon-vit-20261029/test_common.py",
+    "environment": "CUDA disabled before import; CPUmodel construction only, no forwards/actualimages/modelGPUcalls.",
+    "scope": "Closed-form source-example loss/analyticgradients;lambda0/1,epsilon0,unequalweights,odd63/singleton/sameclass,source-swap,smoothingonce,no massnormalization,extremefinite/nonfiniteinputs; exactscheduler/fractionalprogress;12configs/40looks; no-decay token/norm/bias groups and exhaustive identitycoverage. Efflegacy all-parameter1e-4decay retained explicitly.",
+    "quality_launch_go": false
+  }
+}
