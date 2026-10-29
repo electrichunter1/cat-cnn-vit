@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-10-29T05:32:50.158908+00:00",
+  "host": "BuzzPC Windows",
+  "published_commit": "304d49e750647b99f5013f5b7b86862938302b6d",
+  "final_native_revision": "R352PRptosQuyA",
+  "pdf_sha256": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+  "pdf_pages": 6,
+  "exact_final_package_Git_blob_hash_checks": 23,
+  "package_mismatches": [],
+  "frozen_executable_Git_blob_hash_checks": 132,
+  "executable_mismatches": [],
+  "both_computer_verification": "Waiting Mac actual final artifact readback; this receipt alone certifies Windows/Git, not Mac."
+}
