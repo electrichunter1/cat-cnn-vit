@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T04:28:22.668335+00:00",
+  "checked_at_utc": "2026-10-29T04:44:53.468715+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -360,7 +360,8 @@
     }
   },
   "preferred_external_legend_figures": "figures/external-legend-controls/render-receipt.json",
-  "mac_handoff": "Coordinator unreachable; direct nativeDeck read confirms only3historicalslides. User asked whether to transfer slideediting toWindows or reconnectMac; no deck edits performed.",
-  "slide_ownership_clarification_pending": true,
-  "final_deck_read_only_inspection": "final-deck-read-only-inspection.json"
+  "mac_handoff": "Mac coordinator readable/active again. Retain original Mac ownership and continue finalSlides/export work; no Windows takeover or new approval is needed for the original handoff.",
+  "slide_ownership_clarification_pending": false,
+  "final_deck_read_only_inspection": "final-deck-read-only-inspection.json",
+  "slide_coordination_recovery": "slide-coordination-recovery.json"
 }

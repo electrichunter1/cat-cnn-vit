@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-10-29T04:44:53.468715+00:00",
+  "mac_thread": "01a1840b-2559-7843-8db9-173d51ce16b4",
+  "mac_host": "remote-control:env_e_6a07abedced48333bdf0450bc96a4894",
+  "mac_read_thread_succeeded": true,
+  "observed_thread_status": "active",
+  "slide_owner_remains": "Mac coordinator under existing authorized handoff",
+  "windows_slide_writes_performed": false,
+  "pending_windows_takeover_question": "No takeover is needed while the original Mac coordinator is reachable and progressing. A later direct human instruction may change ownership.",
+  "native_final_deck_modified_time_at_check": "2026-10-28T22:19:32.767Z",
+  "final_export_verification_complete": false,
+  "ready_windows_artifacts_unchanged": true
+}
