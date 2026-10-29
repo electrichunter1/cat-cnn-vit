@@ -1,11 +1,29 @@
 {
-  "checked_at_utc": "2026-10-29T03:05:17.347044+00:00",
+  "checked_at_utc": "2026-10-29T03:06:35.774856+00:00",
   "schema_version": "fullframe_quality_progress_v1",
   "passed": false,
   "complete": false,
-  "completed_quality_runs": 2,
+  "completed_quality_runs": 4,
   "expected_quality_runs": 8,
   "runs": [
+    {
+      "model": "cnn",
+      "size": 10000,
+      "output": "runs/imagenet_fullframe_scale_20261028/cnn_10000_seed42",
+      "optimizer_updates": 520,
+      "selected_epoch": 12,
+      "artifact_sha256": {
+        "best.pt": "bab45519a22202c04fddcba397b2e0e00ee535bc38f37f1d088f426bda3f61b4",
+        "config.json": "71de06e2dd9754529a4ef7624ba581a35f65a541c33302e6a781a0d655b67451",
+        "epoch10-diagnostic.pt": "6038af1d7dabaeedfe4bb5c9574423ee6fad8c673e01746a6b1d2e1de1cc67f5",
+        "gpu-telemetry.jsonl": "54cfd1149f71930c296827aeb950897fc0699db84919cfbc1b5c6526070cdb5b",
+        "history.jsonl": "6b2d9310640bdab492679bc786e7dbfdac65926bf793a0f00f08192534ae82ed",
+        "last.pt": "21f003cd1451c51d756702f2f3ee1496e14990d897512c809a9830c553f03fe5",
+        "result.json": "2c8cee3a2f4e5077cbc651328f292cf6de719e5502fbd0ae9a3946c103697b70",
+        "test-predictions.csv": "b131e1a5732c7ae7d90f14bf06eddd077fec63a74fe4b0d42039c3a4eaee9ce4",
+        "test-predictions.npz": "5442b296829fefdb6cdf3f718ee25259bf7d966289fb06dce5ce0db68eb8ad09"
+      }
+    },
     {
       "model": "cnn",
       "size": 1000,
@@ -22,6 +40,24 @@
         "result.json": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d",
         "test-predictions.csv": "920669d72e29ddd93ea742fe689d3b2fb1ef99fc30a52d90b2f333d15807d7bd",
         "test-predictions.npz": "69b881e38db21cac6898e2652008f3e900dbf4e7ec4bff44fa815a2b36134fe8"
+      }
+    },
+    {
+      "model": "vit",
+      "size": 10000,
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_10000_seed42",
+      "optimizer_updates": 520,
+      "selected_epoch": 13,
+      "artifact_sha256": {
+        "best.pt": "1cd16d9fd1b7b3c5e444623d550617a02d45e9ff1f5e0ec86314c2c5322ee242",
+        "config.json": "c0e84d9719d3a03d02b04b24eecc97a7cf70466e20236b5ab95ca680a9a9719c",
+        "epoch10-diagnostic.pt": "9f7b5f0e9fb8d9bc683c708e0fd320c4298cff50ac49666fd700d18a81b6d022",
+        "gpu-telemetry.jsonl": "760e1bd68be6222bc97d0e264fc836730fb2acbc042fb9c5e88f72621e1a0cf4",
+        "history.jsonl": "2b5ba0bb668bce0d45e9aa2961864521ac64f51593296e8f1f0b6544e02a0722",
+        "last.pt": "b4511f43fb2ddeadfd6b83af2d9d5ff2c5c56a8ec5eb6a6fff0915224ca80310",
+        "result.json": "117950efd64ee97e1dbbe9bd5f5f93f0ca9ab038ba060ec3e262805fabb358b4",
+        "test-predictions.csv": "49dca2b1ed9617aa80eeb31c468f106a450a98863cf9e30d75adaa706ef04a60",
+        "test-predictions.npz": "ffbf98df4b57241a9d0aa613dbed335839611dffa6ebfa8f24c755f43704efd4"
       }
     },
     {
@@ -43,5 +79,14 @@
       }
     }
   ],
+  "current_job": {
+    "model": "cnn",
+    "size": 100000,
+    "output": "runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42",
+    "epochs": 10,
+    "optimizer_steps": 3910,
+    "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 100000 --output runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42"
+  },
+  "current_recorded_epochs": 3,
   "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim."
 }
