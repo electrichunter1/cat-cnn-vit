@@ -1,22 +1,22 @@
 {
-  "checked_at_utc": "2026-10-29T00:56:46.301805+00:00",
+  "checked_at_utc": "2026-10-29T01:24:15.125975+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
   "dataset": "benjamin-paine/imagenet-1k",
   "revision": "ac6a45918fb830d6d1555b01090d7b991e8f8a4a",
   "source_download": {
-    "verified_files": 201,
+    "verified_files": 241,
     "expected_files": 326,
-    "verified_bytes": 94848143846,
+    "verified_bytes": 112563917496,
     "expected_bytes": 153248194711,
-    "verified_parquet_files": 199,
+    "verified_parquet_files": 239,
     "completed": false
   },
   "prepared_prefix": {
     "train": {
-      "verified_prepared_shards": 196,
-      "rows": 810068
+      "verified_prepared_shards": 238,
+      "rows": 983654
     },
     "validation": {
       "verified_prepared_shards": 0,
@@ -38,14 +38,14 @@
     "strict_verifier": "Independent review findings closed: canonical cache binding and exact executable receipt coverage. Actual full-data/run certification still pending.",
     "maps": "Independent actual-letterbox fixture verified pixel-derived photo bounds, filename export, fixed slide order and native/rollout equivalence. Three selection/wording edge cases subsequently fixed.",
     "full_test_suite": {
-      "tests": 134,
-      "passed": 132,
+      "tests": 158,
+      "passed": 156,
       "skipped": 2,
       "skip_scope": "Windows symlink fixtures",
       "actual_cuda_tests_ran": true
     },
     "nonfinite_map_guard": "Independent Mac probe found a synthetic NaN-head acceptance path, not an observed trained-model failure. Fixed explicit finite checks for native/instrumented logits, live scores, all maps/attention, cross-domain scores and strict JSON; independent Windows review passed actual corrupt-head CLI regression. Historical scalar certificates now require finite nonnegative errors within unchanged2e-5 tolerance; tiny modified-metadata regression added.",
-    "full_test_log": "work/fullframe-all-tests-raw-logit-final.log"
+    "full_test_log": "work/fullframe-matrix-and-consumer-final-suite.log"
   },
   "pilot_disclosure": {
     "receipt": "pilot-internal-reserve-disclosure.json",
@@ -69,7 +69,7 @@
     "Independent final review and at-most-six-slide final update"
   ],
   "reviewed_file_sha256": {
-    "evaluation/verify_imagenet_scale_results.py": "e0d7f1f87d4757e6b6fd0b41c1cf2710e4cbbdd471253927f4da41f110506485",
+    "evaluation/verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
     "evaluation/verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
     "evaluation/imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
     "evaluation/evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
@@ -79,7 +79,10 @@
     "evaluation/test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
     "evaluation/replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
     "evaluation/test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
-    "evaluation/test_fullframe_result_verification.py": "6debdd44a88920576947efa815d9464a0f271ea8ba48112e1a7e43ba7e71a001"
+    "evaluation/test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+    ".gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+    "evaluation/build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+    "evaluation/test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a"
   },
   "progress_pdf": {
     "path": "reports/progress_update_20261028/Progress-Update.pdf",
@@ -113,12 +116,30 @@
     "receipt_completion": "Final consumer requires top-level passed/complete=True and exactly8pairs; six run-artifacts per pair are frozen beforepreflight and rechecked before final publication.",
     "numerics": "Windows RTX5070Ti FP32 raw-logit argmax; zero decision disagreements; maxscoreerror<=2e-5; all50000official rows in order.",
     "raw_logit_guard": "Every model output is checked as finite float32 [batch,2] by a scoped forward hook before evaluator loss/softmax/argmax. Zero-forward contexts fail; hooks are removed on success or error. Synthetic [-inf,0]/[0,-inf] finite-probability/loss0 bypass now fails before loss.",
-    "raw_logit_validation_scope": "The producer stores batch diagnostics; the current consumer treats that extra field as informational. The reviewed producer guard supplies the actual raw-output check."
+    "raw_logit_validation_scope": "Both the reviewed producer and shared eight-run/matrix consumer now enforce the raw proof; this field is no longer informational.",
+    "consumer_contract": "Mandatory finite FP32 [batch,2] before-scoring proof: properdict, all_finite isTrue, exactsemantics, positiveintrows/batch_size, strictintbatches_checked=ceil(rows/batch_size). Strict8run receipts bind approvedprotocolbatch256;50000rows require196batches. Missing/False/string/NaN-count/wrongdtype/invalidbatch proofs fail."
   },
   "final_control_requirements": [
     "Old/full input caches must be hash-bound and filename/label correspondence verified for all50000official rows; indices alone are insufficient.",
     "Old-crop and full-frame explanation paths now require actual cache provenance/hash; cross overrides are explicit and recorded.",
     "Strict eight-run and paired-matrix reports now export checkpoint/protocol SHAs. The final combined audit must confirm identical selected checkpoint SHAs between them.",
     "Paired matrix, actual live replay, final full-data certification and final slides are not complete."
-  ]
+  ],
+  "paired_matrix_code": {
+    "module": "evaluation.build_paired_preprocessing_matrix",
+    "code_commit": "481abcb50e1d173a41f8b86f71b3e9f5250a134e",
+    "independent_review": "Two separate Windows reviewers cleared code after the approved-shard binding fix;23CPUproducerfixtures and57combinedconsumer/replay/matrixfixtures passed. No actualdata orGPUmatrix execution yet.",
+    "identity_proof": "Bothdomains derive all50000source filenames/labels from rawParquets afterLFSverify and exact approvedcacheaudit shard path/SHA/rows/contiguous-offset join. Localtree/provenance rewrites cannot substitute filenames under an unchangedapprovedaudit.",
+    "checkpoint_proof": "Fourselected1m checkpointSHAs join the two complete strict8run certificates and are reused acrossboth inputs; same-input cells must reproduce originalsavedCSV, everygeneratedCSV receives a freshguarded fullCUDA replay.",
+    "publication": "Differentprogress schema until immutablepostflight, strictmatrixvalidation andcertificate join; failures quarantinecandidate. Externalquality/slideapproval stillpending.",
+    "invocation_after_all_runs_and_replay": "python -m evaluation.build_paired_preprocessing_matrix --full-runs <actual-full-run-root> --full-protocol <approved-full-protocol> --full-replays <completed-eight-run-live-replays.json> --output <new-matrix-output-directory>"
+  },
+  "executable_git_parity": {
+    "receipt": "windows-executable-git-parity.json",
+    "code_commit": "481abcb50e1d173a41f8b86f71b3e9f5250a134e",
+    "actual_windows_factory_plus_strict_verifier_passed": true,
+    "tracked_executable_files": 132,
+    "raw_vs_git_blob_mismatches": 0,
+    "fix": "Pinned and normalized .gitattributes itself toLF. No globalGitsettingchange, silentnormalization inverifier or liveprep-source change."
+  }
 }
