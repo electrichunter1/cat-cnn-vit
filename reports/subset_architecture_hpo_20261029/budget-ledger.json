@@ -1,6 +1,6 @@
 {
   "cap_s": 7200.0,
-  "spent_s": 149.875,
+  "spent_s": 3291.3760000000184,
   "jobs": [
     {
       "mode": "profile",
@@ -37,6 +37,30 @@
         "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
       },
       "time": 1793292235.1322942
+    },
+    {
+      "mode": "search",
+      "elapsed_s": 3139.485000000015,
+      "code_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "gpu_telemetry": {
+        "samples": 1516,
+        "mean_gpu_utilization_percent": 69.81662269129288,
+        "maximum_vram_mib": 10403,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793295616.804946
+    },
+    {
+      "mode": "loader-parity",
+      "elapsed_s": 2.0160000000032596,
+      "code_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "gpu_telemetry": {
+        "samples": 1,
+        "mean_gpu_utilization_percent": 0.0,
+        "maximum_vram_mib": 2529,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793295825.8517337
     }
   ]
 }

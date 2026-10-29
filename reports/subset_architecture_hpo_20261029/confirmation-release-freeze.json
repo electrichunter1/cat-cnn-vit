@@ -1,0 +1,13 @@
+{
+  "confirmation_opened": false,
+  "bindings": {
+    "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+    "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+    "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+    "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180"
+  },
+  "go_sha256": "9fa5b8ec7bd148c8405a3e5af229b0893b992feb63ab8b9342b13d3c4e43f2c7",
+  "unique_checkpoints": 8,
+  "time": 1793296136.8230824
+}

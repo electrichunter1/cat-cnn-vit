@@ -1,0 +1,1658 @@
+{
+  "schema_version": "independent_supervisor_actual_confirmation_release_v1",
+  "created_at_utc": "2026-10-29T17:43:38.542290+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "confirmation_release_go": true,
+  "actual_finalist_artifacts_audited": true,
+  "scope": "ACTUALCLOSED-SEALreleaseaudit. CPU-onlycheckpoint/tuning/history/metadata/ledgerjoinsandopaqueSHA256integrityreads. Noimageview/decoding,confirmationarrayaccess,classifierforwards,GPUcalls,holdoutpredictionsoroutcomes. Healthytrainercompletedcleanly; rootsoleGPUwriter.",
+  "bindings": {
+    "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+    "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+    "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "driver_sha256": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "protocol_sha256": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+    "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+    "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+    "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "folds_sha256": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+    "trial_ledger_sha256": "e0ac4113abcf135078b76a77c83eead05478f80edafd8800652995511a3763c7",
+    "quality_go_sha256": "3a66e5cdf2cb16fa70730f245a003dd8efd3e871bebeac3dfea204360f54336d",
+    "evaluator_code_review_sha256": "cb0933bb12d347e51758705b356c24246bf76a168d70173499bcf29657209dab",
+    "analysis_code_review_sha256": "64ee34933d14f3b2c76153418b82771e1dd85890731225ed3d4ebce7e95a8986",
+    "budget_ledger_sha256": "6468ba3815b53c60e0c427a43f21cfc9b38ebd283233b65bf279ca9ae21d9516"
+  },
+  "actual_checks": {
+    "immutable_fidelity_results": 40,
+    "all24architecture_LR_anchors_present": true,
+    "all6newpreprocessingcells_present": true,
+    "completed10epoch_results": 30,
+    "completed20epoch_results": 10,
+    "all20epoch_finalist_and_baseline_settings_have_exact2seeds": true,
+    "eight_unique_checkpoint_prediction_inventory_complete": true,
+    "all_history_epochs_313steps_LR_finitegradstats_valid": true,
+    "all_last3promotion_scores_recomputed": true,
+    "earliest_best_checkpoint_selection_verified": true,
+    "checkpoint_actual_source_config_epoch_SHAs_joined": true,
+    "all40canonical_tuningID_class_target_rawFP32logit_softmax_argmax_pairs_verified": true,
+    "all40BA_AUROC_AP_independently_recomputed": true,
+    "baseline_eligible_primary_ranking_exact": true,
+    "all8frozen_recall80_thresholds_recomputed_on_canonical_tune_only": true,
+    "all40trial_ledger_entries_complete_and_result_hash_matched": true,
+    "all_frozen_quality_and_actual_data_files_independently_SHA256_verified_count": 158,
+    "no_confirmation_started_or_prediction_files": true,
+    "no_active_GPU_writer_lock": true
+  },
+  "primary_selected_before_confirmation": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "tuning_only_group_summary": [
+    {
+      "settings": {
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001
+      },
+      "mean_last3_tuning_ba": 0.8306718016509635,
+      "mean_last3_tuning_auc": 0.9190778227856915,
+      "mean_selected_checkpoint_tuning_ba": 0.8438509539753491,
+      "role": "finalist"
+    },
+    {
+      "settings": {
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001
+      },
+      "mean_last3_tuning_ba": 0.7935433303326667,
+      "mean_last3_tuning_auc": 0.8833995241424277,
+      "mean_selected_checkpoint_tuning_ba": 0.7999943150534754,
+      "role": "finalist"
+    },
+    {
+      "settings": {
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003
+      },
+      "mean_last3_tuning_ba": 0.7682423756498298,
+      "mean_last3_tuning_auc": 0.8483477174584917,
+      "mean_selected_checkpoint_tuning_ba": 0.7716086194808591,
+      "role": "baseline"
+    },
+    {
+      "settings": {
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003
+      },
+      "mean_last3_tuning_ba": 0.7012636671937138,
+      "mean_last3_tuning_auc": 0.7733823687101878,
+      "mean_selected_checkpoint_tuning_ba": 0.7037027158642439,
+      "role": "baseline"
+    }
+  ],
+  "frozen_checkpoint_inventory": [
+    {
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "tune_prediction_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae",
+      "threshold_recall80": 0.551021933555603,
+      "selected_epoch": 12,
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed123",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "tune_prediction_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c",
+      "threshold_recall80": 0.6417776942253113,
+      "selected_epoch": 15,
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\best-e0020.pt",
+      "checkpoint_sha256": "01b49ecba29631fbd39efad8f8ba618f354b09515cb2b27137607132539ea91a",
+      "tune_prediction_path": "runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "c1b0763cdeb3d32423028a2f9d42849c6937e8e4a3b5d8091068ac620b3785e8",
+      "threshold_recall80": 0.550238311290741,
+      "selected_epoch": 16,
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed123",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\best-e0020.pt",
+      "checkpoint_sha256": "c8caab1462534fa4503b83de975d594a9dac0a968239e5739c0c35e7484c574a",
+      "tune_prediction_path": "runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "6dafe74f0c81936278306ccbd8e3120eee571d4aef098870e048c6288d3377de",
+      "threshold_recall80": 0.24813346564769745,
+      "selected_epoch": 20,
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\cnn32_128_bilinear_lr0.0003_seed42\\best-e0020.pt",
+      "checkpoint_sha256": "9cbb8502d43f12795ebe7d4c64ac44078fc014a8e18cd7aee6c138d013a71297",
+      "tune_prediction_path": "runs\\cnn32_128_bilinear_lr0.0003_seed42\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "e58258e7fb76e163fbe38bfbafea068b25b792046bc498be7be1bddbb1ad9b0f",
+      "threshold_recall80": 0.47890493273735046,
+      "selected_epoch": 20,
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed123",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\cnn32_128_bilinear_lr0.0003_seed123\\best-e0020.pt",
+      "checkpoint_sha256": "eb00ea773d74016ebd810b2066520a42009927c18c267e123cca9d367e2e8872",
+      "tune_prediction_path": "runs\\cnn32_128_bilinear_lr0.0003_seed123\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "c9694632a22ba623663de4a36d58f5ca8c3830bebb08e2ce751862e38d06da8a",
+      "threshold_recall80": 0.4379650354385376,
+      "selected_epoch": 15,
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\vit128_128_bilinear_lr0.0003_seed42\\best-e0020.pt",
+      "checkpoint_sha256": "82e881f31ca9d9eb589f09ca5bbbe672f995fb89a651199b1c38947c8c38b978",
+      "tune_prediction_path": "runs\\vit128_128_bilinear_lr0.0003_seed42\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "4e453bad8e352b8f89d775bd518c1ebe197d6efc40461fd1841e756f87708d67",
+      "threshold_recall80": 0.40650415420532227,
+      "selected_epoch": 18,
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed123",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "checkpoint_path": "runs\\vit128_128_bilinear_lr0.0003_seed123\\best-e0020.pt",
+      "checkpoint_sha256": "53378deab05ed2419c3a429e98ef54e1203d248e0b264448d95e56d92c3aaa32",
+      "tune_prediction_path": "runs\\vit128_128_bilinear_lr0.0003_seed123\\selected-tune-e0020.npz",
+      "tune_prediction_sha256": "ef5c0680ed854739d11324935d43898d874614db7a3992f2e8800151ed246f92",
+      "threshold_recall80": 0.4510985016822815,
+      "selected_epoch": 16,
+      "roles": [
+        "baseline"
+      ]
+    }
+  ],
+  "actual_fidelity_audit": [
+    {
+      "result": "runs\\cnn128_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "e96fb11cf95b23d7f80eba80f44909b6cfc8412026ded9d919d1d687d40ef620",
+      "config": {
+        "name": "cnn128_128_bilinear_lr0.0001_seed42",
+        "architecture": "cnn128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7501579951823208,
+        "roc_auc": 0.8300711674329867,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "75fe40db6c5147acc63545d95be7b8935a76ea1d43fb5ef859dcc6f01016d841",
+      "history_sha256": "07442d5640e09f33a6659892cec6a55efe4029c0f451b48834a0d438ff2511da",
+      "tune_prediction_sha256": "68e7b5aa29b6881c38c1fe89dc15049ef699082792bbf5d42cca33ac21b9e9d2"
+    },
+    {
+      "result": "runs\\cnn128_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "72caf8154aab8aac2318bb0486ac04487142fb6026420d93cadc038eccba4422",
+      "config": {
+        "name": "cnn128_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 8,
+      "promotion_score": {
+        "balanced_accuracy": 0.7514330176601905,
+        "roc_auc": 0.840896900072122,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "1fe127003be51919bd0f10bde372aa8ccbf1121b09396cd9a3d3e59d8e2b6c4c",
+      "history_sha256": "81b8d36f5a696e41e10e9e42ba50a2ef9cf71d29aee252481bb493cebf7a906c",
+      "tune_prediction_sha256": "9e9929462c1ec7106e8b4ce69330d70fdffbe2242fd8a55c573820a70289503d"
+    },
+    {
+      "result": "runs\\cnn128_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "73a5073be5e7815592bc9ee3db33094e41bb5902f49b5dd52de167158ad6786a",
+      "config": {
+        "name": "cnn128_128_bilinear_lr0.001_seed42",
+        "architecture": "cnn128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7182281925013051,
+        "roc_auc": 0.841202726820914,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "7c0544cc8a2b3d3ece8fdfed10766a4b8ed66a6b58f40c61e8f24285e6d467e1",
+      "history_sha256": "9b6bebbfd6788eb68b547b8155fdbb56d7bd077f6c90be93572e03e5f0a7d004",
+      "tune_prediction_sha256": "ece61cc4498dfb8a78003f3f600359dc1cda58f3bce046e08bee8848b4491963"
+    },
+    {
+      "result": "runs\\cnn32_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "eb62d34c227cb7dfcc93c32281dbc4ec26cea53639507ed9cfa71f0b67e0ecb8",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0001_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7184390197031815,
+        "roc_auc": 0.7949489250129259,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "f019cc36bdac4ed7d0e15d841f5afe3be79c150d75f144c225420145115145b9",
+      "history_sha256": "c3715f01f22b01f83a3ef40a9cc2229f4477e4740e834edc6c04c2d78494b3ca",
+      "tune_prediction_sha256": "2f1de61206c0d7c4c0d4c91fed070766b25bec4f9e90b06ca4aaed64827e9911"
+    },
+    {
+      "result": "runs\\cnn32_128_bilinear_lr0.0003_seed123\\result-e0020.json",
+      "result_sha256": "8e43ece60e8c8da49cbc8b704e6da418f290b52855b009752ea08f9703140edc",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed123",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 15,
+      "promotion_score": {
+        "balanced_accuracy": 0.7658694635267898,
+        "roc_auc": 0.8482589893008221,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "eb00ea773d74016ebd810b2066520a42009927c18c267e123cca9d367e2e8872",
+      "history_sha256": "04ebc9f92a0251349516d0ece717f12d0e521576c43b804e8989ed626c01a6dd",
+      "tune_prediction_sha256": "c9694632a22ba623663de4a36d58f5ca8c3830bebb08e2ce751862e38d06da8a"
+    },
+    {
+      "result": "runs\\cnn32_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "f29ed03dd711db601f971eb09adf6d6b71a9bd00c91cedafb0a3829ee776a5b3",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 8,
+      "promotion_score": {
+        "balanced_accuracy": 0.7462427491366248,
+        "roc_auc": 0.8232153181009322,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "96579a23a8b99d7411c116a23e8fdb5eb6e2fd4a639ea93b1b59c734284178ad",
+      "history_sha256": "e8815d3517622b6a7c7df7f095af68d0ec386c55c035763344c24c2134f94014",
+      "tune_prediction_sha256": "e09d3dc6d5ec44b8a1b01bf25a26519cf9b730cc976c484afcd65983188a8495"
+    },
+    {
+      "result": "runs\\cnn32_128_bilinear_lr0.0003_seed42\\result-e0020.json",
+      "result_sha256": "02075cef955fa483329f51bb5ad7fda6ba9dc4c2afa657d11dde7ecd490bac5d",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 20,
+      "promotion_score": {
+        "balanced_accuracy": 0.7706152877728697,
+        "roc_auc": 0.8484364456161613,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "9cbb8502d43f12795ebe7d4c64ac44078fc014a8e18cd7aee6c138d013a71297",
+      "history_sha256": "3c2a6ad95dbf1637afebe0006e1c74f5ea9c7378426be922f34c83ba373e4fc6",
+      "tune_prediction_sha256": "e58258e7fb76e163fbe38bfbafea068b25b792046bc498be7be1bddbb1ad9b0f"
+    },
+    {
+      "result": "runs\\cnn32_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "34cdb106dadc079b152e7d68bb3f5f481a7b4a409cd998f40cf396a8af46b00c",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.001_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.75347196004476,
+        "roc_auc": 0.8397683004460011,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "252a6c7d25b454ec47fbc174952602c3be369954fda9a9b6c4d92b0f06f07fe4",
+      "history_sha256": "87075735a8858b8bdf068d1d52f70c05fb3eedd031b95348218463e55d74f977",
+      "tune_prediction_sha256": "75afd14d0856b0c9587b29cb18cb49bad22a9de404081cf8cfd40de835d00a83"
+    },
+    {
+      "result": "runs\\cnn64_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "504b9536a7817f7f08ec180f29541cc05eaf37532c48790d25227087691d4fe7",
+      "config": {
+        "name": "cnn64_128_bilinear_lr0.0001_seed42",
+        "architecture": "cnn64",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 8,
+      "promotion_score": {
+        "balanced_accuracy": 0.7227550294350419,
+        "roc_auc": 0.8134600416921122,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "501e7049da733f2c6f4b7905f247af8a1added26ee937cc84b5df430b6106b4f",
+      "history_sha256": "8a2ac8b4765121d351b416bbaa652bafc6f010e0388cf86ea238f7e196e591f9",
+      "tune_prediction_sha256": "553fb9a90e2380e47fd085843ccf903b57c0ff1e60a79843f4cd8820d3267583"
+    },
+    {
+      "result": "runs\\cnn64_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "1864cbf992def6334f3f6ae82bb68bdb80a51ba96aa733af6da88c74fd9114f3",
+      "config": {
+        "name": "cnn64_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn64",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 8,
+      "promotion_score": {
+        "balanced_accuracy": 0.7556400659169967,
+        "roc_auc": 0.8341002793679558,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "eca8db6d22f3f8d1dae8d00eb3c1b945d10dba9ff027d85a0fab9a469746d196",
+      "history_sha256": "f651d0dd12d4b87b860e8e6e9cd4c96a1c2851ce7490da10530872f4e956a763",
+      "tune_prediction_sha256": "3ad290493f77bb839f8ac5b29a60618784667bd9143f7a87f2e1bbc6fc97a8bd"
+    },
+    {
+      "result": "runs\\cnn64_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "b35ced70fcf197f54f928cccae8aca8c1f980821221b950eb648c57f3a3d4582",
+      "config": {
+        "name": "cnn64_128_bilinear_lr0.001_seed42",
+        "architecture": "cnn64",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.7413308217723769,
+        "roc_auc": 0.843112213539948,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "6bf1ea08feadcbfbf3d75a8e065120743c3ce471ff2a18e6dd6507bc9550ad54",
+      "history_sha256": "644b6bcbbb064d1735f107e56c41983d457359f168acd6d63368b087fd4cca47",
+      "tune_prediction_sha256": "8a6e4b67263c596da27dd29aeb56bd3d088eaa7977fb485ae339694d27c16836"
+    },
+    {
+      "result": "runs\\convstem_vit128_128_bicubic_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "77ee45c80719f78629756e538539d68bac4cb35ede5a79385ebc2ed06e3034a4",
+      "config": {
+        "name": "convstem_vit128_128_bicubic_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 128,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.7527848411777457,
+        "roc_auc": 0.844070118681398,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "fd228f382830a7afc114404bf78362b24b0ed948a1fa1a9617ef611f36b7f909",
+      "history_sha256": "b474a02ad330482710ea84805018bac39b8372421bd215110d44f422833df9b2",
+      "tune_prediction_sha256": "01661e202d7b91175ef9a2093c6f51f4d9d41a2a22fb41d36e33c9d85bae5ec8"
+    },
+    {
+      "result": "runs\\convstem_vit128_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "003bc2b9e6ca6afff01a4db18c8cfb2414d2fd6d33f44d067cee96bc54ab67bb",
+      "config": {
+        "name": "convstem_vit128_128_bilinear_lr0.0001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 8,
+      "promotion_score": {
+        "balanced_accuracy": 0.7190942703126959,
+        "roc_auc": 0.7971542000839885,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "720482b9d274b352df1c84b6e0e185ad53c3ca13a331477f8d001c4f2a1eb07c",
+      "history_sha256": "cf8d7366dba6a0525274dc414a0e9dce06c53c897eeb0085dbfa17e7ecbf05ae",
+      "tune_prediction_sha256": "88cd0141c4c2070fcd1cdde5b9286809750cb722a6a9814533e0925b7e8097a2"
+    },
+    {
+      "result": "runs\\convstem_vit128_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "2d6f349cbb8122280785866e8c5d85b254c7cd5b6950029d02debca2e66595e0",
+      "config": {
+        "name": "convstem_vit128_128_bilinear_lr0.0003_seed42",
+        "architecture": "convstem_vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.7436979842523642,
+        "roc_auc": 0.8224919274385446,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "c9fa09a3812f2c6919f28209614dcbbb34e664a14f0ea5be81846d3bd737dbfd",
+      "history_sha256": "9b621887b35d580f7e7b6389586331070613c1ce8cfa188692e4e035aeb3e6f8",
+      "tune_prediction_sha256": "5d0f5eca96f3aecf1c4816041270b3443d6be0ac9da857dd7fec3669312eb1b2"
+    },
+    {
+      "result": "runs\\convstem_vit128_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "123feb51e4448db4ea7d709479e6072656c37de554f1dc14bb05d3d2796bc983",
+      "config": {
+        "name": "convstem_vit128_128_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7464050122028087,
+        "roc_auc": 0.8354633308635956,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "c67f897e7dc5293cc942b800e82907046aae0423b8a3f94173e037ebb3cd5f0d",
+      "history_sha256": "906055b189d57b0886415fec22a6ed744bdb964e006652090d470c24a0114c49",
+      "tune_prediction_sha256": "242c9eb54c96c7dfc38e54c2032b7a82c3b20c1dafda7caaf0c92cf0a21ac68f"
+    },
+    {
+      "result": "runs\\convstem_vit128_128_bilinear_lr0.001_seed42\\result-e0020.json",
+      "result_sha256": "2552e584bbbee0d35a15e3ead85aecdc447f9156cdc8fca8aac6caaf80dcd072",
+      "config": {
+        "name": "convstem_vit128_128_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 12,
+      "promotion_score": {
+        "balanced_accuracy": 0.7573723884985601,
+        "roc_auc": 0.8457991438270183,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "dc39c6e2de2c5aed458c6b7071d7b672d5ba1fdfadb4769ff4a2e07c532a8ccf",
+      "history_sha256": "23afdb3304bfedacc39cd897398bc836569f4f9cd6bbd79a751d51ad479d1380",
+      "tune_prediction_sha256": "2f72fd134e5658417f7798c598c9a4f22d8254602321d36ee91cbf5b9408cf45"
+    },
+    {
+      "result": "runs\\convstem_vit128_224_bicubic_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "e6354d7648a51ce46d31c4afbdc434d2d534efae48503fe046cd29bf842979b5",
+      "config": {
+        "name": "convstem_vit128_224_bicubic_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.779594623242691,
+        "roc_auc": 0.8675428329624554,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "48a9a6594768d794160dfdb846ab883602ca5938440c24aaa0dd6bb23ce81d51",
+      "history_sha256": "7a9c673ac792ad2e38ba0507969ab84004b349386444ac1fd986b767ce1ff5a0",
+      "tune_prediction_sha256": "f90e613f539ba34579eb1fd4e7952c2be03d35329f2eceb0653253c204c56920"
+    },
+    {
+      "result": "runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\result-e0020.json",
+      "result_sha256": "2110cc6716b848c885b68fd2b6dc2fb6ba78b8425ffdf0df0cba774eff324b57",
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed123",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 20,
+      "promotion_score": {
+        "balanced_accuracy": 0.7924735732422507,
+        "roc_auc": 0.884993510938242,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "c8caab1462534fa4503b83de975d594a9dac0a968239e5739c0c35e7484c574a",
+      "history_sha256": "983703da137d0431b529ac0afd5747e16a91feb0fda48b50331195a9c1f15dc2",
+      "tune_prediction_sha256": "6dafe74f0c81936278306ccbd8e3120eee571d4aef098870e048c6288d3377de"
+    },
+    {
+      "result": "runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "f0a14f9383527a0fb8b468806774cef8bd227bcf1dbcbba5b42d03e56c48768b",
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7834647069378762,
+        "roc_auc": 0.8696204471748884,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "202fa0d71de2919f550d2aa4c23577a9089eb3541132e6f6c2f61f7cdcd1a885",
+      "history_sha256": "50130a3a96f9bd6eb7c2ff21f854418e5e98cf1cbdaae67245d811b436237c5b",
+      "tune_prediction_sha256": "4b6f68acdc2b9ceabaece148c8627034442180ba022b662321b4b6ae7d70cedb"
+    },
+    {
+      "result": "runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\result-e0020.json",
+      "result_sha256": "08acbad9a401be3a6885e355f17de90d9695d0de23d11476fd765b73e5e33ea8",
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 16,
+      "promotion_score": {
+        "balanced_accuracy": 0.7946130874230826,
+        "roc_auc": 0.8818055373466134,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "01b49ecba29631fbd39efad8f8ba618f354b09515cb2b27137607132539ea91a",
+      "history_sha256": "f1c67579b25e2845f51f19c2a080f9d4eec6bebec04b542e4637a103458e795e",
+      "tune_prediction_sha256": "c1b0763cdeb3d32423028a2f9d42849c6937e8e4a3b5d8091068ac620b3785e8"
+    },
+    {
+      "result": "runs\\efficientnet_b0_128_bicubic_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "85a889f8b8ae8a546cf0d97ef62141aa5e15982ce5b1d1da00ea06c37b8c6d59",
+      "config": {
+        "name": "efficientnet_b0_128_bicubic_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 128,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.813042769956385,
+        "roc_auc": 0.8952209259124997,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "b605d761be9038272ca77ff228e792f8277dc28aee6cfbe5bd3d6dbb02cb22e1",
+      "history_sha256": "b1ac2f9ae2612d0ea681ebaa0a8b9785e555645da22b86f80ae4db92a582a1a6",
+      "tune_prediction_sha256": "d010595916fdec0ecffd93aeb28e97d606c33f19a2abda7b4c9758dcf970c245"
+    },
+    {
+      "result": "runs\\efficientnet_b0_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "73a66b6ca51c78346e18a2b372419dd280f14038d84a3a44be1e5c1d90a2d1ff",
+      "config": {
+        "name": "efficientnet_b0_128_bilinear_lr0.0001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7149930530537825,
+        "roc_auc": 0.7914097744933647,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "171c3e2f150be3b43ae0df2fce42b4cfc3d2b6a29d43143e77c4cba7469c8367",
+      "history_sha256": "cff124be517b38c42e5d31a209b641210f98f5c95ec55be84474543e53685757",
+      "tune_prediction_sha256": "9144c4e0b8b2b151cf7050a4d06d9a4ceb5ab10a8e0843e98351810461fc736e"
+    },
+    {
+      "result": "runs\\efficientnet_b0_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "b5802939ab93bb9de7698f531ad669a8f0261bfd83f798b509c4f6f50dec7c0e",
+      "config": {
+        "name": "efficientnet_b0_128_bilinear_lr0.0003_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.7606087592670994,
+        "roc_auc": 0.843659253988927,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "f9eef8e1e579d30214000f608f1617ecb995b4242c3c27bbd4d848efdf099a53",
+      "history_sha256": "d5eb274ec62211b6c1ac7a90c925a70231a1059d40bfe7c94faa3be06c179cb3",
+      "tune_prediction_sha256": "d809f64bbeb582d6073a4afddc7e4ba402577b718dd20973b9620e2511dc9bb0"
+    },
+    {
+      "result": "runs\\efficientnet_b0_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "96316a1013e8560c36de9b075e1060dd7e27d9c3aba9c80bde7cc11a2fb83b7c",
+      "config": {
+        "name": "efficientnet_b0_128_bilinear_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.8021894056388409,
+        "roc_auc": 0.8845433900621709,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "ef3c24a4dcc30e758e734130e735f33c8bf0509ee15718ef38c0bc19d28c1ea9",
+      "history_sha256": "df7ab912776beb89df7551a7164a7f3895db79c55147b60ebc7c119fac2b75ad",
+      "tune_prediction_sha256": "c9e74b30f44e01517ee2ce918b2dea0b50a01817caef7f72e5a717e03d79e43a"
+    },
+    {
+      "result": "runs\\efficientnet_b0_128_bilinear_lr0.001_seed42\\result-e0020.json",
+      "result_sha256": "23e231846226e083087a730e4213f83af6f2f6e64f84ffd206ba10f96a8be1c5",
+      "config": {
+        "name": "efficientnet_b0_128_bilinear_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 14,
+      "promotion_score": {
+        "balanced_accuracy": 0.7952515378051657,
+        "roc_auc": 0.8837167145233146,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "9f5a86fc6a5fa913ad12f142ccb3a5156a5e903ac12452d17aeeee486995ba2e",
+      "history_sha256": "e1cde4c407e320aee1a2964b8f692e9d141d54cdf51c19e377d312873852b959",
+      "tune_prediction_sha256": "41f9759be458640e37968a67a698531de03e13b9aca5578a73582c545e7841f7"
+    },
+    {
+      "result": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\result-e0020.json",
+      "result_sha256": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe",
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed123",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 15,
+      "promotion_score": {
+        "balanced_accuracy": 0.8348493190732168,
+        "roc_auc": 0.9207998669672426,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "history_sha256": "a4c6ccbf9ae64b723692427f69358ce1ae8240e272d3634a10f30daf02ad02c3",
+      "tune_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c"
+    },
+    {
+      "result": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "e01b996c5295d2b12cea47b0424140de9d083eadda6907091c6c5763a98fade0",
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.8216186495296833,
+        "roc_auc": 0.9071189304587038,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "d3930e8345fe01af14fe82069cc5171ae6083f18ca8e5414a83f9cc3d5547e69",
+      "history_sha256": "0b6c29dac2430e2efc6e22bc71b99b020abdb755b8e86988655eb36d1cdf2b22",
+      "tune_prediction_sha256": "c3390559aa7ff70f8d38ad210da61d6f8a56a5304ae1ed036f2443f465abf352"
+    },
+    {
+      "result": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\result-e0020.json",
+      "result_sha256": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7",
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 12,
+      "promotion_score": {
+        "balanced_accuracy": 0.8264942842287103,
+        "roc_auc": 0.9173557786041403,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "history_sha256": "25eddcb1b0620330b8e3648d55b051b7e82d9206f0454a4dd594d27fa2611e99",
+      "tune_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae"
+    },
+    {
+      "result": "runs\\efficientnet_b0_224_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "4da96efd8d8c8e9e256d9b84e4ceab5dd0fbb68865be5c125398d8d6fdc1489d",
+      "config": {
+        "name": "efficientnet_b0_224_bilinear_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.8214821398556116,
+        "roc_auc": 0.9093364352605425,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "1d769d35487ec8d3a55dba5d9e6f3c9327e3df7e3ac230b63da5b0d24e6537c1",
+      "history_sha256": "179c522510a915815e60088b9021868f862d033e915eef7eef63ba7975158550",
+      "tune_prediction_sha256": "11aacac843789497223d0e451c36b9680d9293b08c54a0b089b80ef7c8a85d75"
+    },
+    {
+      "result": "runs\\resnet18_half_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "82247462021a8e7781b1002c0b7a6fe92fa3efcafeab533cedb30e9ba8228e4c",
+      "config": {
+        "name": "resnet18_half_128_bilinear_lr0.0001_seed42",
+        "architecture": "resnet18_half",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 6,
+      "promotion_score": {
+        "balanced_accuracy": 0.6892949660382882,
+        "roc_auc": 0.7716097151478656,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "6f472438bbdf91936c3b2a319214e6d84c744b781c94df08f88266ba22fbc737",
+      "history_sha256": "6bb042a74bbf3c11b0652b8a4a1e3555456df68accdbaee95c12542c1162992c",
+      "tune_prediction_sha256": "c94d757ac9c8d9a7c057a0aa7d960d243e9671e5a58c8f388f2d0c83de15c5ef"
+    },
+    {
+      "result": "runs\\resnet18_half_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "d4ce27b8496dbe490b740850fdd71bb98c6635b9828b5e8c49e15909f40314d4",
+      "config": {
+        "name": "resnet18_half_128_bilinear_lr0.0003_seed42",
+        "architecture": "resnet18_half",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 7,
+      "promotion_score": {
+        "balanced_accuracy": 0.7514285306429261,
+        "roc_auc": 0.8407043757267142,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "6dcfc0a9d63907fea531150a72de9f2409872e6c693d4160bd6474f24064695b",
+      "history_sha256": "23ac0d1e39e0fc4319cd7c596fc77836624534f360ae42bb93c4cfea7ec81853",
+      "tune_prediction_sha256": "8414097d3c2013ec0dc68e24976aa904444a55674b1cb4b1885b3f9f0ff29b4b"
+    },
+    {
+      "result": "runs\\resnet18_half_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "682520ce9df177fb089bbd28ee3629d7028192fc168b09befb17a09a3536bbe2",
+      "config": {
+        "name": "resnet18_half_128_bilinear_lr0.001_seed42",
+        "architecture": "resnet18_half",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.7767085319986314,
+        "roc_auc": 0.8735853217185118,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "70a305c4cf657b4bd4e9191f3d83ae06fcbd5f8d9b691be8ebacd12fdb314028",
+      "history_sha256": "7f9a6b9303110a87da24d8ea08779b4f0b524daf7ba9d9a4a9024264980a6774",
+      "tune_prediction_sha256": "3e29363344fce4676566b54bd7cdc2b2d5707843cffc93e5e123ca3f9f456de3"
+    },
+    {
+      "result": "runs\\vit128_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "97659019bca57915a8fbfcffba73e82bf77b06a0a72ef8b7ccb5cf2f39d6dee7",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0001_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.6912776015736531,
+        "roc_auc": 0.7576852901257363,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "223cb60b93ae69d9c27e2ac8fde04752249fbf6900e0257d9e7cab40a3bf35f7",
+      "history_sha256": "1b20a405fbe83d9c24e4fb0b79bb35e32f26f4996b52ade00ba4eac58c7dfcfe",
+      "tune_prediction_sha256": "a25dc51cb3733927befa64ab034c31a59b8c0a2da36e13dc70a693a4d0f01844"
+    },
+    {
+      "result": "runs\\vit128_128_bilinear_lr0.0003_seed123\\result-e0020.json",
+      "result_sha256": "3314f8aab448328412f5165679ee85f86beb99d9ffd35cbe3a5dee793989f880",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed123",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 16,
+      "promotion_score": {
+        "balanced_accuracy": 0.7017770967529063,
+        "roc_auc": 0.7779619124443938,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "53378deab05ed2419c3a429e98ef54e1203d248e0b264448d95e56d92c3aaa32",
+      "history_sha256": "353dc25e4d6acbb8ff0a2993923c1f2ad72661a3a92e0ede8926c270016382bc",
+      "tune_prediction_sha256": "ef5c0680ed854739d11324935d43898d874614db7a3992f2e8800151ed246f92"
+    },
+    {
+      "result": "runs\\vit128_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "ca88070250311dd1959e6ccfd5d00588cd4a06c556de12463ff39ceb1c8d7524",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.6900909211612701,
+        "roc_auc": 0.7522650984896115,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "61497b1e9927976c8f51c7bfc6f7db1375421c87d426f3586ccd8d728467b1d9",
+      "history_sha256": "615cc4e8fbebbd2217e2711473bbb496bf9496c89a6805d344a87cd0ac345fc4",
+      "tune_prediction_sha256": "d067ed88ba2b9ee9cf1fe978ba95d9efa5d4180ee6e9c1ca2d74a539640cb78a"
+    },
+    {
+      "result": "runs\\vit128_128_bilinear_lr0.0003_seed42\\result-e0020.json",
+      "result_sha256": "e30ebaf8f557584aa274daa4d2154cf9e35bc4e02034bdd80cbb8dd2bb4a711e",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "fidelity": 20,
+      "selected_epoch": 18,
+      "promotion_score": {
+        "balanced_accuracy": 0.7007502376345213,
+        "roc_auc": 0.7688028249759818,
+        "epochs": [
+          18,
+          19,
+          20
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "82e881f31ca9d9eb589f09ca5bbbe672f995fb89a651199b1c38947c8c38b978",
+      "history_sha256": "9ea6c827949fedbd2504091d55abbd59eb75ee80f86309f8846397bfdfa8cd55",
+      "tune_prediction_sha256": "4e453bad8e352b8f89d775bd518c1ebe197d6efc40461fd1841e756f87708d67"
+    },
+    {
+      "result": "runs\\vit128_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "e09d3e7cb82e43d34c7957e827742f0d5737f6f5c214ed0db8328467e324f038",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.001_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.6468106761292226,
+        "roc_auc": 0.7124240374064472,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "22f7e1a431267c7dfd8ee82eac52cd73513f7fc0a8577261fbdceb554820cc76",
+      "history_sha256": "5f80ec3a06345f024dc092b08695bab8d316bdda7dca914ce05e8c8357b9d3b9",
+      "tune_prediction_sha256": "60a66f98175f19f065b34d6ce569f23c8b2cf0e747b26324dbd0ec52f3bbc190"
+    },
+    {
+      "result": "runs\\vit256_128_bilinear_lr0.0001_seed42\\result-e0010.json",
+      "result_sha256": "0a2766882f652f52a287b514f6925cf2932dba7093c31b65f38b8771e22a26e0",
+      "config": {
+        "name": "vit256_128_bilinear_lr0.0001_seed42",
+        "architecture": "vit256",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 9,
+      "promotion_score": {
+        "balanced_accuracy": 0.6886827699246627,
+        "roc_auc": 0.7586648790389886,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "d38a03a6278e87c5ece329d748d06b80f2e955218d81ee02dbda0a362edbff90",
+      "history_sha256": "bd1ee4ca26c36ea642df0b697d3eef1f07b19fabb75bd233697753fae4aae1de",
+      "tune_prediction_sha256": "5921d36df9bcd9efcd938e099c7e630104cede8b0ba65a447ce75e1c5a32ed18"
+    },
+    {
+      "result": "runs\\vit256_128_bilinear_lr0.0003_seed42\\result-e0010.json",
+      "result_sha256": "88f4a6d9f1c7218a6c3ff6945d80c9b3d26fe37e3937385cfa484db593a76fb9",
+      "config": {
+        "name": "vit256_128_bilinear_lr0.0003_seed42",
+        "architecture": "vit256",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 10,
+      "promotion_score": {
+        "balanced_accuracy": 0.6784647255120406,
+        "roc_auc": 0.742743251327771,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "5df40867776a50e981b3ebe064747b90a18c460cc14ac0329eeb35e8238e9770",
+      "history_sha256": "7e8d853f6fbfa7feca02b0e3f0cfd4b48f9ee801dd17bcfdba4f2e1aa4dbeafd",
+      "tune_prediction_sha256": "1e30617332b8322e31997a659a7d2d64f197c69ebd8135ba0ca8d3f24b779373"
+    },
+    {
+      "result": "runs\\vit256_128_bilinear_lr0.001_seed42\\result-e0010.json",
+      "result_sha256": "461c96a6adcdd9eacb2900993128527b417786a3f1e1c988d7e38c0687981010",
+      "config": {
+        "name": "vit256_128_bilinear_lr0.001_seed42",
+        "architecture": "vit256",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 10
+      },
+      "fidelity": 10,
+      "selected_epoch": 1,
+      "promotion_score": {
+        "balanced_accuracy": 0.6008764751695351,
+        "roc_auc": 0.64268719074277,
+        "epochs": [
+          8,
+          9,
+          10
+        ],
+        "definition": "Mean last three completed epoch tuning metrics at requested fidelity. Separate from selected best checkpoint metrics."
+      },
+      "checkpoint_sha256": "ad5e40e1755c5ed982fd578c5ebee0a0150fb32896ea6248144a7acc97cecc99",
+      "history_sha256": "6fcc0066c6ac5ba34b7644aa51379abf2e579e48d88d7517dd6d1a839aac34a9",
+      "tune_prediction_sha256": "08f4c01d94789084500aec52544a9d1246c0f3d7f17af765c896054a84e8a292"
+    }
+  ],
+  "independently_verified_frozen_file_sha256": {
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\prepare.py": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\exclude_pilot.py": "9fa79730585494452794671715594b4f787a553e7f43917debbabed9edc38087",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\supervisor-plan.json": "77e3ab2a607345d0c7cf8f1fd4b1664e874947778b248f2bd821f085ca1af4a8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\data-ready.json": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\pilot-exclusion.json": "9ebcb5adb720f26cabc2b15b938af24ca46c49326285d515fa6d19d03f29049e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\quarantine.json": "3588935db0c4c022ac75bfdcbc350db87a778e52ed6ac587e2684486102b71b8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.json": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.v1.json": "7d1da3d7a4ab518fe283b3dae4e598aa57ae9eb3bc22519e5b963ec0bef62807",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.v2.json": "839d2f08cecd5e17b984de7591cc4b8e0ebcf46f15ec0284b10b30679021d56a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\claude-adjudication.json": "27b84c682ff3e43f3945dfeea2769801034c348f4aa7b3569e1f6b4bb8d3720e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\preprocessing-independent-review.json": "7af0131c4cb41e2cc43ae4cc645465eea1756c1c1c106a99e59c07fbba5a2d07",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\architecture-final-review.json": "46e0be7eb1f2eee7b5b835df45e9190a2fb515e20453e364d85617eb0f4883bd",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\metrics-controller-review.json": "cb69b753cfb59faf484fb2490d447e9fcb984d44717b0db228bf8a1c0fc0b181",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\supervisor-quality-go-review.json": "f273573333faa3f4764748e6c4148c6fe0918eb5286362fa86c13f256bda5e1a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\.gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\cat_data.py": "7f3b71a9aada7d9978f18f5b70665b0040989044a374e305f4de66cb3984ee4f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128_source.py": "aec26bab58a5d5d1c17f739c7a1c60f2824108cd159674ebd94de7633b9786ac",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet_fullframe.py": "1a9b3242d32fe7fbd7267f497f335a3f30fdfdd904d2ad7b8684be2d7e0e63b8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet_fullframe_source.py": "463c113733bb003bb9b48a40213e43b6f3f28bb8e92232dead208a9645d88497",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\legacy\\__init__.py": "67c800d1adeb8866c9b949b7e0cc38660d0389bbbaf5fea234e7c0b81721d07f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\legacy\\downloader.py": "771ab363e0723efac8cd46ed59ecf9fe08aead782aa365f2fb5caf593e6da9c9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\diagrams\\build_architecture_poster.py": "44d5e9f25918907a05e890e03e86aa636c8d83082308b2d808e9516dd637230d",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\evaluation_update_20261014\\build_update.py": "a996fe61ee014b700ab0c04682a8ec52bc7865a3fd9031ca60e861d1da8d274c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\weekly_progress_20261007\\build_drafts.py": "85fcc109a5e673365087b3f663698ee73b7cb046869a221c228d620df7b24954",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\weekly_progress_20261014\\build_week.py": "9c93d93f068b271f03dca9c5f14fc908cabb441ae9572bf371a4fdf0551f6af9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\audit_saved_runs.py": "dc40c9e6d1add54d6300310f622c210dfe748ccb035ebb9e46de0ac4443f1e1c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\benchmark_fullframe_gpu.py": "072cb437e5c9b2b09c2c833013d6e7b0694fa499a8d3f488894c5696f4c06dab",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\show_fullframe_preprocessing.py": "1f97e313489e1f1c6de1b813e7939edd4d5045deb19b629de4a71582811966a8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_architecture_audit.py": "9615c7cf5f5ea51ed54b0bc50b820d7604d1efe5bcbff00f9f86c21b79c233b2",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_dataset_restore.py": "f1d218777c33e7420f0ced3f83247c0f74f3abac65d5902c39e9a2c08f341b22",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_full_frame.py": "562545ff34c67f2f3513f65ef41ac4f59dcc834ad72d171e359bceac834d9611",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_streaming.py": "22915426abbf470bad69ee927844650dc1a6fe3e206d11cf91c1be05e1da9f3b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_imagenet_scale.py": "57b6a36711094c73ec24095108fc8ea2ad1e2ad7e02ae6dd1228d33199aa901f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_interpret.py": "d2f02a8f3cec2eb9c7864a78ab97787072f9f407594a5488d9129c7680bd7133",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_manifest_selection.py": "a921801a4408be85bda4d279adab5011b68e8bb98d31bdfdc2b9a3ba76f0500c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\inference\\predict.py": "9ca8326aba1bb25c58ed152df25bf58c2af5f6b069ef1e0888547f04dfa852c7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\build_negative_sources.py": "b22e630edecb6374a6b17976ef065aadff9d6bc8d345e528c62d349e50980ceb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\download_training_images.py": "bea3c2310e839fef2745f21610e13ca7f19c781a305ab730d8459d0392dcd27e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\finish_pipeline.py": "fd7adff6a4c59476540c7579ab8d63db4e26d68a58eec3ec14aef16123c11886",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\run_experiment.py": "b5da28307e6ab2f9ff8920142dcd0a50a30b965cc43bd97e92845b91a58aa0ee",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\training\\train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\summarize_experiment.py": "002237a8a20fd1468f07de73ddbf5a67049dd4dc510e8878f7130ca4af5f7517",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\run_experiment.py": "94028211c5a9613298525101246e59ad28864871f0808202ccda72be5975fffc",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\training\\train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\summarize_experiment.py": "84968ed3eacae98da0ea50327b232489fff59d7fbf6c8f661cbfe5c377c3a896",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\run_experiment.py": "86038718a9b89f2c268bf902c036f3e35a8e191d65303cd274a8443dcbe8904f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\training\\train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\summarize_experiment.py": "a10b1a50508c2fc95616443f172b3a1b1a37a9decd6c471362a5290877bb6a29",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\interpretability_20261028\\build_seminar_figures.py": "a0d8eaf498ab91508278a6235f0c22c483bf6bfb73d8f3b93204b88bbd3656b2",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-analysis.txt": "72e714d4c3a90f884c7447e83682325947842ac8b186c1047b237130cf03b27a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-fullframe.txt": "93a200e76430f8e897a500a1af3f9d2361fd7d931cd2e87a9d49f8b1fdc6a80e",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-imagenet.txt": "1ad43c6de1411e621fdce72254fe26f6bd3cc5f770691b8cf9e697ead9a5af56",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\audit_dataset_archive.py": "d1beb7c92b4c5cabd7627a711296916c990eb24f4b675a5167c35f2d90f5dab7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\await_fullframe_preparation.py": "4123fb73150d6a28b31e63c2e8b4fc4bf1392b3a75575b3be66607dba3e8512c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_fullframe_benchmark.py": "ea4442089f2194c79627374fc8cf5449c532244582ae6c26270afe390bb41062",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_fullframe_imagenet.py": "c224312aa890886f87d1a88f7a38ebf71612a1bcd7190617e8416fbb44364cd4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_imagenet128.py": "baa78a643170815de50d259aef0deef42616dd1705d0e3c6d914a39c81ab46c4",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\restore_dataset.py": "b1e1c62788c8fc9e6df6ebebd3aabb6cf723b23e159e439cfcbf9819f402dab0",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\folds.npz": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\selected-ids.npy": "800e62aac98d0c45df8362744dd72215fba541677de7b2df950fe41078cc5e61",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\selected-source-labels.npy": "c8c111f7e2d553fabe70594a7e854c75a956a8b15265c578e9522f53be9a7e85",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\fold-manifest.csv": "41af20c2ba419064b54eb04cb7a1dfab4d97f70e6ef8afed9389b9ad9586183a",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\phash64.npy": "ffbe6b9b090db9ea5b8e83425c8b4f03b7d5d37a9bc050255722f780fd5ef728",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\128-bicubic.npy": "8ad108da9e8d02cf7117a8bac3ef5edebaa24e98fe9cbdf9177766c7b68529b8",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\128-bilinear.npy": "865f3afb4ea410ecbeed87aa6b4989f607391c93de5f73a9a87ac658cc43fe78",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\224-bicubic.npy": "e53732125506e5095950f8323675148e9e6337536387ee7b2b5a80e6ee5c52b7",
+    "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\224-bilinear.npy": "800ef609fee0b25372ad8b87701337760d3ce823552e1193a392e2624dab2b30"
+  },
+  "actual_budget": {
+    "spent_GPU_process_wall_s": 3289.360000000015,
+    "remaining_to7200_s": 3910.639999999985,
+    "confirmation_reserve_s": 360
+  },
+  "approval_conditions": [
+    "Rootpublishconfirmation-go.jsonwiththisreceiptANDanotherindependentactual-releaseapproval,bindingexactfinalist/evaluator/source/analysis hashes.",
+    "OneguardedWindowsCUDAconfirmationpassforEXACTprelisted8checkpoints; noofficial50k ornewtraining/threshold/seed/winnerselection.",
+    "KeepallproducerintervalfilesandrawoutputsSHA-bound;startedmarkercannotberemovedtosilentlyrescore.",
+    "AfterwardCPUanalysisusesfrozen2000pairedseven-stratumresamples,perseedmetricsthenseedmean,fixedvalidationthresholds,95%marginalconditionalphotoCIs. Do notinterpretasseedpopulationCIsorensemblepredictions."
+  ],
+  "limitations": [
+    "Releaseapprovalisprospective;actualconfirmationoutputs/analysis/figuresstillrequireindependentreview.",
+    "Twofixedinitializationsand450sealedcatphotoslimitgeneralizationinference; marginalCIsarenotfamilywisecoverage.",
+    "Primary-labelclassification/hardnegativemixtureandpreprocessing/recipebundlesdifferfromhistoricalmillionruns; noglobaloptimality,100%improvement,any-visible-catlabelorcropping-onlycausalityclaim."
+  ]
+}

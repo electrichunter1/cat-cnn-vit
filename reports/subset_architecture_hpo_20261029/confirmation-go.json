@@ -1,0 +1,20 @@
+{
+  "approved": true,
+  "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+  "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+  "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+  "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+  "review_receipts": [
+    {
+      "path": "supervisor-confirmation-release-review.json",
+      "sha256": "00c968f813738fa0fb284d46923c82bf2fdb860f674260ae459726c826695533"
+    },
+    {
+      "path": "confirmation-release-review.json",
+      "sha256": "aa4c562ab5335efe88b214b2968090579fbe1defaabf539b84d0d660f025970e"
+    }
+  ],
+  "no_model_or_threshold_changes_after_release": true,
+  "time": 1793296136.8185823
+}
