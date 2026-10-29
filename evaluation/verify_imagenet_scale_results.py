@@ -6,7 +6,9 @@ separate --replay-receipts JSON: schema_version="prediction_replay_v1", runs=[
 {model, training_images, checkpoint_sha256, predictions_sha256, protocol_sha256,
 input_images_sha256, source_labels_sha256, rows, device:"cuda",
 decision_rule:"raw_logit_argmax", execution_semantics, passed:true,
-all_rows_in_order:true, prediction_disagreements:0, max_score_abs_error:0.0}].
+all_rows_in_order:true, prediction_disagreements:0, max_score_abs_error:0.0,
+batch_size, raw_logit_validation:{all_finite:true,dtype:"float32",shape:"[batch,2]",
+validation_point:"before loss, softmax and argmax",batches_checked}}].
 Every hash must bind the actual artifacts; score tolerance is fixed at 2e-5.
 Final receipt consumption requires top-level passed=true, complete=true and
 exactly the eight planned identities; entries in an unfinished producer are
@@ -353,6 +355,15 @@ def verify_replay_receipt(receipt, bindings, *, execution_semantics=None):
     error = receipt.get("max_score_abs_error", float("nan"))
     require(isinstance(error, (int, float)) and math.isfinite(error) and 0 <= error <= 2e-5, "Replay score error exceeds fixed tolerance")
     require("execution_semantics" in receipt and receipt["execution_semantics"] == execution_semantics, "Replay execution semantics differs")
+    rows, batch = receipt.get("rows"), receipt.get("batch_size")
+    require(type(rows) is int and rows > 0 and type(batch) is int and batch > 0,
+            "Replay rows/batch_size must be positive integers")
+    proof = receipt.get("raw_logit_validation")
+    require(isinstance(proof, dict) and proof.get("all_finite") is True
+            and proof.get("dtype") == "float32" and proof.get("shape") == "[batch,2]"
+            and proof.get("validation_point") == "before loss, softmax and argmax"
+            and type(proof.get("batches_checked")) is int and proof["batches_checked"] == (rows + batch - 1) // batch,
+            "Replay requires a complete finite FP32 [batch,2] raw-logit proof before scoring")
 
 
 def verify_run(folder, protocol, protocol_hash, data, replay=None, require_replay=False):
@@ -383,7 +394,8 @@ def verify_run(folder, protocol, protocol_hash, data, replay=None, require_repla
     source_files = verify_source_receipt(config)
     bindings = {"model": config["model"], "training_images": n, "checkpoint_sha256": result["checkpoint_sha256"],
                 "predictions_sha256": sha256(folder / "test-predictions.csv"), "protocol_sha256": protocol_hash,
-                "input_images_sha256": data["cache_sha256"]["validation-images.npy"], "source_labels_sha256": data["cache_sha256"]["validation-labels.npy"], "rows": 50000}
+                "input_images_sha256": data["cache_sha256"]["validation-images.npy"], "source_labels_sha256": data["cache_sha256"]["validation-labels.npy"],
+                "rows": 50000, "batch_size": protocol["batch_size"]}
     require(not require_replay or replay is not None, "Final full-frame verification requires separate full-test raw-logit replay receipts")
     if replay is not None:
         verify_replay_receipt(replay, bindings, execution_semantics=protocol.get("execution_semantics"))

@@ -228,11 +228,37 @@ class RunVerificationTests(unittest.TestCase):
     def test_replay_receipt_rejects_stale_hash_and_ambiguous_decisions(self):
         binding = {"checkpoint_sha256": "a" * 64, "predictions_sha256": "b" * 64, "rows": 4}
         receipt = {**binding, "passed": True, "device": "cuda", "decision_rule": "raw_logit_argmax",
-                   "all_rows_in_order": True, "prediction_disagreements": 0, "max_score_abs_error": 0., "execution_semantics": EXACT_GELU}
+                   "all_rows_in_order": True, "prediction_disagreements": 0, "max_score_abs_error": 0., "execution_semantics": EXACT_GELU,
+                   "batch_size": 2, "raw_logit_validation": {"all_finite": True, "dtype": "float32", "shape": "[batch,2]",
+                                                            "validation_point": "before loss, softmax and argmax", "batches_checked": 2}}
         runs.verify_replay_receipt(receipt, binding, execution_semantics=EXACT_GELU)
         for field, value in (("predictions_sha256", "c" * 64), ("prediction_disagreements", 1), ("max_score_abs_error", float("nan"))):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 runs.verify_replay_receipt({**receipt, field: value}, binding, execution_semantics=EXACT_GELU)
+
+    def test_raw_logit_proof_requires_valid_semantics_and_exact_batch_coverage(self):
+        binding = {"rows": 50000, "batch_size": 256}
+        proof = {"all_finite": True, "dtype": "float32", "shape": "[batch,2]",
+                 "validation_point": "before loss, softmax and argmax", "batches_checked": 196}
+        receipt = {**binding, "passed": True, "device": "cuda", "decision_rule": "raw_logit_argmax",
+                   "all_rows_in_order": True, "prediction_disagreements": 0, "max_score_abs_error": 0.,
+                   "execution_semantics": EXACT_GELU, "raw_logit_validation": proof}
+        runs.verify_replay_receipt(receipt, binding, execution_semantics=EXACT_GELU)
+        invalid_proofs = [None, False, "true", {}, {**proof, "all_finite": False}, {**proof, "all_finite": 1},
+                          *({**proof, "batches_checked": count} for count in (0, 195, 197, 196., True, float("nan"))),
+                          {**proof, "dtype": "float16"}, {**proof, "shape": [256, 2]},
+                          {**proof, "validation_point": "after softmax"}]
+        for invalid in invalid_proofs:
+            with self.subTest(proof=invalid), self.assertRaisesRegex(ValueError, "raw-logit proof"):
+                runs.verify_replay_receipt({**receipt, "raw_logit_validation": invalid}, binding, execution_semantics=EXACT_GELU)
+        for invalid in (0, -1, 256., True, float("nan"), "256"):
+            with self.subTest(batch=invalid), self.assertRaises(ValueError):
+                runs.verify_replay_receipt({**receipt, "batch_size": invalid}, {"rows": 50000}, execution_semantics=EXACT_GELU)
+        # A valid different matrix replay batch cannot substitute for protocol256.
+        changed = {**receipt, "batch_size": 128, "raw_logit_validation": {**proof, "batches_checked": 391}}
+        runs.verify_replay_receipt(changed, {"rows": 50000}, execution_semantics=EXACT_GELU)
+        with self.assertRaisesRegex(ValueError, "batch_size"):
+            runs.verify_replay_receipt(changed, binding, execution_semantics=EXACT_GELU)
 
     def test_fullframe_source_receipt_cannot_omit_a_tracked_helper(self):
         names = {"training/imagenet_scale.py", "data/imagenet128.py", "models/cat_CNN.py", "models/cat_ViT.py",
@@ -309,7 +335,9 @@ class MatrixVerificationTests(unittest.TestCase):
                         "source_labels_sha256": item["labels"]["sha256"], "rows": 4, "execution_semantics": p.get("execution_semantics")}
             prediction_ref = self.ref(path)
             replay = {**bindings, "predictions_sha256": prediction_ref["sha256"], "passed": True, "device": "cuda", "decision_rule": "raw_logit_argmax",
-                      "all_rows_in_order": True, "prediction_disagreements": 0, "max_score_abs_error": 0.}
+                      "all_rows_in_order": True, "prediction_disagreements": 0, "max_score_abs_error": 0., "batch_size": 2,
+                      "raw_logit_validation": {"all_finite": True, "dtype": "float32", "shape": "[batch,2]",
+                                               "validation_point": "before loss, softmax and argmax", "batches_checked": 2}}
             metrics = runs.recompute([0, 1, 0, 1], [0, 1, 0, 1], [.1, .9, .1, .9])
             metrics.update(images=4, cat_count=2, negative_count=2)
             self.manifest["cells"].append({**bindings, "cross_preprocessing_override": trained != tested, "predictions": prediction_ref,
