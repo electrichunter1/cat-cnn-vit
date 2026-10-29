@@ -1,0 +1,19 @@
+{
+  "config": {
+    "name": "deit_tiny_n5000_224_bicubic_lr0.0001_seed123",
+    "architecture": "deit_tiny",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.0001,
+    "seed": 123,
+    "batch": 64,
+    "horizon": 20,
+    "epochs": 20,
+    "train_size": 5000
+  },
+  "result_sha256": "01931570c98da1890809ef83bed0b8bb69d3529a62bb5d4fff8c6b522c100302",
+  "advanced_inputs_sha256": "f0c5bf25dfa5196c6e35d356cbe26f1813ce019f7513805cc4235d8e6b8076bd",
+  "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+  "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9"
+}

@@ -1,0 +1,32 @@
+{
+  "cap_s": 3600.0,
+  "spent_s": 1242.5779999999795,
+  "sessions": [
+    {
+      "mode": "diagnostics",
+      "elapsed_s": 32.546999999991385,
+      "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "gpu_telemetry": {
+        "samples": 14,
+        "mean_gpu_utilization_percent": 58.0,
+        "maximum_vram_mib": 8441,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793307486.8104236
+    },
+    {
+      "mode": "quality",
+      "elapsed_s": 1210.0309999999881,
+      "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "gpu_telemetry": {
+        "samples": 583,
+        "mean_gpu_utilization_percent": 86.50428816466552,
+        "maximum_vram_mib": 9426,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793308881.6264865
+    }
+  ]
+}

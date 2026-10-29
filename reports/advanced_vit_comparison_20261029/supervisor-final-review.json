@@ -1,0 +1,252 @@
+{
+  "schema_version": "supervisor_advanced_vit_final_review_v1",
+  "created_at_utc": "2026-10-29T21:26:57.380964+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "final_actual_results_go": true,
+  "results_sha256": "9c6765acfa2203b6127e3a7a6c16968dc2984aa2c77afe6b669834131da12f45",
+  "scope": "Independent actual CPU-only audit. No GPU work, model construction, classifier calls, training, source edits, threshold changes or new selection.",
+  "bindings": {
+    "complete_sha256": "d1f9dd2936876b6f4340f22be3d9e3ea9f0bb03cf9508a51e01dfbc2ae18993a",
+    "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+    "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+    "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "analysis_source_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+    "analysis_plan_sha256": "60b18dd2b75e02df669154c7b3f1282cdc04f244efaf82b79d1a98f9edd95ca2",
+    "structural_comparison_sha256": "fac16361ed5f2b82dae5c4ede122ca347b2f317db75fab89bd4afe780921cadc",
+    "budget_ledger_sha256": "3f5e9703b7ea449b69f340d3148ec4821a9afcd5ce7b09648d87503858188004",
+    "comparison_figure_sha256": "03230b36c1a9acdba75c73d5eb2120b1a0794d6e5a99bce70e222c1e702c652f",
+    "figure_receipt_sha256": "3fb1dfdbcd7583bf48fead9331923c53af9934bd3f689c3e273d2dd3380d00ce"
+  },
+  "actual_checks": [
+    "All 64 input hashes match. Six final DeiT runs, six EfficientNet references, three LR screens and the matched-LR reference have the exact expected inventory.",
+    "Independently recomputed primary means/AUCs from histories, earliest-best epochs, expected update counts, selected raw BA/AUC/dog FPR, canonical IDs/labels/targets and finite FP32 logits. Decisions/probabilities match the raw outputs.",
+    "The LR screen correctly selects 0.0001 once, and all final DeiT runs use it. No per-size retuning or outcome removal found.",
+    "All 2,000 shared seven-stratum secondary BA bootstrap draws were independently reproduced with photo multiplicity weights. All absolute and paired intervals match within 1e-12. No secondary CI is attached to primary means."
+  ],
+  "artifact_checks": [
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 5000,
+      "seed": 42,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.674669856748113,
+      "secondary_selected_BA": 0.6839685008883668,
+      "selected_epoch": 15,
+      "result_sha256": "495d371a4050569e1255dfb5b2980be4da0be4f0b662948b5e70a00f7c38f857"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 5000,
+      "seed": 123,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.6676102133528709,
+      "secondary_selected_BA": 0.6722183800832531,
+      "selected_epoch": 17,
+      "result_sha256": "01931570c98da1890809ef83bed0b8bb69d3529a62bb5d4fff8c6b522c100302"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 10000,
+      "seed": 42,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7058836566928411,
+      "secondary_selected_BA": 0.7077347704477446,
+      "selected_epoch": 20,
+      "result_sha256": "74eee99e8c8bb564b7a3f8f981575d270cd3cab0f9d3d71403e8c0b1aea44640"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 10000,
+      "seed": 123,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7032010464642534,
+      "secondary_selected_BA": 0.7081173773663746,
+      "selected_epoch": 12,
+      "result_sha256": "dc1b196a4ac107b69ee77a6f7cb77570429cd63cd3a6732fcbb0dc733fa24167"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7270277133629928,
+      "secondary_selected_BA": 0.7305330338593662,
+      "selected_epoch": 17,
+      "result_sha256": "3d9bcfc4f2cb1243dfe339daba5019518e10911d7e9be84b12af5e38e0c5f035"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 19994,
+      "seed": 123,
+      "lr": 0.0001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7156992678314796,
+      "secondary_selected_BA": 0.7178926679591782,
+      "selected_epoch": 18,
+      "result_sha256": "87b43799d6130a7ec881a8571e938ffbc2a9fedf8e51d374b22e4d832222b149"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 5000,
+      "seed": 42,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.6952760557022915,
+      "secondary_selected_BA": 0.7276879936058126,
+      "selected_epoch": 8,
+      "result_sha256": "83aa289e18e26341851a32b8e4d1ae514ec5045264e11248ea10f2c04fca8866"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 5000,
+      "seed": 123,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7334888512647274,
+      "secondary_selected_BA": 0.7557592953571393,
+      "selected_epoch": 16,
+      "result_sha256": "d626e0150dfe13a2f4c788102247784548b99dd911000a59c36fae99ae8789ef"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 10000,
+      "seed": 42,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7740200573428284,
+      "secondary_selected_BA": 0.7939213771895652,
+      "selected_epoch": 12,
+      "result_sha256": "f07d1742b66e31cdfc13a022139b78e5ce40f4fa6bae53d31139785f8c7f02e9"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 10000,
+      "seed": 123,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.7680597123074793,
+      "secondary_selected_BA": 0.7928245832114013,
+      "selected_epoch": 14,
+      "result_sha256": "fa8ea5d7d25655ca9a4264a2b2e4d065b6576d346b925cf97f8a53d804908b29"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.8264942842287103,
+      "secondary_selected_BA": 0.8429702568356161,
+      "selected_epoch": 12,
+      "result_sha256": "849bc82601df0a8c2e1b11af7a03c099b237fc8c14f492b5f419bbfcc18965c7"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 19994,
+      "seed": 123,
+      "lr": 0.001,
+      "epochs": 20,
+      "primary_last3_BA": 0.8348493190732168,
+      "secondary_selected_BA": 0.8447316511150822,
+      "selected_epoch": 15,
+      "result_sha256": "6a60fd07676fd437b95f97045918359b2ad2907c7a8e0eedd828ce591fee88fe"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.0001,
+      "epochs": 10,
+      "primary_last3_BA": 0.7150876769434388,
+      "secondary_selected_BA": 0.7196681493858692,
+      "selected_epoch": 9,
+      "result_sha256": "2366ed434e9acffc46e1a6df65c0c9cef1426c04cc5c2ddb4b97b6488a5a5207"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.0003,
+      "epochs": 10,
+      "primary_last3_BA": 0.6836660759247565,
+      "secondary_selected_BA": 0.6869049510750247,
+      "selected_epoch": 10,
+      "result_sha256": "508b1a04aab63d881ff804166ecb3f81a8372a8407cf2da07d3d15ca89b39057"
+    },
+    {
+      "family": "DeiT-Tiny",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.001,
+      "epochs": 10,
+      "primary_last3_BA": 0.6180742940700957,
+      "secondary_selected_BA": 0.6249183728080242,
+      "selected_epoch": 10,
+      "result_sha256": "a2fb87e166ed11e37ef3cc13e7113484f236dc9f70ae080e52d7487955eae2ba"
+    },
+    {
+      "family": "EfficientNet-B0",
+      "train_size": 19994,
+      "seed": 42,
+      "lr": 0.001,
+      "epochs": 10,
+      "primary_last3_BA": 0.8216186495296833,
+      "secondary_selected_BA": 0.8332209492032497,
+      "selected_epoch": 10,
+      "result_sha256": "e01b996c5295d2b12cea47b0424140de9d083eadda6907091c6c5763a98fade0"
+    }
+  ],
+  "primary_BA_percent": {
+    "EfficientNet-B0": [
+      71.43824534835095,
+      77.10398848251539,
+      83.06718016509636
+    ],
+    "DeiT-Tiny": [
+      67.1140035050492,
+      70.45423515785473,
+      72.13634905972361
+    ]
+  },
+  "conclusion": "EfficientNet-B0 outperforms this scratch DeiT-Tiny pipeline at every tested size in both seeds under the declared 20-epoch recipe. DeiT also improves with larger data in both seeds. These are conditional reused-validation observations, not fresh-test evidence or universal family capabilities.",
+  "qualifications": [
+    "Selected LRs differ (DeiT 0.0001; EfficientNet 0.001), and native regularization/HPO histories differ. This is a tested-pipeline comparison, not architecture-only causality.",
+    "EfficientNet classifier dropout is 0.2 and maximum stochastic depth is 0.1875; DeiT uses zero dropout/stochastic depth here. Disclose these frozen differences.",
+    "The chosen DeiT LR lies at the lower tested grid boundary. Lower LRs, longer schedules and different regularization remain untested; 20 epochs do not establish the best converged model of either family.",
+    "DeiT selected-model training-audit BA at 20k is about 79.6%, versus EfficientNet about 93.3%. This lower training fit is compatible with optimization/representation limitations under the budget, not proof that additional parameters or data cannot help.",
+    "Primary means are descriptive; selected-best paired photo intervals are conditional on fixed models and two seeds, with tuning-selection bias. They are not seed-population or multiplicity-adjusted intervals.",
+    "Fixed epochs increase data presentations and updates with size. Parameter count, FLOPs and wall time are not matched. No universal ranking, parameter ceiling or 100k/1m forecast is supported."
+  ],
+  "structural_defaults": {
+    "scope": "CPU structural inspection only; these weights were never used for training or inference.",
+    "DeiT": {
+      "parameters": 5524802,
+      "blocks": 12,
+      "width": 192,
+      "heads": 3,
+      "attention_dropout": 0.0,
+      "positional_dropout": 0.0,
+      "drop_path_probability": 0.0,
+      "fused_attention": false,
+      "head_policy": "fresh fan-in Linear(192,2)"
+    },
+    "EfficientNet": {
+      "parameters": 4010110,
+      "classifier_dropout": 0.2,
+      "maximum_stochastic_depth_probability": 0.1875,
+      "head_policy": "fresh fan-in Linear(1280,2)"
+    },
+    "interpretation": "Native architecture initialization and regularization differ; shared data/optimizer/input/epoch controls do not isolate architecture alone."
+  },
+  "new_GPU_process_wall_s": 1242.5779999999795,
+  "remaining_material_findings": [],
+  "figure_review_status": "The preferred two-panel comparison PNG was visually inspected. All primary means and faint seed curves match the audited data. The secondary selected-checkpoint gap has the correct negative sign, percentage-point units and paired photo intervals. Captions distinguish primary descriptive means, secondary conditional intervals, selected LRs, reused validation, changed compute and the 19,994-photo convention. Labels are readable and no clipping or misleading family-wide claim was found.",
+  "figure_visual_go": true
+}

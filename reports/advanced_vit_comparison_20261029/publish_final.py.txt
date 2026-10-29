@@ -1,0 +1,54 @@
+"""Publish frozen actual results, predictions and review receipts after all GO."""
+from common import *
+import shutil
+
+OUT=ROOT/'reports/advanced_vit_comparison_20261029'
+complete=read(W/'complete.json');results=read(OUT/'results.json');ready=read(W/'data-ready.json')
+assert complete['complete'] and results['complete_sha256']==sha(W/'complete.json')
+assert results['source_sha256']==sha(W/'analyze_comparison.py')==sha(OUT/'analyze_comparison.py.txt')
+reviews=['final-results-review.json','supervisor-final-review.json','final-training-review.json']
+for name in reviews:
+    review=read(W/name)
+    assert review['passed'] and review['results_sha256']==sha(OUT/'results.json')
+    shutil.copyfile(W/name,OUT/name)
+for name in ['complete.json','selection.json','budget-ledger.json','gpu-telemetry.jsonl',
+             'diagnostic-budget-ledger.json','diagnostic-gpu-telemetry.jsonl','runtime-history-map.json','structural-comparison.json']:
+    shutil.copyfile(W/name,OUT/name)
+for name in ['render_comparison.py','publish_final.py']:
+    shutil.copyfile(W/name,OUT/(name+'.txt'))
+references=[]
+for item in complete['finals']+complete['screens']:
+    cfg=item['config'];folder=W/'runs'/cfg['name'];epochs=cfg['epochs']
+    result=read(folder/f'result-e{epochs:04d}.json')
+    target=OUT/'runs'/cfg['name'];target.mkdir(parents=True,exist_ok=True)
+    names=[f'result-e{epochs:04d}.json',result['history_path'],result['selected_tune_path'],
+           f'advanced-receipt-e{epochs:04d}.json','advanced-inputs.json','config.json']
+    if epochs==20:names+=['endpoint-train-audit.npz']
+    for name in names:shutil.copyfile(folder/name,target/name)
+    checkpoint=folder/result['checkpoint_path'];assert sha(checkpoint)==result['checkpoint_sha256']
+    references.append({'family':'DeiT-Tiny','train_size':cfg['train_size'],'seed':cfg['seed'],'epochs':epochs,
+        'lr':cfg['lr'],'checkpoint_path_local':str(checkpoint),'checkpoint_sha256':sha(checkpoint)})
+for ref in ready['baseline_refs']:
+    result_path=ROOT/ref['result'];folder=result_path.parent;result=read(result_path)
+    target=OUT/'EfficientNet_references'/f'n{ref["train_size"]}_seed{ref["seed"]}'
+    target.mkdir(parents=True,exist_ok=True)
+    for name in [result_path.name,result['history_path'],result['selected_tune_path']]:
+        shutil.copyfile(folder/name,target/name)
+    checkpoint=folder/result['checkpoint_path'];assert sha(checkpoint)==result['checkpoint_sha256']
+    references.append(dict(ref,family='EfficientNet-B0',checkpoint_path_local=str(checkpoint),checkpoint_sha256=sha(checkpoint)))
+plan=read(W/'analysis-plan.json')
+for name,digest in plan['EfficientNet10_matchedLR_reference'].items():
+    p=ROOT/name;assert sha(p)==digest
+    if p.suffix!='.pt':
+        target=OUT/'matched_LR10_reference'/p.name;target.parent.mkdir(exist_ok=True);shutil.copyfile(p,target)
+save(OUT/'local-checkpoint-references.json',references)
+for file in [ROOT/'reports/subset_architecture_hpo_20261029/study-complete.json',
+             ROOT/'reports/efficientnet_data_scaling_20261029/study-complete.json']:
+    if 'subset_architecture' in str(file):assert sha(file)==ready['prior_subset_study_sha256']
+    else:assert sha(file)==ready['baseline_complete_sha256']
+save(OUT/'study-complete.json',{'complete':True,'scope':results['scope'],
+    'results_sha256':sha(OUT/'results.json'),'selected_DeiT_lr':complete['selected_lr'],
+    'independent_final_reviews':{n:sha(OUT/n) for n in reviews},
+    'files_sha256':{p.relative_to(OUT).as_posix():sha(p) for p in sorted(OUT.rglob('*')) if p.is_file() and p.name!='study-complete.json'},
+    'historical_reports_preserved':True,'no_new_confirmation_or_official_test_access':True})
+print('Published complete independently reviewed comparison artifacts.')

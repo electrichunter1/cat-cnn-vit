@@ -1,0 +1,131 @@
+[
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 19994,
+    "seed": 42,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n19994_224_bicubic_lr0.0001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "f99b6799bf1f8b923fb1e0db4ff9ece6e29ab9d8df19d208492bbcf6946792df"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 19994,
+    "seed": 123,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n19994_224_bicubic_lr0.0001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "1a49eab4441bb7a26ba06b9cd76198ad2e59f73cf1794fc173350970a40be322"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 5000,
+    "seed": 42,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n5000_224_bicubic_lr0.0001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "524fc2b676d5fd083e3b796cce4c058d619e502495d9aa205083e45a5113bbea"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 5000,
+    "seed": 123,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n5000_224_bicubic_lr0.0001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "bf6bf19300cc1ca50481d3054625da8080e4a1d242b8e964da4bad5316d04dd0"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 10000,
+    "seed": 42,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n10000_224_bicubic_lr0.0001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "1d702974c879515eefa148ec50fb69e426f48adcbd4665d8a0962f9a2ddda782"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 10000,
+    "seed": 123,
+    "epochs": 20,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n10000_224_bicubic_lr0.0001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "4bd6497181c15bfd069923734c59207a6c4d840bc14eae5d1172fb39e5ec2e6c"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 19994,
+    "seed": 42,
+    "epochs": 10,
+    "lr": 0.0001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n19994_224_bicubic_lr0.0001_seed42\\best-e0010.pt",
+    "checkpoint_sha256": "1d41b1a966adf7d24416b265915d712eecd34bce94e4cacbd9cee28083c562ce"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 19994,
+    "seed": 42,
+    "epochs": 10,
+    "lr": 0.0003,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n19994_224_bicubic_lr0.0003_seed42\\best-e0010.pt",
+    "checkpoint_sha256": "71c985ae843cde4364df0d5a1474b762a97a129723a7d58f82a1ca6c05ca56c7"
+  },
+  {
+    "family": "DeiT-Tiny",
+    "train_size": 19994,
+    "seed": 42,
+    "epochs": 10,
+    "lr": 0.001,
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\advanced-vit-scaling-20261029\\runs\\deit_tiny_n19994_224_bicubic_lr0.001_seed42\\best-e0010.pt",
+    "checkpoint_sha256": "f40ad518e758c1afdbeea9d8a2315b05924174abb9f40cfd5ab1cfb7c98848d6"
+  },
+  {
+    "train_size": 5000,
+    "seed": 42,
+    "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n5000_224_bicubic_lr0.001_seed42/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "b3e09425ed82773ee42451faa296f2cfba2279a0de07392ff84ed1361a41a45f"
+  },
+  {
+    "train_size": 5000,
+    "seed": 123,
+    "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n5000_224_bicubic_lr0.001_seed123/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n5000_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "79dd214a8945f38f1e2cf9aa7e7b43af89d7efd71ce438546b3eaa8731e39c51"
+  },
+  {
+    "train_size": 10000,
+    "seed": 42,
+    "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n10000_224_bicubic_lr0.001_seed42/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "fa697a3f21b0d7d4c97c1380a030e32ccad771f919a62d67a8c29696cebb53d7"
+  },
+  {
+    "train_size": 10000,
+    "seed": 123,
+    "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n10000_224_bicubic_lr0.001_seed123/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\efficientnet-data-scaling-20261029\\runs\\efficientnet_b0_n10000_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "6ecc79a8805389f988b2f463dd56dbd1e7c00ade0f5a33a6b2ff34d0130bf6e2"
+  },
+  {
+    "train_size": 19994,
+    "seed": 42,
+    "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed42/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+    "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d"
+  },
+  {
+    "train_size": 19994,
+    "seed": 123,
+    "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed123/result-e0020.json",
+    "family": "EfficientNet-B0",
+    "checkpoint_path_local": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+    "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20"
+  }
+]

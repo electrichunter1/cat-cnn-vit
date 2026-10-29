@@ -1,0 +1,14 @@
+{
+  "scope": "Exact historical snapshots reviewed before the active quality session; the live ledger/telemetry legitimately extend them.",
+  "review_sha256": "a3f3333942a08ae035fd8f371ae5fb512229b5da6c9ada449879549debee7076",
+  "reviewed_snapshots": {
+    "budget-ledger.json": {
+      "snapshot": "diagnostic-budget-ledger.json",
+      "sha256": "1df48264ccf6cc4d5853ad8f19860c9d7b933607f43a309dcf604026b4e00282"
+    },
+    "gpu-telemetry.jsonl": {
+      "snapshot": "diagnostic-gpu-telemetry.jsonl",
+      "sha256": "d98e69c28bb2a31bb65fcc96a8d302223691b0e00099ccc7d7c2efc955d942da"
+    }
+  }
+}

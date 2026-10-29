@@ -1,0 +1,9 @@
+{
+  "results_sha256": "9c6765acfa2203b6127e3a7a6c16968dc2984aa2c77afe6b669834131da12f45",
+  "renderer_sha256": "2da27f837ddd0faed8a98a7400b93810107d9a5e090b350928f4b3b596c2a9d4",
+  "scope": "Only plots frozen result fields; no numerical or selection changes.",
+  "files_sha256": {
+    "comparison.png": "03230b36c1a9acdba75c73d5eb2120b1a0794d6e5a99bce70e222c1e702c652f",
+    "comparison.pdf": "c50c296b0a8d480e9e28bff31d0369fc555ba773c42c934e9507707a3193ab04"
+  }
+}

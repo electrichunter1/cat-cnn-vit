@@ -1,0 +1,21 @@
+{
+  "scope": "CPU structural inspection only; these weights were never used for training or inference.",
+  "DeiT": {
+    "parameters": 5524802,
+    "blocks": 12,
+    "width": 192,
+    "heads": 3,
+    "attention_dropout": 0.0,
+    "positional_dropout": 0.0,
+    "drop_path_probability": 0.0,
+    "fused_attention": false,
+    "head_policy": "fresh fan-in Linear(192,2)"
+  },
+  "EfficientNet": {
+    "parameters": 4010110,
+    "classifier_dropout": 0.2,
+    "maximum_stochastic_depth_probability": 0.1875,
+    "head_policy": "fresh fan-in Linear(1280,2)"
+  },
+  "interpretation": "Native architecture initialization and regularization differ; shared data/optimizer/input/epoch controls do not isolate architecture alone."
+}

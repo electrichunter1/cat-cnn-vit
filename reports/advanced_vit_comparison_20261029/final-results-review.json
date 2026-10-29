@@ -1,0 +1,182 @@
+{
+  "schema_version": "advanced_vit_scaling_final_independent_statistics_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "final_actual_results_go": true,
+  "results_sha256": "9c6765acfa2203b6127e3a7a6c16968dc2984aa2c77afe6b669834131da12f45",
+  "confirmation_or_deployment_go": false,
+  "bindings": {
+    "complete_sha256": "d1f9dd2936876b6f4340f22be3d9e3ea9f0bb03cf9508a51e01dfbc2ae18993a",
+    "analysis_source_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+    "analysis_plan_sha256": "60b18dd2b75e02df669154c7b3f1282cdc04f244efaf82b79d1a98f9edd95ca2",
+    "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "figure_receipt_sha256": "3fb1dfdbcd7583bf48fead9331923c53af9934bd3f689c3e273d2dd3380d00ce",
+    "comparison_png_sha256": "03230b36c1a9acdba75c73d5eb2120b1a0794d6e5a99bce70e222c1e702c652f",
+    "comparison_pdf_sha256": "c50c296b0a8d480e9e28bff31d0369fc555ba773c42c934e9507707a3193ab04"
+  },
+  "scope": "Independent CPU-only saved-array/history recomputation and bounded artifact byte-hash audit. No classifier/model/GPU/new inference, actual images/cache/corpus or holdout access. Checkpoints were hashed, not loaded or replayed by this reviewer.",
+  "checks": {
+    "final_cells": 12,
+    "DeiT_final_cells": 6,
+    "frozen_EfficientNet_cells": 6,
+    "LR_screens": 3,
+    "matched_EfficientNet10_control": 1,
+    "saved_prediction_rows_checked": 95936,
+    "canonical_tune_rows": 5996,
+    "stratum_counts": {
+      "-2": 2000,
+      "-1": 1999,
+      "281": 398,
+      "282": 400,
+      "283": 400,
+      "284": 400,
+      "285": 399
+    },
+    "all_result_checkpoint_history_prediction_advanced_input_joins": true,
+    "finite_FP32_logits_rawargmax_scores_canonical_ID_labels": true,
+    "selected_LR_reconstructed": 0.0001,
+    "max_reported_metric_abs_error": 3.3306690738754696e-16,
+    "max_primary_history_abs_error": 0.0,
+    "bootstrap_replicates": 2000,
+    "paired_model_keys": 12,
+    "bootstrap_strata": 7,
+    "max_CI_endpoint_abs_error": 2.220446049250313e-16,
+    "input_hashes_rechecked_after_calculation": true,
+    "new_GPU_process_wall_spent_s": 1242.5779999999795
+  },
+  "primary_means_percent": {
+    "EfficientNet-B0": {
+      "5000": 71.43824534835095,
+      "10000": 77.10398848251539,
+      "19994": 83.06718016509636
+    },
+    "DeiT-Tiny": {
+      "5000": 67.1140035050492,
+      "10000": 70.45423515785473,
+      "19994": 72.13634905972361
+    }
+  },
+  "contrasts": [
+    {
+      "left": [
+        "DeiT-Tiny",
+        5000
+      ],
+      "right": [
+        "EfficientNet-B0",
+        5000
+      ],
+      "primary_delta_pp": -4.324241843301752,
+      "secondary_delta_pp": -6.363020399566599,
+      "secondary_CI_pp": [
+        -7.520723054449142,
+        -5.198813787072207
+      ]
+    },
+    {
+      "left": [
+        "DeiT-Tiny",
+        10000
+      ],
+      "right": [
+        "EfficientNet-B0",
+        10000
+      ],
+      "primary_delta_pp": -6.649753324660656,
+      "secondary_delta_pp": -8.544690629342355,
+      "secondary_CI_pp": [
+        -9.677381554326992,
+        -7.461893249351409
+      ]
+    },
+    {
+      "left": [
+        "DeiT-Tiny",
+        19994
+      ],
+      "right": [
+        "EfficientNet-B0",
+        19994
+      ],
+      "primary_delta_pp": -10.930831105372734,
+      "secondary_delta_pp": -11.96381030660769,
+      "secondary_CI_pp": [
+        -13.053045669404325,
+        -10.868902832242851
+      ]
+    },
+    {
+      "left": [
+        "DeiT-Tiny",
+        10000
+      ],
+      "right": [
+        "DeiT-Tiny",
+        5000
+      ],
+      "primary_delta_pp": 3.3402316528055365,
+      "secondary_delta_pp": 2.9832633421249755,
+      "secondary_CI_pp": [
+        1.9260879002925564,
+        4.015680622709502
+      ]
+    },
+    {
+      "left": [
+        "DeiT-Tiny",
+        19994
+      ],
+      "right": [
+        "DeiT-Tiny",
+        10000
+      ],
+      "primary_delta_pp": 1.6821139018688924,
+      "secondary_delta_pp": 1.6286777002212594,
+      "secondary_CI_pp": [
+        0.7655323633111616,
+        2.5176844567927303
+      ]
+    },
+    {
+      "left": [
+        "DeiT-Tiny",
+        19994
+      ],
+      "right": [
+        "DeiT-Tiny",
+        5000
+      ],
+      "primary_delta_pp": 5.022345554674429,
+      "secondary_delta_pp": 4.611941042346235,
+      "secondary_CI_pp": [
+        3.5982589632135102,
+        5.638263675207735
+      ]
+    }
+  ],
+  "observed_direction": "DeiT-minus-EfficientNet primary BA is negative for both seeds at all three sizes. DeiT primary BA increases at both adjacent sizes for both seeds. All selected-best paired family intervals are negative; these are conditional exploratory tuning intervals.",
+  "matched_LR_diagnostic": {
+    "LR": 0.001,
+    "seed": 42,
+    "epochs": 10,
+    "horizon": 20,
+    "primary_last3_BA_delta_pp": -20.35443554595876,
+    "scope": "Prospectively hash-bound224bicubic/B64 control; separate from final separately selected-LR20epoch comparison. One seed/one LR does not establish universal family superiority."
+  },
+  "figure_review": {
+    "actual_PNG_viewed": true,
+    "passed": true,
+    "findings": "All six primary mean labels, faint seed curves, selected-best family differences and interval endpoints agree with results. Percent/percentage-point axes differ correctly. Footer is readable without clipping, declares two seeds, selected LR, reused validation, differing HPO/compute and conditional photo intervals. Primary has no CI."
+  },
+  "findings": [],
+  "limits": [
+    "One nested membership/two fixed seeds and reused tuning/HPO-selected recipes/checkpoints; stratified bootstrap is conditional on fixed choices and stratum counts, not seed-population/training-draw/fresh-test or multiplicity-adjusted uncertainty.",
+    "Primary epochs18-20 history means are distinct from selected-best metrics. Reused EfficientNet lacks all three epochs of per-photo logits; no primary photo interval.",
+    "Fixed20epochs increases updates with size and does not match FLOPs, wall time, parameters or HPO histories. No data-only/architecture-only causal conclusion.",
+    "20epochs may not converge either family. No universal CNN superiority,100k/1m extrapolation, calibrated/high-precision detector or deployment guarantee.",
+    "No new confirmation/official-test scoring. Actual checkpoint state/CUDA execution are covered by separate producer/runtime/code reviews, not this statistical audit."
+  ],
+  "conclusion": "Actual saved statistics and rendered comparison pass independent review under the frozen exploratory plan."
+}
