@@ -1,0 +1,87 @@
+{
+  "schema_version": "advanced_vit_scaling_analysis_code_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "analysis_code_go": true,
+  "final_actual_results_go": false,
+  "source_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+  "analysis_source_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+  "analysis_plan_sha256": "60b18dd2b75e02df669154c7b3f1282cdc04f244efaf82b79d1a98f9edd95ca2",
+  "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+  "metric_reference_sha256": "d7360ed6b6e56d2014fc3c6d487fddaa45554a64e8bf46436d849e01db6383f6",
+  "scope": "Bounded static review plus tiny CPU-only AST-extracted fixtures. Main was not executed; no actual cohort, classifier, model, GPU, image/cache or holdout access. No producer/training code edited.",
+  "closed_findings": [
+    {
+      "original_source_sha256": "1538b6f836ff739bccde93a977a88b962613f98eee0f381ff4e66d532ce7a733",
+      "issue": "LR screens omitted final-run provenance checks.",
+      "closure": "One exact-config/receipt/input validator now covers all six final runs and all three LR screens, binding runner, factory, data-ready, protocol and membership; result config must equal receipt config."
+    },
+    {
+      "original_source_sha256": "1538b6f836ff739bccde93a977a88b962613f98eee0f381ff4e66d532ce7a733",
+      "issue": "Metric reference could drift with its local published copy; current core/adapter hashes lacked explicit frozen-receipt anchoring.",
+      "closure": "Metric implementation is pinned to approved literal d7360ed... and published-copy equality. Core, runner, factory and common now match ready.frozen_files."
+    }
+  ],
+  "static_checks": [
+    "Complete envelope, protocol/data-ready/selection/diagnostic joins, exact six unique DeiT size/seed finals and six baseline references; the final correct-prediction key set must contain exactly 12 family/size/seed cells.",
+    "Exact DeiT configuration and immutable inputs; result, selected checkpoint, complete contiguous history and selected prediction hashes; requested fidelity/horizon, per-epoch updates, earliest best-BA checkpoint and separate last-three promotion BA/AUC.",
+    "Canonical 5,996 tuning IDs, source labels and binary targets; finite FP32 [5996,2] logits, finite scores in [0,1], raw-logit argmax decisions and compatible softmax scores. The reused metric function independently recomputes the seven reported secondary metrics per run, including tie-aware AUC and dog/other FPR.",
+    "All three unique prelisted LR screens reconstructed from 10-epoch snapshots; selection uses last-three BA, then AUC, then smaller LR. Mandatory 0.001 screen compares with the prospectively hash-bound EfficientNet 10-epoch/20-horizon control.",
+    "Bootstrap shares the same seven-stratum photo draws across all 12 model cells; class denominators produce BA, then seed metrics are averaged. Family and size differences use paired replicate differences rather than independent intervals or an ensemble.",
+    "Primary epochs18-20 comparisons remain descriptive. Selected-best intervals are separately named and carry fixed-seed, reused-validation and LR/checkpoint-selection limitations. No new test/threshold access or forced winner."
+  ],
+  "cpu_fixtures": {
+    "source_under_test_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+    "execution_environment": "Existing work/subset-search-20261029/analysis-venv; Python AST and NumPy only. No main, trainer or model imported.",
+    "pairwise_AUC": {
+      "passed": true,
+      "cases": 3,
+      "cases_description": "Unique scores, mixed ties and all-equal scores independently compared with pairwise half-credit ties.",
+      "expected_results": [
+        0.25,
+        0.125,
+        0.5
+      ]
+    },
+    "shared_bootstrap": {
+      "passed": true,
+      "resamples": 2000,
+      "model_keys": 12,
+      "strata": 7,
+      "synthetic_rows": 20,
+      "max_abs_error_vs_direct_resampled_BA": 2.220446049250313e-16
+    },
+    "actual_receipt_validator": {
+      "passed": true,
+      "valid_screen_accepted": true,
+      "rejected_mutations": [
+        "runner SHA",
+        "factory SHA",
+        "data-ready SHA",
+        "advanced-inputs SHA",
+        "immutable input config",
+        "result config"
+      ]
+    },
+    "actual_inventory_assertions": {
+      "passed": true,
+      "valid_six_accepted": true,
+      "rejected": [
+        "empty",
+        "partial",
+        "duplicate",
+        "wrong pair"
+      ]
+    }
+  },
+  "findings": [],
+  "limits": [
+    "No actual training results, final inventory, actual 12 prediction arrays or published comparison figures have been reviewed yet. This is code GO only.",
+    "Reported history epochs18-20 cannot be reconstructed per photo for the reused EfficientNet runs; no primary photo confidence interval is justified.",
+    "Intervals are stratified photo uncertainty conditional on fixed two seeds/memberships/selected pipelines, with tuning selection bias. They do not estimate seed-population or new-training-draw uncertainty or provide multiplicity-adjusted/fresh-test significance.",
+    "Future figure/report rendering is outside this source file and requires separate actual visual/claim checks."
+  ],
+  "conclusion": "Current bounded CPU analysis implementation passes review. Preserve frozen producer/data inputs and perform independent actual results/bootstrap/hash/figure verification after complete artifacts exist."
+}

@@ -1,0 +1,7 @@
+{
+  "initial_source_sha256": "1538b6f836ff739bccde93a977a88b962613f98eee0f381ff4e66d532ce7a733",
+  "current_source_sha256": "2f14b6787a725743c948cd0f7e8835178849072baa7f9162b6ed85a7e021b5ab",
+  "analysis_plan_sha256": "60b18dd2b75e02df669154c7b3f1282cdc04f244efaf82b79d1a98f9edd95ca2",
+  "reason": "Independent static review tightened all LR-screen receipt/config/input joins and immutable source bindings. No metric/bootstrap/selection-method changes.",
+  "quality_producer_unchanged": true
+}

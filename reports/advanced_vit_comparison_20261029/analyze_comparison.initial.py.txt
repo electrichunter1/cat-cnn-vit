@@ -1,0 +1,168 @@
+"""CPU-only analysis under the published prospective plan. No model imports."""
+from common import *
+import math,csv,importlib.util
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+OUT=ROOT/'reports/advanced_vit_comparison_20261029'
+SIZES=[5000,10000,19994]
+SEEDS=[42,123]
+
+def main():
+    complete=read(W/'complete.json');ready=read(W/'data-ready.json');plan=read(W/'analysis-plan.json')
+    assert complete['complete'] and complete['data_ready_sha256']==sha(W/'data-ready.json')
+    assert complete['runner_sha256']==sha(W/'run_experiment.py')
+    assert complete['protocol_sha256']==ready['protocol_sha256']==plan['protocol_sha256']==sha(W/'protocol.json')
+    assert plan['data_ready_sha256']==sha(W/'data-ready.json')
+    selection=read(W/'selection.json');assert complete['selection_sha256']==sha(W/'selection.json')
+    assert selection['screens']==complete['screens'] and selection['selected_lr']==complete['selected_lr']
+    assert complete['diagnostics_sha256']==sha(W/'diagnostics-complete.json')
+    old_analysis=EFF/'analyze_scaling.py'
+    old_published=ROOT/'reports/efficientnet_data_scaling_20261029/analyze_scaling.final.py.txt'
+    assert sha(old_analysis)==sha(old_published)
+    spec=importlib.util.spec_from_file_location('audited_eff_metrics',old_analysis)
+    reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
+    metric_function=reference.metrics
+    core_sha=sha(OLD/'experiment.py')
+    folds=np.load(W/'folds.npz');ids=folds['tune']
+    assert len(ids)==5996 and sha(W/'folds.npz')==ready['folds_sha256']
+    source_ids=np.load(OLD/'selected-ids.npy');source_labels=np.load(OLD/'selected-source-labels.npy')
+    for p in [OLD/'selected-ids.npy',OLD/'selected-source-labels.npy']:
+        assert sha(p)==ready['frozen_files'][p.relative_to(ROOT).as_posix()]
+    loc=np.searchsorted(source_ids,ids);assert np.array_equal(source_ids[loc],ids)
+    labels=source_labels[loc];targets=np.isin(labels,range(281,286)).astype(np.int64)
+    deps={};runs=[];correct={}
+
+    def load_result(path,family,n,seed,digest,epochs=20,lr=None):
+        assert sha(path)==digest,path
+        r=read(path);cfg=r['config'];folder=path.parent
+        assert r['trained_epochs']==cfg['epochs']==epochs and cfg['horizon']==20
+        assert cfg['size']==224 and cfg['interpolation']=='bicubic' and cfg['batch']==64 and cfg['seed']==seed
+        assert r['source_sha256']==core_sha and r['official_test_access'] is False
+        assert cfg['architecture']==('deit_tiny' if family=='DeiT-Tiny' else 'efficientnet_b0')
+        assert r['params']==(5524802 if family=='DeiT-Tiny' else 4010110)
+        if lr is not None:assert cfg['lr']==lr
+        if 'train_size' in cfg:assert cfg['train_size']==n
+        deps[path.relative_to(ROOT).as_posix()]=digest
+        for key,dkey in [('checkpoint_path','checkpoint_sha256'),('history_path','history_sha256'),('selected_tune_path','selected_tune_sha256')]:
+            p=folder/r[key];assert sha(p)==r[dkey],p;deps[p.relative_to(ROOT).as_posix()]=r[dkey]
+        history=[json.loads(line) for line in (folder/r['history_path']).read_text().splitlines()]
+        assert [h['epoch'] for h in history]==list(range(1,epochs+1))
+        assert all(h['steps']==math.ceil(n/64) for h in history)
+        best=max(history,key=lambda h:h['tune']['balanced_accuracy'])
+        assert best['epoch']==r['selected_epoch'] and best['tune']['balanced_accuracy']==r['tune']['balanced_accuracy']
+        a=np.load(folder/r['selected_tune_path'])
+        y,z,s,p,c,raw=(a[k] for k in ['targets','logits','scores','predictions','source_labels','raw_ids'])
+        assert z.dtype==np.float32 and z.shape==(5996,2) and np.isfinite(z).all()
+        assert s.shape==p.shape==y.shape==c.shape==raw.shape==(5996,)
+        assert np.isfinite(s).all() and ((s>=0)&(s<=1)).all()
+        assert np.array_equal(raw,ids) and np.array_equal(c,labels) and np.array_equal(y,targets)
+        assert np.array_equal(p,z.argmax(1))
+        zz=z-z.max(1,keepdims=True);prob=np.exp(zz)[:,1]/np.exp(zz).sum(1)
+        assert np.allclose(s,prob,atol=2e-7,rtol=2e-6)
+        metrics=metric_function(y,z,s,c)
+        for k,value in metrics.items():assert abs(value-r['tune'][k])<1e-12,(path,k)
+        primary=float(np.mean([h['tune']['balanced_accuracy'] for h in history[-3:]]))
+        primary_auc=float(np.mean([h['tune']['roc_auc'] for h in history[-3:]]))
+        assert primary==r['promotion_score']['balanced_accuracy'] and primary_auc==r['promotion_score']['roc_auc']
+        assert sha(folder/r['selected_tune_path'])==r['selected_tune_sha256']
+        row={'family':family,'train_size':n,'seed':seed,'lr':cfg['lr'],'parameters':r['params'],
+            'epochs':epochs,'optimizer_updates':sum(h['steps'] for h in history),
+            'primary_last3_BA':primary,'primary_last3_AUC':primary_auc,
+            'selected_epoch':r['selected_epoch'],'secondary_selected':metrics,
+            'train_audit_BA':r['endpoint_train_audit']['balanced_accuracy'],'reported_run_elapsed_s':r['elapsed_s'],
+            'checkpoint_sha256':r['checkpoint_sha256'],'result_sha256':digest}
+        return row,(p==y).astype(float)
+
+    final_inventory={(item['config']['train_size'],item['config']['seed']):item for item in complete['finals']}
+    assert len(complete['finals'])==len(final_inventory)==6 and set(final_inventory)=={(n,s) for n in SIZES for s in SEEDS}
+    for n in SIZES:
+      for seed in SEEDS:
+        item=final_inventory[n,seed];cfg=item['config'];folder=W/'runs'/cfg['name']
+        assert cfg['lr']==complete['selected_lr'] and cfg['epochs']==20
+        assert read(folder/'advanced-receipt-e0020.json')==item
+        assert item['runner_sha256']==sha(W/'run_experiment.py') and item['factory_sha256']==sha(W/'model_factory.py')
+        assert item['data_ready_sha256']==sha(W/'data-ready.json')
+        assert sha(folder/'advanced-inputs.json')==item['advanced_inputs_sha256']
+        inputs=read(folder/'advanced-inputs.json')
+        assert inputs=={'config':{k:v for k,v in cfg.items() if k!='epochs'},'runner_sha256':sha(W/'run_experiment.py'),
+            'factory_sha256':sha(W/'model_factory.py'),'protocol_sha256':sha(W/'protocol.json'),
+            'data_ready_sha256':sha(W/'data-ready.json'),'membership_sha256':sha(W/'folds.npz')}
+        row,good=load_result(folder/'result-e0020.json','DeiT-Tiny',n,seed,item['result_sha256'],lr=complete['selected_lr'])
+        runs.append(row);correct['DeiT-Tiny',n,seed]=good
+    assert len(ready['baseline_refs'])==6
+    for ref in ready['baseline_refs']:
+        path=ROOT/ref['result'];n,seed=ref['train_size'],ref['seed']
+        row,good=load_result(path,'EfficientNet-B0',n,seed,ready['frozen_files'][path.relative_to(ROOT).as_posix()],lr=.001)
+        runs.append(row);correct['EfficientNet-B0',n,seed]=good
+    assert set(correct)=={(f,n,s) for f in ['EfficientNet-B0','DeiT-Tiny'] for n in SIZES for s in SEEDS}
+    screens=[]
+    for item in complete['screens']:
+        cfg=item['config'];assert cfg['epochs']==10 and cfg['seed']==42 and cfg['train_size']==19994
+        folder=W/'runs'/cfg['name'];assert read(folder/'advanced-receipt-e0010.json')==item
+        row,_=load_result(folder/'result-e0010.json','DeiT-Tiny',19994,42,item['result_sha256'],epochs=10,lr=cfg['lr'])
+        screens.append(row)
+    assert len(screens)==3 and {s['lr'] for s in screens}=={.0001,.0003,.001}
+    chosen=min(screens,key=lambda s:(-s['primary_last3_BA'],-s['primary_last3_AUC'],s['lr']))
+    assert chosen['lr']==complete['selected_lr']
+    for name,digest in plan['EfficientNet10_matchedLR_reference'].items():assert sha(ROOT/name)==digest
+    old10=next(name for name in plan['EfficientNet10_matchedLR_reference'] if name.endswith('result-e0010.json'))
+    eff10,_=load_result(ROOT/old10,'EfficientNet-B0',19994,42,plan['EfficientNet10_matchedLR_reference'][old10],epochs=10,lr=.001)
+    vit10=next(s for s in screens if s['lr']==.001)
+
+    keys=[(f,n,s) for f in ['EfficientNet-B0','DeiT-Tiny'] for n in SIZES for s in SEEDS]
+    matrix=np.stack([correct[k] for k in keys]);boot=np.zeros((2000,len(keys)))
+    strata=np.where(targets==1,labels,np.where((labels>=151)&(labels<=268),-1,-2))
+    rng=np.random.default_rng(20261029)
+    for group in np.unique(strata):
+        rows=np.flatnonzero(strata==group);positive=group in range(281,286)
+        denominator=int((targets==int(positive)).sum())
+        for begin in range(0,2000,50):
+            sample=rng.integers(0,len(rows),size=(min(50,2000-begin),len(rows)))
+            boot[begin:begin+len(sample)]+=matrix[:,rows[sample]].sum(2).T/(2*denominator)
+    groups=[];group_boot={}
+    for f in ['EfficientNet-B0','DeiT-Tiny']:
+      for n in SIZES:
+        rows=[r for r in runs if r['family']==f and r['train_size']==n]
+        cols=[keys.index((f,n,s)) for s in SEEDS];group_boot[f,n]=boot[:,cols].mean(1)
+        groups.append({'family':f,'train_size':n,'primary_last3_BA_mean':float(np.mean([r['primary_last3_BA'] for r in rows])),
+            'primary_last3_AUC_mean':float(np.mean([r['primary_last3_AUC'] for r in rows])),
+            'secondary_selected_BA_mean':float(np.mean([r['secondary_selected']['balanced_accuracy'] for r in rows])),
+            'secondary_selected_BA_photo_percentile95':np.quantile(group_boot[f,n],[.025,.975]).tolist(),
+            'secondary_selected_AUC_mean':float(np.mean([r['secondary_selected']['roc_auc'] for r in rows])),
+            'secondary_dog_FPR_mean':float(np.mean([r['secondary_selected']['dog_false_positive_rate'] for r in rows]))})
+
+    def comparison(left,right):
+        f,n=left;g,m=right
+        a=next(v for v in groups if (v['family'],v['train_size'])==left)
+        b=next(v for v in groups if (v['family'],v['train_size'])==right)
+        by_seed={str(s):next(v['primary_last3_BA'] for v in runs if (v['family'],v['train_size'],v['seed'])==(f,n,s))-next(v['primary_last3_BA'] for v in runs if (v['family'],v['train_size'],v['seed'])==(g,m,s)) for s in SEEDS}
+        return {'left':{'family':f,'size':n},'right':{'family':g,'size':m},
+            'primary_BA_delta_by_seed':by_seed,'primary_BA_delta_mean':float(np.mean(list(by_seed.values()))),
+            'secondary_selected_BA_delta_mean':a['secondary_selected_BA_mean']-b['secondary_selected_BA_mean'],
+            'secondary_selected_BA_delta_paired_photo_percentile95':np.quantile(group_boot[left]-group_boot[right],[.025,.975]).tolist()}
+
+    contrasts=[comparison(('DeiT-Tiny',n),('EfficientNet-B0',n)) for n in SIZES]
+    growth=[comparison(('DeiT-Tiny',b),('DeiT-Tiny',a)) for a,b in [(5000,10000),(10000,19994),(5000,19994)]]
+    result={'scope':'Prospectively specified exploratory comparison of tested scratch20epoch pipelines on reused validation; no new confirmation/test or model deployment.',
+        'selected_DeiT_lr':complete['selected_lr'],'runs':runs,'groups':groups,'DeiT_minus_EfficientNet':contrasts,'DeiT_size_increases':growth,
+        'LR_screens':screens,'matched_LR10epoch_diagnostic':{'scope':plan['matchedLR_scope'],'EfficientNet':eff10,'DeiT':vit10,
+            'primary_last3_BA_difference':vit10['primary_last3_BA']-eff10['primary_last3_BA']},
+        'limitations':['Same data/input/batch/epochs/loss/augmentation/scoring, with bounded architecture-specific LR selection; native architecture/default regularization differs.',
+            'Historical HPO differs: EfficientNet was selected across architectures,LRs at128bilinear and inputs; DeiT gets one prior-selected architecture and3LRs at224bicubic. Neither is globally optimized.',
+            'One nested membership,two fixed seeds,reused validation and LR/epoch selection. Secondary intervals are conditional photo intervals, not fresh-test/seed-population/multiplicity-adjusted significance. Primary last3 has no photo CI.',
+            'Matched20epochs/exposure does not equal matchedFLOPs,parameters or wall time;20epochs may not converge either family.',
+            'Primary-class cat labels are not any-visible-cat annotations. Class-weighted scores are uncalibrated. No100k/1m forecast or universal CNN-versus-ViT conclusion.'],
+        'source_sha256':sha(__file__),'metric_reference_sha256':sha(old_analysis),'input_artifact_sha256':deps,
+        'protocol_sha256':sha(W/'protocol.json'),'data_ready_sha256':sha(W/'data-ready.json'),
+        'analysis_plan_sha256':sha(W/'analysis-plan.json'),'complete_sha256':sha(W/'complete.json')}
+    save(OUT/'results.json',result)
+    flat=[{k:v for k,v in r.items() if not isinstance(v,dict)}|{'selected_BA':r['secondary_selected']['balanced_accuracy'],
+        'selected_AUC':r['secondary_selected']['roc_auc'],'dog_FPR':r['secondary_selected']['dog_false_positive_rate']} for r in runs]
+    with (OUT/'per-seed-results.csv').open('w',newline='',encoding='utf-8') as stream:
+        writer=csv.DictWriter(stream,fieldnames=flat[0]);writer.writeheader();writer.writerows(flat)
+    print(json.dumps({'selected_lr':result['selected_DeiT_lr'],'groups':groups,'family_contrasts':contrasts,'growth':growth},indent=2))
+
+if __name__=='__main__':main()
