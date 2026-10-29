@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-10-29T05:22:35.080735+00:00",
+  "host": "BuzzPC Windows",
+  "human_instruction": "Finish the deck on Windows",
+  "single_writer": "Mac confirmed no further native writes after6c72b10; Windows owns final concrete repairs and QA",
+  "historical_mac_package_commit": "6c72b10",
+  "historical_native_revision": "qjtcbkrr-Z16Hg",
+  "historical_pdf_sha256": "97b83ef42b009b26ddd934feed88568a682eea88728320daa80f5a5a9f29b05b",
+  "historical_pdf_bytes": 840648,
+  "historical_pdf_pages": 6,
+  "historical_package_raw_hash_matches": 63,
+  "text_transport_lf_hash_matches": [
+    "README.md",
+    "gallery/index.html",
+    "independent-reviews/FINAL-ACTUAL-MAP-PADDING-REVIEW.md",
+    "independent-reviews/fullframe-final-artifact-audit.md",
+    "independent-reviews/gpu-eight-quality-runs-independent-review.md",
+    "results-summary.md",
+    "speaker-notes.md"
+  ],
+  "unresolved_hash_mismatches": [],
+  "final_request_complete": false,
+  "review_findings": [
+    "Slides2/3quantitative charts must be native editable objects",
+    "Slides5/6need numeric external legends and explicit uncalibrated cat scores",
+    "Use identical full-frame inputs for both displayed map rows; preserve all4historical controls",
+    "Clarify test precision denominator on4; qualify source-photo illustration; correct notes scope and numerical bound"
+  ],
+  "selected_repair_plan": {
+    "requests": "work/windows-final-slides/final-repair-requests.json",
+    "sha256": "8aabe0dc8a10aa936466e0521c79c5b86fcc28770cb99ad0ad1f78f1093a4336",
+    "requests_count": 193,
+    "image_calls": 4
+  },
+  "training_or_inference_restarted": false,
+  "scientific_results_changed": false,
+  "next": "Windows applies one consolidated repair batch and4exact unchanged external-legend images, re-exports/render-inspects all6, obtains two actual final native/PDF reviews and publishes final Windows PDF/hash for Mac pull and independent byte verification. Preserve root6c72b10package as history."
+}
