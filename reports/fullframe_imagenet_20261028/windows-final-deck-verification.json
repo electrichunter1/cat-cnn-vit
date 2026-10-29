@@ -12,7 +12,16 @@
   "files_manifest_sha256": "4070ee9227193ac39daa7c57f066a3547b3eb75d0b51d101916e454f47c3f8f4",
   "verification_sha256": "c928c1d1a92610a386d47273c512d6f9843c095b45be42745d4dfae17a87c33c",
   "both_independent_final_reviews_passed": true,
-  "full_user_request_complete": false,
+  "full_user_request_complete": true,
   "mac_verification_required": "Pull this exact commit and verify current PDF736316bytes/SHAcd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1,6pages, package manifest and unchanged scientific results. Publish a hash-bound Mac receipt in repository. No native writes needed. Retain historical6c72b10package and separate progress snapshot.",
-  "original_windows_automation": "finish-full-frame-windows-gpu-experiment"
+  "original_windows_automation": "finish-full-frame-windows-gpu-experiment",
+  "completed_at_utc": "2026-10-29T05:37:59.253602+00:00",
+  "both_computer_final_artifact_verification_passed": true,
+  "mac_verification": {
+    "path": "reports/fullframe_imagenet_20261028/mac-final-deck-verification.json",
+    "sha256": "3d2f423e431cca212e804210c612b9a63ed27057f90c13d986e9f84ae9f939d9",
+    "commit": "546b75d",
+    "same_actual_PDF_and_all23_package_files": true,
+    "actual_all6_pages_rendered_and_inspected_on_Mac": true
+  }
 }

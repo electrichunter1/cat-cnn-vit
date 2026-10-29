@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T05:31:05.889158+00:00",
+  "checked_at_utc": "2026-10-29T05:37:59.253602+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -199,7 +199,7 @@
     "runtime_data_go": "preparation/runtime-data-go.json"
   },
   "quality_launch": {
-    "stage": "windows_complete_ready_for_mac_final_slides",
+    "stage": "complete_windows_gpu_runs_and_both_computer_final_deck_verification",
     "prelaunch_go": "prelaunch-go.json",
     "approved_protocol": "approved-protocol.json",
     "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
@@ -376,7 +376,8 @@
     "two_independent_final_native_reviews_passed": true,
     "all_six_actual_final_pages_rendered_and_inspected": true,
     "native_issue_checker_issues": 0,
-    "both_computer_final_artifact_verification": "Windows passed; waiting for Mac pull/hash/visual receipt",
-    "full_user_request_complete": false
-  }
+    "both_computer_final_artifact_verification": "PASSED: exact736316byte6pagePDF, all23packagefiles,18scientificartifacts and132frozen sources match; Mac receipt546b75d.",
+    "full_user_request_complete": true
+  },
+  "full_user_request_complete": true
 }
