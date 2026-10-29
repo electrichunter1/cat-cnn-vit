@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:22:38.327130+00:00",
+  "checked_at_utc": "2026-10-29T03:27:01.373969+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -24,7 +24,7 @@
     }
   },
   "quality_training_started": true,
-  "corrected_quality_runs_completed": 6,
+  "corrected_quality_runs_completed": 7,
   "preparation_review": {
     "status": "GO for preparation only",
     "reviewers": [
@@ -221,16 +221,18 @@
     "expected_minutes_from_launch": "35-45 estimate, excluding post-run replay/matrix/maps/reviews",
     "completed_run_artifacts": "quality-progress.json",
     "latest_current_job": {
-      "model": "cnn",
+      "model": "vit",
       "size": 1000000,
-      "output": "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42",
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42",
       "epochs": 10,
       "optimizer_steps": 39070,
-      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 1000000 --output runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42"
+      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000000 --output runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42"
     },
-    "latest_recorded_epoch_count": 8,
+    "latest_recorded_epoch_count": 0,
     "million_image_cnn_started": true,
-    "million_start_attestation": "million-training-start-attestation.json"
+    "million_start_attestation": "million-training-start-attestation.json",
+    "million_image_cnn_finished": true,
+    "million_image_vit_started": true
   },
   "postrun_execution_plan": "postrun-execution-plan.json",
   "completed_quality_prefix_review": {
@@ -241,5 +243,11 @@
     "complete_eight_run_audit": false,
     "actual_all_row_replay_pending": true
   },
-  "postrun_plan_review": "CLI paths checked; explicit executor no-overwrite/stop-on-failure and matrix-ready/hash join guards added to plan. No code changed; actual postrun producer execution awaits all8 completed jobs."
+  "postrun_plan_review": {
+    "path": "postrun-plan-review-results.json",
+    "sha256": "33be86a7d6d6f87193be7f764413afdbacb2a387a0f6c596f21f214c1ed06727",
+    "conditional_plan_go": true,
+    "actual_outer_execution_guards_required": true,
+    "quality_go": false
+  }
 }

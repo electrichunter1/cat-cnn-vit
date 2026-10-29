@@ -1,11 +1,28 @@
 {
-  "checked_at_utc": "2026-10-29T03:22:38.326129+00:00",
+  "checked_at_utc": "2026-10-29T03:27:01.373969+00:00",
   "schema_version": "fullframe_quality_progress_v1",
   "passed": false,
   "complete": false,
-  "completed_quality_runs": 6,
+  "completed_quality_runs": 7,
   "expected_quality_runs": 8,
   "runs": [
+    {
+      "model": "cnn",
+      "size": 1000000,
+      "output": "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42",
+      "optimizer_updates": 39070,
+      "selected_epoch": 7,
+      "artifact_sha256": {
+        "best.pt": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+        "config.json": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+        "gpu-telemetry.jsonl": "372c80deee1f522176b525e9481ee90455a9f8d382866df4b12a443536a4c379",
+        "history.jsonl": "6b09681fb49ca1a19f2b6e9e9988bb21128fdf2c00ef365b400b1216c2f5fe4e",
+        "last.pt": "146fe562e2812403b0ce9c97c03670cfca4df890b7e61a40f126a0058f6819a7",
+        "result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+        "test-predictions.csv": "ac854aa72f4fab00ee4638a4943be1013f76f73f5f52098a35c910615e2c8d92",
+        "test-predictions.npz": "b9fb6096efe20e05c774a02415f581a42d0a30fe4c13339fe5641e8e8ddfd42a"
+      }
+    },
     {
       "model": "cnn",
       "size": 100000,
@@ -114,30 +131,21 @@
     }
   ],
   "current_job": {
-    "model": "cnn",
+    "model": "vit",
     "size": 1000000,
-    "output": "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42",
+    "output": "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42",
     "epochs": 10,
     "optimizer_steps": 39070,
-    "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 1000000 --output runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42"
+    "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 1000000 --output runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42"
   },
-  "current_recorded_epochs": 8,
-  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim.",
+  "current_recorded_epochs": 0,
   "active_training_snapshot": {
-    "model": "cnn",
+    "model": "vit",
     "size": 1000000,
-    "epochs_recorded": 8,
-    "completed_optimizer_updates": 31256,
+    "epochs_recorded": 0,
+    "completed_optimizer_updates": 0,
     "each_recorded_epoch_visits_1000000_unique_ids_once": true,
-    "recorded_train_epoch_seconds": [
-      106.5602923999977,
-      98.44574229999853,
-      100.54785979998996,
-      98.40324200000032,
-      98.5484967000084,
-      101.33904730000359,
-      98.34303210000508,
-      98.64863480000349
-    ]
-  }
+    "recorded_train_epoch_seconds": []
+  },
+  "scope": "Durable completed run artifacts only. Actual all-row replay and independent final verification still pending; no final quality claim."
 }

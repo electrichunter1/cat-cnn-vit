@@ -1,0 +1,612 @@
+{
+  "schema_version": "fullframe_postrun_plan_review_v1",
+  "reviewer": "independent_windows_results_reviewer",
+  "checked_at_utc": "2026-10-29T03:23:16.030162+00:00",
+  "passed": true,
+  "cli_and_path_review_passed": true,
+  "safe_to_execute_now": false,
+  "final_quality_go": false,
+  "unattended_execution_certified": false,
+  "scope": "Static frozen CLI/contract/path review only. No GPU, model forwards, large cache reads, result certification or source changes.",
+  "findings": [
+    {
+      "priority": "P2",
+      "type": "outer_execution_guard_required",
+      "file": "evaluation/verify_imagenet_scale_results.py",
+      "line": 473,
+      "finding": "The plan says commands refuse overwrites, but the strict verifier writes --output directly. Fresh-output existence checks must be enforced by the parent executor for every step.",
+      "source_edits_required": false,
+      "status": "resolved_in_revised_plan_metadata",
+      "resolution": "Revised plan explicitly requires fresh-output rejection, stop-on-nonzero, typed success gates, matrix readiness/reference hashes and actual checkpoint/CSV/fixed-index joins. Parent implementation must enforce them; declarative expected values are not observed certificates."
+    },
+    {
+      "priority": "execution_requirement",
+      "type": "fail_fast_and_ready_certificate_gate",
+      "finding": "The JSON lists commands but does not itself enforce dependencies. Stop on every nonzero exit; require replay and strict passed/complete flags, then the matrix ready-for-review and both selected-checkpoint joins before starting explanation commands.",
+      "reason": "The explanation CLI accepts cell CSV files directly and does not consume the matrix ready certificate; failed producer residue must not be treated as a successful matrix.",
+      "status": "resolved_in_revised_plan_metadata",
+      "resolution": "Revised plan explicitly requires fresh-output rejection, stop-on-nonzero, typed success gates, matrix readiness/reference hashes and actual checkpoint/CSV/fixed-index joins. Parent implementation must enforce them; declarative expected values are not observed certificates."
+    }
+  ],
+  "errors": [],
+  "frozen_source": {
+    "files_checked": 132,
+    "all_current_sha256_match_runtime_prelaunch_receipt": true,
+    "receipt_path": "reports/fullframe_imagenet_20261028/actual-million-runtime.json",
+    "receipt_sha256": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+    "review_code_commit": "aaf5a2d19b702e5ad8fc51b37b3d05bf047a279b"
+  },
+  "required_execution_gates": [
+    "Wait for all eight durable completed results and successful queue shutdown. Verify exact expected pair inventory and approved protocol/frozen132 source hashes before any postrun producer.",
+    "Require no competing GPU work or artifact writers. Run each module in a fresh Python process from the repository root with bytecode writing disabled if desired; keep all132 executable bytes frozen.",
+    "Reject existing output files/directories for all steps, including strict verifier --output. Preserve partial outputs after any failure and choose a new documented output location for retries.",
+    "Stop immediately on every nonzero subprocess exit. Require all-row replay schema prediction_replay_v1 with passed=True, complete=True and exact eight pairs before strict final verification.",
+    "Require strict_eight_run_verification passed=True, complete=True, eight unique verified pairs and no errors before matrix generation.",
+    "Require paired-preprocessing-matrix/ready-for-review.json, matrix.json and matrix-verification.json; passed/complete=True, all eight cells, four identical selected-checkpoint joins, and matching referenced SHA256 values before any map command.",
+    "Before each map command, bind its checkpoint paths/hashes and prediction CSV hashes to the completed matrix trained/tested cell, both strict selected-run certificates and the canonical tested-input audit. Treat mismatched native scores/decisions or GELU reconstruction failure as a stop; keep original2e-5 tolerances.",
+    "After all four map producers, independently verify both checkpoint hashes, both CSV hashes, exact fixed-indices file hash/order, actual NPZ input hashes, source IDs/labels, padding geometry, raw decision agreement and native/instrumented logit bounds against the matrix before creating a ready-for-slides receipt.",
+    "Perform the two independent actual-result/map audits and genuine GitHub screenshot check before any final quality or slide-ready claim. Native Slides remains owned by the Mac coordinator."
+  ],
+  "conditionally_safe_after_required_execution_gates": true,
+  "plan_sha256": "726a63bacc9ec87bcb71d94c689fbed84f5a001da74542a8554bb81cf880146e",
+  "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+  "fixed_explanation_indices_sha256": "d084dbd4abdf16157a838865b71272ed6a2aba0b6aa13fa42af38aa27db3bafd",
+  "fixed_explanation_indices": [
+    2,
+    1340,
+    129,
+    0,
+    732,
+    1,
+    3,
+    4
+  ],
+  "steps": [
+    {
+      "name": "all_row_cuda_replay",
+      "module": "evaluation.replay_imagenet_scale_results",
+      "parsed_args": {
+        "runs": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028",
+        "data": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe",
+        "protocol": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\approved-protocol.json",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\all-row-cuda-replay.json",
+        "workers": 2
+      }
+    },
+    {
+      "name": "strict_eight_run_verification",
+      "module": "evaluation.verify_imagenet_scale_results",
+      "parsed_args": {
+        "runs": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028",
+        "data": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe",
+        "protocol": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\approved-protocol.json",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\eight-run-verification.json",
+        "allow_incomplete": false,
+        "replay_receipts": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\all-row-cuda-replay.json",
+        "require_replay": false
+      }
+    },
+    {
+      "name": "paired_matrix",
+      "module": "evaluation.build_paired_preprocessing_matrix",
+      "parsed_args": {
+        "full_runs": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028",
+        "full_protocol": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\approved-protocol.json",
+        "full_replays": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\all-row-cuda-replay.json",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix",
+        "full_data": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe",
+        "crop_runs": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028",
+        "crop_data": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128",
+        "crop_protocol": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\imagenet128_scale_20261028\\approved-protocol.json",
+        "workers": 2
+      }
+    },
+    {
+      "name": "explanations_trained-crop_tested-crop",
+      "module": "evaluation.imagenet_explain",
+      "parsed_args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-crop_tested-crop.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-crop_tested-crop.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-crop_tested-crop",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "tanh",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\cache-audit.json",
+        "source_dimensions": null,
+        "allow_cross_preprocessing": false,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      }
+    },
+    {
+      "name": "explanations_trained-crop_tested-full_frame",
+      "module": "evaluation.imagenet_explain",
+      "parsed_args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-crop_tested-full_frame.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-crop_tested-full_frame.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-crop_tested-full_frame",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "tanh",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\cache-audit.json",
+        "source_dimensions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-dimensions.npy",
+        "allow_cross_preprocessing": true,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      }
+    },
+    {
+      "name": "explanations_trained-full_frame_tested-crop",
+      "module": "evaluation.imagenet_explain",
+      "parsed_args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-full_frame_tested-crop.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-full_frame_tested-crop.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-full_frame_tested-crop",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "none",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\cache-audit.json",
+        "source_dimensions": null,
+        "allow_cross_preprocessing": true,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      }
+    },
+    {
+      "name": "explanations_trained-full_frame_tested-full_frame",
+      "module": "evaluation.imagenet_explain",
+      "parsed_args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-full_frame_tested-full_frame.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-full_frame_tested-full_frame.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-full_frame_tested-full_frame",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "none",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\cache-audit.json",
+        "source_dimensions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-dimensions.npy",
+        "allow_cross_preprocessing": false,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      }
+    }
+  ],
+  "explanation_contracts": [
+    {
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-crop_tested-crop.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-crop_tested-crop.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-crop_tested-crop",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "tanh",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\cache-audit.json",
+        "source_dimensions": null,
+        "allow_cross_preprocessing": false,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      },
+      "same_fixed_indices_in_same_order": [
+        2,
+        1340,
+        129,
+        0,
+        732,
+        1,
+        3,
+        4
+      ],
+      "source_dimensions_required_and_present": false,
+      "automatic_full_frame_source_identity_path": null,
+      "cross_preprocessing_override_correct": true,
+      "gelu_reconstruction_correct": true
+    },
+    {
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet128_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-crop_tested-full_frame.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-crop_tested-full_frame.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-crop_tested-full_frame",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "tanh",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\cache-audit.json",
+        "source_dimensions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-dimensions.npy",
+        "allow_cross_preprocessing": true,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      },
+      "same_fixed_indices_in_same_order": [
+        2,
+        1340,
+        129,
+        0,
+        732,
+        1,
+        3,
+        4
+      ],
+      "source_dimensions_required_and_present": true,
+      "automatic_full_frame_source_identity_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-identities.npy",
+      "cross_preprocessing_override_correct": true,
+      "gelu_reconstruction_correct": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-full_frame_tested-crop.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-full_frame_tested-crop.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-full_frame_tested-crop",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "none",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet128\\cache\\cache-audit.json",
+        "source_dimensions": null,
+        "allow_cross_preprocessing": true,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      },
+      "same_fixed_indices_in_same_order": [
+        2,
+        1340,
+        129,
+        0,
+        732,
+        1,
+        3,
+        4
+      ],
+      "source_dimensions_required_and_present": false,
+      "automatic_full_frame_source_identity_path": null,
+      "cross_preprocessing_override_correct": true,
+      "gelu_reconstruction_correct": true
+    },
+    {
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "args": {
+        "cnn_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\cnn_1000000_seed42\\best.pt",
+        "vit_checkpoint": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\runs\\imagenet_fullframe_scale_20261028\\vit_1000000_seed42\\best.pt",
+        "images": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-images.npy",
+        "labels": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-labels.npy",
+        "cnn_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\cnn_trained-full_frame_tested-full_frame.csv",
+        "vit_predictions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\paired-preprocessing-matrix\\cells\\vit_trained-full_frame_tested-full_frame.csv",
+        "output": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\explanations_trained-full_frame_tested-full_frame",
+        "examples": 8,
+        "fixed_indices": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\fixed-explanation-indices.json",
+        "score_tolerance": 2e-05,
+        "threads": 4,
+        "explanation_device": "cuda",
+        "rollout_gelu_approximation": "none",
+        "source_metadata": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\cache-audit.json",
+        "source_dimensions": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-dimensions.npy",
+        "allow_cross_preprocessing": false,
+        "cross_domain_cnn_checkpoint": null,
+        "cross_domain_vit_checkpoint": null,
+        "cross_domain_device": "auto",
+        "batch_size": 64
+      },
+      "same_fixed_indices_in_same_order": [
+        2,
+        1340,
+        129,
+        0,
+        732,
+        1,
+        3,
+        4
+      ],
+      "source_dimensions_required_and_present": true,
+      "automatic_full_frame_source_identity_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\external\\imagenet_fullframe\\cache\\validation-source-identities.npy",
+      "cross_preprocessing_override_correct": true,
+      "gelu_reconstruction_correct": true
+    }
+  ],
+  "current_result_inventory": [
+    {
+      "model": "cnn",
+      "training_images": 1000,
+      "result_exists": true
+    },
+    {
+      "model": "cnn",
+      "training_images": 10000,
+      "result_exists": true
+    },
+    {
+      "model": "cnn",
+      "training_images": 100000,
+      "result_exists": true
+    },
+    {
+      "model": "cnn",
+      "training_images": 1000000,
+      "result_exists": false
+    },
+    {
+      "model": "vit",
+      "training_images": 1000,
+      "result_exists": true
+    },
+    {
+      "model": "vit",
+      "training_images": 10000,
+      "result_exists": true
+    },
+    {
+      "model": "vit",
+      "training_images": 100000,
+      "result_exists": true
+    },
+    {
+      "model": "vit",
+      "training_images": 1000000,
+      "result_exists": false
+    }
+  ],
+  "current_result_count": 6,
+  "output_existence_at_review": [
+    {
+      "path": "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/eight-run-verification.json",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop",
+      "exists": false
+    },
+    {
+      "path": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame",
+      "exists": false
+    }
+  ],
+  "legacy_selected_checkpoint_bindings": {
+    "cnn": {
+      "path": "runs/imagenet128_scale_20261028/cnn_1000000_seed42/best.pt",
+      "sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "selected_epoch": 6
+    },
+    "vit": {
+      "path": "runs/imagenet128_scale_20261028/vit_1000000_seed42/best.pt",
+      "sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "selected_epoch": 10
+    }
+  },
+  "native_map_score_binding": {
+    "maps_read_planned_matrix_cell_csvs": true,
+    "actual_input_pixels_are_audited": true,
+    "saved_live_raw_predictions_must_agree_exactly": true,
+    "saved_live_score_tolerance": 2e-05,
+    "native_vs_rollout_logit_tolerance": 2e-05,
+    "checkpoint_and_csv_hashes_recorded_in_methods_json": true,
+    "matrix_selected_checkpoint_sha_join_is_not_automatic_in_explanation_cli": true,
+    "later_actual_join_receipt_required": true
+  },
+  "limits": [
+    "Current new million-image selected checkpoints are still being trained; no new final checkpoint hashes or metrics were certified.",
+    "Static tanh/none settings match the frozen contracts; actual selected-input numerical equivalence remains a runtime gate and may fail closed.",
+    "Cropped-input explanation rows do not automatically export source filenames; later audits must resolve their fixed row IDs through the matrix crop source-ID array.",
+    "These fixed eight illustrations reuse previously inspected test rows and do not estimate error prevalence or prove causal object recognition.",
+    "No GPU workloads, model forwards, source edits, or large image/source cache reads were performed."
+  ],
+  "completed_at_utc": "2026-10-29T03:24:31.245756+00:00",
+  "previous_plan_sha256": "726a63bacc9ec87bcb71d94c689fbed84f5a001da74542a8554bb81cf880146e",
+  "plan_metadata_revision_reviewed_at_utc": "2026-10-29T03:24:31.219255+00:00",
+  "plan_metadata_revision_source_commit": "aaf5a2d19b702e5ad8fc51b37b3d05bf047a279b",
+  "revised_plan_cli_arguments_byte_for_byte_unchanged": true,
+  "revised_plan_guard_contracts": [
+    {
+      "name": "all_row_cuda_replay",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json",
+        "schema_version": "prediction_replay_v1",
+        "passed": true,
+        "complete": true,
+        "runs_count": 8,
+        "finite_fp32_raw_batches_per_run": 196
+      }
+    },
+    {
+      "name": "strict_eight_run_verification",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/eight-run-verification.json",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/eight-run-verification.json",
+        "passed": true,
+        "complete": true,
+        "completed_runs_verified": 8,
+        "expected_runs": 8
+      }
+    },
+    {
+      "name": "paired_matrix",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/ready-for-review.json",
+        "schema_version": "paired_preprocessing_ready_for_review_v1",
+        "passed": true,
+        "complete": true,
+        "ready_for_review": true,
+        "cells_count": 8,
+        "selected_checkpoint_hashes_join_both_strict_certificates": true
+      }
+    },
+    {
+      "name": "explanations_trained-crop_tested-crop",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
+    },
+    {
+      "name": "explanations_trained-crop_tested-full_frame",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
+    },
+    {
+      "name": "explanations_trained-full_frame_tested-crop",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
+    },
+    {
+      "name": "explanations_trained-full_frame_tested-full_frame",
+      "output_must_not_exist_before_invocation": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame",
+      "post_success_required": {
+        "artifact": "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/methods_and_equivalence.json",
+        "fixed_selected_indices_exactly": [
+          2,
+          1340,
+          129,
+          0,
+          732,
+          1,
+          3,
+          4
+        ],
+        "checkpoint_sha256_matches_exact_matrix_trained_domain_cell": true,
+        "prediction_csv_sha256_matches_exact_matrix_trained_and_tested_cell": true,
+        "saved_live_prediction_disagreements_on_examples_each_model": 0,
+        "rollout_max_logit_abs_error_at_most": 2e-05,
+        "source_identity_and_padding_geometry_pairs_checked_after_all_cells": true
+      }
+    }
+  ],
+  "parent_executor_implementation_requirement": {
+    "certified_by_this_review": false,
+    "must_enforce_all_declared_guards": true,
+    "must_compute_actual_reference_and_checkpoint_csv_sha_joins": true,
+    "must_not_treat_expected_boolean_fields_as_observed_receipts": true,
+    "stop_before_next_stage_on_any_failure": true,
+    "no_frozen_executable_edits_required": true
+  }
+}
