@@ -1,0 +1,25 @@
+{
+  "checked_at_utc": "2026-10-29T03:10:47.418665+00:00",
+  "host": "BuzzPC",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "quality_training_million_cnn_started": true,
+  "quality_training_million_vit_started": false,
+  "source_commit": "6093952e9fef4b79d263a3dead47f24b81c4739c",
+  "config_path": "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/config.json",
+  "config_sha256": "8f3d264fdafad25a28a66254b1cba40c098736965675fdd547a68ca09db64b36",
+  "approved_protocol_sha256": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+  "run_created_at_utc": "2026-10-29T03:09:06.537395+00:00",
+  "unique_frozen_training_images": 1000000,
+  "planned_optimizer_updates": 39070,
+  "epochs_recorded_at_snapshot": 0,
+  "gpu_telemetry_samples_at_snapshot": 50,
+  "maximum_gpu_percent_in_retained_samples": 97,
+  "latest_gpu_sample": {
+    "utc": "2026-10-29T03:10:47.414661+00:00",
+    "gpu_utilization_percent": 94,
+    "used_vram_mib": 6635,
+    "total_vram_mib": 16303
+  },
+  "scope": "Active genuine quality job after six smaller jobs, not discarded hardware profiling. Active telemetry/history are still growing; no completion or final quality claim."
+}
