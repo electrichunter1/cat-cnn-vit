@@ -1,0 +1,39 @@
+{
+  "created_at_utc": "2026-10-29T03:55:38.772427+00:00",
+  "schema_version": "portable_paired_metadata_v1",
+  "passed": true,
+  "source_ids": {
+    "portable_existing_path": "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/crop-source-identities.npy",
+    "sha256": "01d27eccba67757f5dc24c000d90751b7dc64ffe68ade8150b9538012028e215",
+    "shape": [
+      50000
+    ],
+    "dtype": "|S128",
+    "byte_identical_to_both_crop_and_fullframe_manifest_source_id_arrays": true
+  },
+  "copied_metadata": {
+    "validation-labels.npy": {
+      "original_path": "data/external/imagenet_fullframe/cache/validation-labels.npy",
+      "portable_path": "reports/fullframe_imagenet_20261028/portable-review-inputs/validation-labels.npy",
+      "bytes": 400128,
+      "sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "shape": [
+        50000
+      ],
+      "dtype": "int64"
+    },
+    "validation-source-dimensions.npy": {
+      "original_path": "data/external/imagenet_fullframe/cache/validation-source-dimensions.npy",
+      "portable_path": "reports/fullframe_imagenet_20261028/portable-review-inputs/validation-source-dimensions.npy",
+      "bytes": 400128,
+      "sha256": "1574b1ae790fd444176c1df2a22ed4ec9a7baa747a67e50aa92068fcadd34904",
+      "shape": [
+        50000,
+        2
+      ],
+      "dtype": "int32"
+    }
+  },
+  "matrix_sha256": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+  "scope": "Metadata only for both-computer filename/label/geometry and selected-artifact review. Existing published crop source-ID NPY is byte-identical to the full-frame source-ID NPY. Both-domain50000-label arrays are byte-identical to this portablecopy. This does not supply either full image cache or claim a Mac corpus scan/replay."
+}

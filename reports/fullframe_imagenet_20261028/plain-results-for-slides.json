@@ -1,0 +1,502 @@
+{
+  "created_at_utc": "2026-10-29T03:53:39.718204+00:00",
+  "schema_version": "fullframe_plain_results_for_slides_v1",
+  "external_final_review_status": "pending",
+  "main_plain_finding": "On the same full-frame test photos, retraining with full photos improves this CNN result; this ViT result is slightly lower. Preserving the whole photo does not guarantee higher accuracy.",
+  "primary_same_input_comparison": [
+    {
+      "model": "cnn",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 75.2964824120603,
+      "new_fullframe_training_BA_percent": 78.88643216080402,
+      "change_percentage_points": 3.58994974874372,
+      "previous_AUC": 0.8412290653266332,
+      "new_AUC": 0.8635163819095477
+    },
+    {
+      "model": "vit",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 70.6643216080402,
+      "new_fullframe_training_BA_percent": 69.81105527638191,
+      "change_percentage_points": -0.8532663316582898,
+      "previous_AUC": 0.7901262713567839,
+      "new_AUC": 0.7592258894472362
+    }
+  ],
+  "all_eight_matrix_cells": [
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "rows": 50000,
+      "balanced_accuracy_percent": 79.66633165829145,
+      "roc_auc": 0.8721460904522613,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          43647,
+          6103
+        ],
+        [
+          71,
+          179
+        ]
+      ],
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "metrics_sha256": "61535e85c3f3bef344255c4d888f3feb208d3c17083774b0706096f676f5470a"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "rows": 50000,
+      "balanced_accuracy_percent": 75.2964824120603,
+      "roc_auc": 0.8412290653266332,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          42682,
+          7068
+        ],
+        [
+          88,
+          162
+        ]
+      ],
+      "checkpoint_sha256": "1a814ace205883f4efad6adf2b748bc8e0965c13c9f4d39dbfcfb7cb72a45397",
+      "metrics_sha256": "e49f171bf8f386861bf962448c884ca5ed9ea653cb3f00bfae19e0d4fc316a69"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "rows": 50000,
+      "balanced_accuracy_percent": 77.91859296482411,
+      "roc_auc": 0.8555025125628141,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          41510,
+          8240
+        ],
+        [
+          69,
+          181
+        ]
+      ],
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "metrics_sha256": "d099e41786ba2080cb1f399ef20a6678dafc289d82b561f775466e1f1b6b7bbd"
+    },
+    {
+      "model": "cnn",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "rows": 50000,
+      "balanced_accuracy_percent": 78.88643216080402,
+      "roc_auc": 0.8635163819095477,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          38891,
+          10859
+        ],
+        [
+          51,
+          199
+        ]
+      ],
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "metrics_sha256": "35736d0e6dac7d9f561a46a94fe1e2d37147fe42269c6a6b4f99fe6d63665d15"
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "rows": 50000,
+      "balanced_accuracy_percent": 73.4643216080402,
+      "roc_auc": 0.8080492864321608,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          36282,
+          13468
+        ],
+        [
+          65,
+          185
+        ]
+      ],
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "metrics_sha256": "6f4a273f6170273a35563a33fce15dbd0af30c6761f73ddf9d487d692c0bddc4"
+    },
+    {
+      "model": "vit",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "rows": 50000,
+      "balanced_accuracy_percent": 70.6643216080402,
+      "roc_auc": 0.7901262713567839,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          38272,
+          11478
+        ],
+        [
+          89,
+          161
+        ]
+      ],
+      "checkpoint_sha256": "769f742a170358fab76eb36ff7b97710f06de27e42e4f6def360b4c4fd9b82d7",
+      "metrics_sha256": "6088ea1d46bc31bc822599c8577b6744f172966168ad00a4cfa2087e6becf0fd"
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "rows": 50000,
+      "balanced_accuracy_percent": 71.07839195979899,
+      "roc_auc": 0.7844269346733669,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          31321,
+          18429
+        ],
+        [
+          52,
+          198
+        ]
+      ],
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "metrics_sha256": "187b9854173096b88582cdd39901384d83c4ba67fbfd23a06b502c3521060075"
+    },
+    {
+      "model": "vit",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "rows": 50000,
+      "balanced_accuracy_percent": 69.81105527638191,
+      "roc_auc": 0.7592258894472362,
+      "confusion_matrix_notcat_cat_rows": [
+        [
+          33841,
+          15909
+        ],
+        [
+          71,
+          179
+        ]
+      ],
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "metrics_sha256": "dffb250c1015665603676c5d8744e8b05f8f03eaa8d0aae99a3678f3b2b60beb"
+    }
+  ],
+  "four_size_table_native_inputs": [
+    {
+      "unique_training_photos": 1000,
+      "cnn_old_cropped": {
+        "balanced500_BA_percent": 67.39999999999999,
+        "all50000_BA_percent": 65.95979899497488,
+        "selected_epoch": 13,
+        "result_sha256": "061e0c62b377fa34dff0afb50f0296c46de208bd6cccbb3e1a86060f6944f5f1"
+      },
+      "cnn_new_fullframe": {
+        "balanced500_BA_percent": 59.599999999999994,
+        "all50000_BA_percent": 61.53065326633166,
+        "selected_epoch": 13,
+        "result_sha256": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d"
+      },
+      "vit_old_cropped": {
+        "balanced500_BA_percent": 50.4,
+        "all50000_BA_percent": 50.417085427135675,
+        "selected_epoch": 38,
+        "result_sha256": "22254aa7bb707237ce17d9e474da6f49c20f852885c00cb0765d84913bce772c"
+      },
+      "vit_new_fullframe": {
+        "balanced500_BA_percent": 51.6,
+        "all50000_BA_percent": 51.15879396984925,
+        "selected_epoch": 25,
+        "result_sha256": "415339677eda56dc63bb52f2ea24a0cb4e490bc3154c398aa1909016876021bf"
+      }
+    },
+    {
+      "unique_training_photos": 10000,
+      "cnn_old_cropped": {
+        "balanced500_BA_percent": 68.8,
+        "all50000_BA_percent": 67.07738693467337,
+        "selected_epoch": 12,
+        "result_sha256": "af8a90e0c8d4958a18d98024c1fbe61097ce08d5a041f08f128e0362abc7c8eb"
+      },
+      "cnn_new_fullframe": {
+        "balanced500_BA_percent": 63.800000000000004,
+        "all50000_BA_percent": 63.90452261306533,
+        "selected_epoch": 12,
+        "result_sha256": "2c8cee3a2f4e5077cbc651328f292cf6de719e5502fbd0ae9a3946c103697b70"
+      },
+      "vit_old_cropped": {
+        "balanced500_BA_percent": 59.199999999999996,
+        "all50000_BA_percent": 61.88844221105527,
+        "selected_epoch": 11,
+        "result_sha256": "966838439f638569b5bdb470a77ecbbd9e4f98d5b1447b2e20256b0ddf3f882c"
+      },
+      "vit_new_fullframe": {
+        "balanced500_BA_percent": 58.8,
+        "all50000_BA_percent": 59.039195979899496,
+        "selected_epoch": 13,
+        "result_sha256": "117950efd64ee97e1dbbe9bd5f5f93f0ca9ab038ba060ec3e262805fabb358b4"
+      }
+    },
+    {
+      "unique_training_photos": 100000,
+      "cnn_old_cropped": {
+        "balanced500_BA_percent": 74.4,
+        "all50000_BA_percent": 75.12562814070351,
+        "selected_epoch": 3,
+        "result_sha256": "522d6512aec1c92d069cf55f6652798861c7d47380c92497f6ba0d599a594b0a"
+      },
+      "cnn_new_fullframe": {
+        "balanced500_BA_percent": 69.8,
+        "all50000_BA_percent": 72.75075376884422,
+        "selected_epoch": 7,
+        "result_sha256": "6cab66626d6c57903207ab94fc7961ea165d3884d4ea642107b0334c347af4a4"
+      },
+      "vit_old_cropped": {
+        "balanced500_BA_percent": 67.19999999999999,
+        "all50000_BA_percent": 66.89145728643216,
+        "selected_epoch": 9,
+        "result_sha256": "cc6675a911417bb0d012925091fbd1b7839d2f8b52486220656d31c5b2e6f0cb"
+      },
+      "vit_new_fullframe": {
+        "balanced500_BA_percent": 59.00000000000001,
+        "all50000_BA_percent": 61.152763819095476,
+        "selected_epoch": 9,
+        "result_sha256": "608e87ad1c7ced94e452ded2847fa68321b1b04f0e4d1b6dbad92babb7e59058"
+      }
+    },
+    {
+      "unique_training_photos": 1000000,
+      "cnn_old_cropped": {
+        "balanced500_BA_percent": 79.60000000000001,
+        "all50000_BA_percent": 79.66633165829145,
+        "selected_epoch": 6,
+        "result_sha256": "a93465a86ac578f021f503fb6cb1a1463f46a014cb069ecb65b967f49cdadf03"
+      },
+      "cnn_new_fullframe": {
+        "balanced500_BA_percent": 78.0,
+        "all50000_BA_percent": 78.88643216080402,
+        "selected_epoch": 7,
+        "result_sha256": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48"
+      },
+      "vit_old_cropped": {
+        "balanced500_BA_percent": 73.6,
+        "all50000_BA_percent": 73.4643216080402,
+        "selected_epoch": 10,
+        "result_sha256": "ca8dab2caf0911774cda753b0fad011686ada1ee95f13b79fb65c32b28aeb56f"
+      },
+      "vit_new_fullframe": {
+        "balanced500_BA_percent": 69.6,
+        "all50000_BA_percent": 69.81105527638191,
+        "selected_epoch": 9,
+        "result_sha256": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1"
+      }
+    }
+  ],
+  "table_caution": "Native old/new columns use cropped/full-frame test inputs respectively; use same-input matrix comparison for the quality-change graph. Balanced500 is the frozen headline subset; full50000 BA is the primary matched-input comparison.",
+  "fixed_prior_error_cases": [
+    {
+      "index": 2,
+      "source_label": 230,
+      "target": 0,
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "cnn_prediction": 1,
+      "cnn_cat_score": 0.9881306886672974,
+      "vit_prediction": 1,
+      "vit_cat_score": 0.888867974281311,
+      "source_identity": null,
+      "photo_geometry": null
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "target": 1,
+      "trained_on": "crop",
+      "tested_on": "crop",
+      "cnn_prediction": 0,
+      "cnn_cat_score": 0.0018547357758507133,
+      "vit_prediction": 0,
+      "vit_cat_score": 0.056832969188690186,
+      "source_identity": null,
+      "photo_geometry": null
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "target": 0,
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "cnn_prediction": 1,
+      "cnn_cat_score": 0.9225968718528748,
+      "vit_prediction": 1,
+      "vit_cat_score": 0.8686898946762085,
+      "source_identity": "ILSVRC2012_val_00000003_n02105855.JPEG",
+      "photo_geometry": {
+        "source_width": 500,
+        "source_height": 375,
+        "resized_width": 128,
+        "resized_height": 96,
+        "left": 0,
+        "top": 16,
+        "right": 0,
+        "bottom": 16,
+        "canvas_size": 128,
+        "source_box_xyxy": [
+          0,
+          0,
+          500,
+          375
+        ]
+      }
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "target": 1,
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "cnn_prediction": 0,
+      "cnn_cat_score": 0.005036909133195877,
+      "vit_prediction": 0,
+      "vit_cat_score": 0.1383238434791565,
+      "source_identity": "ILSVRC2012_val_00001341_n02123045.JPEG",
+      "photo_geometry": {
+        "source_width": 500,
+        "source_height": 375,
+        "resized_width": 128,
+        "resized_height": 96,
+        "left": 0,
+        "top": 16,
+        "right": 0,
+        "bottom": 16,
+        "canvas_size": 128,
+        "source_box_xyxy": [
+          0,
+          0,
+          500,
+          375
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "target": 0,
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "cnn_prediction": 1,
+      "cnn_cat_score": 0.9989860653877258,
+      "vit_prediction": 1,
+      "vit_cat_score": 0.8866954445838928,
+      "source_identity": null,
+      "photo_geometry": null
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "target": 1,
+      "trained_on": "full_frame",
+      "tested_on": "crop",
+      "cnn_prediction": 0,
+      "cnn_cat_score": 0.0018335039494559169,
+      "vit_prediction": 0,
+      "vit_cat_score": 0.2385243922472,
+      "source_identity": null,
+      "photo_geometry": null
+    },
+    {
+      "index": 2,
+      "source_label": 230,
+      "target": 0,
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "cnn_prediction": 1,
+      "cnn_cat_score": 0.9931724667549133,
+      "vit_prediction": 1,
+      "vit_cat_score": 0.8849593997001648,
+      "source_identity": "ILSVRC2012_val_00000003_n02105855.JPEG",
+      "photo_geometry": {
+        "source_width": 500,
+        "source_height": 375,
+        "resized_width": 128,
+        "resized_height": 96,
+        "left": 0,
+        "top": 16,
+        "right": 0,
+        "bottom": 16,
+        "canvas_size": 128,
+        "source_box_xyxy": [
+          0,
+          0,
+          500,
+          375
+        ]
+      }
+    },
+    {
+      "index": 1340,
+      "source_label": 281,
+      "target": 1,
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "cnn_prediction": 0,
+      "cnn_cat_score": 0.07954516261816025,
+      "vit_prediction": 0,
+      "vit_cat_score": 0.29962828755378723,
+      "source_identity": "ILSVRC2012_val_00001341_n02123045.JPEG",
+      "photo_geometry": {
+        "source_width": 500,
+        "source_height": 375,
+        "resized_width": 128,
+        "resized_height": 96,
+        "left": 0,
+        "top": 16,
+        "right": 0,
+        "bottom": 16,
+        "canvas_size": 128,
+        "source_box_xyxy": [
+          0,
+          0,
+          500,
+          375
+        ]
+      }
+    }
+  ],
+  "runtime": {
+    "actual_million_photo_training_epoch_profile_seconds": {
+      "cnn": 101.59354889999668,
+      "vit": 47.074060500002815
+    },
+    "actual_million_quality_job_total_seconds": {
+      "cnn": 1020.0974768000015,
+      "vit": 484.77440979999665
+    },
+    "scope": "Timing describes actual hardware work, not quality improvement or theoretical maximum. Total jobs include validation/saving/test; profile epochs exclude startup and profiler."
+  },
+  "test_scope": "50000 official ImageNet validation rows:250 domestic-cat primary labels281-285 and49750 other primary labels. Other labels are class negatives, not verified absence of cats.",
+  "limitations": [
+    "One seed42/single fixed recipe; results do not establish a universal CNN-versus-ViT ranking.",
+    "Full photos retain scene extent but128pixels and padding reduce object scale/detail; extreme aspect ratios have more padding.",
+    "Training membership matches old baseline, but framing/interpolation and canonical execution policy differ; this is not an isolated cropping-only causal experiment.",
+    "Exact cached-pixel deduplication was checked; near-duplicate detection was not performed. Official test duplicate correlation is disclosed.",
+    "Fixed8examples were selected from prior published errors/successes before corrected training; they are illustrative and do not estimate frequency.",
+    "Grad-CAM is positive cat-margin evidence; ViT rollout is class-agnostic attention. Occlusion is a perturbation diagnostic, probabilities uncalibrated, and bright regions do not prove semantic object recognition.",
+    "The discarded pilot internal-reserve overlap disclosure and all historical results are preserved."
+  ],
+  "artifact_sha256": {
+    "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "reports/fullframe_imagenet_20261028/eight-run-verification.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/ready-for-review.json": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
+    "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/matrix.json": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+    "reports/fullframe_imagenet_20261028/postrun-execution-receipt.json": "46e2d06c64deb0ab8fab813155b7dc4b8c00bb131602d7395c67127f219a2f26",
+    "reports/fullframe_imagenet_20261028/figures/github-desktop-windows-completed-runs.jpg": "5f9c53401d3c1c5c01a5527387ef0796d5fe68ad003523ea345437561934e6bc",
+    "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/methods_and_equivalence.json": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+    "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame/methods_and_equivalence.json": "c90815055cb8cf89cc49dcc78658f749708ede72c88816716888ba198e24b4e1",
+    "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-crop/methods_and_equivalence.json": "3517393a3ff0b7a5ca0919f09f58929b2e7c2b9f0cf564ca3732f7a334a36e5d",
+    "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/methods_and_equivalence.json": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082"
+  }
+}
