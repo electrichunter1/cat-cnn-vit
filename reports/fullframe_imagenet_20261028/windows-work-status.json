@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:13:48.893710+00:00",
+  "checked_at_utc": "2026-10-29T03:14:34.601206+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -232,5 +232,13 @@
     "million_image_cnn_started": true,
     "million_start_attestation": "million-training-start-attestation.json"
   },
-  "postrun_execution_plan": "postrun-execution-plan.json"
+  "postrun_execution_plan": "postrun-execution-plan.json",
+  "completed_quality_prefix_review": {
+    "path": "completed-prefix-training-review.json",
+    "sha256": "f0ffdcf392dc400a0198c7a42f6668fdb8460a91fd81780447d9939b868f945d",
+    "passed_available_six_run_checks": true,
+    "completed_runs_reviewed": 6,
+    "complete_eight_run_audit": false,
+    "actual_all_row_replay_pending": true
+  }
 }
