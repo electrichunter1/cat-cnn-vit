@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T04:52:50.544118+00:00",
+  "checked_at_utc": "2026-10-29T05:31:05.889158+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -137,7 +137,7 @@
       }
     }
   },
-  "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows.",
+  "final_deck_ownership": "Human transferred final native deck work to Windows. Windows finished the existing6slides and final export; Mac coordinator confirmed no further native writes and is independently verifying final synced artifact.",
   "all_row_replay_code": {
     "module": "evaluation.replay_imagenet_scale_results",
     "independent_review": "Focused raw-logit guard GO from independent Windows reviewer;33combinedCPUtests passed, including all11replay tests. Actual CUDA replay remains pending.",
@@ -365,5 +365,18 @@
   "final_deck_read_only_inspection": "final-deck-read-only-inspection.json",
   "slide_coordination_recovery": "slide-coordination-recovery.json",
   "slide_edit_owner": "Windows, explicitly requested by human: Finish the deck on Windows",
-  "slide_edit_ownership": "slide-edit-ownership.json"
+  "slide_edit_ownership": "slide-edit-ownership.json",
+  "windows_final_deck": {
+    "native_revision": "R352PRptosQuyA",
+    "receipt": "windows-final-deck-verification.json",
+    "package": "final_windows_slides",
+    "pdf_sha256": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+    "pdf_bytes": 736316,
+    "slides": 6,
+    "two_independent_final_native_reviews_passed": true,
+    "all_six_actual_final_pages_rendered_and_inspected": true,
+    "native_issue_checker_issues": 0,
+    "both_computer_final_artifact_verification": "Windows passed; waiting for Mac pull/hash/visual receipt",
+    "full_user_request_complete": false
+  }
 }

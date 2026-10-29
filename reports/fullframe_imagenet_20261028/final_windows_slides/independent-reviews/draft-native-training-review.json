@@ -1,0 +1,178 @@
+{
+  "schema_version": "actual_native_six_slide_training_draft_review_v1",
+  "reviewer": "/root/fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T05:24:36.656455+00:00",
+  "presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "revision_id": "qjtcbkrr-Z16Hg",
+  "passed": false,
+  "final_deck_approved": false,
+  "all6_actual_renders_visually_reviewed": true,
+  "native_snapshot_and_pdf_sha_verified": true,
+  "numerical_table_graph_runtime_and_diagnostic_values_pass": true,
+  "scientific_artifact_go_reopened": false,
+  "native_deck_modified": false,
+  "mandatory_findings": [
+    {
+      "priority": "P2",
+      "mandatory": true,
+      "slides": [
+        5,
+        6
+      ],
+      "topic": "Signed-occlusion legends",
+      "observation": "All four displayed diagnostic strips omit numeric delta-P(cat) legends. Independently normalized rows can have different symmetric signed ranges; the visible draft does not disclose this.",
+      "fix": "Use the audited external-legend strips unchanged and show that each row has its own scale. Preserve all five photo panels and numeric legend."
+    },
+    {
+      "priority": "P2",
+      "mandatory": true,
+      "slides": [
+        5,
+        6
+      ],
+      "topic": "Fair visible comparison",
+      "observation": "The top rows use crop-trained/crop-tested input while the bottom rows use full-frame-trained/full-frame-tested input. Notes disclose that both training and test representation change; visible Before/After captions do not clearly distinguish this from slide3’s matched full-input comparison.",
+      "fix": "Prefer crop-trained/full-frame-tested versus full-frame-trained/full-frame-tested rows, update scores, and state both rows use identical full-photo input. Alternatively explicitly mark a diagonal native-input comparison visibly; do not interpret map differences as checkpoint-only changes."
+    },
+    {
+      "priority": "P2",
+      "mandatory": true,
+      "slides": [
+        5,
+        6
+      ],
+      "topic": "Score semantics",
+      "observation": "Caption percentages are introduced only as CNN/ViT values, which can resemble accuracy or certainty. The draft footer says scores can mislead but does not explicitly identify uncalibrated P(cat).",
+      "fix": "Label them cat scores/P(cat), state they are uncalibrated, and retain class-agnostic rollout / masking cautions."
+    },
+    {
+      "priority": "P2",
+      "mandatory": true,
+      "slides": [
+        4
+      ],
+      "topic": "Precision denominator",
+      "observation": "Correct cat flags: CNN1.80%;ViT1.11% leaves the denominator implicit, near accuracy and recall measures.",
+      "fix": "State that1.80%/1.11% of each model’s cat flags match the primary cat labels. Values themselves are correct."
+    },
+    {
+      "priority": "P2",
+      "mandatory": true,
+      "slides": [
+        2,
+        3
+      ],
+      "topic": "Editable numerical evidence",
+      "observation": "The runtime chart and same-input quality chart are raster image objects; the native snapshot contains no editable quantitative bars/axes/data labels for either plot.",
+      "fix": "Replace numerical plots with editable native bars/text/axes derived from the measured values. Preserve screenshot and scientific map images as raster evidence.",
+      "requirement_source": "C:/Users/maxhu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1026.10807/skills/presentations/SKILL.md",
+      "requirement_quote": "Keep required tables, charts and diagrams editable."
+    }
+  ],
+  "optional_findings": [
+    {
+      "slides": [
+        5,
+        6
+      ],
+      "topic": "Notes reconstruction bound",
+      "observation": "Unqualified3.86e-8 bound differs from independent Windows reconstruction maximum4.015497284681757e-8.",
+      "fix": "Use below1e-7 or cite the particular Mac reconstruction; this does not change equivalence tolerance or result."
+    },
+    {
+      "slides": [
+        4
+      ],
+      "topic": "Primary labels",
+      "observation": "The subtitle says250cats; source labels identify250cat-class rows.",
+      "fix": "Prefer250cat labels for consistency with primary-class negative scope."
+    }
+  ],
+  "positive_checks": {
+    "native_table_shape": [
+      9,
+      7
+    ],
+    "native_table_cells_verified": 63,
+    "native_table_full50000_metrics_correct": true,
+    "sameinput_graph_scope_explicit1m_and50000": true,
+    "graph_BA_values_percent": {
+      "cnn": [
+        75.2964824120603,
+        78.88643216080402
+      ],
+      "vit": [
+        70.6643216080402,
+        69.81105527638191
+      ]
+    },
+    "runtime_images_per_second": [
+      {
+        "model": "cnn",
+        "images_per_second": 9843.144676285963,
+        "gpu_busy_percent": 97.0
+      },
+      {
+        "model": "vit",
+        "images_per_second": 21243.12178253542,
+        "gpu_busy_percent": 87.0
+      }
+    ],
+    "runtime_whole_job_minutes": {
+      "cnn": 17.00162461333336,
+      "vit": 8.07957349666661
+    },
+    "always_not_cat_baselines": {
+      "accuracy_percent": 99.5,
+      "balanced_accuracy_percent": 50
+    },
+    "fixed_error_indices": [
+      2,
+      1340
+    ],
+    "all_displayed_original_diagonal_scores_round_correctly": true,
+    "both_errors_remain_wrong": true,
+    "no_universal_architecture_or_localization_or_crop_only_causal_claim_observed": true,
+    "native_Georgia_teal_theme_and_readable_table_retained": true
+  },
+  "notes_specific_occlusion_checks": {
+    "cat_ViT_original_score": 0.29962828755378723,
+    "masked_body_tile_row3_col4_score": 0.40329399704933167,
+    "masked_desk_tile_row6_col6_score": 0.19232451915740967,
+    "dog_positive_CAM_padding_proxy_percent": 7.5719814,
+    "cat_positive_CAM_padding_proxy_percent": 7.8309355,
+    "dog_rollout_padding_mass_percent": 4.0099545,
+    "cat_rollout_padding_mass_percent": 2.8885949,
+    "method": "Pillow bilinear16to128positiveCAM sum proxy; stored8x8rollout pure-padding rows; signed masking from retained NPZ. No new forward."
+  },
+  "readability": "All six actual1200x675 exports visually inspected. No visible clipping/overflow. Main numerical table is legible; diagnostics need quantitative legends and visible scope/score semantics rather than smaller text.",
+  "scope": [
+    "Local retained native snapshot, all six actual PNGs/PDF, actual experiment artifacts and CPU-only numerical comparisons. No deck writes, source edits, model forwards or full corpus reads."
+  ],
+  "artifact_sha256": {
+    "work/windows-final-slides/raw-mac-draft-qjt.json": "a33d4a08f8bdf9211b8ced01b131befe7dcbb3a410156e2c56a48b047ca82e19",
+    "work/windows-final-slides/draft-qjt/presentation.pdf": "97b83ef42b009b26ddd934feed88568a682eea88728320daa80f5a5a9f29b05b",
+    "work/windows-final-slides/draft-qjt/slide-1.png": "374c5d85202e76dc7e7d51433f64fea077bb15ce64e5d7f4e23c00dc392193ef",
+    "work/windows-final-slides/draft-qjt/slide-2.png": "547aca772512f8108822947eb7e068644cd34369f107ca3d0802365edbee2ee2",
+    "work/windows-final-slides/draft-qjt/slide-3.png": "117f270a4880fc9435fce76d107051210cd3f408703a71cfd0340ce95b031199",
+    "work/windows-final-slides/draft-qjt/slide-4.png": "4aa41405879de95670e522061d0d204495f4cfeebcd2382e5fc19c8a92ceee07",
+    "work/windows-final-slides/draft-qjt/slide-5.png": "5cf795b04544c18d0b6ef2165a780df16b591b693d5b5ae5648cab00226cda03",
+    "work/windows-final-slides/draft-qjt/slide-6.png": "77a0f3dc6890bb2750261ddd5b123abeeac255cda94cbfbb3045fdba51c6ee62",
+    "reports/fullframe_imagenet_20261028/actual-million-runtime.json": "73c2a105c017161598eee7c7d417af89d0bee754ae1ceea2b93633cd8cb54b1c",
+    "reports/fullframe_imagenet_20261028/plain-results-for-slides.json": "11dde642d52f8178c4606a8d07564d5f662347c7b21ef674d02dbc76947211a5",
+    "reports/fullframe_imagenet_20261028/final-actual-training-review.json": "2de0f7551e568be8c0f488b40dcf1aca797f04a2655ca6ed4811ba6032db9040",
+    "reports/fullframe_imagenet_20261028/final-actual-spatial-review.json": "62493a488938c67f946d0317f7d720347c9f399bfb2a556f23e7929a8601446e",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/render-receipt.json": "47e0b7e9bbb386fc7dfad5ee712d25c1c7bf6897c59ac691290d71cd37fcfad3",
+    "reports/fullframe_imagenet_20261028/external-legend-figure-review.json": "19aab786b253add2e1b3d6f6493fc180207732e8cf6451e6f3832cbdf260cd92",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000_seed42/result.json": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000_seed42/result.json": "415339677eda56dc63bb52f2ea24a0cb4e490bc3154c398aa1909016876021bf",
+    "runs/imagenet_fullframe_scale_20261028/cnn_10000_seed42/result.json": "2c8cee3a2f4e5077cbc651328f292cf6de719e5502fbd0ae9a3946c103697b70",
+    "runs/imagenet_fullframe_scale_20261028/vit_10000_seed42/result.json": "117950efd64ee97e1dbbe9bd5f5f93f0ca9ab038ba060ec3e262805fabb358b4",
+    "runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42/result.json": "6cab66626d6c57903207ab94fc7961ea165d3884d4ea642107b0334c347af4a4",
+    "runs/imagenet_fullframe_scale_20261028/vit_100000_seed42/result.json": "608e87ad1c7ced94e452ded2847fa68321b1b04f0e4d1b6dbad92babb7e59058",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+    "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-crop/methods_and_equivalence.json": "ad3616a16e9557e77552427ddc911a47813bbb07578562c726ce72cafb897953",
+    "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/methods_and_equivalence.json": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082"
+  }
+}

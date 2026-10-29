@@ -1,0 +1,74 @@
+[
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Red: hiding a tile lowers P(cat); blue: raises it. Cyan: photo edges. Each row has its own scale.\nScores are uncalibrated; masking and padding can affect the maps.",
+        "matchCase": true
+      },
+      "replaceText": "Hide a tile: red lowers P(cat), blue raises it. Cyan: photo bounds. Row scales differ; scores uncalibrated.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Crop-trained · cat scores: CNN 92.3%; ViT 86.9%. Both call the dog “cat”.",
+        "matchCase": true
+      },
+      "replaceText": "Crop-trained · cat scores: CNN 92.3%, ViT 86.9%. Both wrong. ΔP(cat): ±0.162.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Full-photo-trained · cat scores: CNN 99.3%; ViT 88.5%. Both call the dog “cat”.",
+        "matchCase": true
+      },
+      "replaceText": "Full-photo-trained · cat scores: CNN 99.3%, ViT 88.5%. Both wrong. ΔP(cat): ±0.041.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Red: hiding a tile lowers P(cat); blue: raises it. Cyan: photo edges. Each row has its own scale.\nScores are uncalibrated; masking and padding can affect the maps.",
+        "matchCase": true
+      },
+      "replaceText": "Hide a tile: red lowers P(cat), blue raises it. Cyan: photo bounds. Row scales differ; scores uncalibrated.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Crop-trained · cat scores: CNN 0.5%; ViT 13.8%. Both miss the cat.",
+        "matchCase": true
+      },
+      "replaceText": "Crop-trained · cat scores: CNN 0.5%, ViT 13.8%. Both wrong. ΔP(cat): ±0.053.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Full-photo-trained · cat scores: CNN 8.0%; ViT 30.0%. Both miss the cat.",
+        "matchCase": true
+      },
+      "replaceText": "Full-photo-trained · cat scores: CNN 8.0%, ViT 30.0%. Both wrong. ΔP(cat): ±0.107.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  }
+]

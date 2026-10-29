@@ -1,0 +1,66 @@
+[
+  {
+    "slide_id": "audit_20261028_3",
+    "object_id": "win_final_maps_2_crop",
+    "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case1.png",
+    "sha256": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c",
+    "intrinsic": [
+      3456,
+      640
+    ],
+    "display_pt": [
+      55.0,
+      114.0,
+      590.0,
+      109.25925925925925
+    ]
+  },
+  {
+    "slide_id": "audit_20261028_3",
+    "object_id": "win_final_maps_2_full_frame",
+    "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case1.png",
+    "sha256": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10",
+    "intrinsic": [
+      3456,
+      640
+    ],
+    "display_pt": [
+      55.0,
+      250.0,
+      590.0,
+      109.25925925925925
+    ]
+  },
+  {
+    "slide_id": "fullframe_catcase",
+    "object_id": "win_final_maps_1340_crop",
+    "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case2.png",
+    "sha256": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db",
+    "intrinsic": [
+      3456,
+      640
+    ],
+    "display_pt": [
+      55.0,
+      114.0,
+      590.0,
+      109.25925925925925
+    ]
+  },
+  {
+    "slide_id": "fullframe_catcase",
+    "object_id": "win_final_maps_1340_full_frame",
+    "path": "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case2.png",
+    "sha256": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b",
+    "intrinsic": [
+      3456,
+      640
+    ],
+    "display_pt": [
+      55.0,
+      250.0,
+      590.0,
+      109.25925925925925
+    ]
+  }
+]

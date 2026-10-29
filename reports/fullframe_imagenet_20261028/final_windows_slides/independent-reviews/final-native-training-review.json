@@ -1,0 +1,292 @@
+{
+  "schema_version": "final_native_six_slide_training_review_v1",
+  "reviewer": "/root/fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T05:30:38.736572+00:00",
+  "passed": true,
+  "final_native_review_go": true,
+  "ready_for_delivery": true,
+  "final_deck_approved_by_this_review": true,
+  "scope_of_GO": "Exact six-slide native revision R352PRptosQuyA and its hash-bound final-v2 PDF/export. Root still coordinates delivery and other reviewer decisions.",
+  "presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "revision_id": "R352PRptosQuyA",
+  "native_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit",
+  "slide_count": 6,
+  "pdf_sha256": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+  "pdf_bytes": 736316,
+  "native_raw_sha256": "aa89402491f5a1747d4fdab3f554d5c6f37c76a99d96ed6517a4a7c10f251886",
+  "reviewed_native_request_sha256": "8aabe0dc8a10aa936466e0521c79c5b86fcc28770cb99ad0ad1f78f1093a4336",
+  "reviewed_final_six_text_repair_sha256": "3e03a6a8e841579eb5e6358c36a7e21909f34b812726406e0bf2304965897e2d",
+  "native_deck_modified_by_reviewer": false,
+  "source_or_scientific_producer_artifacts_modified": false,
+  "all6_actual_slides_visually_reviewed": true,
+  "all_reviewed_draft_findings_resolved": true,
+  "checks": {
+    "frozen132_source_hashes_match": true,
+    "prior_independent_actual_eight_run_replay_matrix_map_review_bound": true,
+    "exact193_request_plus6_text_delta_readback": true,
+    "native6_editable_bar_objects_present": [
+      "win_final_speed_cnn",
+      "win_final_speed_vit",
+      "win_final_ba_cnn_old",
+      "win_final_ba_cnn_new",
+      "win_final_ba_vit_old",
+      "win_final_ba_vit_new"
+    ],
+    "all_bar_values_labels_geometry_match_measured_data": true,
+    "maximum_API_geometry_rounding_difference_pt": 0.009831836347117928,
+    "native9by7_table_including_all_styles_unchanged": true,
+    "all63_table_values_match_actual_full50000_results": true,
+    "same_input_quality_graph_four_selected1m_checkpoints_same50000_fullframe_inputs": true,
+    "precision_denominator_correct_and_explicit": true,
+    "all4_diagnostic_rows_same_fullframe_inputs": true,
+    "all8_diagnostic_cat_scores_match_actual_metadata": true,
+    "all4_native_signed_ranges_match_actual_arrays": true,
+    "four_map_source_asset_sha256_verified": true,
+    "map_images_intrinsic_ratio_5_4_preserved": true,
+    "map_images_uncropped": true,
+    "framing_and_genuine_GitHub_capture_unchanged": true,
+    "speaker_notes_exact_UTF16_readback": true,
+    "obsolete_crop_crop_notes_removed": true,
+    "reconstruction_bound_below1e7": true,
+    "source_filenames_checkpoint_selection_geometry_and_attention_semantics_bound_to_actual_reviews": true,
+    "zero_automated_output_issues": true
+  },
+  "actual_map_assets": [
+    {
+      "slide_id": "audit_20261028_3",
+      "object_id": "win_final_maps_2_crop",
+      "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-crop_tested-full_frame_case1.png",
+      "sha256": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c",
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        114.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "slide_id": "audit_20261028_3",
+      "object_id": "win_final_maps_2_full_frame",
+      "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-full_frame_tested-full_frame_case1.png",
+      "sha256": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10",
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        250.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "slide_id": "fullframe_catcase",
+      "object_id": "win_final_maps_1340_crop",
+      "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-crop_tested-full_frame_case2.png",
+      "sha256": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db",
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        114.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "slide_id": "fullframe_catcase",
+      "object_id": "win_final_maps_1340_full_frame",
+      "path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-full_frame_tested-full_frame_case2.png",
+      "sha256": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b",
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        250.0,
+        590.0,
+        109.25925925925925
+      ]
+    }
+  ],
+  "actual_occlusion_ranges": [
+    {
+      "index": 2,
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "exact_shared_symmetric_range": 0.16178202629089355,
+      "visible_rounded_range": "0.162",
+      "npz_sha256": "11319d4ab62e7b2bd7010fb6f45196d672cd90edec895e95c1cf512c7fea204f"
+    },
+    {
+      "index": 2,
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "exact_shared_symmetric_range": 0.04091823101043701,
+      "visible_rounded_range": "0.041",
+      "npz_sha256": "8c5c5d51b31d1293749abfa881362094e522026161469d241db4a0e860da628c"
+    },
+    {
+      "index": 1340,
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "exact_shared_symmetric_range": 0.05302223563194275,
+      "visible_rounded_range": "0.053",
+      "npz_sha256": "67637c3e9b50d1c90ae139276a6a4fe21cd888ad5433f56d87a69e87a20da5e7"
+    },
+    {
+      "index": 1340,
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "exact_shared_symmetric_range": 0.10730376839637756,
+      "visible_rounded_range": "0.107",
+      "npz_sha256": "7cfca84efce4485383eec7453947742aa8c0a94457d3fd33fc33e5a9f2d18627"
+    }
+  ],
+  "actual_scientific_summary": {
+    "same_fullframe_test_BA_percent": {
+      "cnn": [
+        75.2964824120603,
+        78.88643216080402
+      ],
+      "vit": [
+        70.6643216080402,
+        69.81105527638191
+      ]
+    },
+    "change_percentage_points": {
+      "cnn": 3.58994974874372,
+      "vit": -0.8532663316582898
+    },
+    "natural_test_rows": 50000,
+    "primary_cat_labels": 250,
+    "other_primary_labels": 49750,
+    "cat_flag_precision_percent_at1m": {
+      "cnn": 1.7996020980285767,
+      "vit": 1.1126305320735952
+    },
+    "fixed_error_indices": [
+      2,
+      1340
+    ],
+    "both_models_still_wrong": true,
+    "fullmillion_profile_training_images_per_second": {
+      "cnn": 9843.144676285963,
+      "vit": 21243.12178253542
+    },
+    "profile_median_sampled_GPU_busy_percent": {
+      "cnn": 97,
+      "vit": 87
+    }
+  },
+  "visual_and_PDF_checks": {
+    "pages": 6,
+    "page_size_pt": [
+      720,
+      405
+    ],
+    "render_dimensions_px": [
+      1200,
+      675
+    ],
+    "pages1to4_byte_identical_to_all4_previously_visually_inspected_exports": true,
+    "pages5to6_freshly_visually_inspected": true,
+    "all_required_legends_native_ranges_uncalibrated_caveats_visible": true,
+    "no_visible_text_or_evidence_clipping": true,
+    "PDF_parsed_independently_with": "bundled pdfplumber/pypdf",
+    "diagnostic_bottom_most_text_coordinate_pt": 399.0980070211358,
+    "diagnostic_PDF_characters_outside_page": 0,
+    "diagnostic_minimum_bottom_text_margin_pt": 5.9019929788642,
+    "actual_fullfooter_text_found_in_each_diagnostic_PDF_page": true
+  },
+  "PDF_map_export_pixel_correspondence": {
+    "original_immutable_PNG_size": [
+      3456,
+      640
+    ],
+    "PDF_export_image_size": [
+      2048,
+      379
+    ],
+    "PDF_export_encoding": "JPEG; Google Slides export resampled/reencoded these assets",
+    "exact_exported_pixel_or_byte_identity_claimed": false,
+    "method": "Compared each of four decoded PDF images to every immutable source PNG after Lanczos resize; correct source was uniquely the closest in all four cases, additionally checked visual panels/geometry and native object readback.",
+    "mean_absolute_RGB_errors_correct_source": [
+      2.883101517837511,
+      2.8036628394349163,
+      3.1991225538698327,
+      3.1896991981365437
+    ],
+    "best_incorrect_source_mean_absolute_RGB_errors": [
+      11.141795243101363,
+      11.210084618238787,
+      13.757106918563105,
+      13.749440001099384
+    ]
+  },
+  "findings": [],
+  "nonblocking_observations": [
+    "Embedded graphic colorbar tick text remains small, but its complete quantitative signed range is now repeated in readable native caption text for every row.",
+    "The native table subtitle uses the ordinary shorthand250cats; notes, precision caption and scientific records explicitly define primary-class labels and the limits of negative labels."
+  ],
+  "interpretation_limits": [
+    "One seed42 and one fixed small-model recipe; no universal CNN/ViT ranking or guaranteed improvement claim. CNN improves3.59 balanced-accuracy points and ViT declines0.85 on the same full-frame test basis.",
+    "Framing/detail/resampling/padding and canonical arithmetic differ between old and corrected pipelines; this is not an isolated cropping-only causal experiment. Larger training sizes also receive more optimizer updates.",
+    "Fixed diagnostic cases are illustrative prior failures, not a behavior-frequency sample; both remain wrong. Positive cat-margin Grad-CAM and class-agnostic attention rollout do not establish semantic recognition, object localization, complete causal attribution or calibration.",
+    "Softmax P(cat) scores are uncalibrated; masking and padding can affect map responses. Row scales differ, and signed range labels use probability units rather than percentage points.",
+    "No new training, model forwards, GPU tasks, whole-image-cache rereads or raw-payload hashes were performed for this presentation review. Full scientific corpus and replay provenance rests on the separately hash-bound independent actual reviews.",
+    "Local native snapshot/readback and exported PDF/PNGs were inspected; this reviewer did not operate a live Slides editor or PowerPoint. No human audience acceptance is inferred."
+  ],
+  "artifact_sha256": {
+    "work/windows-final-slides/final-v2/raw-output.json": "aa89402491f5a1747d4fdab3f554d5c6f37c76a99d96ed6517a4a7c10f251886",
+    "work/windows-final-slides/final-v2/presentation.pdf": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+    "work/windows-final-slides/final-v2/output-issues.json": "33670df3efe7219e632ded0e825e1dc987b794396ca76575773e1ebaabaf0b02",
+    "work/windows-final-slides/final-v2/slide-1.png": "b5200db4e691626fd3e4048f1a0da1a17784139f07b8d9661901dd0eddc40943",
+    "work/windows-final-slides/final-v2/slide-2.png": "0401e6a3c52b0b49dcc1bf322919910adb54e3390214aa0ae4d445e63f37b2d1",
+    "work/windows-final-slides/final-v2/slide-3.png": "98b0e27de5f4c7b48278e38fafe688883e12a476f5960ddf4195f2222f50b918",
+    "work/windows-final-slides/final-v2/slide-4.png": "35cb69bb56fbae687155687f98fb311d5407f96911222411dec66682e1264764",
+    "work/windows-final-slides/final-v2/slide-5.png": "dad19508e514c7ed9259af6ebfd68bd3c594127927aabfe24f2dba6cc7a597e3",
+    "work/windows-final-slides/final-v2/slide-6.png": "cc7efb31e81fea68db273976143b388714509a50c6e2dea4c180a6527d3a347a",
+    "work/windows-final-slides/raw-mac-draft-qjt.json": "a33d4a08f8bdf9211b8ced01b131befe7dcbb3a410156e2c56a48b047ca82e19",
+    "work/windows-final-slides/final-repair-requests.json": "8aabe0dc8a10aa936466e0521c79c5b86fcc28770cb99ad0ad1f78f1093a4336",
+    "work/windows-final-slides/final-repair-image-jobs.json": "fd796d11b434bfa1f877c04e97474f818a8933fdecb4026edfcf3c2674c735cb",
+    "work/windows-final-slides/final-repair-data.json": "20ab66af0a70ed9e08f4876b796e33e6baaf97d2e676623d68bf5fefa1366be3",
+    "work/windows-final-slides/final-footer-and-range-repairs.json": "3e03a6a8e841579eb5e6358c36a7e21909f34b812726406e0bf2304965897e2d",
+    "work/windows-final-slides/draft-native-training-review.json": "f88e129b42c9a7904a870a3d49ef05a77e1fbb6e0fdf3173f8531003b15b6c9b",
+    "work/windows-final-slides/final-repair-plan-training-review.json": "ff58eca3574a5e5f71761267675b737a6fb6b9e380018ba54131b4e2fa7156c6",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case1.png": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case1.png": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-crop_tested-full_frame_case2.png": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/trained-full_frame_tested-full_frame_case2.png": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b",
+    "reports/fullframe_imagenet_20261028/approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "reports/fullframe_imagenet_20261028/prelaunch-go.json": "e0b5e657f9adef207be87985f3089dab44973dc8aeda1dc8b6080c4daa1475e9",
+    "reports/fullframe_imagenet_20261028/postrun-execution-receipt.json": "46e2d06c64deb0ab8fab813155b7dc4b8c00bb131602d7395c67127f219a2f26",
+    "reports/fullframe_imagenet_20261028/eight-run-verification.json": "88960dc24b2f0e5ce81219d968bf64fa037e9d31eaed12c0bd689f69adc6f663",
+    "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d",
+    "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/matrix.json": "03c3e763ec59eefdc1c1e202260e53d2dee9495b7a4179b1755b61edc63a2f0b",
+    "reports/fullframe_imagenet_20261028/paired-preprocessing-matrix/ready-for-review.json": "01dd508a7e64b69967f1529b94e7e78790856f2b5244532a1c784ec284de112c",
+    "reports/fullframe_imagenet_20261028/plain-results-for-slides.json": "11dde642d52f8178c4606a8d07564d5f662347c7b21ef674d02dbc76947211a5",
+    "reports/fullframe_imagenet_20261028/final-actual-training-review.json": "2de0f7551e568be8c0f488b40dcf1aca797f04a2655ca6ed4811ba6032db9040",
+    "reports/fullframe_imagenet_20261028/final-actual-spatial-review.json": "62493a488938c67f946d0317f7d720347c9f399bfb2a556f23e7929a8601446e",
+    "reports/fullframe_imagenet_20261028/figures/external-legend-controls/render-receipt.json": "47e0b7e9bbb386fc7dfad5ee712d25c1c7bf6897c59ac691290d71cd37fcfad3",
+    "reports/fullframe_imagenet_20261028/external-legend-figure-review.json": "19aab786b253add2e1b3d6f6493fc180207732e8cf6451e6f3832cbdf260cd92",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000_seed42/result.json": "fa9f59fada4fb53a906b82e69fbf056b5fbae840a30571053710eb2d2a05024d",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000_seed42/result.json": "415339677eda56dc63bb52f2ea24a0cb4e490bc3154c398aa1909016876021bf",
+    "runs/imagenet_fullframe_scale_20261028/cnn_10000_seed42/result.json": "2c8cee3a2f4e5077cbc651328f292cf6de719e5502fbd0ae9a3946c103697b70",
+    "runs/imagenet_fullframe_scale_20261028/vit_10000_seed42/result.json": "117950efd64ee97e1dbbe9bd5f5f93f0ca9ab038ba060ec3e262805fabb358b4",
+    "runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42/result.json": "6cab66626d6c57903207ab94fc7961ea165d3884d4ea642107b0334c347af4a4",
+    "runs/imagenet_fullframe_scale_20261028/vit_100000_seed42/result.json": "608e87ad1c7ced94e452ded2847fa68321b1b04f0e4d1b6dbad92babb7e59058",
+    "runs/imagenet_fullframe_scale_20261028/cnn_1000000_seed42/result.json": "4cc955a49df2c93b7b1c597cd6c983a5d1775bd35c28276fa18445d649ce6b48",
+    "runs/imagenet_fullframe_scale_20261028/vit_1000000_seed42/result.json": "5aa9b79b4bfeabc8f961bf936194e150d256427967b83b62ad8034eb2447f1b1",
+    "reports/fullframe_imagenet_20261028/explanations_trained-crop_tested-full_frame/methods_and_equivalence.json": "c90815055cb8cf89cc49dcc78658f749708ede72c88816716888ba198e24b4e1",
+    "reports/fullframe_imagenet_20261028/explanations_trained-full_frame_tested-full_frame/methods_and_equivalence.json": "832dafd53058cfd74eb24c9aa6eeccf2bcb931b896c7f1b87e29efd30ab57082"
+  }
+}

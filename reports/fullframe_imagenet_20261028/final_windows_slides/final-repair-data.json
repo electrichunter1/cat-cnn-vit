@@ -1,0 +1,70 @@
+{
+  "runtime": [
+    {
+      "model": "cnn",
+      "images_per_second": 9843.144676285963,
+      "gpu_busy_percent": 97.0
+    },
+    {
+      "model": "vit",
+      "images_per_second": 21243.12178253542,
+      "gpu_busy_percent": 87.0
+    }
+  ],
+  "quality": [
+    {
+      "model": "cnn",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 75.2964824120603,
+      "new_fullframe_training_BA_percent": 78.88643216080402,
+      "change_percentage_points": 3.58994974874372,
+      "previous_AUC": 0.8412290653266332,
+      "new_AUC": 0.8635163819095477
+    },
+    {
+      "model": "vit",
+      "test_input": "same50000 full-frame padded photos",
+      "previous_cropped_training_BA_percent": 70.6643216080402,
+      "new_fullframe_training_BA_percent": 69.81105527638191,
+      "change_percentage_points": -0.8532663316582898,
+      "previous_AUC": 0.7901262713567839,
+      "new_AUC": 0.7592258894472362
+    }
+  ],
+  "2": [
+    {
+      "training": "crop",
+      "input": "full_frame",
+      "index": 2,
+      "cnn_cat_score": 0.9225968718528748,
+      "vit_cat_score": 0.8686898946762085,
+      "asset": "reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-crop_tested-full_frame_case1.png"
+    },
+    {
+      "training": "full_frame",
+      "input": "full_frame",
+      "index": 2,
+      "cnn_cat_score": 0.9931724667549133,
+      "vit_cat_score": 0.8849593997001648,
+      "asset": "reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-full_frame_tested-full_frame_case1.png"
+    }
+  ],
+  "1340": [
+    {
+      "training": "crop",
+      "input": "full_frame",
+      "index": 1340,
+      "cnn_cat_score": 0.005036909133195877,
+      "vit_cat_score": 0.1383238434791565,
+      "asset": "reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-crop_tested-full_frame_case2.png"
+    },
+    {
+      "training": "full_frame",
+      "input": "full_frame",
+      "index": 1340,
+      "cnn_cat_score": 0.07954516261816025,
+      "vit_cat_score": 0.29962828755378723,
+      "asset": "reports\\fullframe_imagenet_20261028\\figures\\external-legend-controls\\trained-full_frame_tested-full_frame_case2.png"
+    }
+  ]
+}

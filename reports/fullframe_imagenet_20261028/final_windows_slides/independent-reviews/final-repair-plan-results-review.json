@@ -1,0 +1,209 @@
+{
+  "schema_version": "windows_final_repair_plan_results_review_v1",
+  "reviewed_at_utc": "2026-10-29T05:25:15.727485+00:00",
+  "passed": true,
+  "repair_plan_go": true,
+  "final_deck_approved": false,
+  "ready_for_publication": false,
+  "scope": "Bounded independent review of latest193request/4image Windows repair payload against actual qjt native snapshot. Repairs are not yet executed or rendered. No deck, producer, source or artifact changes by reviewer.",
+  "presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "source_revision_id": "qjtcbkrr-Z16Hg",
+  "input_sha256": {
+    "raw-mac-draft-qjt.json": "a33d4a08f8bdf9211b8ced01b131befe7dcbb3a410156e2c56a48b047ca82e19",
+    "build_final_repairs.py": "52462d5b5629e0b9d92bcf231102c27afd8389ccfe8b5188c14ed070e18dea55",
+    "final-repair-requests.json": "8aabe0dc8a10aa936466e0521c79c5b86fcc28770cb99ad0ad1f78f1093a4336",
+    "final-repair-image-jobs.json": "fd796d11b434bfa1f877c04e97474f818a8933fdecb4026edfcf3c2674c735cb",
+    "final-repair-data.json": "20ab66af0a70ed9e08f4876b796e33e6baaf97d2e676623d68bf5fefa1366be3",
+    "draft-native-results-review.json": "05fd01bf647899d1b65631ffb9091ad50676c8dc173e20e1519ba505e9c717c9"
+  },
+  "official_api_schema": {
+    "source": "https://slides.googleapis.com/$discovery/rest?version=v1",
+    "schema_bytes_sha256": "12cb1c974833cfc13c136e61ac11145fdc2ff4244e9f45eba988ec9daab9fcbb",
+    "all_193_native_and4_image_requests_validated": true
+  },
+  "checks": {
+    "ordered_request_IDs_unique_text_matches_and_native_types_valid": true,
+    "native_request_count": 193,
+    "image_upload_jobs": 4,
+    "exact_six_old_raster_objects_removed": [
+      "fullframe_workflow_scale_vit64tiles",
+      "fullframe_comparison_scale_input128",
+      "audit_20261028_3_scaling_chart",
+      "scale_heatmap_second",
+      "fullframe_catcase_audit_20261028_3_scaling_chart",
+      "fullframe_catcase_scale_heatmap_second"
+    ],
+    "six_native_editable_data_bars": true,
+    "runtime_medians_and_GPU_busy_values_exact": [
+      {
+        "model": "cnn",
+        "images_per_second": 9843.144676285963,
+        "gpu_busy_percent": 97.0,
+        "native_bar_height_pt": 70.87064166925893
+      },
+      {
+        "model": "vit",
+        "images_per_second": 21243.12178253542,
+        "gpu_busy_percent": 87.0,
+        "native_bar_height_pt": 152.95047683425503
+      }
+    ],
+    "quality_graph_data_and_native_geometry_exact": [
+      {
+        "model": "cnn",
+        "test_input": "same50000 full-frame padded photos",
+        "previous_cropped_training_BA_percent": 75.2964824120603,
+        "new_fullframe_training_BA_percent": 78.88643216080402,
+        "change_percentage_points": 3.58994974874372,
+        "previous_AUC": 0.8412290653266332,
+        "new_AUC": 0.8635163819095477
+      },
+      {
+        "model": "vit",
+        "test_input": "same50000 full-frame padded photos",
+        "previous_cropped_training_BA_percent": 70.6643216080402,
+        "new_fullframe_training_BA_percent": 69.81105527638191,
+        "change_percentage_points": -0.8532663316582898,
+        "previous_AUC": 0.7901262713567839,
+        "new_AUC": 0.7592258894472362
+      }
+    ],
+    "all_63_existing_table_values_untouched": true,
+    "framing_and_genuine_screenshot_image_objects_untouched": true,
+    "framing_visible_illustrative_qualifier_added": true,
+    "all_four_matched_input_map_checkpoint_CSV_NPZ_asset_score_joins_exact": true,
+    "external_legends_and_row_scale_uncalibrated_disclosures": true,
+    "notes_exact_UTF16_edits": [
+      {
+        "slide_id": "audit_20261028_3",
+        "only_exact_scope_and_bound_replacements": true,
+        "UTF16_range_splicing_verified": true
+      },
+      {
+        "slide_id": "fullframe_catcase",
+        "only_exact_scope_and_bound_replacements": true,
+        "UTF16_range_splicing_verified": true
+      }
+    ],
+    "original_132_executable_hashes_unchanged": true
+  },
+  "map_media": [
+    {
+      "object_id": "win_final_maps_2_crop",
+      "slide_id": "audit_20261028_3",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 2,
+      "asset_sha256": "29a601bca69b7fd2bc174cb08e0d59f91fa98b91fae64d1d5bf37852c9bd936c",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "numeric_signed_occlusion_limit": 0.16178202629089355,
+      "scores": [
+        0.9225968718528748,
+        0.8686898946762085
+      ],
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        114.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "object_id": "win_final_maps_2_full_frame",
+      "slide_id": "audit_20261028_3",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 2,
+      "asset_sha256": "55df8c858bbf8045fbcbcbf0f588118e5f76696bcec808216bb6c51f0d142f10",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "numeric_signed_occlusion_limit": 0.04091823101043701,
+      "scores": [
+        0.9931724667549133,
+        0.8849593997001648
+      ],
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        250.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "object_id": "win_final_maps_1340_crop",
+      "slide_id": "fullframe_catcase",
+      "trained_on": "crop",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "asset_sha256": "b7a603ba87560bcf455c91fc4128f96e6550dd737818789f8e6ada7630d1f8db",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "numeric_signed_occlusion_limit": 0.05302223563194275,
+      "scores": [
+        0.005036909133195877,
+        0.1383238434791565
+      ],
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        114.0,
+        590.0,
+        109.25925925925925
+      ]
+    },
+    {
+      "object_id": "win_final_maps_1340_full_frame",
+      "slide_id": "fullframe_catcase",
+      "trained_on": "full_frame",
+      "tested_on": "full_frame",
+      "index": 1340,
+      "asset_sha256": "bb6441a346722e9afc4df99a0518cab63bbb84807df39f43f3ebe055b5ff652b",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "numeric_signed_occlusion_limit": 0.10730376839637756,
+      "scores": [
+        0.07954516261816025,
+        0.29962828755378723
+      ],
+      "intrinsic": [
+        3456,
+        640
+      ],
+      "display_pt": [
+        55.0,
+        250.0,
+        590.0,
+        109.25925925925925
+      ]
+    }
+  ],
+  "closed_draft_findings": [
+    "Both data charts become native editable bars/axes/labels with actual values.",
+    "Map rows now share identical full-frame test pixels for both training versions, with corrected score captions and corresponding scientific notes.",
+    "Audited numeric external legends are retained without changing any figure bytes; per-row scales and uncalibrated scores are visible.",
+    "The450×342framing example is explicitly illustrative; pixel equality with canonical model input is not claimed by this review.",
+    "Stored-rollout reconstruction bound corrected to below1e-7."
+  ],
+  "findings": [],
+  "execution_conditions": [
+    "Confirm exclusive Windows writer and fresh source revision before applying; use requiredRevisionId so concurrent changes fail cleanly.",
+    "Apply the193raw structured requests once. Upload each of4local images using its absolute path in image_uris and the matching local placeholder URL.",
+    "After mutations, read back all6actual slides, verify no plot rasters remain and all table/source/map joins still hold; render every actual final slide and perform visual QA.",
+    "External numeric legends are small when fitted at590pt total width; inspect actual final-render legibility before publication.",
+    "Preserve the separate progress snapshot and original scientific artifacts."
+  ],
+  "limits": [
+    "Plan GO permits executing this reviewed repair payload; it does not approve final slide layout or publication.",
+    "Native bars and labels are independently editable shapes, not linked chart-data objects.",
+    "All original source-code files are unchanged; scientific data and model forward calculations were not rerun.",
+    "Speaker notes preserve detailed scientific provenance; adding direct repository proof/source URLs would make verification easier but is not validated by this payload."
+  ]
+}

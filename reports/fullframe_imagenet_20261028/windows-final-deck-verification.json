@@ -1,0 +1,18 @@
+{
+  "schema_version": "windows_final_slides_ready_v1",
+  "created_at_utc": "2026-10-29T05:31:05.825657+00:00",
+  "windows_final_native_review_go": true,
+  "native_presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "native_revision": "R352PRptosQuyA",
+  "final_package": "reports/fullframe_imagenet_20261028/final_windows_slides",
+  "final_pdf": "reports/fullframe_imagenet_20261028/final_windows_slides/Full-Photo-Six-Slides.pdf",
+  "pdf_sha256": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+  "pdf_bytes": 736316,
+  "slides": 6,
+  "files_manifest_sha256": "4070ee9227193ac39daa7c57f066a3547b3eb75d0b51d101916e454f47c3f8f4",
+  "verification_sha256": "c928c1d1a92610a386d47273c512d6f9843c095b45be42745d4dfae17a87c33c",
+  "both_independent_final_reviews_passed": true,
+  "full_user_request_complete": false,
+  "mac_verification_required": "Pull this exact commit and verify current PDF736316bytes/SHAcd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1,6pages, package manifest and unchanged scientific results. Publish a hash-bound Mac receipt in repository. No native writes needed. Retain historical6c72b10package and separate progress snapshot.",
+  "original_windows_automation": "finish-full-frame-windows-gpu-experiment"
+}

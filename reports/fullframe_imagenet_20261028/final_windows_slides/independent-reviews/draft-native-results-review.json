@@ -1,0 +1,398 @@
+{
+  "schema_version": "native_draft_results_review_v1",
+  "reviewed_at_utc": "2026-10-29T05:22:53.973819+00:00",
+  "passed": false,
+  "ready_for_publication": false,
+  "final_deck_approved": false,
+  "scope": "Actual populated six-slide qjt native snapshot and all six Windows PNG renders; supersedes stale offline395-request audit. No deck/source edits, model/GPU work or full data reads.",
+  "presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "native_revision_id": "qjtcbkrr-Z16Hg",
+  "raw_snapshot_sha256": "a33d4a08f8bdf9211b8ced01b131befe7dcbb3a410156e2c56a48b047ca82e19",
+  "PDF_sha256": "97b83ef42b009b26ddd934feed88568a682eea88728320daa80f5a5a9f29b05b",
+  "render_sha256": {
+    "slide-1.png": "374c5d85202e76dc7e7d51433f64fea077bb15ce64e5d7f4e23c00dc392193ef",
+    "slide-2.png": "547aca772512f8108822947eb7e068644cd34369f107ca3d0802365edbee2ee2",
+    "slide-3.png": "117f270a4880fc9435fce76d107051210cd3f408703a71cfd0340ce95b031199",
+    "slide-4.png": "4aa41405879de95670e522061d0d204495f4cfeebcd2382e5fc19c8a92ceee07",
+    "slide-5.png": "5cf795b04544c18d0b6ef2165a780df16b591b693d5b5ae5648cab00226cda03",
+    "slide-6.png": "77a0f3dc6890bb2750261ddd5b123abeeac255cda94cbfbb3045fdba51c6ee62"
+  },
+  "checks": {
+    "six_ordered_slides": true,
+    "all_six_actual_renders_visually_reviewed": true,
+    "all_63_editable_table_values_match": true,
+    "accuracy_and_BA_are_percent_F1_AUC_unitless": true,
+    "runtime_graph_values_match_actual_three_trial_medians": true,
+    "quality_graph_values_match_common_full_input_matrix": true,
+    "no_blanket_improvement_or_universal_architecture_claim": true,
+    "actual_native_image_count": 8,
+    "all_eight_uploaded_full_resolution_image_bytes_match_archived_files": true,
+    "all_eight_native_image_intrinsic_ratios_preserved": true,
+    "screenshot_uploaded_bytes_match_genuine_native_Windows_capture": true,
+    "native_chart_objects": 0,
+    "native_table_count": 1,
+    "footers_small_but_legible_in_actual_render": true
+  },
+  "actual_uploaded_media": [
+    {
+      "slide": 1,
+      "object_id": "scale_input128",
+      "archived_file": "reports\\progress_update_20261028\\figures\\input-framing-comparison.png",
+      "native_full_resolution_bytes_sha256": "0ee2010d5443dff90dcad8e8d5a8f30e485b957a641cff3e83fa52b5076044fb",
+      "RGB_pixel_sha256": "92e653f1af52a6bf58b902d1699b22e922550ed40f94da033e57c08e4babac84",
+      "intrinsic_size": [
+        2016,
+        702
+      ],
+      "display_size_pt": [
+        656.0000503937008,
+        228.42858897637797
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 2,
+      "object_id": "fullframe_workflow_scale_input128",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\figures\\github-desktop-windows-completed-runs.jpg",
+      "native_full_resolution_bytes_sha256": "5f9c53401d3c1c5c01a5527387ef0796d5fe68ad003523ea345437561934e6bc",
+      "RGB_pixel_sha256": "53e686f341c32d2fd9920da185f50fec27375843819198c1d4c17872c31d972d",
+      "intrinsic_size": [
+        996,
+        688
+      ],
+      "display_size_pt": [
+        318.0000566929134,
+        219.66268976377953
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 2,
+      "object_id": "fullframe_workflow_scale_vit64tiles",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\actual-million-throughput.png",
+      "native_full_resolution_bytes_sha256": "cc938b793ad58c4a54808e5ba2af2d3552b3ec133c7ec0d1e05efa773542548a",
+      "RGB_pixel_sha256": "60a714ed81a37c9bc3a6d0c62c7c497c187651c8fb28b5237d7f7420380e122f",
+      "intrinsic_size": [
+        972,
+        720
+      ],
+      "display_size_pt": [
+        317.99994094488187,
+        235.55551181102362
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 3,
+      "object_id": "fullframe_comparison_scale_input128",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\common-fullframe-quality-change.png",
+      "native_full_resolution_bytes_sha256": "c1d03f755a42a4f572526846eb3ae7dc73d6b7db967a5b33bebb568a8b021bd5",
+      "RGB_pixel_sha256": "74344a225d6bde294ad6cd3c912b8793ee15609ea1a54ebcb23a1fa9e8e0421c",
+      "intrinsic_size": [
+        2420,
+        818
+      ],
+      "display_size_pt": [
+        656.0000708661418,
+        221.73886692913388
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 5,
+      "object_id": "audit_20261028_3_scaling_chart",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\matched-2-crop-native-strip.png",
+      "native_full_resolution_bytes_sha256": "6ab5e1a10a283aec3363230998dfd945803eb340a1e2f3ef30c5fc64ad148747",
+      "RGB_pixel_sha256": "5e84c6dfde6849fbc5a26827ab074fbf46e503f52f100e82c70b36a8663cbb6c",
+      "intrinsic_size": [
+        2560,
+        512
+      ],
+      "display_size_pt": [
+        500.00025196850396,
+        100.0000503937008
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 5,
+      "object_id": "scale_heatmap_second",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\matched-2-full_frame-native-strip.png",
+      "native_full_resolution_bytes_sha256": "f9da4051d8dc8903faf4ba250f3f42a53453b8a43ea6114f4cda0835fd26ba6c",
+      "RGB_pixel_sha256": "483ac4d5525118c68e98478373f0e1e3e1b5a2061f9ddb7622cc22ae3021fa64",
+      "intrinsic_size": [
+        2560,
+        512
+      ],
+      "display_size_pt": [
+        500.00025196850396,
+        100.0000503937008
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 6,
+      "object_id": "fullframe_catcase_audit_20261028_3_scaling_chart",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\matched-1340-crop-native-strip.png",
+      "native_full_resolution_bytes_sha256": "11119df5ee1599392e408283c0bfa7b2c2a895afd5914787ba673576e474a0d7",
+      "RGB_pixel_sha256": "92ab7341f3ffe2a8aa4015370620dbdd8fa80c0041f39ce61548f5e9d56071a7",
+      "intrinsic_size": [
+        2560,
+        512
+      ],
+      "display_size_pt": [
+        500.00025196850396,
+        100.0000503937008
+      ],
+      "aspect_ratio_preserved": true
+    },
+    {
+      "slide": 6,
+      "object_id": "fullframe_catcase_scale_heatmap_second",
+      "archived_file": "reports\\fullframe_imagenet_20261028\\final_slides\\figures\\matched-1340-full_frame-native-strip.png",
+      "native_full_resolution_bytes_sha256": "19bdca9afb07ea6f13f1a201600959857e7aa5f82cb1c1059737c5ac391aedd3",
+      "RGB_pixel_sha256": "adfb3b7434bff3f083e411bc8a8c169eac41f0205dce3a70a0659563811c791a",
+      "intrinsic_size": [
+        2560,
+        512
+      ],
+      "display_size_pt": [
+        500.00025196850396,
+        100.0000503937008
+      ],
+      "aspect_ratio_preserved": true
+    }
+  ],
+  "diagonal_map_source_bindings": [
+    {
+      "domain_both_train_and_test": "crop",
+      "index": 2,
+      "source_identity": null,
+      "input_pixel_sha256": "92dcc9052eb38bbf54117579b7484eda4c57827eba84a04812caf53106c2b0f2",
+      "CNN_score": 0.9881306886672974,
+      "ViT_score": 0.888867974281311,
+      "numeric_occlusion_limit_omitted_from_slide": 0.12075638771057129
+    },
+    {
+      "domain_both_train_and_test": "crop",
+      "index": 1340,
+      "source_identity": null,
+      "input_pixel_sha256": "98724b81df182325057a7f174d326f47f210c3fa568defc0993422ee42990285",
+      "CNN_score": 0.0018547357758507133,
+      "ViT_score": 0.056832969188690186,
+      "numeric_occlusion_limit_omitted_from_slide": 0.05359995365142822
+    },
+    {
+      "domain_both_train_and_test": "full_frame",
+      "index": 2,
+      "source_identity": "ILSVRC2012_val_00000003_n02105855.JPEG",
+      "input_pixel_sha256": "b898c8f7a149bf8bd4f22f771179224397e59107c9b4f0293ff5ffc0efe87a13",
+      "CNN_score": 0.9931724667549133,
+      "ViT_score": 0.8849593997001648,
+      "numeric_occlusion_limit_omitted_from_slide": 0.04091823101043701
+    },
+    {
+      "domain_both_train_and_test": "full_frame",
+      "index": 1340,
+      "source_identity": "ILSVRC2012_val_00001341_n02123045.JPEG",
+      "input_pixel_sha256": "ad5f4f530eca4fd9bf7fc9859cb3843132f554ec7d8edfbb820f4febdd1c1e73",
+      "CNN_score": 0.07954516261816025,
+      "ViT_score": 0.29962828755378723,
+      "numeric_occlusion_limit_omitted_from_slide": 0.10730376839637756
+    }
+  ],
+  "framing_example": {
+    "index": 129,
+    "source_identity": "ILSVRC2012_val_00000130_n02123394.JPEG",
+    "source_label": 283,
+    "dimensions": [
+      450,
+      342
+    ],
+    "center_square_area_removed_fraction": 0.24,
+    "display_grid_sampling_comparison": {
+      "imagenet128": {
+        "mean_absolute_RGB_error": 0.0,
+        "maximum_absolute_channel_error": 0,
+        "fraction_exact_RGB_pixel_matches": 1.0,
+        "sample_rect": [
+          808,
+          154,
+          449,
+          449
+        ]
+      },
+      "imagenet_fullframe": {
+        "mean_absolute_RGB_error": 0.46466064453125,
+        "maximum_absolute_channel_error": 5,
+        "fraction_exact_RGB_pixel_matches": 0.3460693359375,
+        "sample_rect": [
+          1484,
+          153,
+          449,
+          450
+        ]
+      }
+    }
+  },
+  "native_table_values": [
+    [
+      "Images",
+      "Model",
+      "Accuracy",
+      "Balanced acc.",
+      "Cat F1",
+      "Macro F1",
+      "ROC AUC"
+    ],
+    [
+      "1,000",
+      "CNN",
+      "51.96%",
+      "61.53%",
+      "0.0146",
+      "0.3485",
+      "0.6616"
+    ],
+    [
+      "1,000",
+      "ViT",
+      "91.51%",
+      "51.16%",
+      "0.0121",
+      "0.4839",
+      "0.5451"
+    ],
+    [
+      "10,000",
+      "CNN",
+      "77.27%",
+      "63.90%",
+      "0.0217",
+      "0.4466",
+      "0.7009"
+    ],
+    [
+      "10,000",
+      "ViT",
+      "43.04%",
+      "59.04%",
+      "0.0130",
+      "0.3064",
+      "0.6174"
+    ],
+    [
+      "100,000",
+      "CNN",
+      "78.64%",
+      "72.75%",
+      "0.0303",
+      "0.4552",
+      "0.8025"
+    ],
+    [
+      "100,000",
+      "ViT",
+      "66.25%",
+      "61.15%",
+      "0.0163",
+      "0.4063",
+      "0.6613"
+    ],
+    [
+      "1,000,000",
+      "CNN",
+      "78.18%",
+      "78.89%",
+      "0.0352",
+      "0.4561",
+      "0.8635"
+    ],
+    [
+      "1,000,000",
+      "ViT",
+      "68.04%",
+      "69.81%",
+      "0.0219",
+      "0.4155",
+      "0.7592"
+    ]
+  ],
+  "findings": [
+    {
+      "priority": "P1",
+      "blocking": true,
+      "slides": [
+        2,
+        3
+      ],
+      "object_ids": [
+        "fullframe_workflow_scale_vit64tiles",
+        "fullframe_comparison_scale_input128"
+      ],
+      "finding": "Both required data charts are raster images. Their data are correct, but bars, axes and data labels cannot be edited as native slide evidence.",
+      "repair": "Replace these image objects with editable native chart objects or editable native bars/axes/labels preserving the audited values and units."
+    },
+    {
+      "priority": "P2",
+      "blocking": true,
+      "slides": [
+        5,
+        6
+      ],
+      "finding": "All four heatmap strips omit numeric signed-occlusion colorbars/ranges. Each row uses a different range, so color strength cannot be interpreted or compared from the actual slide.",
+      "repair": "Use the already audited external-legend strips, fit at their intrinsic5.4ratio, and disclose separate row scales and uncalibrated scores."
+    },
+    {
+      "priority": "P2",
+      "blocking": true,
+      "slides": [
+        5,
+        6
+      ],
+      "finding": "The before/after rows change both the trained checkpoint and test representation. They are the diagonal crop/crop versus full/full controls, whereas slide3 uses common full-frame test inputs. Notes disclose the distinction, but visible row labels do not explain this change of comparison basis.",
+      "repair": "Prefer crop-trained/full-input versus full-trained/full-input strips and update top scores to dog92.3%/86.9% and cat0.5%/13.8%; alternatively retain diagonal rows and explicitly state on-slide that both training and test view changed."
+    },
+    {
+      "priority": "P2",
+      "blocking": false,
+      "slides": [
+        1
+      ],
+      "finding": "Photo129 identity,450×342dimensions and24% center-square area loss are correct. However, center-sampling its rendered corrected128grid does not reproduce canonical cache129 exactly (RGB MAE0.465, max5), while the old grid samples are exact. Rendering/resizing differences may explain this; exact canonical-input pixel identity is not established for this illustrative panel.",
+      "repair": "Label it illustrative or regenerate the corrected panel directly from canonical full-frame cache129."
+    },
+    {
+      "priority": "P3",
+      "blocking": false,
+      "slides": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "finding": "Footers use9pt text. They are readable in the supplied1200×675Windows renders with no clipping, but small for projection.",
+      "repair": "Keep essential qualifications in the visible larger body text and check projection readability in the repaired render."
+    },
+    {
+      "priority": "P3",
+      "blocking": false,
+      "slides": [
+        5,
+        6
+      ],
+      "finding": "Notes quote a stored-attention reconstruction maximum3.86e-8, below this reviewer’s independently observed4.02e-8; both are well below tolerance.",
+      "repair": "Use the robust bound below1e-7, as the parent has proposed."
+    }
+  ],
+  "required_before_publication": [
+    "Resolve the three blocking chart/legend/comparison-basis findings.",
+    "After repair, read back the actual native slide objects and re-render all six slides; review the final output rather than the stale offline payload.",
+    "Bind revised speaker-note scope and numerical bound to the same final snapshot."
+  ],
+  "limits": [
+    "This is a draft review, not final deck approval.",
+    "Source asset byte matches and scientific NPZ joins establish the displayed source identity; this review does not repeat model forwards or infer causal meaning from heatmaps.",
+    "Framing corrected-panel pixel identity is qualified as described; no raw JPEG payload was read in this audit."
+  ]
+}

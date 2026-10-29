@@ -1,0 +1,3268 @@
+[
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Both models kept the same design and training-photo lists; the input now keeps the full scene.",
+        "matchCase": true
+      },
+      "replaceText": "Illustrative photo. Both models kept the same design and training-photo lists; the input now keeps the full scene.",
+      "pageObjectIds": [
+        "audit_20261028_1"
+      ]
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "fullframe_workflow_scale_vit64tiles"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_heading",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 282,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 405,
+          "translateY": 100,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_heading",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_heading",
+      "insertionIndex": 0,
+      "text": "Training photos / second"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_heading",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 12,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_heading",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_grid_0",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 251,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 431,
+          "translateY": 310.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_grid_0",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_tick_0",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 54,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 374,
+          "translateY": 299.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_tick_0",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_tick_0",
+      "insertionIndex": 0,
+      "text": "0"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_tick_0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 10.5,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_tick_0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_grid_10000",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 251,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 431,
+          "translateY": 238.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_grid_10000",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_tick_10000",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 54,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 374,
+          "translateY": 227.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_tick_10000",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_tick_10000",
+      "insertionIndex": 0,
+      "text": "10,000"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_tick_10000",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 10.5,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_tick_10000",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_grid_20000",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 251,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 431,
+          "translateY": 166.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_grid_20000",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_tick_20000",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 54,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 374,
+          "translateY": 155.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_tick_20000",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_tick_20000",
+      "insertionIndex": 0,
+      "text": "20,000"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_tick_20000",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 10.5,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_tick_20000",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_axis",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 0.6,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 180,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 431,
+          "translateY": 130,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_axis",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_cnn",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 69,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 70.87064166925893,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 457,
+          "translateY": 239.12935833074107,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_cnn",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.0,
+                "green": 0.47843137254901963,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_value_cnn",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 119,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 34,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 432,
+          "translateY": 204.12935833074107,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_value_cnn",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_value_cnn",
+      "insertionIndex": 0,
+      "text": "9,843\n97% GPU busy"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_value_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_value_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_name_cnn",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 91,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 446,
+          "translateY": 313,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_name_cnn",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_name_cnn",
+      "insertionIndex": 0,
+      "text": "CNN"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_name_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 12,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_name_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_vit",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 69,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 152.95047683425503,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 597,
+          "translateY": 157.04952316574497,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_vit",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.45098039215686275,
+                "green": 0.3254901960784314,
+                "blue": 0.6196078431372549
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_value_vit",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 119,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 34,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 572,
+          "translateY": 122.04952316574497,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_value_vit",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_value_vit",
+      "insertionIndex": 0,
+      "text": "21,243\n87% GPU busy"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_value_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_value_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_speed_name_vit",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_workflow",
+        "size": {
+          "width": {
+            "magnitude": 91,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 23,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 586,
+          "translateY": 313,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_speed_name_vit",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_speed_name_vit",
+      "insertionIndex": 0,
+      "text": "ViT"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_speed_name_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 12,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_speed_name_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "fullframe_comparison_scale_input128"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_axis_label",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 174,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 21,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 32,
+          "translateY": 89,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_axis_label",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_axis_label",
+      "insertionIndex": 0,
+      "text": "Balanced accuracy (%)"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_axis_label",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_axis_label",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_quality_old_key",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 16,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 8,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 209,
+          "translateY": 96,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_quality_old_key",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7215686274509804,
+                "green": 0.7725490196078432,
+                "blue": 0.792156862745098
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_quality_old_legend",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 196,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 228,
+          "translateY": 88,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_quality_old_legend",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_quality_old_legend",
+      "insertionIndex": 0,
+      "text": "Old: trained on crops"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_quality_old_legend",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_quality_old_legend",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_quality_new_key",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 16,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 8,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 430,
+          "translateY": 96,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_quality_new_key",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.0,
+                "green": 0.47843137254901963,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_quality_new_legend",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 240,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 449,
+          "translateY": 88,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_quality_new_legend",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_quality_new_legend",
+      "insertionIndex": 0,
+      "text": "New: trained on full photos"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_quality_new_legend",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_quality_new_legend",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_grid_0",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 588,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 285.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_grid_0",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_tick_0",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 44,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 44,
+          "translateY": 274.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_tick_0",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_tick_0",
+      "insertionIndex": 0,
+      "text": "0%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_tick_0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_tick_0",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_grid_25",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 588,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 244.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_grid_25",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_tick_25",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 44,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 44,
+          "translateY": 233.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_tick_25",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_tick_25",
+      "insertionIndex": 0,
+      "text": "25%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_tick_25",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_tick_25",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_grid_50",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 588,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 203.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_grid_50",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_tick_50",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 44,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 44,
+          "translateY": 192.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_tick_50",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_tick_50",
+      "insertionIndex": 0,
+      "text": "50%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_tick_50",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_tick_50",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_grid_75",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 588,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 162.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_grid_75",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_tick_75",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 44,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 44,
+          "translateY": 151.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_tick_75",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_tick_75",
+      "insertionIndex": 0,
+      "text": "75%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_tick_75",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_tick_75",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_grid_100",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 588,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 0.5,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 121.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_grid_100",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_tick_100",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 44,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 22,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 44,
+          "translateY": 110.0,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_tick_100",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_tick_100",
+      "insertionIndex": 0,
+      "text": "100%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_tick_100",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 11,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_tick_100",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "END"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_axis",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 0.6,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 164,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 94,
+          "translateY": 121,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_axis",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.8470588235294118,
+                "green": 0.8784313725490196,
+                "blue": 0.8901960784313725
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_cnn_old",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 90,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 123.48623115577888,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 160,
+          "translateY": 161.51376884422112,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_cnn_old",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7215686274509804,
+                "green": 0.7725490196078432,
+                "blue": 0.792156862745098
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_cnn_old_value",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 94,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 158,
+          "translateY": 139.51376884422112,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_cnn_old_value",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_cnn_old_value",
+      "insertionIndex": 0,
+      "text": "75.3%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_cnn_old_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_cnn_old_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_cnn_new",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 90,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 129.3737487437186,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 275,
+          "translateY": 155.6262512562814,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_cnn_new",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.0,
+                "green": 0.47843137254901963,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_cnn_new_value",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 94,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 273,
+          "translateY": 133.6262512562814,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_cnn_new_value",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_cnn_new_value",
+      "insertionIndex": 0,
+      "text": "78.9%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_cnn_new_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_cnn_new_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_model_cnn",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 214,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 156,
+          "translateY": 287,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_model_cnn",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_model_cnn",
+      "insertionIndex": 0,
+      "text": "CNN"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_model_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_model_cnn",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_vit_old",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 90,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 115.88948743718592,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 470,
+          "translateY": 169.11051256281408,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_vit_old",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.7215686274509804,
+                "green": 0.7725490196078432,
+                "blue": 0.792156862745098
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_vit_old_value",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 94,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 468,
+          "translateY": 147.11051256281408,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_vit_old_value",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_vit_old_value",
+      "insertionIndex": 0,
+      "text": "70.7%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_vit_old_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_vit_old_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_vit_new",
+      "shapeType": "RECTANGLE",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 90,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 114.49013065326632,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 585,
+          "translateY": 170.5098693467337,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_vit_new",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "solidFill": {
+            "color": {
+              "rgbColor": {
+                "red": 0.0,
+                "green": 0.47843137254901963,
+                "blue": 0.5019607843137255
+              }
+            },
+            "alpha": 1
+          }
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_vit_new_value",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 94,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 583,
+          "translateY": 148.5098693467337,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_vit_new_value",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_vit_new_value",
+      "insertionIndex": 0,
+      "text": "69.8%"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_vit_new_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_vit_new_value",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_model_vit",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 214,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 24,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 466,
+          "translateY": 287,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_model_vit",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_model_vit",
+      "insertionIndex": 0,
+      "text": "ViT"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_model_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 14,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_model_vit",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "CENTER"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "createShape": {
+      "objectId": "win_final_ba_baseline",
+      "shapeType": "TEXT_BOX",
+      "elementProperties": {
+        "pageObjectId": "fullframe_comparison",
+        "size": {
+          "width": {
+            "magnitude": 244,
+            "unit": "PT"
+          },
+          "height": {
+            "magnitude": 15,
+            "unit": "PT"
+          }
+        },
+        "transform": {
+          "scaleX": 1,
+          "scaleY": 1,
+          "translateX": 445,
+          "translateY": 306,
+          "unit": "PT"
+        }
+      }
+    }
+  },
+  {
+    "updateShapeProperties": {
+      "objectId": "win_final_ba_baseline",
+      "shapeProperties": {
+        "outline": {
+          "propertyState": "NOT_RENDERED"
+        },
+        "shapeBackgroundFill": {
+          "propertyState": "NOT_RENDERED"
+        }
+      },
+      "fields": "outline,shapeBackgroundFill"
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "win_final_ba_baseline",
+      "insertionIndex": 0,
+      "text": "Always “not cat”: 50% balanced accuracy"
+    }
+  },
+  {
+    "updateTextStyle": {
+      "objectId": "win_final_ba_baseline",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "fontFamily": "Georgia",
+        "fontSize": {
+          "magnitude": 9,
+          "unit": "PT"
+        },
+        "foregroundColor": {
+          "opaqueColor": {
+            "rgbColor": {
+              "red": 0.1450980392156863,
+              "green": 0.19607843137254902,
+              "blue": 0.23137254901960785
+            }
+          }
+        }
+      },
+      "fields": "fontFamily,fontSize,foregroundColor"
+    }
+  },
+  {
+    "updateParagraphStyle": {
+      "objectId": "win_final_ba_baseline",
+      "textRange": {
+        "type": "ALL"
+      },
+      "style": {
+        "alignment": "START"
+      },
+      "fields": "alignment"
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Always “not cat”: 99.5% accuracy. At 1m, correct cat flags: CNN 1.80%; ViT 1.11%.",
+        "matchCase": true
+      },
+      "replaceText": "Always “not cat”: 99.5% accuracy. Of cat flags, 1.80% (CNN) / 1.11% (ViT) match cat labels.",
+      "pageObjectIds": [
+        "audit_20261028_2"
+      ]
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Grad-CAM estimates CNN regions supporting “cat”. Rollout traces information\nflow to the ViT summary; it is not cat-specific. Bright maps can still be wrong.",
+        "matchCase": true
+      },
+      "replaceText": "Both rows show the same full photo. CNN: cat-score support.\nViT rollout shows information flow; it is not cat-specific.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_subtitle",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.14393333333333333,
+        "translateX": 32,
+        "translateY": 54,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_label_0",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 55.0,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_label_1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 164.25925925925924,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_label_2",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 273.5185185185185,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_label_3",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 382.77777777777777,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_label_4",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 492.037037037037,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Before (cropped): CNN 98.8%; ViT 88.9%. Both call this dog “cat”.",
+        "matchCase": true
+      },
+      "replaceText": "Crop-trained · cat scores: CNN 92.3%; ViT 86.9%. Both call the dog “cat”.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "scale_heatmap_caption1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.08466666666666667,
+        "translateX": 32,
+        "translateY": 224,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "audit_20261028_3_scaling_chart"
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "After (full photo): CNN 99.3%; ViT 88.5%. Both still wrong; cyan marks photo edges.",
+        "matchCase": true
+      },
+      "replaceText": "Full-photo-trained · cat scores: CNN 99.3%; ViT 88.5%. Both call the dog “cat”.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "scale_heatmap_caption2",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.08466666666666667,
+        "translateX": 32,
+        "translateY": 360,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "scale_heatmap_second"
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Hide a tile: red lowers the cat score; blue raises it. Padding is artificial. Masks and scores can mislead.",
+        "matchCase": true
+      },
+      "replaceText": "Red: hiding a tile lowers P(cat); blue: raises it. Cyan: photo edges. Each row has its own scale.\nScores are uncalibrated; masking and padding can affect the maps.",
+      "pageObjectIds": [
+        "audit_20261028_3"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "audit_20261028_3_footer",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.10583333333333333,
+        "translateX": 32,
+        "translateY": 380,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Grad-CAM estimates CNN regions supporting “cat”. Rollout traces information\nflow to the ViT summary; it is not cat-specific. Bright maps can still be wrong.",
+        "matchCase": true
+      },
+      "replaceText": "Both rows show the same full photo. CNN: cat-score support.\nViT rollout shows information flow; it is not cat-specific.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_subtitle",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.14393333333333333,
+        "translateX": 32,
+        "translateY": 54,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_label_0",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 55.0,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_label_1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 164.25925925925924,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_label_2",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 273.5185185185185,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_label_3",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 382.77777777777777,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_label_4",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 0.4625308641975308,
+        "scaleY": 0.08043333333333333,
+        "translateX": 492.037037037037,
+        "translateY": 93,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Before (cropped): CNN 0.2%; ViT 5.7%. Both miss the cat.",
+        "matchCase": true
+      },
+      "replaceText": "Crop-trained · cat scores: CNN 0.5%; ViT 13.8%. Both miss the cat.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_scale_heatmap_caption1",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.08466666666666667,
+        "translateX": 32,
+        "translateY": 224,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "fullframe_catcase_audit_20261028_3_scaling_chart"
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "After (full photo): CNN 8.0%; ViT 30.0%. Both still miss it; 25% of the canvas is padding.",
+        "matchCase": true
+      },
+      "replaceText": "Full-photo-trained · cat scores: CNN 8.0%; ViT 30.0%. Both miss the cat.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_scale_heatmap_caption2",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.08466666666666667,
+        "translateX": 32,
+        "translateY": 360,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "deleteObject": {
+      "objectId": "fullframe_catcase_scale_heatmap_second"
+    }
+  },
+  {
+    "replaceAllText": {
+      "containsText": {
+        "text": "Hide a tile: red lowers the cat score; blue raises it. Padding is artificial. Masks and scores can mislead.",
+        "matchCase": true
+      },
+      "replaceText": "Red: hiding a tile lowers P(cat); blue: raises it. Cyan: photo edges. Each row has its own scale.\nScores are uncalibrated; masking and padding can affect the maps.",
+      "pageObjectIds": [
+        "fullframe_catcase"
+      ]
+    }
+  },
+  {
+    "updatePageElementTransform": {
+      "objectId": "fullframe_catcase_audit_20261028_3_footer",
+      "applyMode": "ABSOLUTE",
+      "transform": {
+        "scaleX": 2.777066666666667,
+        "scaleY": 0.10583333333333333,
+        "translateX": 32,
+        "translateY": 380,
+        "unit": "PT"
+      }
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API901086461_5",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 2274,
+        "endIndex": 2288
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API901086461_5",
+      "insertionIndex": 2274,
+      "text": "below1e-7"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API901086461_5",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 20,
+        "endIndex": 359
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API901086461_5",
+      "insertionIndex": 20,
+      "text": "Both rows use the identical full-frame padded photo. Top row: original crop-trained million-image checkpoints. Bottom row: corrected full-frame-trained million-image checkpoints. Both rows remain wrong; all four checkpoint/input controls are preserved in GitHub. The displayed percentages are uncalibrated P(cat) scores. Numeric signed-occlusion legends sit outside the photo panels, with a separate symmetric CNN/ViT scale within each row."
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API594987199_5",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 2477,
+        "endIndex": 2491
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API594987199_5",
+      "insertionIndex": 2477,
+      "text": "below1e-7"
+    }
+  },
+  {
+    "deleteText": {
+      "objectId": "SLIDES_API594987199_5",
+      "textRange": {
+        "type": "FIXED_RANGE",
+        "startIndex": 23,
+        "endIndex": 362
+      }
+    }
+  },
+  {
+    "insertText": {
+      "objectId": "SLIDES_API594987199_5",
+      "insertionIndex": 23,
+      "text": "Both rows use the identical full-frame padded photo. Top row: original crop-trained million-image checkpoints. Bottom row: corrected full-frame-trained million-image checkpoints. Both rows remain wrong; all four checkpoint/input controls are preserved in GitHub. The displayed percentages are uncalibrated P(cat) scores. Numeric signed-occlusion legends sit outside the photo panels, with a separate symmetric CNN/ViT scale within each row."
+    }
+  }
+]

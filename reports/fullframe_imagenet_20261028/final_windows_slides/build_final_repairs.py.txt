@@ -1,0 +1,119 @@
+from pathlib import Path
+import json, hashlib, statistics
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[2]
+W=ROOT/'work/windows-final-slides'
+R=ROOT/'reports/fullframe_imagenet_20261028'
+P=json.loads((W/'raw-mac-draft-qjt.json').read_text(encoding='utf-8'))['structuredContent']
+S={s['objectId']:s for s in P['slides']}
+E={e['objectId']:e for s in P['slides'] for e in s.get('pageElements',[])}
+Q=[]; JOBS=[]; DATA={}
+
+def rgb(h): return {k:int(h[i:i+2],16)/255 for k,i in [('red',0),('green',2),('blue',4)]}
+DARK=rgb('25323B'); TEAL=rgb('007A80'); PURPLE=rgb('73539E'); GRAY=rgb('B8C5CA'); LIGHT=rgb('D8E0E3')
+def text(e): return ''.join(x.get('textRun',{}).get('content','') for x in e.get('shape',{}).get('text',{}).get('textElements',[])).rstrip('\n')
+def rep(s,e,t):
+    old=text(E[e]); assert old and t
+    Q.append({'replaceAllText':{'containsText':{'text':old,'matchCase':True},'replaceText':t,'pageObjectIds':[s]}})
+def box(e,x,y,w,h):
+    z=E[e]['size']; u=12700 if z['width']['unit']=='EMU' else 1
+    Q.append({'updatePageElementTransform':{'objectId':e,'applyMode':'ABSOLUTE','transform':{'scaleX':w/(z['width']['magnitude']/u),'scaleY':h/(z['height']['magnitude']/u),'translateX':x,'translateY':y,'unit':'PT'}}})
+def shape(s,e,x,y,w,h,fill=None,kind='RECTANGLE'):
+    Q.append({'createShape':{'objectId':e,'shapeType':kind,'elementProperties':{'pageObjectId':s,'size':{'width':{'magnitude':w,'unit':'PT'},'height':{'magnitude':h,'unit':'PT'}},'transform':{'scaleX':1,'scaleY':1,'translateX':x,'translateY':y,'unit':'PT'}}}})
+    p={'outline':{'propertyState':'NOT_RENDERED'},'shapeBackgroundFill':{'solidFill':{'color':{'rgbColor':fill},'alpha':1}} if fill else {'propertyState':'NOT_RENDERED'}}
+    Q.append({'updateShapeProperties':{'objectId':e,'shapeProperties':p,'fields':','.join(p)}})
+def label(s,e,t,x,y,w,h,size=12,align='START',color=DARK):
+    shape(s,e,x,y,w,h,kind='TEXT_BOX')
+    Q.extend([{'insertText':{'objectId':e,'insertionIndex':0,'text':t}}, {'updateTextStyle':{'objectId':e,'textRange':{'type':'ALL'},'style':{'fontFamily':'Georgia','fontSize':{'magnitude':size,'unit':'PT'},'foregroundColor':{'opaqueColor':{'rgbColor':color}}},'fields':'fontFamily,fontSize,foregroundColor'}}, {'updateParagraphStyle':{'objectId':e,'textRange':{'type':'ALL'},'style':{'alignment':align},'fields':'alignment'}}])
+def image_job(s,old,new,path,x,y,w,h):
+    assert 'image' in E[old]
+    Q.append({'deleteObject':{'objectId':old}})
+    iw,ih=Image.open(path).size; f=min(w/iw,h/ih); dw,dh=iw*f,ih*f
+    JOBS.append({'slide_id':s,'object_id':new,'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'intrinsic':[iw,ih],'display_pt':[x+(w-dw)/2,y+(h-dh)/2,dw,dh],'requests':[{'createImage':{'objectId':new,'url':str(path),'elementProperties':{'pageObjectId':s,'size':{'width':{'magnitude':dw,'unit':'PT'},'height':{'magnitude':dh,'unit':'PT'}},'transform':{'scaleX':1,'scaleY':1,'translateX':x+(w-dw)/2,'translateY':y+(h-dh)/2,'unit':'PT'}}}}]})
+
+# Keep the audited source-photo comparison, explicitly framed as an illustration.
+rep('audit_20261028_1','audit_20261028_1_footer','Illustrative photo. Both models kept the same design and training-photo lists; the input now keeps the full scene.')
+
+# Replace only the two quantitative raster plots with data-bound editable objects.
+s='fullframe_workflow';Q.append({'deleteObject':{'objectId':'fullframe_workflow_scale_vit64tiles'}})
+runtime=json.loads((R/'actual-million-runtime.json').read_text())
+rows=[]
+for m in ['cnn','vit']:
+    trials=[x for x in runtime['results'] if x['model']==m and x['workers']==2]
+    assert len(trials)==3 and all(x['images']==1000000 and x['coverage_complete'] for x in trials)
+    rows.append({'model':m,'images_per_second':statistics.median(x['images_per_second'] for x in trials),'gpu_busy_percent':statistics.median(x['gpu_telemetry']['median_gpu_percent'] for x in trials)})
+label(s,'win_final_speed_heading','Training photos / second',405,100,282,22,12,'CENTER')
+for v in [0,10000,20000]:
+    y=310-v/25000*180
+    shape(s,f'win_final_speed_grid_{v}',431,y,251,.5,LIGHT)
+    label(s,f'win_final_speed_tick_{v}',f'{v:,}',374,y-11,54,22,10.5,'END')
+shape(s,'win_final_speed_axis',431,130,.6,180,LIGHT)
+for r,x,c in zip(rows,[457,597],[TEAL,PURPLE]):
+    h=r['images_per_second']/25000*180; m=r['model']
+    shape(s,f'win_final_speed_{m}',x,310-h,69,h,c)
+    label(s,f'win_final_speed_value_{m}',f"{r['images_per_second']:,.0f}\n{r['gpu_busy_percent']:.0f}% GPU busy",x-25,310-h-35,119,34,11,'CENTER')
+    label(s,f'win_final_speed_name_{m}','CNN' if m=='cnn' else 'ViT',x-11,313,91,23,12,'CENTER')
+DATA['runtime']=rows
+
+s='fullframe_comparison';Q.append({'deleteObject':{'objectId':'fullframe_comparison_scale_input128'}})
+plain=json.loads((R/'plain-results-for-slides.json').read_text())
+comp=plain['primary_same_input_comparison'];DATA['quality']=comp
+label(s,'win_final_ba_axis_label','Balanced accuracy (%)',32,89,174,21,11)
+shape(s,'win_final_quality_old_key',209,96,16,8,GRAY)
+label(s,'win_final_quality_old_legend','Old: trained on crops',228,88,196,24,11)
+shape(s,'win_final_quality_new_key',430,96,16,8,TEAL)
+label(s,'win_final_quality_new_legend','New: trained on full photos',449,88,240,24,11)
+for v in [0,25,50,75,100]:
+    y=285-v/100*164
+    shape(s,f'win_final_ba_grid_{v}',94,y,588,.5,LIGHT)
+    label(s,f'win_final_ba_tick_{v}',f'{v}%',44,y-11,44,22,11,'END')
+shape(s,'win_final_ba_axis',94,121,.6,164,LIGHT)
+for r,xs in zip(comp,[[160,275],[470,585]]):
+    for tag,x,value,c in zip(['old','new'],xs,[r['previous_cropped_training_BA_percent'],r['new_fullframe_training_BA_percent']],[GRAY,TEAL]):
+        h=value/100*164;e=f"win_final_ba_{r['model']}_{tag}"
+        shape(s,e,x,285-h,90,h,c)
+        label(s,e+'_value',f'{value:.1f}%',x-2,285-h-22,94,24,14,'CENTER')
+    label(s,'win_final_ba_model_'+r['model'],'CNN' if r['model']=='cnn' else 'ViT',xs[0]-4,287,214,24,14,'CENTER')
+label(s,'win_final_ba_baseline','Always “not cat”: 50% balanced accuracy',445,306,244,15,9)
+
+# Keep the existing native table and all exact values, clarify the precision denominator.
+s='audit_20261028_2'
+rep(s,s+'_baseline','Always “not cat”: 99.5% accuracy. Of cat flags, 1.80% (CNN) / 1.11% (ViT) match cat labels.')
+
+# Quantitative matched-input controls: identical full-photo pixels in both rows.
+for sid,idx,case in [('audit_20261028_3',2,1),('fullframe_catcase',1340,2)]:
+    p='' if sid=='audit_20261028_3' else 'fullframe_catcase_'
+    sub=p+'audit_20261028_3_subtitle';foot=p+'audit_20261028_3_footer'
+    rep(sid,sub,'Both rows show the same full photo. CNN: cat-score support.\nViT rollout shows information flow; it is not cat-specific.')
+    box(sub,32,54,656,34)
+    for i in range(5):box(p+f'audit_20261028_3_label_{i}',55+i*(590/5.4),93,590/5.4,19)
+    outcomes=[]
+    for trained,old,cap,y,cy in [('crop',p+'audit_20261028_3_scaling_chart',p+'scale_heatmap_caption1',114,224),('full_frame',p+'scale_heatmap_second',p+'scale_heatmap_caption2',250,360)]:
+        meta=json.loads((R/f'explanations_trained-{trained}_tested-full_frame/methods_and_equivalence.json').read_text());a=next(x for x in meta['selected_examples']if x['index']==idx)
+        caption=('Crop-trained' if trained=='crop' else 'Full-photo-trained')+f" · cat scores: CNN {a['cnn_live_cat_score']:.1%}; ViT {a['vit_live_cat_score']:.1%}. "+('Both call the dog “cat”.' if idx==2 else 'Both miss the cat.')
+        rep(sid,cap,caption);box(cap,32,cy,656,20)
+        path=R/f'figures/external-legend-controls/trained-{trained}_tested-full_frame_case{case}.png'
+        image_job(sid,old,f'win_final_maps_{idx}_{trained}',path,55,y,590,590/5.4)
+        outcomes.append({'training':trained,'input':'full_frame','index':idx,'cnn_cat_score':a['cnn_live_cat_score'],'vit_cat_score':a['vit_live_cat_score'],'asset':str(path.relative_to(ROOT))})
+    rep(sid,foot,'Red: hiding a tile lowers P(cat); blue: raises it. Cyan: photo edges. Each row has its own scale.\nScores are uncalibrated; masking and padding can affect the maps.')
+    box(foot,32,380,656,25)
+    DATA[str(idx)]=outcomes
+
+for sid in ['audit_20261028_3','fullframe_catcase']:
+    page=S[sid]['slideProperties']['notesPage'];n=page['notesProperties']['speakerNotesObjectId']
+    note=next(e for e in page['pageElements']if e['objectId']==n);v=text(note)
+    replacements={
+        'at most3.86e-8':'below1e-7',
+        'Top row: original crop-trained million-image checkpoints on old cropped input. Bottom row: corrected full-frame-trained million-image checkpoints on new full input. This before/after example changes both training and test representation; all four control combinations are retained in GitHub and all four give the same wrong decisions here.':
+        'Both rows use the identical full-frame padded photo. Top row: original crop-trained million-image checkpoints. Bottom row: corrected full-frame-trained million-image checkpoints. Both rows remain wrong; all four checkpoint/input controls are preserved in GitHub. The displayed percentages are uncalibrated P(cat) scores. Numeric signed-occlusion legends sit outside the photo panels, with a separate symmetric CNN/ViT scale within each row.'}
+    # Replace later text ranges first so earlier UTF-16 offsets remain exact.
+    for old,new in sorted(replacements.items(),key=lambda x:v.index(x[0]),reverse=True):
+        assert v.count(old)==1
+        i=len(v[:v.index(old)].encode('utf-16-le'))//2
+        j=i+len(old.encode('utf-16-le'))//2
+        Q.extend([{'deleteText':{'objectId':n,'textRange':{'type':'FIXED_RANGE','startIndex':i,'endIndex':j}}},{'insertText':{'objectId':n,'insertionIndex':i,'text':new}}])
+assert len(JOBS)==4 and len({j['object_id']for j in JOBS})==4
+for name,data in [('final-repair-requests.json',Q),('final-repair-image-jobs.json',JOBS),('final-repair-data.json',DATA)]:
+    (W/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print(json.dumps({'requests':len(Q),'image_calls':len(JOBS),'base_revision':P['revisionId'],'editable_bar_objects':6,'table_values_changed':0}))

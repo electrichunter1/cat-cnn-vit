@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "checked_at_utc": "2026-10-29T05:31:05.819658+00:00",
+  "host": "BuzzPC Windows",
+  "human_instruction": "Finish the deck on Windows",
+  "native_presentation_id": "1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY",
+  "native_revision": "R352PRptosQuyA",
+  "native_url": "https://docs.google.com/presentation/d/1L6F8CMW4DNY5-SGjTuzOV4TgDgSQIMFBxbt8cUQBQuY/edit",
+  "slides": 6,
+  "page_size_pt": [
+    720,
+    405
+  ],
+  "pdf_bytes": 736316,
+  "pdf_sha256": "cd5d9dd40aaff9278e9ad75c498d286d23ce381d9f4a4685d72def8a29e510a1",
+  "pdf_signature_verified": true,
+  "page_count_confirmed_with_pdfinfo": 6,
+  "actual_all_six_pages_visually_inspected_on_Windows": true,
+  "render_dpi": 120,
+  "native_issue_checker_issues": 0,
+  "unchanged_native_table_cells": 63,
+  "native_editable_data_bound_bars": [
+    "win_final_speed_cnn",
+    "win_final_speed_vit",
+    "win_final_ba_cnn_old",
+    "win_final_ba_cnn_new",
+    "win_final_ba_vit_old",
+    "win_final_ba_vit_new"
+  ],
+  "same_full_photo_controls": true,
+  "numeric_occlusion_ranges_visible_in_native_captions": true,
+  "uncalibrated_score_caveat_visible": true,
+  "genuine_github_screenshot_preserved": true,
+  "framing_photo_explicitly_illustrative": true,
+  "all132_frozen_executables_rehashed_unchanged": true,
+  "ready_artifacts_rehashed": 18,
+  "ready_receipt_sha256": "dd482222669a5de4e08ce1c78bee84074896a9155cd54b796ceb8d4ceb2ddad8",
+  "two_independent_actual_final_reviews": [
+    {
+      "path": "work/windows-final-slides/final-native-training-review.json",
+      "sha256": "bc58a5931a929811631862adb72d94035d7be1a6f66ac51042d8ef00880aaa89",
+      "reviewer": "/root/fullframe_training_review"
+    },
+    {
+      "path": "work/windows-final-slides/final-native-results-review.json",
+      "sha256": "e66e9b5776785c602a737d5c6fd24e3c091b59f16a2abbd8840bcba107f19e67",
+      "reviewer": "independent_results_reviewer"
+    }
+  ],
+  "scientific_results_changed": false,
+  "additional_training_or_inference_started": false,
+  "historical_mac_package_preserved": "../final_slides",
+  "all32_historical_controls_gallery": "../final_slides/gallery/index.html",
+  "separate_progress_snapshot_preserved": "17dpHi-atBDZiVRekTSvRSBHRz_kLTMxcTMxfWx6f1CU",
+  "consolidated_windows_repair_passes": 2,
+  "raw_native_snapshot_sha256": "aa89402491f5a1747d4fdab3f554d5c6f37c76a99d96ed6517a4a7c10f251886",
+  "published_native_snapshot": "Complete native object structure with ephemeral signed media URLs redacted; local raw snapshot retained.",
+  "both_computer_final_verification": "Windows verified; Mac independent pull/hash receipt pending."
+}
