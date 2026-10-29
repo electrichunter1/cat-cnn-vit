@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:06:35.774856+00:00",
+  "checked_at_utc": "2026-10-29T03:08:49.230626+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -24,7 +24,7 @@
     }
   },
   "quality_training_started": true,
-  "corrected_quality_runs_completed": 4,
+  "corrected_quality_runs_completed": 5,
   "preparation_review": {
     "status": "GO for preparation only",
     "reviewers": [
@@ -221,13 +221,13 @@
     "expected_minutes_from_launch": "35-45 estimate, excluding post-run replay/matrix/maps/reviews",
     "completed_run_artifacts": "quality-progress.json",
     "latest_current_job": {
-      "model": "cnn",
+      "model": "vit",
       "size": 100000,
-      "output": "runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42",
+      "output": "runs/imagenet_fullframe_scale_20261028/vit_100000_seed42",
       "epochs": 10,
       "optimizer_steps": 3910,
-      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model cnn --size 100000 --output runs/imagenet_fullframe_scale_20261028/cnn_100000_seed42"
+      "command": ".venv/Scripts/python.exe -m training.imagenet_scale train --data data/external/imagenet_fullframe --protocol reports/fullframe_imagenet_20261028/approved-protocol.json --model vit --size 100000 --output runs/imagenet_fullframe_scale_20261028/vit_100000_seed42"
     },
-    "latest_recorded_epoch_count": 3
+    "latest_recorded_epoch_count": 8
   }
 }
