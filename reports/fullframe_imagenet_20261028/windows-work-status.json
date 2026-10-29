@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T02:31:03.575286+00:00",
+  "checked_at_utc": "2026-10-29T02:34:22.005614+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -107,7 +107,27 @@
     "telemetry": "Actual selected-GPU samples must be finite, ordered and cover the full measurement window before ready_for_launch_review=true",
     "quality_go": false,
     "measurement_scope": "Persistent workers prestarted once with startup reported separately. Synchronized per-trial UTC/performance windows bind model/worker telemetry. Overall samples are explicitly aggregate. OS cache is not reset; allocator versus whole-device memory scopes are separate.",
-    "actual_execution": "Authorized to start actual 1m frozen TRAIN-only profiling now. Quality launch remains gated by measured runtime and two reviews."
+    "actual_execution": "RUNNING on Windows RTX5070Ti; actual1m frozen TRAIN-only profiling, not final quality training.",
+    "live_status": {
+      "started_at_utc": "2026-10-29T02:31:41.438930+00:00",
+      "code_commit": "9228beaed0998fcdd67778923421682e8128f373",
+      "managed_exec_session": 84510,
+      "report": "actual-million-runtime.json",
+      "log": "work/fullframe-actual-million-runtime.log",
+      "models_numerically_checked": [
+        "cnn",
+        "vit"
+      ],
+      "timed_trials_completed_at_snapshot": 1,
+      "expected_timed_trials": 12,
+      "observed_gpu_sample": {
+        "local_timestamp": "2026-10-28 22:32:41 America/New_York",
+        "gpu_percent": 97,
+        "device_memory_mib": 7790,
+        "power_watts": 205.91,
+        "scope": "One actual nvidia-smi sample, not a sustained or theoretical-maximum claim."
+      }
+    }
   },
   "final_deck_ownership": "Mac coordinator owns native Google Slides writes; Windows produces CUDA/results/maps/screenshot/provenance and both-computer verification. Neither deck was modified from Windows.",
   "all_row_replay_code": {
@@ -158,7 +178,7 @@
     ],
     "scheduling": "After all conditions pass, no additional coordinator scheduling round or human permission is needed. If any condition fails, do not launch.",
     "planned_prelaunch_receipt": "reports/fullframe_imagenet_20261028/prelaunch-go.json",
-    "actual_data_and_runtime_reviews": "Actual data validator and two independent data reviews passed; runtime and runtime reviews pending.",
+    "actual_data_and_runtime_reviews": "Actual data validator and TWO independent data reviews passed. Actual GPU runtime profiling active; runtime reviews pending.",
     "final_results_and_slides": "Mac coordinator independently verifies final artifacts/results and owns Slides."
   },
   "actual_data_validation": {
@@ -167,7 +187,7 @@
     "full_cache_files_rehashed": 12,
     "code_commit": "6b5846f224ec022fd4adf10cea4a2fc275f9c332",
     "reused_exact_prior_frozen_membership": true,
-    "independent_actual_reviews": "Both independent Windows actual-data reviews passed; all audit disk reads finished.",
+    "independent_actual_reviews": "Both passed; hash-bound runtime-data-go.json published in9228bea.",
     "runtime_data_go": "preparation/runtime-data-go.json"
   }
 }
