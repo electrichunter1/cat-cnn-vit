@@ -1,0 +1,24 @@
+{
+  "scope": "Actual authorized Claude no-tools logical critique, claude-fable-5-1. Separate reviewers perform computational artifact verification.",
+  "accepted": [
+    "The frozen EfficientNet224bicubicLR.001 pipeline improves over both original-architecture controls on the same new confirmation photos. The paired intervals support a pipeline effect within this subset/budget.",
+    "Architecture, learning rate and preprocessing changed together in the final comparison. The nine-point gain is not attributable solely to parameter count or architecture.",
+    "Matched10epoch fixedLR width controls are not monotonic in BA; near-equal-parameter convolutional-stem ViT improves the one-seed tuning screen. This does not establish convergence behaviour or explain the historical million-image scaling curve causally.",
+    "Resolution/interpolation choices were made on single-seed tuning data. The EfficientNet bicubic versus bilinear224 gap is only0.013651percentagepoints; do not claim general interpolation superiority.",
+    "Measured precision11.92% at2.25%positive prevalence and dogFPR17.13% remain poor for high-precision practical use, despite improved balancedaccuracy.",
+    "The score/CI evidence does not guarantee improvement or preserve architecture rankings after full-million retraining. No further search or threshold fitting uses confirmation."
+  ],
+  "qualified_or_rejected": [
+    "All final settings and controls trained20epochs; epoch count is not a changed factor in the final matched-budget comparison. Architecture,LR,resolution and interpolation are changed factors.",
+    "Do not claim every threshold metric improves: raw recall and fixed-threshold recall need separate inspection and not every recall difference is significant.",
+    "Both primary-versus-smallCNN and primary-versus-plainViT comparisons were prelisted. All published intervals are marginal; do not assert an uncomputed multiplicity-adjusted result or that every reasonable correction was passed.",
+    "One-seed tuning gaps cannot be labelled larger than a known seed-noise distribution without measuring it. The unpromoted CNN-family ordering remains uncertain.",
+    "Potential incidental-cat images among other primary labels do not establish a mathematical lower bound on any-visible-cat precision without independently verifying labels and visible content. Retain primary-label scope.",
+    "Do not say all high Kaggle performance uses pretraining or that all labels there are clean. The researched Keras example reaches a reported93.82% validation accuracy from scratch on a different cats/dogs setup; that is not our test or an independent universal benchmark.",
+    "Prevalence changes precision/AP and ordinary accuracy, but does not alone change balancedaccuracy if classconditional distributions are fixed. Different data/task/negative mixture/training/exposure prevent direct Kaggle comparisons, not rarity alone.",
+    "The confirmation80%-target recall undershoot can reflect finite-sample variation. It does not prove calibration drift. A strictly monotonic temperature transformation with a consistently mapped validation-quantile threshold cannot improve ranking or that operating boundary; calibration is not a demonstrated fix for weak FPR.",
+    "Do not claim zero near-duplicate leakage, a label-noise accuracy ceiling, a global optimum, SOTA or production readiness."
+  ],
+  "model_and_threshold_settings_remain_frozen": true,
+  "no_further_training_or_confirmation_based_selection": true
+}

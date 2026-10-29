@@ -1,0 +1,19 @@
+{
+  "config": {
+    "name": "efficientnet_b0_128_bilinear_lr0.0001_seed42",
+    "architecture": "efficientnet_b0",
+    "size": 128,
+    "interpolation": "bilinear",
+    "lr": 0.0001,
+    "seed": 42,
+    "batch": 64,
+    "horizon": 20,
+    "epochs": 10
+  },
+  "config_hash": "7c72d0b0079b4c6399005a4ce00c5d58a33963e67f9b5ee1f6473a5001ec0afe",
+  "experiment_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+  "folds_sha256": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+  "params": 4010110,
+  "scratch": true
+}

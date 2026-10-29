@@ -1,0 +1,40 @@
+"""Use the tuning-selected scratch pipeline on a local whole photograph."""
+from experiment import *
+import argparse
+from PIL import Image, ImageOps
+from data.full_frame import letterbox_geometry, FILL_RGB
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__); parser.add_argument('--image',type=Path,required=True); parser.add_argument('--seed',type=int,choices=[42,123],default=42); args=parser.parse_args()
+    require_gpu()
+    frozen=json.loads((W/'finalists-frozen.json').read_text()); primary=frozen['primary_settings']
+    assert frozen['source_sha256']==sha(W/'experiment.py')
+    quality=json.loads((W/'quality-go.json').read_text())
+    dependency_hashes={k.replace('\\','/'):v for k,v in quality['frozen_files'].items()}
+    for name in ['work/subset-search-20261029/experiment.py','work/subset-search-20261029/prepare.py','models/cat_CNN.py','models/cat_ViT.py','models/execution.py','data/full_frame.py']:
+        assert sha(ROOT/name)==dependency_hashes[name],name
+    item=next(r for r in frozen['frozen_checkpoints'] if r['config']['seed']==args.seed and all(r['config'][k]==primary[k] for k in ['architecture','size','interpolation','lr']))
+    checkpoint=W/item['checkpoint_path']; assert sha(checkpoint)==item['checkpoint_sha256']; cfg=item['config']
+    model=model_for(cfg['architecture'],cfg['size']).cuda().to(memory_format=torch.channels_last)
+    ck=torch.load(checkpoint,map_location='cuda',weights_only=False); assert ck['experiment_source_sha256']==frozen['source_sha256']
+    assert {k:v for k,v in ck['config'].items() if k!='epochs'}=={k:v for k,v in cfg.items() if k!='epochs'}
+    assert cfg['interpolation'] in ['bilinear','bicubic'] and cfg['size'] in [128,224]
+    model.load_state_dict(ck['model']); model.eval()
+    with Image.open(args.image) as opened:
+        image=ImageOps.exif_transpose(opened).convert('RGB'); original_size=image.size; geometry=letterbox_geometry(*original_size,cfg['size'])
+        method=Image.Resampling.BILINEAR if cfg['interpolation']=='bilinear' else Image.Resampling.BICUBIC
+        small=image.resize((geometry['resized_width'],geometry['resized_height']),method); canvas=Image.new('RGB',(cfg['size'],cfg['size']),FILL_RGB); canvas.paste(small,(geometry['left'],geometry['top']))
+    pixels=np.array(canvas,dtype=np.uint8).transpose(2,0,1)[None]
+    x=torch.from_numpy(pixels).cuda().float().div_(255)
+    mean=x.new_tensor([.485,.456,.406])[None,:,None,None]; std=x.new_tensor([.229,.224,.225])[None,:,None,None]
+    x=((x-mean)/std).contiguous(memory_format=torch.channels_last)
+    with execution_policy(EXACT_GELU),torch.inference_mode(): z=model(x)
+    assert z.shape==(1,2) and z.dtype==torch.float32 and z.device.type=='cuda' and torch.isfinite(z).all()
+    scores=z.softmax(1)[0].cpu().tolist(); prediction=int(z.argmax(1).item())
+    print(json.dumps({'pipeline':primary,'seed':args.seed,'checkpoint_sha256':item['checkpoint_sha256'],'prediction':'domestic_cat_primary_class' if prediction else 'other_primary_class','raw_logits':z[0].cpu().tolist(),'class_scores':scores,'score_scope':'Class-weighted scratch model scores, not calibrated real-world cat probabilities. Other primary label does not prove no cat is visible.','whole_photo_geometry':geometry,'crop':False,'device':torch.cuda.get_device_name(0)},indent=2,allow_nan=False))
+
+if __name__=='__main__':
+    lock=W/'gpu-writer.lock'; fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY)
+    os.write(fd,json.dumps({'pid':os.getpid(),'mode':'single-photo-inference'}).encode()); os.close(fd)
+    try:main()
+    finally:lock.unlink()

@@ -1,0 +1,64 @@
+"""Readable report derived solely from the frozen completed statistical result."""
+from pathlib import Path
+import csv, hashlib, html, json, math
+W=Path(__file__).resolve().parent; ROOT=W.parents[1]; OUT=ROOT/'reports/subset_architecture_hpo_20261029'
+
+def pct(x):return f'{100*x:.2f}%'
+def key(x):return (x['architecture'],x['size'],x['interpolation'],x['lr'])
+def label(g):return f'{g["architecture"]} · {g["size"]}px {g["interpolation"]} · LR {g["lr"]:g}'
+def esc(x):return html.escape(str(x))
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+def main():
+    result=json.loads((OUT/'confirmed-results.json').read_text()); frozen=json.loads((W/'finalists-frozen.json').read_text()); budget=json.loads((W/'budget-ledger.json').read_text())
+    assert result['complete'] and result['analysis_source_sha256']==sha(W/'analyze.py')
+    primary=result['primary_settings_chosen_before_confirmation']; groups=result['groups']
+    winner=next(g for g in groups if key(g)==key(primary)); b=winner['raw_argmax']['mean']['balanced_accuracy']
+    rows=[]
+    for g in groups:
+        metrics=g['raw_argmax']; low,high=metrics['stratified_photo_bootstrap95']['balanced_accuracy']
+        name=('★ ' if key(g)==key(primary) else '')+label(g)
+        rows.append(f'<tr><td>{esc(name)}</td><td>{pct(metrics["mean"]["balanced_accuracy"])}<small>{pct(low)}–{pct(high)}</small></td><td>{pct(metrics["mean"]["recall"])}</td><td>{pct(metrics["mean"]["precision"])}</td><td>{pct(metrics["mean"]["dog_false_positive_rate"])}</td><td>{pct(metrics["mean"]["other_false_positive_rate"])}</td></tr>')
+    comparisons=[]
+    for c in result['paired_comparisons']:
+        d=c['raw_argmax']['balanced_accuracy']; low,high=d['paired_bootstrap95']
+        comparisons.append(f'<tr><td>{esc(str(c["comparison"]))}</td><td>{100*d["mean_difference"]:+.2f} points</td><td>{100*low:+.2f} to {100*high:+.2f}</td></tr>')
+    params=next(g['params'] for g in frozen['final_families']+frozen['baselines'] if key(g)==key(primary))
+    unique_results=[json.loads(p.read_text()) for p in (W/'runs').glob('*/result.json')]
+    train_epochs=sum(r['trained_epochs'] for r in unique_results)
+    html_source=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Subset architecture study — actual results</title>
+<style>body{{font:16px/1.55 system-ui,sans-serif;color:#172638;max-width:1100px;margin:40px auto;padding:0 24px}}h1{{font-size:32px;line-height:1.2}}h2{{font-size:22px;margin-top:36px}}p{{max-width:88ch}}.lead{{font-size:20px}}table{{border-collapse:collapse;width:100%;font-size:15px;margin:20px 0}}th,td{{padding:12px;text-align:left;border-bottom:1px solid #d5dce4;vertical-align:top}}th{{background:#eaf0f5}}small{{display:block;color:#526173}}img{{width:100%;height:auto;margin-top:12px}}figcaption{{color:#526173;font-size:14px}}.facts{{padding:18px;background:#edf7f3;border-left:4px solid #178469}}code{{overflow-wrap:anywhere}}a{{color:#176c9d}}footer{{margin-top:40px;border-top:1px solid #d5dce4;padding-top:20px;color:#526173;font-size:14px}}</style>
+<h1>Architecture and preprocessing subset study</h1>
+<p class="lead">The pipeline selected on tuning data was <strong>{esc(label(primary))}</strong>, with {params:,} trainable parameters. Its held-out balanced accuracy averaged <strong>{pct(b)}</strong> across seeds 42 and 123.</p>
+<p>These are new subset results. The earlier million-image results and presentation are preserved. The new study uses a different held-out set and negative mixture, so the two studies are not a direct score comparison.</p>
+<div class="facts">Windows RTX 5070 Ti · 19,994 unique training photos · 5,996 tuning photos · 19,985 sealed confirmation photos (450 cats, 9,998 dogs, 9,537 other negatives). All models started from scratch.</div>
+<h2>Held-out comparison</h2>
+<p>Balanced accuracy averages cat recall and non-cat specificity. “Dog false alarm” is the fraction of dog photos predicted as cats. The star marks the pipeline chosen before opening confirmation; it is not chosen from these test scores.</p>
+<p>The selected pipeline's precision is <strong>{pct(winner['raw_argmax']['mean']['precision'])}</strong> at this set's 2.25% cat prevalence, with a <strong>{pct(winner['raw_argmax']['mean']['dog_false_positive_rate'])}</strong> dog false-alarm rate. This is a measured improvement, but false alarms remain high; it is not a high-precision general-purpose cat detector.</p>
+<table><thead><tr><th>Pipeline</th><th>Balanced accuracy<br><small>95% photo interval</small></th><th>Cat recall</th><th>Precision</th><th>Dog false alarm</th><th>Other false alarm</th></tr></thead><tbody>{''.join(rows)}</tbody></table>
+<figure><img src="figures/heldout_confirmation.png" alt="Measured held-out balanced accuracy with photograph-resampling intervals"><figcaption>Points average the two seed metrics; they are not a prediction ensemble. Intervals condition on these two trained seeds and do not estimate the distribution of all possible training seeds.</figcaption></figure>
+<h2>Paired differences from the selected pipeline</h2>
+<table><thead><tr><th>Comparison setting</th><th>Balanced-accuracy difference</th><th>95% paired photo interval</th></tr></thead><tbody>{''.join(comparisons)}</tbody></table>
+<p>These marginal intervals use the same resampled photos for every checkpoint. They are not adjusted for multiple comparisons. A comparison with the identical baseline setting is zero by definition. Per-seed counts, Wilson intervals and one-sided zero-false-alarm bounds are retained in the data; the same photos across seeds are not counted as twice as many independent photos.</p>
+<h2>What the search tested</h2>
+<p>All eight architectures received three learning rates and ten epochs at 128px. The screen used the mean of epochs 8–10. A CNN and a ViT family winner then received the full 20-epoch schedule and four whole-photo preprocessing choices at matched ten-epoch fidelity. Final settings and the original small-model controls received both seeds. Configuration promotion used the last-three-epoch mean; checkpoint selection used the earliest best tuning epoch.</p>
+<p>The run completed {len(unique_results)} distinct training configurations and {train_epochs} total training epochs. Cumulative profiled/training/confirmation process time was {budget['spent_s']/60:.1f} minutes, within the declared two-hour cap. Data preparation and independent review time are separate.</p>
+<figure><img src="figures/architecture_lr_screen.png" alt="All 24 equal-budget architecture and learning-rate results"><figcaption>Selection data only: one seed, same 19,994 photos, same ten-epoch budget, mean epochs 8–10.</figcaption></figure>
+<figure><img src="figures/capacity_controls.png" alt="Matched architecture width controls versus trainable parameter count"><figcaption>These points are the mean tuning balanced accuracy from epochs 8–10 at fixed learning rate 0.0003. Widening the CNN retains its local 22px feature context before global pooling. Widening the ViT also changes head count; the convolutional stem changes how images become tokens.</figcaption></figure>
+<h2>Whole-photo preprocessing</h2>
+<figure><img src="figures/preprocessing_comparison.png" alt="128 and 224 pixel bilinear and bicubic tuning comparisons"><figcaption>Each cell uses the same ten-epoch fidelity and the architecture-selected learning rate. Choices were made on tuning data. Resolution also changes object scale, feature context and ViT token count, so this does not isolate a universal resolution effect. Very small interpolation differences are not proof of superiority.</figcaption></figure>
+<figure><img src="figures/whole_photo_preprocessing_controls.png" alt="The same training photos under all four preprocessing settings with padding boundaries"><figcaption>First cat, dog and other photo in the frozen training order; no prediction-based selection. Both resolutions come from original photographs. No center crop or stretching is used.</figcaption></figure>
+<h2>What can be concluded</h2>
+<p>This finds the strongest tested pipeline under a bounded conditional search. It does not prove a global optimum, explain the old million-image scaling curve causally, or guarantee the outcome of a future full-data run. Width, depth, learning rate, input resolution and data mixture can all matter. The short screen can miss slow learners, and learning-rate/resolution interactions were not exhaustively searched.</p>
+<p>The label means one of five domestic-cat primary ImageNet classes; other primary labels are not verified absence-of-cat annotations. Confirmation has about 2.25% cats, so precision and average precision cannot be compared directly with the older 0.5% set or balanced Kaggle cats-versus-dogs examples. Softmax scores are not calibrated real-world probabilities.</p>
+<p><a href="confirmed-results.json">Full statistical results</a> · <a href="all-confirmation-run-metrics.json">Every confirmation run</a> · <a href="architecture-screen-results.csv">24-trial screen CSV</a> · <a href="search-protocol.json">Prospective protocol</a> · <a href="claude-adjudication.json">Claude critique and adjudication</a></p>
+<p>Research: <a href="https://arxiv.org/abs/1603.06560">Hyperband</a> informed the staged resource allocation; <a href="https://proceedings.mlr.press/v97/tan19a.html">EfficientNet</a> studies depth/width/resolution scaling; <a href="https://arxiv.org/abs/2106.14881">Early Convolutions</a> motivates the ViT stem. This is a serial adaptation, not an exact Hyperband/ASHA/BOHB implementation.</p>
+<footer>Code and the analysis plan were published before held-out access. The primary setting, checkpoint hashes and validation-only thresholds were frozen before confirmation. Independent result review receipts accompany the final artifact bundle. Windows project: cat-cnn-vit.</footer></html>'''
+    (OUT/'results.html').write_text(html_source,encoding='utf-8')
+    with (OUT/'heldout-summary.csv').open('w',newline='',encoding='utf-8') as f:
+        writer=csv.writer(f); writer.writerow(['architecture','size','interpolation','lr','is_prespecified_primary','balanced_accuracy_mean','BA_photo_CI_low','BA_photo_CI_high','cat_recall','dog_FPR','other_FPR','precision_at_observed_prevalence'])
+        for g in groups:
+            m=g['raw_argmax']['mean']; lo,hi=g['raw_argmax']['stratified_photo_bootstrap95']['balanced_accuracy']; writer.writerow([*key(g),key(g)==key(primary),m['balanced_accuracy'],lo,hi,m['recall'],m['dog_false_positive_rate'],m['other_false_positive_rate'],m['precision']])
+    print('Readable report written',sha(OUT/'results.html'))
+
+if __name__=='__main__':main()

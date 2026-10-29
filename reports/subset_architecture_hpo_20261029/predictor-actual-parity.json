@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "scope": "One preselected TRAIN cat photograph only. Real Windows CUDA model forward and exact cached-input parity. Not a generalization or confirmation score.",
+  "source_row": 360585,
+  "source_filename": "n02123159_2644_n02123159.JPEG",
+  "source_original_pixel_sha256": "069dd497047d1650f3a1536bbfcd61999538320efe0dacd2058c21e86c020deb",
+  "predictor_sha256": "26943575ed4853fd3d4dafc1af341736238ece4f6e21f1334b5b96bfc9348749",
+  "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+  "primary_settings": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "input_exactly_matches_verified_training_cache": true,
+  "real_finite_FP32_CUDA_forward": true,
+  "output": {
+    "pipeline": {
+      "architecture": "efficientnet_b0",
+      "size": 224,
+      "interpolation": "bicubic",
+      "lr": 0.001
+    },
+    "seed": 42,
+    "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+    "prediction": "domestic_cat_primary_class",
+    "raw_logits": [
+      -2.0806143283843994,
+      1.8570488691329956
+    ],
+    "class_scores": [
+      0.01912097819149494,
+      0.9808790683746338
+    ],
+    "score_scope": "Class-weighted scratch model scores, not calibrated real-world cat probabilities. Other primary label does not prove no cat is visible.",
+    "whole_photo_geometry": {
+      "source_width": 500,
+      "source_height": 500,
+      "resized_width": 224,
+      "resized_height": 224,
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "canvas_size": 224,
+      "source_box_xyxy": [
+        0,
+        0,
+        500,
+        500
+      ]
+    },
+    "crop": false,
+    "device": "NVIDIA GeForce RTX 5070 Ti"
+  },
+  "time": 1793295825.8477304
+}

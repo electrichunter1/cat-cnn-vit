@@ -1,0 +1,243 @@
+{
+  "schema_version": "independent_supervisor_final_actual_results_review_v1",
+  "created_at_utc": "2026-10-29T17:58:43.728692+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "final_actual_results_go": true,
+  "actual_numeric_results_go": true,
+  "figures_visual_go": true,
+  "scope": "IndependentACTUALfinalauditof8completedprospectiveconfirmationruns,rawNPZs,all2000pairedbootstrapdraws,summaries,CSV/HTMLandall5renderedPNGfigures. CPUonly; nofurthermodel/classifierforwards,GPUcalls,training,thresholdtuningorwinnerreselection. Noheldoutsourcephotoselection; whole-photocontrolfigureusesprelistedtrainingphotos.",
+  "bindings": {
+    "confirmed_results_sha256": "bd63195d51597e7924cc76986603ad7bd026b815baada29ff427fd8a9616fe38",
+    "confirmation_complete_sha256": "fc95d7a91c4436f91ccdff3a20a1a2f2e542d76d3d0283556837621960783a09",
+    "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+    "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+    "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+    "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+    "analysis_artifacts_sha256": "7bb904194ab293f529382c2ef2d991e5acd71cfe57a9c31591bb9d21910ebe78",
+    "confirmation_go_sha256": "9fa5b8ec7bd148c8405a3e5af229b0893b992feb63ab8b9342b13d3c4e43f2c7",
+    "numeric_audit_sha256": "e2a10e055bdc2af9408943bf596f8cfc47769d22e82d1e4dc50a5a144b96e5b0",
+    "results_html_sha256": "75dcf68ebfcffe9584bd71c561df5b56e11608dc86d01baa58b93c08f128297e",
+    "heldout_summary_csv_sha256": "1b6efc1dd3a0b46d0c065a304935395c340b63ef54e3b217538850e77380ac59",
+    "budget_ledger_sha256": "e39dcf8b29de9b78ac0d6baa8786cca7d08c19f09ffb741d4cf65c748a2f5749",
+    "report_source_sha256": "8cabbcee324e11a9973fe677d55f9be34d64d7bbefd5b3f9d84c34442a4970d4"
+  },
+  "actual_verification": {
+    "8_unique_prelisted_checkpoints": true,
+    "each_19985_exact_same_photo_IDs_labels_targets": true,
+    "each_313_finite_FP32_CUDA_batches_312x64plus17": true,
+    "raw_logits_scores_argmax_frozen_thresholds_selected_epochs_all_join": true,
+    "all_raw_and_frozen_threshold_metric_point_estimates_independently_reproduced": true,
+    "per_seed_Wilson_intervals_and_photo_counts_verified": true,
+    "all2000_seven_stratum_paired_draws_independently_reproduced": true,
+    "independent_bootstrap_implementation": "Weightsfromsamepreregisteredphotoresamples;weightedMannWhitneyAUROC/tiegroupAP/countmetrics,notanalyzermetricfunction. Samephotosallmodels/seeds/contexts,perseedthenmean,neverensemble.",
+    "all_absolute_and_paired_CIs_for_8metrics_4pipelines_2contexts_matched": true,
+    "maximum_absolute_CI_numerical_error": 1.1102230246251565e-16,
+    "all182_producer_interval_file_bindings_rehashed_aftercompletion": true,
+    "all_analysis_manifest_artifacts_rehashed": true,
+    "CSV_mean_CI_metric_joins_exact": true,
+    "34_distinct_training_configs_440_total_epoch_coverage_verified": true,
+    "primary_selected_before_confirmation_unchanged": true
+  },
+  "primary": {
+    "settings": {
+      "architecture": "efficientnet_b0",
+      "size": 224,
+      "interpolation": "bicubic",
+      "lr": 0.001
+    },
+    "heldout_BA_mean": 0.8328234223473537,
+    "BA_stratified_photo95": [
+      0.8176770113471548,
+      0.8479235311264682
+    ],
+    "observed_precision_mean": 0.1191817955895048,
+    "cat_recall_mean": 0.8022222222222222,
+    "dog_FPR_mean": 0.17133426685337066,
+    "other_FPR_mean": 0.10013631120897556,
+    "positive_prevalence": 0.022516887665749313
+  },
+  "actual_group_summaries": [
+    {
+      "settings": [
+        "cnn32",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "raw_mean": {
+        "balanced_accuracy": 0.7423958422205159,
+        "roc_auc": 0.8202367261041436,
+        "average_precision": 0.1386776181910755,
+        "recall": 0.721111111111111,
+        "precision": 0.06571584927544599,
+        "dog_false_positive_rate": 0.3027605521104221,
+        "other_false_positive_rate": 0.16666666666666669,
+        "dog_other_50_50_standardized_ba": 0.7431987508612834,
+        "source_negative_mix_standardized_ba": 0.7693281561162414
+      },
+      "raw_BA_photo95": [
+        0.7222766224440462,
+        0.761349170292637
+      ]
+    },
+    {
+      "settings": [
+        "convstem_vit128",
+        224,
+        "bilinear",
+        0.001
+      ],
+      "raw_mean": {
+        "balanced_accuracy": 0.7927026988595967,
+        "roc_auc": 0.8788454341210932,
+        "average_precision": 0.2964561046559294,
+        "recall": 0.758888888888889,
+        "precision": 0.0954357429031264,
+        "dog_false_positive_rate": 0.22704540908181636,
+        "other_false_positive_rate": 0.11733249449512426,
+        "dog_other_50_50_standardized_ba": 0.7933499685502092,
+        "source_negative_mix_standardized_ba": 0.8144143477292654
+      },
+      "raw_BA_photo95": [
+        0.775817382618093,
+        0.8080380691351704
+      ]
+    },
+    {
+      "settings": [
+        "efficientnet_b0",
+        224,
+        "bicubic",
+        0.001
+      ],
+      "raw_mean": {
+        "balanced_accuracy": 0.8328234223473537,
+        "roc_auc": 0.9155003839262862,
+        "average_precision": 0.4688161616327689,
+        "recall": 0.8022222222222222,
+        "precision": 0.1191817955895048,
+        "dog_false_positive_rate": 0.17133426685337066,
+        "other_false_positive_rate": 0.10013631120897556,
+        "dog_other_50_50_standardized_ba": 0.8332434665955245,
+        "source_negative_mix_standardized_ba": 0.8469131493317543
+      },
+      "raw_BA_photo95": [
+        0.8176770113471548,
+        0.8479235311264682
+      ]
+    },
+    {
+      "settings": [
+        "vit128",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "raw_mean": {
+        "balanced_accuracy": 0.6907886130307426,
+        "roc_auc": 0.7597231180502233,
+        "average_precision": 0.08035385438603554,
+        "recall": 0.7222222222222222,
+        "precision": 0.046575764660871044,
+        "dog_false_positive_rate": 0.4007801560312062,
+        "other_false_positive_rate": 0.27760301981755264,
+        "dog_other_50_50_standardized_ba": 0.6915153171489214,
+        "source_negative_mix_standardized_ba": 0.7151647654674638
+      },
+      "raw_BA_photo95": [
+        0.6721969221909393,
+        0.7080288975627791
+      ]
+    }
+  ],
+  "paired_BA_comparisons": [
+    {
+      "comparison": [
+        "cnn32",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "raw_BA_difference": {
+        "mean_difference": 0.09042758012683783,
+        "paired_bootstrap95": [
+          0.07093780394164319,
+          0.10966835523135121
+        ]
+      }
+    },
+    {
+      "comparison": [
+        "convstem_vit128",
+        224,
+        "bilinear",
+        0.001
+      ],
+      "raw_BA_difference": {
+        "mean_difference": 0.04012072348775708,
+        "paired_bootstrap95": [
+          0.026506971105992212,
+          0.054471283735744974
+        ]
+      }
+    },
+    {
+      "comparison": [
+        "vit128",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "raw_BA_difference": {
+        "mean_difference": 0.14203480931661117,
+        "paired_bootstrap95": [
+          0.12163409692005801,
+          0.16358098711714014
+        ]
+      }
+    }
+  ],
+  "rendered_figure_review": {
+    "all5PNGs_visually_inspected": true,
+    "heldout_confirmation": "Fourcorrectpipelineconfigurations/pointpercentages/conditionalphoto95bars/seedpoints,preselectedprimarymarkerandcountsreadable;noCIclampingorcategoryconfusion.",
+    "architecture_lr_screen": "All24equalbudgetarchitecture/LRvaluesandmeanepochs8-10selection-onlycaptionreadable;notpresentedasheldoutresults.",
+    "capacity_controls": "Logparameteraxes,matchedLRwidthpointsandconvstemrepresentationcontrolreadable;nonmonotonicwidthresultsvisibleandhistoricalcurvecausalitydisclaimed.",
+    "preprocessing_comparison": "Botharchitecturesallfour128/224bilinear/bicubicmatched10epochcells;sameLR/whole-photo/tuning-onlyscopeexplicit. Tinyinterpolationdifferenceisnotstatisticalsuperiorityclaim.",
+    "whole_photo_preprocessing_controls": "Sameprelistedtrainingcat/dog/otherphotosinallfourcells;visiblepinkpaddingboundaries,wholeframeretainedandhigherresolutionoriginalsourceclaimconsistentwithauditedcachepreparation.",
+    "all_png_svg_pdf_artifact_hashes": {
+      "figures\\heldout_confirmation.png": "7c23db935739acdc0551e3f4cc32791f1959079bbacf67cedd253d8ece433073",
+      "figures\\heldout_confirmation.svg": "76f8a952dc8a3e5b87e907d844126e7a366363da1c6818d232b7558cd58f4131",
+      "figures\\heldout_confirmation.pdf": "341dde515c59e7e9e334c76174a84d7646123f1a9a4fd25f8f5c69ce72ef5cbc",
+      "figures\\architecture_lr_screen.png": "e7f519e2963c7cf72721d4a73642e7a7a4ece6bda74686903d51d18bbbbe2515",
+      "figures\\architecture_lr_screen.svg": "e41017b35d2a16d915be4a3bb0025359fde64f9d0e7c8307ccdc679c13dc5457",
+      "figures\\architecture_lr_screen.pdf": "c0b93a73317caf316b9bbc921b40f6112bf199952bf08c621569d6f7e7c24edf",
+      "figures\\capacity_controls.png": "65ec3fd1dba23290d006e9df0ebcfe426296ef97e5beb7b36e9f7b1476f43d3e",
+      "figures\\capacity_controls.svg": "ec4b3e579ed891deeb9035d130b86977dfa8077d6ec7b28a5d3fbc93bf06c3bb",
+      "figures\\capacity_controls.pdf": "5519a1eaf0d13fdc08f0b16ab4e0feb4be8ac65533229d25a8d5b98cd04be021",
+      "figures\\preprocessing_comparison.png": "dc3b8b8fac09256ab8f0b6c66c8537015e77a309910ecd074a4093040b1020a2",
+      "figures\\preprocessing_comparison.svg": "98e25f766bfd77ea62b34387ecb124afc8bb2d9011c40d129f878132b5c81ba0",
+      "figures\\preprocessing_comparison.pdf": "1b5793ec3b602f610edc637ea95b8775515ec9b771587cf20949ae61368f6bfd",
+      "figures\\whole_photo_preprocessing_controls.png": "ae8ee4af31e697f2e7f143b45b67ac548a8a9638e919ac15674bc58ad4f6b30e",
+      "figures\\whole_photo_preprocessing_controls.svg": "d6ab16374a58bca3bce91bf8585feed5ae87d9ae3e5c9996ab3dcf5aacf57e24",
+      "figures\\whole_photo_preprocessing_controls.pdf": "93761f8f51060725b979fd3e1635252c9ca8072dd051754d4d4bca8ad2358893"
+    }
+  },
+  "user_facing_scope_and_limits": [
+    "HTMLexplicitlyreports11.92%precisionat2.25%catpriorand17.13%dogfalsealarms; improvedpipelineisNOTahighprecisiongeneral-purposecatdetector.",
+    "83.28%isbalancedaccuracy; meanof2seedmetricsisnotensembleprediction. Allfrozenseedskept.",
+    "95%pairedphotoCIsconditiononfixedsettings/twotrainedseeds; notseedpopulationorfamilywiseintervals. Smallgapsarenotequivalenceproof.",
+    "Newhard-negativefoldandlabelscopearenotoldmilliontestorbalancedKagglecat-vs-dog; precision/APcannotbedirectlycomparedacrossprevalences.",
+    "Architecture/LR/resolution/preprocessingbundleimprovedinboundedstudy; noglobaloptimum,universalmore-parametersbenefit,cropping-onlycausalityorfullmillionretrainingguarantee.",
+    "Primarylabelscoverfivedomesticcatclasses; otherlabelsarenotverifiedabsence-of-catannotationsandsoftmaxisnotcalibratedprobability."
+  ],
+  "budget": {
+    "cumulative_GPU_process_wall_s": 3350.798000000039,
+    "minutes": 55.84663333333398,
+    "under7200cap": true,
+    "includes": "Threeprofiles,search,2.016strain-photo-onlyinputparity,and59.422sconfirmation; data preparation/review/CPUbootstrapwallreportedseparately."
+  },
+  "remaining_material_findings": [],
+  "decision": "Finalactualnumericandfigureartifactapproval. Preserveallhistoricalruns,discardedpilotdisclosureandfrozenmethod/receipts; publishexactauditedresultswithoutnewmodelselection."
+}

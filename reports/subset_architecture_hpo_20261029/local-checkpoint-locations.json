@@ -1,0 +1,157 @@
+{
+  "primary_settings": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "default_inference_seed": 42,
+  "reason": "Fixed seed42 convention, not chosen from confirmation outcomes. Both seeds are reported.",
+  "checkpoints": [
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+      "sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed42",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+      "sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "config": {
+        "name": "efficientnet_b0_224_bicubic_lr0.001_seed123",
+        "architecture": "efficientnet_b0",
+        "size": 224,
+        "interpolation": "bicubic",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\best-e0020.pt",
+      "sha256": "01b49ecba29631fbd39efad8f8ba618f354b09515cb2b27137607132539ea91a",
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed42",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\best-e0020.pt",
+      "sha256": "c8caab1462534fa4503b83de975d594a9dac0a968239e5739c0c35e7484c574a",
+      "config": {
+        "name": "convstem_vit128_224_bilinear_lr0.001_seed123",
+        "architecture": "convstem_vit128",
+        "size": 224,
+        "interpolation": "bilinear",
+        "lr": 0.001,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "finalist"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed42\\best-e0020.pt",
+      "sha256": "9cbb8502d43f12795ebe7d4c64ac44078fc014a8e18cd7aee6c138d013a71297",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed42",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed123\\best-e0020.pt",
+      "sha256": "eb00ea773d74016ebd810b2066520a42009927c18c267e123cca9d367e2e8872",
+      "config": {
+        "name": "cnn32_128_bilinear_lr0.0003_seed123",
+        "architecture": "cnn32",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed42\\best-e0020.pt",
+      "sha256": "82e881f31ca9d9eb589f09ca5bbbe672f995fb89a651199b1c38947c8c38b978",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed42",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 42,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "baseline"
+      ]
+    },
+    {
+      "local_path": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed123\\best-e0020.pt",
+      "sha256": "53378deab05ed2419c3a429e98ef54e1203d248e0b264448d95e56d92c3aaa32",
+      "config": {
+        "name": "vit128_128_bilinear_lr0.0003_seed123",
+        "architecture": "vit128",
+        "size": 128,
+        "interpolation": "bilinear",
+        "lr": 0.0003,
+        "seed": 123,
+        "batch": 64,
+        "horizon": 20,
+        "epochs": 20
+      },
+      "roles": [
+        "baseline"
+      ]
+    }
+  ],
+  "loader": "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\predict.py"
+}

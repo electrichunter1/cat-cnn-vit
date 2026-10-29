@@ -1,0 +1,19 @@
+{
+  "config": {
+    "name": "vit256_128_bilinear_lr0.001_seed42",
+    "architecture": "vit256",
+    "size": 128,
+    "interpolation": "bilinear",
+    "lr": 0.001,
+    "seed": 42,
+    "batch": 64,
+    "horizon": 20,
+    "epochs": 10
+  },
+  "config_hash": "04e010a3bdb68029b4d23b90043f830bf880b60bac190e3a0b8ac2a873b70ac6",
+  "experiment_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+  "folds_sha256": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+  "params": 3373826,
+  "scratch": true
+}

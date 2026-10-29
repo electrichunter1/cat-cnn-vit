@@ -1,0 +1,1680 @@
+{
+  "schema_version": "independent_final_subset_results_review_v1",
+  "created_at_utc": "2026-10-29T18:04:34.082Z",
+  "reviewer": "fullframe_results_review",
+  "passed": true,
+  "final_actual_results_go": true,
+  "final_deck_approval": false,
+  "full_data_scaling_assessed": false,
+  "bindings": {
+    "confirmed_results_sha256": "bd63195d51597e7924cc76986603ad7bd026b815baada29ff427fd8a9616fe38",
+    "confirmation_complete_sha256": "fc95d7a91c4436f91ccdff3a20a1a2f2e542d76d3d0283556837621960783a09",
+    "finalists_sha256": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+    "evaluator_sha256": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+    "source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+    "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+    "analysis_artifact_index_sha256": "7bb904194ab293f529382c2ef2d991e5acd71cfe57a9c31591bb9d21910ebe78",
+    "confirmation_go_sha256": "9fa5b8ec7bd148c8405a3e5af229b0893b992feb63ab8b9342b13d3c4e43f2c7",
+    "release_review_sha256": "aa4c562ab5335efe88b214b2968090579fbe1defaabf539b84d0d660f025970e"
+  },
+  "scope": "Actual completed confirmation/statistical/artifact review. Independently recomputed all eight saved prediction files and the actual 2000-resample paired confidence intervals using separate NumPy formulas. No classifier/model forward, GPU call, training, actual input image-array read, threshold selection, source/data/deck edit or inference replay. Five existing scientific figure PNGs were visually inspected; readable HTML text and CSV values were checked. Only this review JSON written.",
+  "verdict": "GO for the actual fixed confirmation result/statistical bundle at these exact hashes. No material result/metric/provenance/bootstrap or figure defect found. This is not approval for a new full-data experiment or a claim of universally superior architecture, calibrated scores, object localization, or high-precision deployment.",
+  "primary_preselected_before_confirmation": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "actual_coverage": {
+    "prelisted_unique_checkpoints": 8,
+    "pipeline_settings": 4,
+    "fixed_training_seeds": [
+      42,
+      123
+    ],
+    "photographs_per_checkpoint": 19985,
+    "source_photo_classes": {
+      "cat281": 89,
+      "cat282": 83,
+      "cat283": 96,
+      "cat284": 89,
+      "cat285": 93,
+      "dogs151_to268": 9998,
+      "other_negatives": 9537
+    },
+    "binary_classes": {
+      "cats": 450,
+      "noncats": 19535
+    },
+    "sampled_positive_prevalence": 0.022516887665749313,
+    "total_saved_row_predictions": 159880,
+    "observed_positive_finite_FP32_CUDA_batches": 2504,
+    "per_checkpoint_batches": "312x64 plus17,313total",
+    "raw_ids": "Every saved row matches the frozen confirmation source-ID order and canonical primary/binary labels; every checkpoint uses the same 19985unique photos.",
+    "checkpoint_join": "Every actual checkpoint SHA/config/role/selected epoch matches the predeclared eight-entry frozen envelope and prior actual release review.",
+    "decision_rules": "Primary decisions exactly raw-logit argmax. Secondary uses the unchanged tuning-only frozen recall80 score cutoff; no confirmation threshold fitting."
+  },
+  "independent_metric_audit": {
+    "passed": true,
+    "methods": "Average tied-rank Mann-Whitney AUC; score-bin noninterpolated AP; direct confusion/recall/specificity/precision/subgroup formulas; float64 stable-logsumexp CE; raw-logit argmax; bounded finite probabilities consistent with independently calculated softmax to2e-7.",
+    "max_errors": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "images": 0,
+      "balanced_accuracy": 0,
+      "roc_auc": 1.1102230246251565e-16,
+      "average_precision": 1.1102230246251565e-16,
+      "accuracy": 0,
+      "recall": 0,
+      "specificity": 0,
+      "precision": 0,
+      "positive_prevalence": 0,
+      "dog_false_positive_rate": 0,
+      "other_false_positive_rate": 0,
+      "dog_other_50_50_standardized_ba": 0,
+      "cat_dog_balanced_accuracy": 0,
+      "cross_entropy": 7.502661358849139e-8
+    },
+    "all_per_breed_recalls_reproduced": true,
+    "all_group_seed_means_reproduced": true,
+    "raw_and_frozen_threshold_contexts_checked": true,
+    "all_48_count_Wilson_intervals_reproduced": true,
+    "actual_per_seed_results": [
+      {
+        "config": {
+          "name": "efficientnet_b0_224_bicubic_lr0.001_seed42",
+          "architecture": "efficientnet_b0",
+          "size": 224,
+          "interpolation": "bicubic",
+          "lr": 0.001,
+          "seed": 42,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 12,
+        "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+        "prediction_sha256": "613d6a00129d55860964d94e9d8aa639ba27fd14c70dbe3316bc3b6743efeb3e",
+        "threshold": 0.551021933555603,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 359,
+            "fp": 2651,
+            "tn": 16884,
+            "fn": 91,
+            "images": 19985,
+            "balanced_accuracy": 0.8310363165827717,
+            "roc_auc": 0.9112453431163439,
+            "average_precision": 0.4755931218758651,
+            "accuracy": 0.8627970978233676,
+            "recall": 0.7977777777777778,
+            "specificity": 0.8642948553877655,
+            "precision": 0.11926910299003322,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.16763352670534107,
+            "other_false_positive_rate": 0.10223340673167662,
+            "dog_other_50_50_standardized_ba": 0.8314221555296344,
+            "cat_dog_balanced_accuracy": 0.8150721255362183,
+            "source_negative_mix_standardized_ba": 0.8439786802621214
+          },
+          "frozen_recall80": {
+            "tp": 353,
+            "fp": 2377,
+            "tn": 17158,
+            "fn": 97,
+            "images": 19985,
+            "balanced_accuracy": 0.8313827034098342,
+            "roc_auc": 0.9112453431163439,
+            "average_precision": 0.4755931218758651,
+            "accuracy": 0.8762071553665249,
+            "recall": 0.7844444444444445,
+            "specificity": 0.878320962375224,
+            "precision": 0.12930402930402932,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.14952990598119623,
+            "other_false_positive_rate": 0.09248191255111671,
+            "dog_other_50_50_standardized_ba": 0.831719267589144,
+            "cat_dog_balanced_accuracy": 0.8174572692316241,
+            "source_negative_mix_standardized_ba": 0.8426722221209093
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "efficientnet_b0_224_bicubic_lr0.001_seed123",
+          "architecture": "efficientnet_b0",
+          "size": 224,
+          "interpolation": "bicubic",
+          "lr": 0.001,
+          "seed": 123,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 15,
+        "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+        "prediction_sha256": "ac380ff7fe2ebe3223c9f1eb8827e5ed32786f3e5995027f64244c1aeb557b7d",
+        "threshold": 0.6417776942253113,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 363,
+            "fp": 2685,
+            "tn": 16850,
+            "fn": 87,
+            "images": 19985,
+            "balanced_accuracy": 0.8346105281119358,
+            "roc_auc": 0.9197554247362284,
+            "average_precision": 0.4620392013896728,
+            "accuracy": 0.8612959719789842,
+            "recall": 0.8066666666666666,
+            "specificity": 0.862554389557205,
+            "precision": 0.11909448818897637,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.1750350070014003,
+            "other_false_positive_rate": 0.09803921568627451,
+            "dog_other_50_50_standardized_ba": 0.8350647776614146,
+            "cat_dog_balanced_accuracy": 0.8158158298326332,
+            "source_negative_mix_standardized_ba": 0.8498476184013871
+          },
+          "frozen_recall80": {
+            "tp": 354,
+            "fp": 2187,
+            "tn": 17348,
+            "fn": 96,
+            "images": 19985,
+            "balanced_accuracy": 0.8373568808122174,
+            "roc_auc": 0.9197554247362284,
+            "average_precision": 0.4620392013896728,
+            "accuracy": 0.8857643232424318,
+            "recall": 0.7866666666666666,
+            "specificity": 0.8880470949577681,
+            "precision": 0.13931523022432113,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.14472894578915782,
+            "other_false_positive_rate": 0.07759253433993918,
+            "dog_other_50_50_standardized_ba": 0.8377529633010591,
+            "cat_dog_balanced_accuracy": 0.8209688604387544,
+            "source_negative_mix_standardized_ba": 0.8506428480772948
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "convstem_vit128_224_bilinear_lr0.001_seed42",
+          "architecture": "convstem_vit128",
+          "size": 224,
+          "interpolation": "bilinear",
+          "lr": 0.001,
+          "seed": 42,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 16,
+        "checkpoint_sha256": "01b49ecba29631fbd39efad8f8ba618f354b09515cb2b27137607132539ea91a",
+        "prediction_sha256": "1d6b2089f209febdb23640037201a8209616b265daed33e55cc0d1b82f84c60c",
+        "threshold": 0.550238311290741,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 364,
+            "fp": 4247,
+            "tn": 15288,
+            "fn": 86,
+            "images": 19985,
+            "balanced_accuracy": 0.7957421152916417,
+            "roc_auc": 0.8846598981884367,
+            "average_precision": 0.27903134685009195,
+            "accuracy": 0.7831873905429072,
+            "recall": 0.8088888888888889,
+            "specificity": 0.7825953416943947,
+            "precision": 0.07894166124484928,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2793558711742348,
+            "other_false_positive_rate": 0.15245884450036698,
+            "dog_other_50_50_standardized_ba": 0.796490765525794,
+            "cat_dog_balanced_accuracy": 0.764766508857327,
+            "source_negative_mix_standardized_ba": 0.8208544158455656
+          },
+          "frozen_recall80": {
+            "tp": 359,
+            "fp": 3942,
+            "tn": 15593,
+            "fn": 91,
+            "images": 19985,
+            "balanced_accuracy": 0.7979930608878651,
+            "roc_auc": 0.8846598981884367,
+            "average_precision": 0.27903134685009195,
+            "accuracy": 0.7981986489867401,
+            "recall": 0.7977777777777778,
+            "specificity": 0.7982083439979524,
+            "precision": 0.08346896070681237,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2591518303660732,
+            "other_false_positive_rate": 0.14165880255845653,
+            "dog_other_50_50_standardized_ba": 0.7986862306577565,
+            "cat_dog_balanced_accuracy": 0.7693129737058523,
+            "source_negative_mix_standardized_ba": 0.8212443560886455
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "convstem_vit128_224_bilinear_lr0.001_seed123",
+          "architecture": "convstem_vit128",
+          "size": 224,
+          "interpolation": "bilinear",
+          "lr": 0.001,
+          "seed": 123,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 20,
+        "checkpoint_sha256": "c8caab1462534fa4503b83de975d594a9dac0a968239e5739c0c35e7484c574a",
+        "prediction_sha256": "0890662df31dbd0892e2997bdc58f90b071fb75e9cc5a01d7f25227e9ce131de",
+        "threshold": 0.24813346564769745,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 319,
+            "fp": 2531,
+            "tn": 17004,
+            "fn": 131,
+            "images": 19985,
+            "balanced_accuracy": 0.7896632824275517,
+            "roc_auc": 0.8730309700537496,
+            "average_precision": 0.3138808624617669,
+            "accuracy": 0.8668001000750563,
+            "recall": 0.7088888888888889,
+            "specificity": 0.8704376759662145,
+            "precision": 0.1119298245614035,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.17473494698939787,
+            "other_false_positive_rate": 0.08220614448988152,
+            "dog_other_50_50_standardized_ba": 0.7902091715746246,
+            "cat_dog_balanced_accuracy": 0.7670769709497455,
+            "source_negative_mix_standardized_ba": 0.807974279612965
+          },
+          "frozen_recall80": {
+            "tp": 344,
+            "fp": 3674,
+            "tn": 15861,
+            "fn": 106,
+            "images": 19985,
+            "balanced_accuracy": 0.7881858772004664,
+            "roc_auc": 0.8730309700537496,
+            "average_precision": 0.3138808624617669,
+            "accuracy": 0.8108581436077058,
+            "recall": 0.7644444444444445,
+            "specificity": 0.8119273099564883,
+            "precision": 0.0856147336983574,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2478495699139828,
+            "other_false_positive_rate": 0.12540631225752333,
+            "dog_other_50_50_standardized_ba": 0.7889082516793458,
+            "cat_dog_balanced_accuracy": 0.7582974372652308,
+            "source_negative_mix_standardized_ba": 0.8124167986622672
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "cnn32_128_bilinear_lr0.0003_seed42",
+          "architecture": "cnn32",
+          "size": 128,
+          "interpolation": "bilinear",
+          "lr": 0.0003,
+          "seed": 42,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 20,
+        "checkpoint_sha256": "9cbb8502d43f12795ebe7d4c64ac44078fc014a8e18cd7aee6c138d013a71297",
+        "prediction_sha256": "1251c4a3f300768af5ebf26da533b8ab9fce4d073bc516658fc6212ef16af50a",
+        "threshold": 0.47890493273735046,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 330,
+            "fp": 4783,
+            "tn": 14752,
+            "fn": 120,
+            "images": 19985,
+            "balanced_accuracy": 0.744245371555328,
+            "roc_auc": 0.8262237010493985,
+            "average_precision": 0.14558002924597854,
+            "accuracy": 0.7546659994996248,
+            "recall": 0.7333333333333333,
+            "specificity": 0.7551574097773227,
+            "precision": 0.06454136514766282,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3120624124824965,
+            "other_false_positive_rate": 0.17437349271259306,
+            "dog_other_50_50_standardized_ba": 0.7450576903678943,
+            "cat_dog_balanced_accuracy": 0.7106354604254185,
+            "source_negative_mix_standardized_ba": 0.771493334938216
+          },
+          "frozen_recall80": {
+            "tp": 338,
+            "fp": 5156,
+            "tn": 14379,
+            "fn": 112,
+            "images": 19985,
+            "balanced_accuracy": 0.7435872934618775,
+            "roc_auc": 0.8262237010493985,
+            "average_precision": 0.14558002924597854,
+            "accuracy": 0.7364023017262947,
+            "recall": 0.7511111111111111,
+            "specificity": 0.736063475812644,
+            "precision": 0.06152165999271933,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3335667133426685,
+            "other_false_positive_rate": 0.19094054734193142,
+            "dog_other_50_50_standardized_ba": 0.7444287403844057,
+            "cat_dog_balanced_accuracy": 0.7087721988842213,
+            "source_negative_mix_standardized_ba": 0.771812313711323
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "cnn32_128_bilinear_lr0.0003_seed123",
+          "architecture": "cnn32",
+          "size": 128,
+          "interpolation": "bilinear",
+          "lr": 0.0003,
+          "seed": 123,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 15,
+        "checkpoint_sha256": "eb00ea773d74016ebd810b2066520a42009927c18c267e123cca9d367e2e8872",
+        "prediction_sha256": "057d8b930f6f1996b22a1ebe35c5959d7044f4b3539e3006665a4c6fffbbc080",
+        "threshold": 0.4379650354385376,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 319,
+            "fp": 4450,
+            "tn": 15085,
+            "fn": 131,
+            "images": 19985,
+            "balanced_accuracy": 0.7405463128857037,
+            "roc_auc": 0.8142497511588886,
+            "average_precision": 0.1317752071361725,
+            "accuracy": 0.770778083562672,
+            "recall": 0.7088888888888889,
+            "specificity": 0.7722037368825185,
+            "precision": 0.06689033340322918,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.29345869173834765,
+            "other_false_positive_rate": 0.15895984062074028,
+            "dog_other_50_50_standardized_ba": 0.7413398113546724,
+            "cat_dog_balanced_accuracy": 0.7077150985752706,
+            "source_negative_mix_standardized_ba": 0.7671629772942667
+          },
+          "frozen_recall80": {
+            "tp": 348,
+            "fp": 5630,
+            "tn": 13905,
+            "fn": 102,
+            "images": 19985,
+            "balanced_accuracy": 0.7425663339305519,
+            "roc_auc": 0.8142497511588886,
+            "average_precision": 0.1317752071361725,
+            "accuracy": 0.7131848886664999,
+            "recall": 0.7733333333333333,
+            "specificity": 0.7117993345277707,
+            "precision": 0.05821344931415189,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.36027205441088217,
+            "other_false_positive_rate": 0.21264548600188737,
+            "dog_other_50_50_standardized_ba": 0.7434372815634743,
+            "cat_dog_balanced_accuracy": 0.7065306394612256,
+            "source_negative_mix_standardized_ba": 0.7717809093449854
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "vit128_128_bilinear_lr0.0003_seed42",
+          "architecture": "vit128",
+          "size": 128,
+          "interpolation": "bilinear",
+          "lr": 0.0003,
+          "seed": 42,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 18,
+        "checkpoint_sha256": "82e881f31ca9d9eb589f09ca5bbbe672f995fb89a651199b1c38947c8c38b978",
+        "prediction_sha256": "8e51b46824c6b390045450890ad472e3c8db84fa7b5944772877007bc8e10d62",
+        "threshold": 0.40650415420532227,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 315,
+            "fp": 6406,
+            "tn": 13129,
+            "fn": 135,
+            "images": 19985,
+            "balanced_accuracy": 0.6860378807269004,
+            "roc_auc": 0.7592534197878452,
+            "average_precision": 0.08452136270940877,
+            "accuracy": 0.6727045283962972,
+            "recall": 0.7,
+            "specificity": 0.6720757614538009,
+            "precision": 0.04686802559142985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3874774954990998,
+            "other_false_positive_rate": 0.26549229317395406,
+            "dog_other_50_50_standardized_ba": 0.6867575528317366,
+            "cat_dog_balanced_accuracy": 0.6562612522504501,
+            "source_negative_mix_standardized_ba": 0.7101781552803239
+          },
+          "frozen_recall80": {
+            "tp": 356,
+            "fp": 8262,
+            "tn": 11273,
+            "fn": 94,
+            "images": 19985,
+            "balanced_accuracy": 0.6840889571424509,
+            "roc_auc": 0.7592534197878452,
+            "average_precision": 0.08452136270940877,
+            "accuracy": 0.5818864148111084,
+            "recall": 0.7911111111111111,
+            "specificity": 0.5770668031737907,
+            "precision": 0.04130888837317243,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.4865973194638928,
+            "other_false_positive_rate": 0.3561916745307749,
+            "dog_other_50_50_standardized_ba": 0.6848583070568885,
+            "cat_dog_balanced_accuracy": 0.6522568958236091,
+            "source_negative_mix_standardized_ba": 0.7098955960789572
+          }
+        }
+      },
+      {
+        "config": {
+          "name": "vit128_128_bilinear_lr0.0003_seed123",
+          "architecture": "vit128",
+          "size": 128,
+          "interpolation": "bilinear",
+          "lr": 0.0003,
+          "seed": 123,
+          "batch": 64,
+          "horizon": 20,
+          "epochs": 20
+        },
+        "selected_epoch": 16,
+        "checkpoint_sha256": "53378deab05ed2419c3a429e98ef54e1203d248e0b264448d95e56d92c3aaa32",
+        "prediction_sha256": "6ab8a911077ec3ec0dad8d631910606e2cb58050b1ec3922bcac047e9637b241",
+        "threshold": 0.4510985016822815,
+        "contexts": {
+          "raw_argmax": {
+            "tp": 335,
+            "fp": 6903,
+            "tn": 12632,
+            "fn": 115,
+            "images": 19985,
+            "balanced_accuracy": 0.6955393453345846,
+            "roc_auc": 0.7601928163126013,
+            "average_precision": 0.0761863460626623,
+            "accuracy": 0.648836627470603,
+            "recall": 0.7444444444444445,
+            "specificity": 0.6466342462247249,
+            "precision": 0.04628350373031224,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.41408281656331264,
+            "other_false_positive_rate": 0.2897137464611513,
+            "dog_other_50_50_standardized_ba": 0.6962730814661062,
+            "cat_dog_balanced_accuracy": 0.6651808139405659,
+            "source_negative_mix_standardized_ba": 0.7201513756546037
+          },
+          "frozen_recall80": {
+            "tp": 356,
+            "fp": 7891,
+            "tn": 11644,
+            "fn": 94,
+            "images": 19985,
+            "balanced_accuracy": 0.6935847339533032,
+            "roc_auc": 0.7601928163126013,
+            "average_precision": 0.0761863460626623,
+            "accuracy": 0.600450337753315,
+            "recall": 0.7911111111111111,
+            "specificity": 0.5960583567954952,
+            "precision": 0.04316721231963138,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.46729345869173833,
+            "other_false_positive_rate": 0.33752752437873546,
+            "dog_other_50_50_standardized_ba": 0.6943503097879371,
+            "cat_dog_balanced_accuracy": 0.6619088262096864,
+            "source_negative_mix_standardized_ba": 0.7192647772887861
+          }
+        }
+      }
+    ]
+  },
+  "independent_bootstrap": {
+    "passed": true,
+    "method": "Independent weighted score-bin bootstrap:pre-sort score ties once; resample the same seven-stratum photoIDs; weighted tied-MannWhitney AUC and noninterpolatedAP; same weights bothseeds/models/contexts; fixedcutoffs. No source analysis function imported.",
+    "resamples": 2000,
+    "stratum_counts": [
+      89,
+      83,
+      96,
+      89,
+      93,
+      9998,
+      9537
+    ],
+    "max_absolute_interval_error": 1.1102230246251565e-16,
+    "max_paired_difference_interval_error": 2.1163626406917047e-16,
+    "actual_count_interval_checks": 48,
+    "absolute_BA_intervals": [
+      {
+        "setting": [
+          "cnn32",
+          128,
+          "bilinear",
+          0.0003
+        ],
+        "raw_BA95": [
+          0.7222766224440462,
+          0.761349170292637
+        ]
+      },
+      {
+        "setting": [
+          "convstem_vit128",
+          224,
+          "bilinear",
+          0.001
+        ],
+        "raw_BA95": [
+          0.775817382618093,
+          0.8080380691351704
+        ]
+      },
+      {
+        "setting": [
+          "efficientnet_b0",
+          224,
+          "bicubic",
+          0.001
+        ],
+        "raw_BA95": [
+          0.8176770113471548,
+          0.8479235311264682
+        ]
+      },
+      {
+        "setting": [
+          "vit128",
+          128,
+          "bilinear",
+          0.0003
+        ],
+        "raw_BA95": [
+          0.6721969221909393,
+          0.7080288975627791
+        ]
+      }
+    ],
+    "paired_primary_BA_intervals": [
+      {
+        "comparison": [
+          "cnn32",
+          128,
+          "bilinear",
+          0.0003
+        ],
+        "raw_BA95_difference": [
+          0.07093780394164319,
+          0.10966835523135121
+        ]
+      },
+      {
+        "comparison": [
+          "convstem_vit128",
+          224,
+          "bilinear",
+          0.001
+        ],
+        "raw_BA95_difference": [
+          0.026506971105992212,
+          0.054471283735744974
+        ]
+      },
+      {
+        "comparison": [
+          "vit128",
+          128,
+          "bilinear",
+          0.0003
+        ],
+        "raw_BA95_difference": [
+          0.12163409692005801,
+          0.16358098711714014
+        ]
+      }
+    ],
+    "elapsed_s": 4.23399999999674,
+    "actual_gpu_or_model_calls": 0
+  },
+  "actual_mean_results": [
+    {
+      "architecture": "cnn32",
+      "size": 128,
+      "interpolation": "bilinear",
+      "lr": 0.0003,
+      "roles": [
+        "baseline"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.7423958422205159,
+          "roc_auc": 0.8202367261041436,
+          "average_precision": 0.1386776181910755,
+          "recall": 0.721111111111111,
+          "precision": 0.06571584927544599,
+          "dog_false_positive_rate": 0.3027605521104221,
+          "other_false_positive_rate": 0.16666666666666669,
+          "dog_other_50_50_standardized_ba": 0.7431987508612834,
+          "source_negative_mix_standardized_ba": 0.7693281561162414
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7405463128857037,
+            0.744245371555328
+          ],
+          "roc_auc": [
+            0.8142497511588886,
+            0.8262237010493985
+          ],
+          "average_precision": [
+            0.13177520713617247,
+            0.14558002924597854
+          ],
+          "recall": [
+            0.7088888888888889,
+            0.7333333333333333
+          ],
+          "precision": [
+            0.06454136514766282,
+            0.06689033340322918
+          ],
+          "dog_false_positive_rate": [
+            0.29345869173834765,
+            0.3120624124824965
+          ],
+          "other_false_positive_rate": [
+            0.15895984062074028,
+            0.17437349271259306
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7413398113546724,
+            0.7450576903678943
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.7222766224440462,
+            0.761349170292637
+          ],
+          "roc_auc": [
+            0.8005296405312403,
+            0.8376442197764696
+          ],
+          "average_precision": [
+            0.11903532962072394,
+            0.16697293140603797
+          ],
+          "recall": [
+            0.6821944444444445,
+            0.76
+          ],
+          "precision": [
+            0.06199059696567672,
+            0.06924916914472874
+          ],
+          "dog_false_positive_rate": [
+            0.2945576615323065,
+            0.3113122624524905
+          ],
+          "other_false_positive_rate": [
+            0.15974625144175317,
+            0.17390295690468702
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7230859289968161,
+            0.7621787385914672
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.7430768136962147,
+          "roc_auc": 0.8202367261041436,
+          "average_precision": 0.1386776181910755,
+          "recall": 0.7622222222222221,
+          "precision": 0.059867554653435615,
+          "dog_false_positive_rate": 0.34691938387677534,
+          "other_false_positive_rate": 0.2017930166719094,
+          "dog_other_50_50_standardized_ba": 0.7439330109739399,
+          "source_negative_mix_standardized_ba": 0.7717966115281543
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7425663339305519,
+            0.7435872934618775
+          ],
+          "roc_auc": [
+            0.8142497511588886,
+            0.8262237010493985
+          ],
+          "average_precision": [
+            0.13177520713617247,
+            0.14558002924597854
+          ],
+          "recall": [
+            0.7511111111111111,
+            0.7733333333333333
+          ],
+          "precision": [
+            0.05821344931415189,
+            0.06152165999271933
+          ],
+          "dog_false_positive_rate": [
+            0.3335667133426685,
+            0.36027205441088217
+          ],
+          "other_false_positive_rate": [
+            0.19094054734193142,
+            0.21264548600188737
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7434372815634743,
+            0.7444287403844057
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.724457213548332,
+            0.7613967131644057
+          ],
+          "roc_auc": [
+            0.8005296405312403,
+            0.8376442197764696
+          ],
+          "average_precision": [
+            0.11903532962072394,
+            0.16697293140603797
+          ],
+          "recall": [
+            0.7255277777777778,
+            0.7988888888888889
+          ],
+          "precision": [
+            0.056964535405247714,
+            0.06284512578370345
+          ],
+          "dog_false_positive_rate": [
+            0.33851770354070815,
+            0.35552235447089414
+          ],
+          "other_false_positive_rate": [
+            0.19439944426968647,
+            0.20929144385026738
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7252952126469122,
+            0.7622134146250976
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "convstem_vit128",
+      "size": 224,
+      "interpolation": "bilinear",
+      "lr": 0.001,
+      "roles": [
+        "finalist"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.7927026988595967,
+          "roc_auc": 0.8788454341210932,
+          "average_precision": 0.2964561046559294,
+          "recall": 0.758888888888889,
+          "precision": 0.0954357429031264,
+          "dog_false_positive_rate": 0.22704540908181636,
+          "other_false_positive_rate": 0.11733249449512426,
+          "dog_other_50_50_standardized_ba": 0.7933499685502092,
+          "source_negative_mix_standardized_ba": 0.8144143477292654
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7896632824275517,
+            0.7957421152916417
+          ],
+          "roc_auc": [
+            0.8730309700537497,
+            0.8846598981884367
+          ],
+          "average_precision": [
+            0.27903134685009195,
+            0.3138808624617669
+          ],
+          "recall": [
+            0.7088888888888889,
+            0.8088888888888889
+          ],
+          "precision": [
+            0.07894166124484928,
+            0.1119298245614035
+          ],
+          "dog_false_positive_rate": [
+            0.17473494698939787,
+            0.2793558711742348
+          ],
+          "other_false_positive_rate": [
+            0.08220614448988152,
+            0.15245884450036698
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7902091715746246,
+            0.796490765525794
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.775817382618093,
+            0.8080380691351704
+          ],
+          "roc_auc": [
+            0.8645271421664817,
+            0.8925627264454113
+          ],
+          "average_precision": [
+            0.26290384631479324,
+            0.333238615738577
+          ],
+          "recall": [
+            0.7255555555555555,
+            0.79
+          ],
+          "precision": [
+            0.09083849251668001,
+            0.09980216809015217
+          ],
+          "dog_false_positive_rate": [
+            0.22024404880976195,
+            0.2340468093618724
+          ],
+          "other_false_positive_rate": [
+            0.11172276397189893,
+            0.12278494285414701
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.776433551602757,
+            0.8087128491560217
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.7930894690441658,
+          "roc_auc": 0.8788454341210932,
+          "average_precision": 0.2964561046559294,
+          "recall": 0.7811111111111111,
+          "precision": 0.08454184720258488,
+          "dog_false_positive_rate": 0.253500700140028,
+          "other_false_positive_rate": 0.13353255740798992,
+          "dog_other_50_50_standardized_ba": 0.7937972411685511,
+          "source_negative_mix_standardized_ba": 0.8168305773754564
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7881858772004664,
+            0.7979930608878651
+          ],
+          "roc_auc": [
+            0.8730309700537497,
+            0.8846598981884367
+          ],
+          "average_precision": [
+            0.27903134685009195,
+            0.3138808624617669
+          ],
+          "recall": [
+            0.7644444444444445,
+            0.7977777777777778
+          ],
+          "precision": [
+            0.08346896070681237,
+            0.0856147336983574
+          ],
+          "dog_false_positive_rate": [
+            0.2478495699139828,
+            0.2591518303660732
+          ],
+          "other_false_positive_rate": [
+            0.12540631225752333,
+            0.14165880255845653
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7889082516793458,
+            0.7986862306577565
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.7763404359696272,
+            0.8086510607741091
+          ],
+          "roc_auc": [
+            0.8645271421664817,
+            0.8925627264454113
+          ],
+          "average_precision": [
+            0.26290384631479324,
+            0.333238615738577
+          ],
+          "recall": [
+            0.7477777777777779,
+            0.8122222222222222
+          ],
+          "precision": [
+            0.08070389023042465,
+            0.08802162565873553
+          ],
+          "dog_false_positive_rate": [
+            0.2464492898579716,
+            0.260753400680136
+          ],
+          "other_false_positive_rate": [
+            0.12766068994442697,
+            0.1394568522596204
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7769765620773834,
+            0.8093934412441713
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "size": 224,
+      "interpolation": "bicubic",
+      "lr": 0.001,
+      "roles": [
+        "finalist"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.8328234223473537,
+          "roc_auc": 0.9155003839262862,
+          "average_precision": 0.4688161616327689,
+          "recall": 0.8022222222222222,
+          "precision": 0.1191817955895048,
+          "dog_false_positive_rate": 0.17133426685337066,
+          "other_false_positive_rate": 0.10013631120897556,
+          "dog_other_50_50_standardized_ba": 0.8332434665955245,
+          "source_negative_mix_standardized_ba": 0.8469131493317543
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.8310363165827717,
+            0.8346105281119358
+          ],
+          "roc_auc": [
+            0.9112453431163439,
+            0.9197554247362285
+          ],
+          "average_precision": [
+            0.4620392013896727,
+            0.4755931218758651
+          ],
+          "recall": [
+            0.7977777777777778,
+            0.8066666666666666
+          ],
+          "precision": [
+            0.11909448818897637,
+            0.11926910299003322
+          ],
+          "dog_false_positive_rate": [
+            0.16763352670534107,
+            0.1750350070014003
+          ],
+          "other_false_positive_rate": [
+            0.09803921568627451,
+            0.10223340673167662
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.8314221555296344,
+            0.8350647776614146
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.8176770113471548,
+            0.8479235311264682
+          ],
+          "roc_auc": [
+            0.9027716441998691,
+            0.9281856667519836
+          ],
+          "average_precision": [
+            0.43116697217748384,
+            0.5121961072739801
+          ],
+          "recall": [
+            0.7722222222222223,
+            0.8322222222222222
+          ],
+          "precision": [
+            0.11430317503733341,
+            0.1241805226343833
+          ],
+          "dog_false_positive_rate": [
+            0.16493298659731948,
+            0.17763552710542108
+          ],
+          "other_false_positive_rate": [
+            0.09494468910558876,
+            0.10527550592429484
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.8181031453656256,
+            0.8483423760793717
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.8343697921110258,
+          "roc_auc": 0.9155003839262862,
+          "average_precision": 0.4688161616327689,
+          "recall": 0.7855555555555556,
+          "precision": 0.1343096297641752,
+          "dog_false_positive_rate": 0.14712942588517702,
+          "other_false_positive_rate": 0.08503722344552794,
+          "dog_other_50_50_standardized_ba": 0.8347361154451016,
+          "source_negative_mix_standardized_ba": 0.8466575350991021
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.8313827034098342,
+            0.8373568808122174
+          ],
+          "roc_auc": [
+            0.9112453431163439,
+            0.9197554247362285
+          ],
+          "average_precision": [
+            0.4620392013896727,
+            0.4755931218758651
+          ],
+          "recall": [
+            0.7844444444444445,
+            0.7866666666666666
+          ],
+          "precision": [
+            0.12930402930402932,
+            0.13931523022432113
+          ],
+          "dog_false_positive_rate": [
+            0.14472894578915782,
+            0.14952990598119623
+          ],
+          "other_false_positive_rate": [
+            0.07759253433993918,
+            0.09248191255111671
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.831719267589144,
+            0.8377529633010591
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.8182733341865028,
+            0.849735567215539
+          ],
+          "roc_auc": [
+            0.9027716441998691,
+            0.9281856667519836
+          ],
+          "average_precision": [
+            0.43116697217748384,
+            0.5121961072739801
+          ],
+          "recall": [
+            0.7533333333333334,
+            0.8166666666666667
+          ],
+          "precision": [
+            0.12873418718084426,
+            0.14035995939953355
+          ],
+          "dog_false_positive_rate": [
+            0.14112822564512903,
+            0.15278180636127228
+          ],
+          "other_false_positive_rate": [
+            0.08026633113138304,
+            0.08944243472790185
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.818656512751119,
+            0.850099971393653
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "vit128",
+      "size": 128,
+      "interpolation": "bilinear",
+      "lr": 0.0003,
+      "roles": [
+        "baseline"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.6907886130307426,
+          "roc_auc": 0.7597231180502233,
+          "average_precision": 0.08035385438603554,
+          "recall": 0.7222222222222222,
+          "precision": 0.046575764660871044,
+          "dog_false_positive_rate": 0.4007801560312062,
+          "other_false_positive_rate": 0.27760301981755264,
+          "dog_other_50_50_standardized_ba": 0.6915153171489214,
+          "source_negative_mix_standardized_ba": 0.7151647654674638
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.6860378807269004,
+            0.6955393453345846
+          ],
+          "roc_auc": [
+            0.7592534197878452,
+            0.7601928163126013
+          ],
+          "average_precision": [
+            0.0761863460626623,
+            0.08452136270940877
+          ],
+          "recall": [
+            0.7,
+            0.7444444444444445
+          ],
+          "precision": [
+            0.04628350373031224,
+            0.04686802559142985
+          ],
+          "dog_false_positive_rate": [
+            0.3874774954990998,
+            0.41408281656331264
+          ],
+          "other_false_positive_rate": [
+            0.26549229317395406,
+            0.2897137464611513
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6867575528317366,
+            0.6962730814661062
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.6721969221909393,
+            0.7080288975627791
+          ],
+          "roc_auc": [
+            0.7394711742456559,
+            0.7781214572135484
+          ],
+          "average_precision": [
+            0.06937482924452307,
+            0.0975344658564927
+          ],
+          "recall": [
+            0.6855555555555556,
+            0.7555555555555555
+          ],
+          "precision": [
+            0.04420148230894861,
+            0.04878369574573772
+          ],
+          "dog_false_positive_rate": [
+            0.3920284056811362,
+            0.4095331566313262
+          ],
+          "other_false_positive_rate": [
+            0.26994731047499215,
+            0.28567683757995177
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6728790603800744,
+            0.7087948734022608
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.688836845547877,
+          "roc_auc": 0.7597231180502233,
+          "average_precision": 0.08035385438603554,
+          "recall": 0.7911111111111111,
+          "precision": 0.042238050346401906,
+          "dog_false_positive_rate": 0.4769453890778156,
+          "other_false_positive_rate": 0.3468595994547552,
+          "dog_other_50_50_standardized_ba": 0.6896043084224128,
+          "source_negative_mix_standardized_ba": 0.7145801866838717
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.6840889571424509,
+            0.6935847339533032
+          ],
+          "roc_auc": [
+            0.7592534197878452,
+            0.7601928163126013
+          ],
+          "average_precision": [
+            0.0761863460626623,
+            0.08452136270940877
+          ],
+          "recall": [
+            0.7911111111111111,
+            0.7911111111111111
+          ],
+          "precision": [
+            0.04130888837317243,
+            0.04316721231963138
+          ],
+          "dog_false_positive_rate": [
+            0.46729345869173833,
+            0.4865973194638928
+          ],
+          "other_false_positive_rate": [
+            0.33752752437873546,
+            0.3561916745307749
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6848583070568885,
+            0.6943503097879371
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.6714683438557575,
+            0.7044494390410375
+          ],
+          "roc_auc": [
+            0.7394711742456559,
+            0.7781214572135484
+          ],
+          "average_precision": [
+            0.06937482924452307,
+            0.0975344658564927
+          ],
+          "recall": [
+            0.7566666666666667,
+            0.8222222222222222
+          ],
+          "precision": [
+            0.040387377260748626,
+            0.04392555129665194
+          ],
+          "dog_false_positive_rate": [
+            0.4680936187237448,
+            0.48619723944788956
+          ],
+          "other_false_positive_rate": [
+            0.3387333543042885,
+            0.3549871552899234
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6722205942180187,
+            0.7051869301064784
+          ]
+        }
+      }
+    }
+  ],
+  "supported_narrow_results": {
+    "selected_pipeline_mean_raw_balanced_accuracy": 0.8328234223473537,
+    "selected_pipeline_absolute95": [
+      0.8176770113471548,
+      0.8479235311264682
+    ],
+    "selected_minus_fixed_CNN32_balanced_accuracy": 0.09042758012683783,
+    "selected_minus_fixed_CNN32_paired95": [
+      0.07093780394164319,
+      0.10966835523135121
+    ],
+    "selected_minus_convstem_pipeline_balanced_accuracy": 0.04012072348775708,
+    "selected_minus_convstem_pipeline_paired95": [
+      0.026506971105992212,
+      0.054471283735744974
+    ],
+    "selected_minus_fixed_ViT128_balanced_accuracy": 0.14203480931661117,
+    "selected_minus_fixed_ViT128_paired95": [
+      0.12163409692005801,
+      0.16358098711714014
+    ],
+    "selected_mean_raw_cat_recall": 0.8022222222222222,
+    "selected_mean_raw_precision": 0.1191817955895048,
+    "selected_mean_raw_dog_FPR": 0.17133426685337066,
+    "selected_mean_raw_other_FPR": 0.10013631120897556,
+    "selected_mean_AUROC": 0.9155003839262862,
+    "selected_mean_AP": 0.4688161616327689,
+    "selected_frozen_tuning_recall80_actual_confirmation_recall": 0.7855555555555556,
+    "selected_frozen_tuning_recall80_actual_precision": 0.1343096297641752,
+    "interpretation": "Observed seed-mean metrics and marginal paired photo intervals on this frozen training-derived holdout, conditional on two fixed trained seeds/settings. The primary was selected on tuning before confirmation. The frozen tuning80-recall cutoff does not guarantee80% confirmation recall."
+  },
+  "provenance_and_preservation": {
+    "independently_rehashed_source_nonimage_interval_files": 178,
+    "source_nonimage_interval_sha256": {
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\driver.py": "6d68352f59d110ebd27e00d0ed3d59966eddba8625b15939cc34fadcea3bfb44",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\prepare.py": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\exclude_pilot.py": "9fa79730585494452794671715594b4f787a553e7f43917debbabed9edc38087",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\supervisor-plan.json": "77e3ab2a607345d0c7cf8f1fd4b1664e874947778b248f2bd821f085ca1af4a8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\data-ready.json": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\pilot-exclusion.json": "9ebcb5adb720f26cabc2b15b938af24ca46c49326285d515fa6d19d03f29049e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\quarantine.json": "3588935db0c4c022ac75bfdcbc350db87a778e52ed6ac587e2684486102b71b8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.json": "4af0991f1e4114d37b19f1c92c6fede6226a9f236a655bf671bffecaebf41cf4",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.v1.json": "7d1da3d7a4ab518fe283b3dae4e598aa57ae9eb3bc22519e5b963ec0bef62807",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runtime-profile.v2.json": "839d2f08cecd5e17b984de7591cc4b8e0ebcf46f15ec0284b10b30679021d56a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\claude-adjudication.json": "27b84c682ff3e43f3945dfeea2769801034c348f4aa7b3569e1f6b4bb8d3720e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\preprocessing-independent-review.json": "7af0131c4cb41e2cc43ae4cc645465eea1756c1c1c106a99e59c07fbba5a2d07",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\architecture-final-review.json": "46e0be7eb1f2eee7b5b835df45e9190a2fb515e20453e364d85617eb0f4883bd",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\metrics-controller-review.json": "cb69b753cfb59faf484fb2490d447e9fcb984d44717b0db228bf8a1c0fc0b181",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\supervisor-quality-go-review.json": "f273573333faa3f4764748e6c4148c6fe0918eb5286362fa86c13f256bda5e1a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\.gitattributes": "d16f9f2fedd0b3e3a69d2df6ba5af9b82e2e305a070b7647bb7d70bf7f316da7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\cat_data.py": "7f3b71a9aada7d9978f18f5b70665b0040989044a374e305f4de66cb3984ee4f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet128_source.py": "aec26bab58a5d5d1c17f739c7a1c60f2824108cd159674ebd94de7633b9786ac",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet_fullframe.py": "1a9b3242d32fe7fbd7267f497f335a3f30fdfdd904d2ad7b8684be2d7e0e63b8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\imagenet_fullframe_source.py": "463c113733bb003bb9b48a40213e43b6f3f28bb8e92232dead208a9645d88497",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\legacy\\__init__.py": "67c800d1adeb8866c9b949b7e0cc38660d0389bbbaf5fea234e7c0b81721d07f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\legacy\\downloader.py": "771ab363e0723efac8cd46ed59ecf9fe08aead782aa365f2fb5caf593e6da9c9",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\diagrams\\build_architecture_poster.py": "44d5e9f25918907a05e890e03e86aa636c8d83082308b2d808e9516dd637230d",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\evaluation_update_20261014\\build_update.py": "a996fe61ee014b700ab0c04682a8ec52bc7865a3fd9031ca60e861d1da8d274c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\weekly_progress_20261007\\build_drafts.py": "85fcc109a5e673365087b3f663698ee73b7cb046869a221c228d620df7b24954",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\docs\\weekly_progress_20261014\\build_week.py": "9c93d93f068b271f03dca9c5f14fc908cabb441ae9572bf371a4fdf0551f6af9",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\audit_saved_runs.py": "dc40c9e6d1add54d6300310f622c210dfe748ccb035ebb9e46de0ac4443f1e1c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\benchmark_fullframe_gpu.py": "072cb437e5c9b2b09c2c833013d6e7b0694fa499a8d3f488894c5696f4c06dab",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\build_paired_preprocessing_matrix.py": "3fbe300affb6ed76aa35905c12b8492aa0e4f669f92842cde466cc1b3d506997",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\evaluate.py": "34a49dac4c88373e3e2593b71a9dad5e3c754be1587b1451966e8fbe66c86907",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\imagenet_explain.py": "01370be7d11e7d9913f1d5997dd4ced083c439c8f4e42b7f748aa00d20b79d6e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\interpret.py": "628eb62684945f4f124fab25224decb09eecf8197fb755023b9772527d91bed3",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\profile_fullframe_runtime.py": "b0d089952e6019de42db460f94ed145c91873b4fc13d92d446cb5bbc7d66f712",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\replay_imagenet_scale_results.py": "42c84b8825555bb551433cacfbcd8e8e4811f6a3b0e1ce0d1e3e2cfccab71661",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\show_fullframe_preprocessing.py": "1f97e313489e1f1c6de1b813e7939edd4d5045deb19b629de4a71582811966a8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_architecture_audit.py": "9615c7cf5f5ea51ed54b0bc50b820d7604d1efe5bcbff00f9f86c21b79c233b2",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_dataset_restore.py": "f1d218777c33e7420f0ced3f83247c0f74f3abac65d5902c39e9a2c08f341b22",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_full_frame.py": "562545ff34c67f2f3513f65ef41ac4f59dcc834ad72d171e359bceac834d9611",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_replay.py": "ecf949ad8786151c7d1381906e4f01b3c0136b9f3116e0f6d3d2a9d548e2af71",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_result_verification.py": "1dd4ac9e7b81c624fac46c726efa9de1faaa434fb842c8bce1f0f835e960d851",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_runtime.py": "06947f7593acec0f4e9785a6ae31d9186dda272cb6198c3a99e114f59d5131e1",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_fullframe_streaming.py": "22915426abbf470bad69ee927844650dc1a6fe3e206d11cf91c1be05e1da9f3b",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_imagenet_explain.py": "524a9322dabb45dc7329e91c7217a0c979d2233847332060069b2e6141dad331",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_imagenet_scale.py": "57b6a36711094c73ec24095108fc8ea2ad1e2ad7e02ae6dd1228d33199aa901f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_interpret.py": "d2f02a8f3cec2eb9c7864a78ab97787072f9f407594a5488d9129c7680bd7133",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_manifest_selection.py": "a921801a4408be85bda4d279adab5011b68e8bb98d31bdfdc2b9a3ba76f0500c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\test_paired_matrix_generation.py": "1f15fa5eaabb3b10914726730c7d78e70153b82dc518dd1b824ec0b67ad09f7a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\verify_cross_domain_results.py": "bde0688b41495fab3480f250725bccc899e870a294842e5207c5296ccdfc3420",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\evaluation\\verify_imagenet_scale_results.py": "84dd80379e4f472d3f778b3829e6578367dd48f4930e8238061d03de0b07b0d0",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\inference\\predict.py": "9ca8326aba1bb25c58ed152df25bf58c2af5f6b069ef1e0888547f04dfa852c7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\models\\execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\build_negative_sources.py": "b22e630edecb6374a6b17976ef065aadff9d6bc8d345e528c62d349e50980ceb",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\download_training_images.py": "bea3c2310e839fef2745f21610e13ca7f19c781a305ab730d8459d0392dcd27e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\finish_pipeline.py": "fd7adff6a4c59476540c7579ab8d63db4e26d68a58eec3ec14aef16123c11886",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\run_experiment.py": "b5da28307e6ab2f9ff8920142dcd0a50a30b965cc43bd97e92845b91a58aa0ee",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\source\\training\\train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_100000_20261013\\summarize_experiment.py": "002237a8a20fd1468f07de73ddbf5a67049dd4dc510e8878f7130ca4af5f7517",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\run_experiment.py": "94028211c5a9613298525101246e59ad28864871f0808202ccda72be5975fffc",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\cat_data.py": "894b5e5d51a9fbea7815a6afe18b032e1bc3e7648209e7dab0df4e284e2e3b3e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\compare.py": "5629158e344b678be2a387282e0289941f7e776a01df0640475d77acd51fc7cd",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\test_manifest_selection.py": "3a0c1c86b21af29e6da3bd9d80eccbc969be3210f3d5504810553448010c9a1c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\source\\training\\train.py": "8878b725e4646b12d2e6482286cbe0c1937494058319f6e0176495d22a6563a2",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_all_images_20261014\\summarize_experiment.py": "84968ed3eacae98da0ea50327b232489fff59d7fbf6c8f661cbfe5c377c3a896",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\run_experiment.py": "86038718a9b89f2c268bf902c036f3e35a8e191d65303cd274a8443dcbe8904f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\__init__.py": "b347e27810867c307d3c97b9b582b3530771e023aa8df1931e5a1215909b87ff",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\build_cat_sources.py": "8e680e9d58e5fee1a174019483fc2320836820c41d88d49ce09bfe478af19499",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\cat_data.py": "f821d9ff8c2357dcfa8d9ade57c6f0bbd7b52bec8eb79a936de7fdbd8102e136",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\dataset_picker.py": "b64205b43d1a6ba7d4f3dc9efcaf885839e2a17eb4f91a9f8644223dac25cf35",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\prepare_cats.py": "93d369c1313f5ec3fee7ac9771468aa07f119a6bb3f3fb190a31c153be68c4a5",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\data\\recover_cat_public_urls.py": "fbb97f517b0514e12824a8f8f9427ec8ea4d4e52c5aeec0d5d50f02216dea4a7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\__init__.py": "093a87d2bc7f8da4a9bb5a312763f0c331e2dd6ecc7fa0dfc3b8ca62aba0026e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\compare.py": "d21ed05bb6924fb30eb6501ba572dd1be9140dd9ac08e5b56b941cc110f0c675",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\evaluate.py": "b022f093acf279c830172ffe23f0cd220412a1f42521bb2d64da9c03b15535b3",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\evaluation\\test_metrics.py": "ee93f25c963d5019bb03066785b05ecb23aa43f3537e88f673cdff032a486b61",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\inference\\__init__.py": "7dd6946470733aa71813c56d83ecc39a300638bc9f3b3d400facd7e5ef3fd1fb",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\inference\\predict.py": "dd60b1f3224f8de7c8dd3952f7ac27c896857c27475e0f8d7e3665fa058ac051",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\__init__.py": "5eee8542ad59e337313f12d97bf0e2787e0915729fb5cd091fbc51f92ba4f56c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\models\\cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\source\\training\\train.py": "506937fee81432de56566123fc6754266ee37f20ffa7dfc1dbc3c45030261bb7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\cnn_vs_vit_scaling_20261013\\summarize_experiment.py": "a10b1a50508c2fc95616443f172b3a1b1a37a9decd6c471362a5290877bb6a29",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\reports\\interpretability_20261028\\build_seminar_figures.py": "a0d8eaf498ab91508278a6235f0c22c483bf6bfb73d8f3b93204b88bbd3656b2",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-analysis.txt": "72e714d4c3a90f884c7447e83682325947842ac8b186c1047b237130cf03b27a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-fullframe.txt": "93a200e76430f8e897a500a1af3f9d2361fd7d931cd2e87a9d49f8b1fdc6a80e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-imagenet.txt": "1ad43c6de1411e621fdce72254fe26f6bd3cc5f770691b8cf9e697ead9a5af56",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements-lock.txt": "fc8e7a6068ed92f5daaceba05d7674b9c9ff54f0d6176711d7265a5c7519ab8a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\requirements.txt": "dc6fd915432829c049ef35beca7f7ba9d4d72299bb22d509d21ffd4af30dc9c4",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\audit_dataset_archive.py": "d1beb7c92b4c5cabd7627a711296916c990eb24f4b675a5167c35f2d90f5dab7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\audit_fullframe_pilot_reserve.py": "d53293db2c09086cd28fb961fa29ce8bebd1514379484de655306826f8d7512f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\await_fullframe_preparation.py": "4123fb73150d6a28b31e63c2e8b4fc4bf1392b3a75575b3be66607dba3e8512c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_fullframe_benchmark.py": "ea4442089f2194c79627374fc8cf5449c532244582ae6c26270afe390bb41062",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_fullframe_imagenet.py": "c224312aa890886f87d1a88f7a38ebf71612a1bcd7190617e8416fbb44364cd4",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\prepare_imagenet128.py": "baa78a643170815de50d259aef0deef42616dd1705d0e3c6d914a39c81ab46c4",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\scripts\\restore_dataset.py": "b1e1c62788c8fc9e6df6ebebd3aabb6cf723b23e159e439cfcbf9819f402dab0",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\__init__.py": "62eb6d833f151ba19ae9ef0be1b9f3fe3496fa82ccd1d8e6247d08a6043a3d48",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\imagenet_scale.py": "3a29dcae201acc0b2dccc1fbc2ffb7428cb1afdbe11904fa144e95f7259685df",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\training\\train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\folds.npz": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\selected-ids.npy": "800e62aac98d0c45df8362744dd72215fba541677de7b2df950fe41078cc5e61",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\selected-source-labels.npy": "c8c111f7e2d553fabe70594a7e854c75a956a8b15265c578e9522f53be9a7e85",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\fold-manifest.csv": "41af20c2ba419064b54eb04cb7a1dfab4d97f70e6ef8afed9389b9ad9586183a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\phash64.npy": "ffbe6b9b090db9ea5b8e83425c8b4f03b7d5d37a9bc050255722f780fd5ef728",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirm.py": "e2ac3c2b7422a79142886e9f9799b65120656cb250bc662d359bb0f7a2b274da",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\quality-go.json": "3a66e5cdf2cb16fa70730f245a003dd8efd3e871bebeac3dfea204360f54336d",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation-go.json": "9fa5b8ec7bd148c8405a3e5af229b0893b992feb63ab8b9342b13d3c4e43f2c7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\finalists-frozen.json": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\analysis-plan.json": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\trial-ledger.jsonl": "e0ac4113abcf135078b76a77c83eead05478f80edafd8800652995511a3763c7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\supervisor-confirmation-release-review.json": "00c968f813738fa0fb284d46923c82bf2fdb860f674260ae459726c826695533",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation-release-review.json": "aa4c562ab5335efe88b214b2968090579fbe1defaabf539b84d0d660f025970e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\selected-tune-e0020.npz": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\selected-tune-e0020.npz": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\best-e0020.pt": "01b49ecba29631fbd39efad8f8ba618f354b09515cb2b27137607132539ea91a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed42\\selected-tune-e0020.npz": "c1b0763cdeb3d32423028a2f9d42849c6937e8e4a3b5d8091068ac620b3785e8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\best-e0020.pt": "c8caab1462534fa4503b83de975d594a9dac0a968239e5739c0c35e7484c574a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\convstem_vit128_224_bilinear_lr0.001_seed123\\selected-tune-e0020.npz": "6dafe74f0c81936278306ccbd8e3120eee571d4aef098870e048c6288d3377de",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed42\\best-e0020.pt": "9cbb8502d43f12795ebe7d4c64ac44078fc014a8e18cd7aee6c138d013a71297",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed42\\selected-tune-e0020.npz": "e58258e7fb76e163fbe38bfbafea068b25b792046bc498be7be1bddbb1ad9b0f",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed123\\best-e0020.pt": "eb00ea773d74016ebd810b2066520a42009927c18c267e123cca9d367e2e8872",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\cnn32_128_bilinear_lr0.0003_seed123\\selected-tune-e0020.npz": "c9694632a22ba623663de4a36d58f5ca8c3830bebb08e2ce751862e38d06da8a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed42\\best-e0020.pt": "82e881f31ca9d9eb589f09ca5bbbe672f995fb89a651199b1c38947c8c38b978",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed42\\selected-tune-e0020.npz": "4e453bad8e352b8f89d775bd518c1ebe197d6efc40461fd1841e756f87708d67",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed123\\best-e0020.pt": "53378deab05ed2419c3a429e98ef54e1203d248e0b264448d95e56d92c3aaa32",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\runs\\vit128_128_bilinear_lr0.0003_seed123\\selected-tune-e0020.npz": "ef5c0680ed854739d11324935d43898d874614db7a3992f2e8800151ed246f92"
+    },
+    "image_cache_hashes_crossbound_to_observed_producer_and_prior_full_cache_audit": {
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\128-bicubic.npy": "8ad108da9e8d02cf7117a8bac3ef5edebaa24e98fe9cbdf9177766c7b68529b8",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\128-bilinear.npy": "865f3afb4ea410ecbeed87aa6b4989f607391c93de5f73a9a87ac658cc43fe78",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\224-bicubic.npy": "e53732125506e5095950f8323675148e9e6337536387ee7b2b5a80e6ee5c52b7",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\cache\\224-bilinear.npy": "800ef609fee0b25372ad8b87701337760d3ce823552e1193a392e2624dab2b30"
+    },
+    "source_code_and_analysis_plan_unchanged": true,
+    "both_actual_release_reviews_and_GO_hashes_match": true,
+    "frozen_primary_unchanged": true,
+    "prior_160_immutable_trial_artifacts_still_unchanged": 160,
+    "raw_prediction_sha256": {
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\efficientnet_b0_224_bicubic_lr0.001_seed42.npz": "613d6a00129d55860964d94e9d8aa639ba27fd14c70dbe3316bc3b6743efeb3e",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\efficientnet_b0_224_bicubic_lr0.001_seed123.npz": "ac380ff7fe2ebe3223c9f1eb8827e5ed32786f3e5995027f64244c1aeb557b7d",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\convstem_vit128_224_bilinear_lr0.001_seed42.npz": "1d6b2089f209febdb23640037201a8209616b265daed33e55cc0d1b82f84c60c",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\convstem_vit128_224_bilinear_lr0.001_seed123.npz": "0890662df31dbd0892e2997bdc58f90b071fb75e9cc5a01d7f25227e9ce131de",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\cnn32_128_bilinear_lr0.0003_seed42.npz": "1251c4a3f300768af5ebf26da533b8ab9fce4d073bc516658fc6212ef16af50a",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\cnn32_128_bilinear_lr0.0003_seed123.npz": "057d8b930f6f1996b22a1ebe35c5959d7044f4b3539e3006665a4c6fffbbc080",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\vit128_128_bilinear_lr0.0003_seed42.npz": "8e51b46824c6b390045450890ad472e3c8db84fa7b5944772877007bc8e10d62",
+      "C:\\Users\\maxhu\\Documents\\GitHub\\cat-cnn-vit\\work\\subset-search-20261029\\confirmation\\vit128_128_bilinear_lr0.0003_seed123.npz": "6ab8a911077ec3ec0dad8d631910606e2cb58050b1ec3922bcac047e9637b241"
+    },
+    "published_analysis_artifact_hashes": {
+      "confirmed-results.json": "bd63195d51597e7924cc76986603ad7bd026b815baada29ff427fd8a9616fe38",
+      "all-confirmation-run-metrics.json": "fc95d7a91c4436f91ccdff3a20a1a2f2e542d76d3d0283556837621960783a09",
+      "figures\\architecture_lr_screen.pdf": "c0b93a73317caf316b9bbc921b40f6112bf199952bf08c621569d6f7e7c24edf",
+      "figures\\architecture_lr_screen.png": "e7f519e2963c7cf72721d4a73642e7a7a4ece6bda74686903d51d18bbbbe2515",
+      "figures\\architecture_lr_screen.svg": "e41017b35d2a16d915be4a3bb0025359fde64f9d0e7c8307ccdc679c13dc5457",
+      "figures\\capacity_controls.pdf": "5519a1eaf0d13fdc08f0b16ab4e0feb4be8ac65533229d25a8d5b98cd04be021",
+      "figures\\capacity_controls.png": "65ec3fd1dba23290d006e9df0ebcfe426296ef97e5beb7b36e9f7b1476f43d3e",
+      "figures\\capacity_controls.svg": "ec4b3e579ed891deeb9035d130b86977dfa8077d6ec7b28a5d3fbc93bf06c3bb",
+      "figures\\heldout_confirmation.pdf": "341dde515c59e7e9e334c76174a84d7646123f1a9a4fd25f8f5c69ce72ef5cbc",
+      "figures\\heldout_confirmation.png": "7c23db935739acdc0551e3f4cc32791f1959079bbacf67cedd253d8ece433073",
+      "figures\\heldout_confirmation.svg": "76f8a952dc8a3e5b87e907d844126e7a366363da1c6818d232b7558cd58f4131",
+      "figures\\preprocessing_comparison.pdf": "1b5793ec3b602f610edc637ea95b8775515ec9b771587cf20949ae61368f6bfd",
+      "figures\\preprocessing_comparison.png": "dc3b8b8fac09256ab8f0b6c66c8537015e77a309910ecd074a4093040b1020a2",
+      "figures\\preprocessing_comparison.svg": "98e25f766bfd77ea62b34387ecb124afc8bb2d9011c40d129f878132b5c81ba0",
+      "figures\\whole_photo_preprocessing_controls.pdf": "93761f8f51060725b979fd3e1635252c9ca8072dd051754d4d4bca8ad2358893",
+      "figures\\whole_photo_preprocessing_controls.png": "ae8ee4af31e697f2e7f143b45b67ac548a8a9638e919ac15674bc58ad4f6b30e",
+      "figures\\whole_photo_preprocessing_controls.svg": "d6ab16374a58bca3bce91bf8585feed5ae87d9ae3e5c9996ab3dcf5aacf57e24"
+    },
+    "additional_text_CSV_control_hashes": {
+      "results.html": "75dcf68ebfcffe9584bd71c561df5b56e11608dc86d01baa58b93c08f128297e",
+      "heldout-summary.csv": "1b6efc1dd3a0b46d0c065a304935395c340b63ef54e3b217538850e77380ac59",
+      "architecture-screen-results.csv": "aac7e3d1d33ad171b3f4b6ec4fd7471c87ff494cdaa2763f3305de77a151f288",
+      "whole-photo-control-photo-ids.json": "0cfc18e281189955737ab3569a7a2a024be247e172ab5f5ea6639d48e69110bb"
+    },
+    "limits": "Input pixel arrays and153GBraw corpus were not reread here. The approved producer's actual pre/post interval hash checks, prior independently passed full-cache audit and current matching source/metadata/checkpoint bindings provide the input provenance chain. No new live tuning or confirmation inference replay was performed by this reviewer."
+  },
+  "figures_reviewed": [
+    {
+      "file": "figures/heldout_confirmation.png",
+      "passed": true,
+      "checks": "All four seed means and exact percentile endpoints agree with independently recomputed values; individual seed dots visible; units percent; selected star matches frozen primary; caption explicitly conditional on two fixed seeds and separates paired differences. Labels/footer readable; no collision."
+    },
+    {
+      "file": "figures/architecture_lr_screen.png",
+      "passed": true,
+      "checks": "All24values match immutable e10last3-mean tuning records, correct LR/architecture grid and 19994/5996counts; clearly selection data, one seed, not heldout."
+    },
+    {
+      "file": "figures/capacity_controls.png",
+      "passed": true,
+      "checks": "FixedLR0.0003/128px/e10source values and parameter counts match; log parameter axes and labels readable. ViT head-count/stem change limitations stated; caption does not explain million-image curve causally."
+    },
+    {
+      "file": "figures/preprocessing_comparison.png",
+      "passed": true,
+      "checks": "Both4cell factor matrices match saved e10same-LR promotion values, correct fraction-to-percent conversion, readable labels and pipeline-comparison caveat. Rounding82.1vs82.2does not establish meaningful interpolation superiority; exact Eff224gap is only0.013651percentagepoints."
+    },
+    {
+      "file": "figures/whole_photo_preprocessing_controls.png",
+      "passed": true,
+      "checks": "First frozen TRAIN cat/dog/other rows360585/231588/737896, exact filename/dimension metadata joins. Same source across all4panels, whole-photo framing and pink photo-padding bounds consistent with square/350x340/500x333source geometry. Not model evidence or prediction-selected cases."
+    }
+  ],
+  "readable_report_checks": {
+    "HTML_text_passed": true,
+    "HTML_visual_browser_render_reviewed": false,
+    "CSV_heldout_rows_checked": 4,
+    "CSV_screen_rows_checked": 24,
+    "control_photo_metadata_checked": [
+      360585,
+      231588,
+      737896
+    ],
+    "checks": "Headline and tables match83.28%, correct photo confidence intervals and paired percentage-point differences. Clearly distinguishes new subset from preserved million-image results, scratch initialization, class-primary labels, different prevalence/negative mixture, uncalibrated scores, two-seed metric means, bounded conditional search and high false alarms. Actual statistics/figure PNGs reviewed; no new native deck was reviewed."
+  },
+  "findings": [],
+  "limits_and_claim_boundaries": [
+    "The selected pipeline improves over the fixed original baselines on this new frozen cohort. Architecture, learning rate, resolution and input representation change together in final pipeline contrasts; this is not pure architecture or cropping-only causal attribution.",
+    "The enriched19994photo training task and19985photo confirmation mixture differ from historical million-image training and the older0.5%cat test population. Do not compare AP/precision or scores across these studies as one benchmark.",
+    "Raw selected precision is11.92% at2.25169%cat prevalence, with17.13%dogFPR and10.01%otherFPR. The fixed tuning80cutoff yields78.56%actualrecall and13.43%precision. Neither is a high-precision general-purpose detector operating point; no new cutoff was chosen from confirmation.",
+    "Bootstrap intervals condition on the fixed settings and two trained seeds and use seven fixed strata/photo units; they are not seed-population intervals or multiplicity-adjusted simultaneous coverage. Near-duplicate screening is conservative, not proof of independence.",
+    "Count/Wilson intervals and exact one-sided zero-FP bounds remain separate from paired mean-metric percentile intervals. Do not count shared seed photos as2n independent trials.",
+    "The data labels are five domestic-cat primary classes. Other primary labels do not verify absence of visible cats; no object-localization or calibration claim follows.",
+    "Screen/preprocessing results are tuning data at10epochs/one seed. Tiny interpolation differences are not superiority evidence; short screens may miss slow learners. Best tested under this bounded search does not mean a global optimum or guaranteed full-data scaling.",
+    "Preserve every prelisted baseline/finalist result, the prospective primary and fixed thresholds. The confirmation set is now used; further tuning/search requires appropriate new validation and fresh evaluation.",
+    "Any later actual Claude critique, report prose changes or new artifact renders are outside this exact-version review unless separately checked. No final deck approval is included."
+  ]
+}

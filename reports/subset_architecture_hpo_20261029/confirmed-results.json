@@ -1,0 +1,1956 @@
+{
+  "complete": true,
+  "primary_settings_chosen_before_confirmation": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "groups": [
+    {
+      "architecture": "cnn32",
+      "size": 128,
+      "interpolation": "bilinear",
+      "lr": 0.0003,
+      "roles": [
+        "baseline"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "per_seed": {
+        "raw_argmax": [
+          {
+            "balanced_accuracy": 0.744245371555328,
+            "roc_auc": 0.8262237010493985,
+            "average_precision": 0.14558002924597854,
+            "accuracy": 0.7546659994996248,
+            "recall": 0.7333333333333333,
+            "specificity": 0.7551574097773227,
+            "precision": 0.06454136514766282,
+            "tp": 330,
+            "fp": 4783,
+            "tn": 14752,
+            "fn": 120,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3120624124824965,
+            "other_false_positive_rate": 0.17437349271259306,
+            "dog_other_50_50_standardized_ba": 0.7450576903678943,
+            "source_negative_mix_standardized_ba": 0.771493334938216,
+            "dog_false_positive_count_interval": {
+              "count": 3120,
+              "n_photos": 9998,
+              "wilson95": [
+                0.3030539416561609,
+                0.3212152476253996
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1663,
+              "n_photos": 9537,
+              "wilson95": [
+                0.16688992906054195,
+                0.1821192724016824
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 330,
+              "n_photos": 450,
+              "wilson95": [
+                0.6906257190873979,
+                0.7720909321098823
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.7405463128857037,
+            "roc_auc": 0.8142497511588886,
+            "average_precision": 0.13177520713617247,
+            "accuracy": 0.770778083562672,
+            "recall": 0.7088888888888889,
+            "specificity": 0.7722037368825185,
+            "precision": 0.06689033340322918,
+            "tp": 319,
+            "fp": 4450,
+            "tn": 15085,
+            "fn": 131,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.29345869173834765,
+            "other_false_positive_rate": 0.15895984062074028,
+            "dog_other_50_50_standardized_ba": 0.7413398113546724,
+            "source_negative_mix_standardized_ba": 0.7671629772942667,
+            "dog_false_positive_count_interval": {
+              "count": 2934,
+              "n_photos": 9998,
+              "wilson95": [
+                0.2846138552994774,
+                0.3024621829476872
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1516,
+              "n_photos": 9537,
+              "wilson95": [
+                0.15175906734174066,
+                0.16643524203062604
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 319,
+              "n_photos": 450,
+              "wilson95": [
+                0.6652893511206797,
+                0.7489522223321237
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ],
+        "frozen_recall80": [
+          {
+            "balanced_accuracy": 0.7435872934618775,
+            "roc_auc": 0.8262237010493985,
+            "average_precision": 0.14558002924597854,
+            "accuracy": 0.7364023017262947,
+            "recall": 0.7511111111111111,
+            "specificity": 0.736063475812644,
+            "precision": 0.06152165999271933,
+            "tp": 338,
+            "fp": 5156,
+            "tn": 14379,
+            "fn": 112,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3335667133426685,
+            "other_false_positive_rate": 0.19094054734193142,
+            "dog_other_50_50_standardized_ba": 0.7444287403844057,
+            "source_negative_mix_standardized_ba": 0.771812313711323,
+            "dog_false_positive_count_interval": {
+              "count": 3335,
+              "n_photos": 9998,
+              "wilson95": [
+                0.3243902910871856,
+                0.3428709813792948
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1821,
+              "n_photos": 9537,
+              "wilson95": [
+                0.1831773263381946,
+                0.1989526434927203
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 338,
+              "n_photos": 450,
+              "wilson95": [
+                0.7091501571995782,
+                0.7888210959936854
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.7425663339305519,
+            "roc_auc": 0.8142497511588886,
+            "average_precision": 0.13177520713617247,
+            "accuracy": 0.7131848886664999,
+            "recall": 0.7733333333333333,
+            "specificity": 0.7117993345277707,
+            "precision": 0.05821344931415189,
+            "tp": 348,
+            "fp": 5630,
+            "tn": 13905,
+            "fn": 102,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.36027205441088217,
+            "other_false_positive_rate": 0.21264548600188737,
+            "dog_other_50_50_standardized_ba": 0.7434372815634743,
+            "source_negative_mix_standardized_ba": 0.7717809093449854,
+            "dog_false_positive_count_interval": {
+              "count": 3602,
+              "n_photos": 9998,
+              "wilson95": [
+                0.3509170529169986,
+                0.36973438796982416
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 2028,
+              "n_photos": 9537,
+              "wilson95": [
+                0.20454989972335924,
+                0.22097246917286545
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 348,
+              "n_photos": 450,
+              "wilson95": [
+                0.7324314942235066,
+                0.8096080114647362
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ]
+      },
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.7423958422205159,
+          "roc_auc": 0.8202367261041436,
+          "average_precision": 0.1386776181910755,
+          "recall": 0.721111111111111,
+          "precision": 0.06571584927544599,
+          "dog_false_positive_rate": 0.3027605521104221,
+          "other_false_positive_rate": 0.16666666666666669,
+          "dog_other_50_50_standardized_ba": 0.7431987508612834,
+          "source_negative_mix_standardized_ba": 0.7693281561162414
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7405463128857037,
+            0.744245371555328
+          ],
+          "roc_auc": [
+            0.8142497511588886,
+            0.8262237010493985
+          ],
+          "average_precision": [
+            0.13177520713617247,
+            0.14558002924597854
+          ],
+          "recall": [
+            0.7088888888888889,
+            0.7333333333333333
+          ],
+          "precision": [
+            0.06454136514766282,
+            0.06689033340322918
+          ],
+          "dog_false_positive_rate": [
+            0.29345869173834765,
+            0.3120624124824965
+          ],
+          "other_false_positive_rate": [
+            0.15895984062074028,
+            0.17437349271259306
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7413398113546724,
+            0.7450576903678943
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.7222766224440462,
+            0.761349170292637
+          ],
+          "roc_auc": [
+            0.8005296405312403,
+            0.8376442197764696
+          ],
+          "average_precision": [
+            0.11903532962072394,
+            0.16697293140603797
+          ],
+          "recall": [
+            0.6821944444444445,
+            0.76
+          ],
+          "precision": [
+            0.06199059696567672,
+            0.06924916914472874
+          ],
+          "dog_false_positive_rate": [
+            0.2945576615323065,
+            0.3113122624524905
+          ],
+          "other_false_positive_rate": [
+            0.15974625144175317,
+            0.17390295690468702
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7230859289968161,
+            0.7621787385914672
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.7430768136962147,
+          "roc_auc": 0.8202367261041436,
+          "average_precision": 0.1386776181910755,
+          "recall": 0.7622222222222221,
+          "precision": 0.059867554653435615,
+          "dog_false_positive_rate": 0.34691938387677534,
+          "other_false_positive_rate": 0.2017930166719094,
+          "dog_other_50_50_standardized_ba": 0.7439330109739399,
+          "source_negative_mix_standardized_ba": 0.7717966115281543
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7425663339305519,
+            0.7435872934618775
+          ],
+          "roc_auc": [
+            0.8142497511588886,
+            0.8262237010493985
+          ],
+          "average_precision": [
+            0.13177520713617247,
+            0.14558002924597854
+          ],
+          "recall": [
+            0.7511111111111111,
+            0.7733333333333333
+          ],
+          "precision": [
+            0.05821344931415189,
+            0.06152165999271933
+          ],
+          "dog_false_positive_rate": [
+            0.3335667133426685,
+            0.36027205441088217
+          ],
+          "other_false_positive_rate": [
+            0.19094054734193142,
+            0.21264548600188737
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7434372815634743,
+            0.7444287403844057
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.724457213548332,
+            0.7613967131644057
+          ],
+          "roc_auc": [
+            0.8005296405312403,
+            0.8376442197764696
+          ],
+          "average_precision": [
+            0.11903532962072394,
+            0.16697293140603797
+          ],
+          "recall": [
+            0.7255277777777778,
+            0.7988888888888889
+          ],
+          "precision": [
+            0.056964535405247714,
+            0.06284512578370345
+          ],
+          "dog_false_positive_rate": [
+            0.33851770354070815,
+            0.35552235447089414
+          ],
+          "other_false_positive_rate": [
+            0.19439944426968647,
+            0.20929144385026738
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7252952126469122,
+            0.7622134146250976
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "convstem_vit128",
+      "size": 224,
+      "interpolation": "bilinear",
+      "lr": 0.001,
+      "roles": [
+        "finalist"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "per_seed": {
+        "raw_argmax": [
+          {
+            "balanced_accuracy": 0.7957421152916417,
+            "roc_auc": 0.8846598981884367,
+            "average_precision": 0.27903134685009195,
+            "accuracy": 0.7831873905429072,
+            "recall": 0.8088888888888889,
+            "specificity": 0.7825953416943947,
+            "precision": 0.07894166124484928,
+            "tp": 364,
+            "fp": 4247,
+            "tn": 15288,
+            "fn": 86,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2793558711742348,
+            "other_false_positive_rate": 0.15245884450036698,
+            "dog_other_50_50_standardized_ba": 0.796490765525794,
+            "source_negative_mix_standardized_ba": 0.8208544158455656,
+            "dog_false_positive_count_interval": {
+              "count": 2793,
+              "n_photos": 9998,
+              "wilson95": [
+                0.2706469969412767,
+                0.2882342332636846
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1454,
+              "n_photos": 9537,
+              "wilson95": [
+                0.14538449311766577,
+                0.1598130590467337
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 364,
+              "n_photos": 450,
+              "wilson95": [
+                0.7700070832754586,
+                0.8425416264047505
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.7896632824275517,
+            "roc_auc": 0.8730309700537497,
+            "average_precision": 0.3138808624617669,
+            "accuracy": 0.8668001000750563,
+            "recall": 0.7088888888888889,
+            "specificity": 0.8704376759662145,
+            "precision": 0.1119298245614035,
+            "tp": 319,
+            "fp": 2531,
+            "tn": 17004,
+            "fn": 131,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.17473494698939787,
+            "other_false_positive_rate": 0.08220614448988152,
+            "dog_other_50_50_standardized_ba": 0.7902091715746246,
+            "source_negative_mix_standardized_ba": 0.807974279612965,
+            "dog_false_positive_count_interval": {
+              "count": 1747,
+              "n_photos": 9998,
+              "wilson95": [
+                0.16741673811806945,
+                0.18230300831281637
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 784,
+              "n_photos": 9537,
+              "wilson95": [
+                0.07686017318770032,
+                0.08788855108415057
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 319,
+              "n_photos": 450,
+              "wilson95": [
+                0.6652893511206797,
+                0.7489522223321237
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ],
+        "frozen_recall80": [
+          {
+            "balanced_accuracy": 0.7979930608878651,
+            "roc_auc": 0.8846598981884367,
+            "average_precision": 0.27903134685009195,
+            "accuracy": 0.7981986489867401,
+            "recall": 0.7977777777777778,
+            "specificity": 0.7982083439979524,
+            "precision": 0.08346896070681237,
+            "tp": 359,
+            "fp": 3942,
+            "tn": 15593,
+            "fn": 91,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2591518303660732,
+            "other_false_positive_rate": 0.14165880255845653,
+            "dog_other_50_50_standardized_ba": 0.7986862306577565,
+            "source_negative_mix_standardized_ba": 0.8212443560886455,
+            "dog_false_positive_count_interval": {
+              "count": 2591,
+              "n_photos": 9998,
+              "wilson95": [
+                0.2506566700185594,
+                0.26783199831033766
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1351,
+              "n_photos": 9537,
+              "wilson95": [
+                0.13480468155073094,
+                0.14880148363914242
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 359,
+              "n_photos": 450,
+              "wilson95": [
+                0.758218287579645,
+                0.8322962958530746
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.7881858772004664,
+            "roc_auc": 0.8730309700537497,
+            "average_precision": 0.3138808624617669,
+            "accuracy": 0.8108581436077058,
+            "recall": 0.7644444444444445,
+            "specificity": 0.8119273099564883,
+            "precision": 0.0856147336983574,
+            "tp": 344,
+            "fp": 3674,
+            "tn": 15861,
+            "fn": 106,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.2478495699139828,
+            "other_false_positive_rate": 0.12540631225752333,
+            "dog_other_50_50_standardized_ba": 0.7889082516793458,
+            "source_negative_mix_standardized_ba": 0.8124167986622672,
+            "dog_false_positive_count_interval": {
+              "count": 2478,
+              "n_photos": 9998,
+              "wilson95": [
+                0.23948422039868905,
+                0.25640860886092454
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 1196,
+              "n_photos": 9537,
+              "wilson95": [
+                0.11891007842108026,
+                0.13220419374887515
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 344,
+              "n_photos": 450,
+              "wilson95": [
+                0.7231014637690532,
+                0.8013107409211979
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ]
+      },
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.7927026988595967,
+          "roc_auc": 0.8788454341210932,
+          "average_precision": 0.2964561046559294,
+          "recall": 0.758888888888889,
+          "precision": 0.0954357429031264,
+          "dog_false_positive_rate": 0.22704540908181636,
+          "other_false_positive_rate": 0.11733249449512426,
+          "dog_other_50_50_standardized_ba": 0.7933499685502092,
+          "source_negative_mix_standardized_ba": 0.8144143477292654
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7896632824275517,
+            0.7957421152916417
+          ],
+          "roc_auc": [
+            0.8730309700537497,
+            0.8846598981884367
+          ],
+          "average_precision": [
+            0.27903134685009195,
+            0.3138808624617669
+          ],
+          "recall": [
+            0.7088888888888889,
+            0.8088888888888889
+          ],
+          "precision": [
+            0.07894166124484928,
+            0.1119298245614035
+          ],
+          "dog_false_positive_rate": [
+            0.17473494698939787,
+            0.2793558711742348
+          ],
+          "other_false_positive_rate": [
+            0.08220614448988152,
+            0.15245884450036698
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7902091715746246,
+            0.796490765525794
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.775817382618093,
+            0.8080380691351704
+          ],
+          "roc_auc": [
+            0.8645271421664817,
+            0.8925627264454113
+          ],
+          "average_precision": [
+            0.26290384631479324,
+            0.333238615738577
+          ],
+          "recall": [
+            0.7255555555555555,
+            0.79
+          ],
+          "precision": [
+            0.09083849251668001,
+            0.09980216809015217
+          ],
+          "dog_false_positive_rate": [
+            0.22024404880976195,
+            0.2340468093618724
+          ],
+          "other_false_positive_rate": [
+            0.11172276397189893,
+            0.12278494285414701
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.776433551602757,
+            0.8087128491560217
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.7930894690441658,
+          "roc_auc": 0.8788454341210932,
+          "average_precision": 0.2964561046559294,
+          "recall": 0.7811111111111111,
+          "precision": 0.08454184720258488,
+          "dog_false_positive_rate": 0.253500700140028,
+          "other_false_positive_rate": 0.13353255740798992,
+          "dog_other_50_50_standardized_ba": 0.7937972411685511,
+          "source_negative_mix_standardized_ba": 0.8168305773754564
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.7881858772004664,
+            0.7979930608878651
+          ],
+          "roc_auc": [
+            0.8730309700537497,
+            0.8846598981884367
+          ],
+          "average_precision": [
+            0.27903134685009195,
+            0.3138808624617669
+          ],
+          "recall": [
+            0.7644444444444445,
+            0.7977777777777778
+          ],
+          "precision": [
+            0.08346896070681237,
+            0.0856147336983574
+          ],
+          "dog_false_positive_rate": [
+            0.2478495699139828,
+            0.2591518303660732
+          ],
+          "other_false_positive_rate": [
+            0.12540631225752333,
+            0.14165880255845653
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7889082516793458,
+            0.7986862306577565
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.7763404359696272,
+            0.8086510607741091
+          ],
+          "roc_auc": [
+            0.8645271421664817,
+            0.8925627264454113
+          ],
+          "average_precision": [
+            0.26290384631479324,
+            0.333238615738577
+          ],
+          "recall": [
+            0.7477777777777779,
+            0.8122222222222222
+          ],
+          "precision": [
+            0.08070389023042465,
+            0.08802162565873553
+          ],
+          "dog_false_positive_rate": [
+            0.2464492898579716,
+            0.260753400680136
+          ],
+          "other_false_positive_rate": [
+            0.12766068994442697,
+            0.1394568522596204
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.7769765620773834,
+            0.8093934412441713
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "size": 224,
+      "interpolation": "bicubic",
+      "lr": 0.001,
+      "roles": [
+        "finalist"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "per_seed": {
+        "raw_argmax": [
+          {
+            "balanced_accuracy": 0.8310363165827717,
+            "roc_auc": 0.9112453431163439,
+            "average_precision": 0.4755931218758651,
+            "accuracy": 0.8627970978233676,
+            "recall": 0.7977777777777778,
+            "specificity": 0.8642948553877655,
+            "precision": 0.11926910299003322,
+            "tp": 359,
+            "fp": 2651,
+            "tn": 16884,
+            "fn": 91,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.16763352670534107,
+            "other_false_positive_rate": 0.10223340673167662,
+            "dog_other_50_50_standardized_ba": 0.8314221555296344,
+            "source_negative_mix_standardized_ba": 0.8439786802621214,
+            "dog_false_positive_count_interval": {
+              "count": 1676,
+              "n_photos": 9998,
+              "wilson95": [
+                0.16043948165012786,
+                0.17508287917085422
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 975,
+              "n_photos": 9537,
+              "wilson95": [
+                0.09631244101503635,
+                0.10847468046200374
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 359,
+              "n_photos": 450,
+              "wilson95": [
+                0.758218287579645,
+                0.8322962958530746
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.8346105281119358,
+            "roc_auc": 0.9197554247362285,
+            "average_precision": 0.4620392013896727,
+            "accuracy": 0.8612959719789842,
+            "recall": 0.8066666666666666,
+            "specificity": 0.862554389557205,
+            "precision": 0.11909448818897637,
+            "tp": 363,
+            "fp": 2685,
+            "tn": 16850,
+            "fn": 87,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.1750350070014003,
+            "other_false_positive_rate": 0.09803921568627451,
+            "dog_other_50_50_standardized_ba": 0.8350647776614146,
+            "source_negative_mix_standardized_ba": 0.8498476184013871,
+            "dog_false_positive_count_interval": {
+              "count": 1750,
+              "n_photos": 9998,
+              "wilson95": [
+                0.16771165260735493,
+                0.18260798335634376
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 935,
+              "n_photos": 9537,
+              "wilson95": [
+                0.0922319676085972,
+                0.1041701492181415
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 363,
+              "n_photos": 450,
+              "wilson95": [
+                0.7676457402790439,
+                0.8404961441516675
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ],
+        "frozen_recall80": [
+          {
+            "balanced_accuracy": 0.8313827034098342,
+            "roc_auc": 0.9112453431163439,
+            "average_precision": 0.4755931218758651,
+            "accuracy": 0.8762071553665249,
+            "recall": 0.7844444444444445,
+            "specificity": 0.878320962375224,
+            "precision": 0.12930402930402932,
+            "tp": 353,
+            "fp": 2377,
+            "tn": 17158,
+            "fn": 97,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.14952990598119623,
+            "other_false_positive_rate": 0.09248191255111671,
+            "dog_other_50_50_standardized_ba": 0.831719267589144,
+            "source_negative_mix_standardized_ba": 0.8426722221209093,
+            "dog_false_positive_count_interval": {
+              "count": 1495,
+              "n_photos": 9998,
+              "wilson95": [
+                0.14267443196918295,
+                0.15665459370542467
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 882,
+              "n_photos": 9537,
+              "wilson95": [
+                0.08683053744633702,
+                0.09846144821875231
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 353,
+              "n_photos": 450,
+              "wilson95": [
+                0.7441285075622548,
+                0.8199451243734777
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.8373568808122174,
+            "roc_auc": 0.9197554247362285,
+            "average_precision": 0.4620392013896727,
+            "accuracy": 0.8857643232424318,
+            "recall": 0.7866666666666666,
+            "specificity": 0.8880470949577681,
+            "precision": 0.13931523022432113,
+            "tp": 354,
+            "fp": 2187,
+            "tn": 17348,
+            "fn": 96,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.14472894578915782,
+            "other_false_positive_rate": 0.07759253433993918,
+            "dog_other_50_50_standardized_ba": 0.8377529633010591,
+            "source_negative_mix_standardized_ba": 0.8506428480772948,
+            "dog_false_positive_count_interval": {
+              "count": 1447,
+              "n_photos": 9998,
+              "wilson95": [
+                0.13796899219235173,
+                0.15176180095725053
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 740,
+              "n_photos": 9537,
+              "wilson95": [
+                0.07239174775895911,
+                0.08313347139756021
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 354,
+              "n_photos": 450,
+              "wilson95": [
+                0.7464726710477007,
+                0.8220077861375293
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ]
+      },
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.8328234223473537,
+          "roc_auc": 0.9155003839262862,
+          "average_precision": 0.4688161616327689,
+          "recall": 0.8022222222222222,
+          "precision": 0.1191817955895048,
+          "dog_false_positive_rate": 0.17133426685337066,
+          "other_false_positive_rate": 0.10013631120897556,
+          "dog_other_50_50_standardized_ba": 0.8332434665955245,
+          "source_negative_mix_standardized_ba": 0.8469131493317543
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.8310363165827717,
+            0.8346105281119358
+          ],
+          "roc_auc": [
+            0.9112453431163439,
+            0.9197554247362285
+          ],
+          "average_precision": [
+            0.4620392013896727,
+            0.4755931218758651
+          ],
+          "recall": [
+            0.7977777777777778,
+            0.8066666666666666
+          ],
+          "precision": [
+            0.11909448818897637,
+            0.11926910299003322
+          ],
+          "dog_false_positive_rate": [
+            0.16763352670534107,
+            0.1750350070014003
+          ],
+          "other_false_positive_rate": [
+            0.09803921568627451,
+            0.10223340673167662
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.8314221555296344,
+            0.8350647776614146
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.8176770113471548,
+            0.8479235311264682
+          ],
+          "roc_auc": [
+            0.9027716441998691,
+            0.9281856667519836
+          ],
+          "average_precision": [
+            0.43116697217748384,
+            0.5121961072739801
+          ],
+          "recall": [
+            0.7722222222222223,
+            0.8322222222222222
+          ],
+          "precision": [
+            0.11430317503733341,
+            0.1241805226343833
+          ],
+          "dog_false_positive_rate": [
+            0.16493298659731948,
+            0.17763552710542108
+          ],
+          "other_false_positive_rate": [
+            0.09494468910558876,
+            0.10527550592429484
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.8181031453656256,
+            0.8483423760793717
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.8343697921110258,
+          "roc_auc": 0.9155003839262862,
+          "average_precision": 0.4688161616327689,
+          "recall": 0.7855555555555556,
+          "precision": 0.1343096297641752,
+          "dog_false_positive_rate": 0.14712942588517702,
+          "other_false_positive_rate": 0.08503722344552794,
+          "dog_other_50_50_standardized_ba": 0.8347361154451016,
+          "source_negative_mix_standardized_ba": 0.8466575350991021
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.8313827034098342,
+            0.8373568808122174
+          ],
+          "roc_auc": [
+            0.9112453431163439,
+            0.9197554247362285
+          ],
+          "average_precision": [
+            0.4620392013896727,
+            0.4755931218758651
+          ],
+          "recall": [
+            0.7844444444444445,
+            0.7866666666666666
+          ],
+          "precision": [
+            0.12930402930402932,
+            0.13931523022432113
+          ],
+          "dog_false_positive_rate": [
+            0.14472894578915782,
+            0.14952990598119623
+          ],
+          "other_false_positive_rate": [
+            0.07759253433993918,
+            0.09248191255111671
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.831719267589144,
+            0.8377529633010591
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.8182733341865028,
+            0.849735567215539
+          ],
+          "roc_auc": [
+            0.9027716441998691,
+            0.9281856667519836
+          ],
+          "average_precision": [
+            0.43116697217748384,
+            0.5121961072739801
+          ],
+          "recall": [
+            0.7533333333333334,
+            0.8166666666666667
+          ],
+          "precision": [
+            0.12873418718084426,
+            0.14035995939953355
+          ],
+          "dog_false_positive_rate": [
+            0.14112822564512903,
+            0.15278180636127228
+          ],
+          "other_false_positive_rate": [
+            0.08026633113138304,
+            0.08944243472790185
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.818656512751119,
+            0.850099971393653
+          ]
+        }
+      }
+    },
+    {
+      "architecture": "vit128",
+      "size": 128,
+      "interpolation": "bilinear",
+      "lr": 0.0003,
+      "roles": [
+        "baseline"
+      ],
+      "seeds": [
+        42,
+        123
+      ],
+      "per_seed": {
+        "raw_argmax": [
+          {
+            "balanced_accuracy": 0.6860378807269004,
+            "roc_auc": 0.7592534197878452,
+            "average_precision": 0.08452136270940877,
+            "accuracy": 0.6727045283962972,
+            "recall": 0.7,
+            "specificity": 0.6720757614538009,
+            "precision": 0.04686802559142985,
+            "tp": 315,
+            "fp": 6406,
+            "tn": 13129,
+            "fn": 135,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.3874774954990998,
+            "other_false_positive_rate": 0.26549229317395406,
+            "dog_other_50_50_standardized_ba": 0.6867575528317366,
+            "source_negative_mix_standardized_ba": 0.7101781552803239,
+            "dog_false_positive_count_interval": {
+              "count": 3874,
+              "n_photos": 9998,
+              "wilson95": [
+                0.377973055261335,
+                0.3970683699338516
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 2532,
+              "n_photos": 9537,
+              "wilson95": [
+                0.25672528919055976,
+                0.27444813829946274
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 315,
+              "n_photos": 450,
+              "wilson95": [
+                0.6561126727401614,
+                0.7405015997146502
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.6955393453345846,
+            "roc_auc": 0.7601928163126013,
+            "average_precision": 0.0761863460626623,
+            "accuracy": 0.648836627470603,
+            "recall": 0.7444444444444445,
+            "specificity": 0.6466342462247249,
+            "precision": 0.04628350373031224,
+            "tp": 335,
+            "fp": 6903,
+            "tn": 12632,
+            "fn": 115,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.41408281656331264,
+            "other_false_positive_rate": 0.2897137464611513,
+            "dog_other_50_50_standardized_ba": 0.6962730814661062,
+            "source_negative_mix_standardized_ba": 0.7201513756546037,
+            "dog_false_positive_count_interval": {
+              "count": 4140,
+              "n_photos": 9998,
+              "wilson95": [
+                0.40446259159089865,
+                0.42376903884702605
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 2763,
+              "n_photos": 9537,
+              "wilson95": [
+                0.28069561899342965,
+                0.2989012103520834
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 335,
+              "n_photos": 450,
+              "wilson95": [
+                0.7021934085469353,
+                0.7825573688978346
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ],
+        "frozen_recall80": [
+          {
+            "balanced_accuracy": 0.6840889571424509,
+            "roc_auc": 0.7592534197878452,
+            "average_precision": 0.08452136270940877,
+            "accuracy": 0.5818864148111084,
+            "recall": 0.7911111111111111,
+            "specificity": 0.5770668031737907,
+            "precision": 0.04130888837317243,
+            "tp": 356,
+            "fp": 8262,
+            "tn": 11273,
+            "fn": 94,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.4865973194638928,
+            "other_false_positive_rate": 0.3561916745307749,
+            "dog_other_50_50_standardized_ba": 0.6848583070568885,
+            "source_negative_mix_standardized_ba": 0.7098955960789572,
+            "dog_false_positive_count_interval": {
+              "count": 4865,
+              "n_photos": 9998,
+              "wilson95": [
+                0.4768070690268377,
+                0.4963978651741891
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 3397,
+              "n_photos": 9537,
+              "wilson95": [
+                0.34664047432611517,
+                0.36585867872667527
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 356,
+              "n_photos": 450,
+              "wilson95": [
+                0.7511659006508341,
+                0.8261282070333918
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          },
+          {
+            "balanced_accuracy": 0.6935847339533032,
+            "roc_auc": 0.7601928163126013,
+            "average_precision": 0.0761863460626623,
+            "accuracy": 0.600450337753315,
+            "recall": 0.7911111111111111,
+            "specificity": 0.5960583567954952,
+            "precision": 0.04316721231963138,
+            "tp": 356,
+            "fp": 7891,
+            "tn": 11644,
+            "fn": 94,
+            "images": 19985,
+            "positive_prevalence": 0.022516887665749313,
+            "dog_false_positive_rate": 0.46729345869173833,
+            "other_false_positive_rate": 0.33752752437873546,
+            "dog_other_50_50_standardized_ba": 0.6943503097879371,
+            "source_negative_mix_standardized_ba": 0.7192647772887861,
+            "dog_false_positive_count_interval": {
+              "count": 4672,
+              "n_photos": 9998,
+              "wilson95": [
+                0.45752808127173605,
+                0.47708395965166495
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "other_false_positive_count_interval": {
+              "count": 3219,
+              "n_photos": 9537,
+              "wilson95": [
+                0.32810430949306546,
+                0.3470815728658837
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            },
+            "cat_true_positive_count_interval": {
+              "count": 356,
+              "n_photos": 450,
+              "wilson95": [
+                0.7511659006508341,
+                0.8261282070333918
+              ],
+              "exact_one_sided95_upper_if_zero": null,
+              "unit": "Per-seed photos; the same photos across seeds are not2n independent trials."
+            }
+          }
+        ]
+      },
+      "raw_argmax": {
+        "mean": {
+          "balanced_accuracy": 0.6907886130307426,
+          "roc_auc": 0.7597231180502233,
+          "average_precision": 0.08035385438603554,
+          "recall": 0.7222222222222222,
+          "precision": 0.046575764660871044,
+          "dog_false_positive_rate": 0.4007801560312062,
+          "other_false_positive_rate": 0.27760301981755264,
+          "dog_other_50_50_standardized_ba": 0.6915153171489214,
+          "source_negative_mix_standardized_ba": 0.7151647654674638
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.6860378807269004,
+            0.6955393453345846
+          ],
+          "roc_auc": [
+            0.7592534197878452,
+            0.7601928163126013
+          ],
+          "average_precision": [
+            0.0761863460626623,
+            0.08452136270940877
+          ],
+          "recall": [
+            0.7,
+            0.7444444444444445
+          ],
+          "precision": [
+            0.04628350373031224,
+            0.04686802559142985
+          ],
+          "dog_false_positive_rate": [
+            0.3874774954990998,
+            0.41408281656331264
+          ],
+          "other_false_positive_rate": [
+            0.26549229317395406,
+            0.2897137464611513
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6867575528317366,
+            0.6962730814661062
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.6721969221909393,
+            0.7080288975627791
+          ],
+          "roc_auc": [
+            0.7394711742456559,
+            0.7781214572135484
+          ],
+          "average_precision": [
+            0.06937482924452307,
+            0.0975344658564927
+          ],
+          "recall": [
+            0.6855555555555556,
+            0.7555555555555555
+          ],
+          "precision": [
+            0.04420148230894861,
+            0.04878369574573772
+          ],
+          "dog_false_positive_rate": [
+            0.3920284056811362,
+            0.4095331566313262
+          ],
+          "other_false_positive_rate": [
+            0.26994731047499215,
+            0.28567683757995177
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6728790603800744,
+            0.7087948734022608
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "mean": {
+          "balanced_accuracy": 0.688836845547877,
+          "roc_auc": 0.7597231180502233,
+          "average_precision": 0.08035385438603554,
+          "recall": 0.7911111111111111,
+          "precision": 0.042238050346401906,
+          "dog_false_positive_rate": 0.4769453890778156,
+          "other_false_positive_rate": 0.3468595994547552,
+          "dog_other_50_50_standardized_ba": 0.6896043084224128,
+          "source_negative_mix_standardized_ba": 0.7145801866838717
+        },
+        "seed_range": {
+          "balanced_accuracy": [
+            0.6840889571424509,
+            0.6935847339533032
+          ],
+          "roc_auc": [
+            0.7592534197878452,
+            0.7601928163126013
+          ],
+          "average_precision": [
+            0.0761863460626623,
+            0.08452136270940877
+          ],
+          "recall": [
+            0.7911111111111111,
+            0.7911111111111111
+          ],
+          "precision": [
+            0.04130888837317243,
+            0.04316721231963138
+          ],
+          "dog_false_positive_rate": [
+            0.46729345869173833,
+            0.4865973194638928
+          ],
+          "other_false_positive_rate": [
+            0.33752752437873546,
+            0.3561916745307749
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6848583070568885,
+            0.6943503097879371
+          ]
+        },
+        "stratified_photo_bootstrap95": {
+          "balanced_accuracy": [
+            0.6714683438557575,
+            0.7044494390410375
+          ],
+          "roc_auc": [
+            0.7394711742456559,
+            0.7781214572135484
+          ],
+          "average_precision": [
+            0.06937482924452307,
+            0.0975344658564927
+          ],
+          "recall": [
+            0.7566666666666667,
+            0.8222222222222222
+          ],
+          "precision": [
+            0.040387377260748626,
+            0.04392555129665194
+          ],
+          "dog_false_positive_rate": [
+            0.4680936187237448,
+            0.48619723944788956
+          ],
+          "other_false_positive_rate": [
+            0.3387333543042885,
+            0.3549871552899234
+          ],
+          "dog_other_50_50_standardized_ba": [
+            0.6722205942180187,
+            0.7051869301064784
+          ]
+        }
+      }
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "primary": [
+        "efficientnet_b0",
+        224,
+        "bicubic",
+        0.001
+      ],
+      "comparison": [
+        "cnn32",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "interpretation": "Prospectively frozen primary; paired marginal intervals, no multiplicity-adjusted or globaloptimum claim.",
+      "raw_argmax": {
+        "balanced_accuracy": {
+          "mean_difference": 0.09042758012683783,
+          "paired_bootstrap95": [
+            0.07093780394164319,
+            0.10966835523135121
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.09526365782214263,
+          "paired_bootstrap95": [
+            0.07980450971191319,
+            0.11227557446747996
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.3301385434416934,
+          "paired_bootstrap95": [
+            0.28909911681097944,
+            0.3711881662958947
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.08111111111111113,
+          "paired_bootstrap95": [
+            0.04222222222222227,
+            0.11888888888888882
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.05346594631405881,
+          "paired_bootstrap95": [
+            0.04873842928212166,
+            0.05857946866404758
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.1314262852570514,
+          "paired_bootstrap95": [
+            -0.13988047609521906,
+            -0.12342218443688743
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.06653035545769112,
+          "paired_bootstrap95": [
+            -0.0735031980706721,
+            -0.05966236762084512
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.09004471573424111,
+          "paired_bootstrap95": [
+            0.07055819918177819,
+            0.10923681460934806
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "balanced_accuracy": {
+          "mean_difference": 0.0912929784148111,
+          "paired_bootstrap95": [
+            0.07307955805818621,
+            0.109538332195774
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.09526365782214263,
+          "paired_bootstrap95": [
+            0.07980450971191319,
+            0.11227557446747996
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.3301385434416934,
+          "paired_bootstrap95": [
+            0.28909911681097944,
+            0.3711881662958947
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.023333333333333428,
+          "paired_bootstrap95": [
+            -0.013361111111111192,
+            0.05999999999999983
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.0744420751107396,
+          "paired_bootstrap95": [
+            0.06923583377468265,
+            0.08000505755991866
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.19978995799159832,
+          "paired_bootstrap95": [
+            -0.20814162832566516,
+            -0.19163832766553313
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.11675579322638147,
+          "paired_bootstrap95": [
+            -0.12409562755583516,
+            -0.10993892209290133
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.09080310447116169,
+          "paired_bootstrap95": [
+            0.07261609899048074,
+            0.10905698200211135
+          ]
+        }
+      }
+    },
+    {
+      "primary": [
+        "efficientnet_b0",
+        224,
+        "bicubic",
+        0.001
+      ],
+      "comparison": [
+        "convstem_vit128",
+        224,
+        "bilinear",
+        0.001
+      ],
+      "interpretation": "Prospectively frozen primary; paired marginal intervals, no multiplicity-adjusted or globaloptimum claim.",
+      "raw_argmax": {
+        "balanced_accuracy": {
+          "mean_difference": 0.04012072348775708,
+          "paired_bootstrap95": [
+            0.026506971105992212,
+            0.054471283735744974
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.036654949805193016,
+          "paired_bootstrap95": [
+            0.025415059864061847,
+            0.04873117339248643
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.17236005697683948,
+          "paired_bootstrap95": [
+            0.13748892535426882,
+            0.20900351080756582
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.043333333333333224,
+          "paired_bootstrap95": [
+            0.015555555555555656,
+            0.07222222222222219
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.023746052686378402,
+          "paired_bootstrap95": [
+            0.01956176181682438,
+            0.02845511153605867
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.0557111422284457,
+          "paired_bootstrap95": [
+            -0.06221369273854773,
+            -0.049409881976395315
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.017196183286148692,
+          "paired_bootstrap95": [
+            -0.02259751494180562,
+            -0.01205829925553109
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.03989349804531528,
+          "paired_bootstrap95": [
+            0.026267940112436196,
+            0.0542586309981581
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "balanced_accuracy": {
+          "mean_difference": 0.041280323066860025,
+          "paired_bootstrap95": [
+            0.0274920619685465,
+            0.05594432357876169
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.036654949805193016,
+          "paired_bootstrap95": [
+            0.025415059864061847,
+            0.04873117339248643
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.17236005697683948,
+          "paired_bootstrap95": [
+            0.13748892535426882,
+            0.20900351080756582
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.004444444444444473,
+          "paired_bootstrap95": [
+            -0.022222222222222258,
+            0.033333333333333326
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.049767782561590326,
+          "paired_bootstrap95": [
+            0.045066756599273096,
+            0.05473271669102357
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.10637127425485099,
+          "paired_bootstrap95": [
+            -0.1129238347669534,
+            -0.09996874374874974
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.04849533396246197,
+          "paired_bootstrap95": [
+            -0.05389666561811893,
+            -0.04330502254377687
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.04093887427655052,
+          "paired_bootstrap95": [
+            0.027143378798527167,
+            0.05557899506835056
+          ]
+        }
+      }
+    },
+    {
+      "primary": [
+        "efficientnet_b0",
+        224,
+        "bicubic",
+        0.001
+      ],
+      "comparison": [
+        "vit128",
+        128,
+        "bilinear",
+        0.0003
+      ],
+      "interpretation": "Prospectively frozen primary; paired marginal intervals, no multiplicity-adjusted or globaloptimum claim.",
+      "raw_argmax": {
+        "balanced_accuracy": {
+          "mean_difference": 0.14203480931661117,
+          "paired_bootstrap95": [
+            0.12163409692005801,
+            0.16358098711714014
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.1557772658760629,
+          "paired_bootstrap95": [
+            0.1377593663794328,
+            0.17576537269288744
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.38846230724673336,
+          "paired_bootstrap95": [
+            0.3496444638308419,
+            0.42834397241283434
+          ]
+        },
+        "recall": {
+          "mean_difference": 0.07999999999999996,
+          "paired_bootstrap95": [
+            0.040000000000000036,
+            0.12224999999999986
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.07260603092863376,
+          "paired_bootstrap95": [
+            0.06770691027062714,
+            0.0777619664909699
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.22944588917783554,
+          "paired_bootstrap95": [
+            -0.2381488797759552,
+            -0.22029405881176237
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.17746670860857708,
+          "paired_bootstrap95": [
+            -0.18590882877215056,
+            -0.16965371710181398
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.14172814944660306,
+          "paired_bootstrap95": [
+            0.12130752259378516,
+            0.16330307202784788
+          ]
+        }
+      },
+      "frozen_recall80": {
+        "balanced_accuracy": {
+          "mean_difference": 0.14553294656314875,
+          "paired_bootstrap95": [
+            0.12668790703296076,
+            0.1655293277024144
+          ]
+        },
+        "roc_auc": {
+          "mean_difference": 0.1557772658760629,
+          "paired_bootstrap95": [
+            0.1377593663794328,
+            0.17576537269288744
+          ]
+        },
+        "average_precision": {
+          "mean_difference": 0.38846230724673336,
+          "paired_bootstrap95": [
+            0.3496444638308419,
+            0.42834397241283434
+          ]
+        },
+        "recall": {
+          "mean_difference": -0.005555555555555536,
+          "paired_bootstrap95": [
+            -0.043333333333333335,
+            0.033333333333333326
+          ]
+        },
+        "precision": {
+          "mean_difference": 0.0920715794177733,
+          "paired_bootstrap95": [
+            0.08664884396598241,
+            0.09802028375560333
+          ]
+        },
+        "dog_false_positive_rate": {
+          "mean_difference": -0.32981596319263856,
+          "paired_bootstrap95": [
+            -0.3388190138027605,
+            -0.3202615523104621
+          ]
+        },
+        "other_false_positive_rate": {
+          "mean_difference": -0.26182237600922725,
+          "paired_bootstrap95": [
+            -0.2705266331131383,
+            -0.253433993918423
+          ]
+        },
+        "dog_other_50_50_standardized_ba": {
+          "mean_difference": 0.1451318070226888,
+          "paired_bootstrap95": [
+            0.1263308282221961,
+            0.16513935268966345
+          ]
+        }
+      }
+    }
+  ],
+  "analysis_plan": {
+    "schema": "prospective_confirmation_analysis_v1",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261029,
+    "strata": [
+      "cat281",
+      "cat282",
+      "cat283",
+      "cat284",
+      "cat285",
+      "dog151..268",
+      "othernegative"
+    ],
+    "unit": "source photograph, within stratum with replacement; identical sampled IDs for all models and seeds",
+    "summary": "compute each seed metric then average seeds; never average scores as though an ensemble",
+    "comparison": "preselected primary vs fixedCNN32 and fixedViT128 baseline and the other finalfamily; allseeds kept; no winner change after confirmation",
+    "metrics": [
+      "balanced_accuracy",
+      "roc_auc",
+      "average_precision",
+      "recall",
+      "precision",
+      "dog_false_positive_rate",
+      "other_false_positive_rate",
+      "dog_other_50_50_standardized_ba"
+    ],
+    "interval": "marginal percentile95, paired differences same resamples; no multiplicity-adjusted or seed-population coverage claim",
+    "operating_points": [
+      "rawargmax primary",
+      "percheckpoint frozen tuning80recallthreshold secondary, no refitting per resample"
+    ],
+    "source_metadata_dog_negative_fraction": 0.11600912238255168,
+    "source_weighted_ba_label": "exploratory metadata-standardized classconditional estimate, not observed naturalpopulation performance",
+    "source_labels_sha256": "31157dfdc33be7d7f83ce46f744812269c6dd7ceac058da12a8f089734fdbc23",
+    "no_confirmation_scores_seen": true,
+    "binomial_uncertainty": "Per-seed dog/otherFP and catTP count+n, Wilson95 and exact one-sided95 zero-FP upper bound1-.05**(1/n), alongside conditional paired-photo bootstrap. Same photos across seeds are not2n independent observations."
+  },
+  "analysis_plan_sha256": "b24d8ea755fbbfd4a71c22eadc7d2469169f0c09a1d41793c829d440d62f1180",
+  "analysis_source_sha256": "a36099d6f7dc0f67a342e1e20a5b76367b5a8da144b080e173eb440d547d783a",
+  "confirmation_complete_sha256": "fc95d7a91c4436f91ccdff3a20a1a2f2e542d76d3d0283556837621960783a09",
+  "prospective_primary_vs_controls": "Both originalbaseline settings are in the eligiblefinalset; if the primary equals a baseline, improvement over itself is zero by definition, not a new independent comparison.",
+  "interval_limit": "Photograph-resampling conditional on fixed seeds/settings; no seed-populationCI; marginal intervals and selection on tuning do not establish global optimality. Percentile FPR intervals can collapse at zero observedFP; per-seed count/Wilson intervals and exact one-sided zero-FP upper bounds are provided separately. Shared seed photos are never pooled as2n independent observations."
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "local_candidate_predict_loader_static_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T17:42:01.611750+00:00",
+  "passed": true,
+  "static_code_and_preprocessing_go": true,
+  "actual_local_image_inference_tested": false,
+  "heldout_quality_approval": false,
+  "scope": "Optional local-image predict.py loader, static preprocessing/numerical policy/manifest/checkpoint-binding checks only. No GPU job, model construction/load/forward, image opening/resizing, pixel-cache reads, training/protocol edits or confirmation data access.",
+  "binding_sha256": {
+    "predict.py": "26943575ed4853fd3d4dafc1af341736238ece4f6e21f1334b5b96bfc9348749",
+    "experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "finalists-frozen.json": "ce46d9e33b971fc691791fad5b29436a9e9a092b3de1ab1939e75a5cc65e1429",
+    "quality-go.json": "3a66e5cdf2cb16fa70730f245a003dd8efd3e871bebeac3dfea204360f54336d",
+    "search-protocol.json": "bf67428418363f05b3e4f33460393a6ac928e427a5a4700fdb78da40b2a9bd47"
+  },
+  "direct_dependencies_verified_against_actual_quality_go": {
+    "work/subset-search-20261029/experiment.py": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+    "work/subset-search-20261029/prepare.py": "1ed89145707b3e78ef619f8a68f5e767abaa0a683c2a60786e3f098c09adf8a2",
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "data/full_frame.py": "3096ab290c13bebbc320ce4c06886c110a407154afaaac581fb99e852563747d"
+  },
+  "primary_settings": {
+    "architecture": "efficientnet_b0",
+    "size": 224,
+    "interpolation": "bicubic",
+    "lr": 0.001
+  },
+  "primary_checkpoint_bindings_verified": [
+    {
+      "seed": 42,
+      "checkpoint_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0020.pt",
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d"
+    },
+    {
+      "seed": 123,
+      "checkpoint_path": "runs\\efficientnet_b0_224_bicubic_lr0.001_seed123\\best-e0020.pt",
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20"
+    }
+  ],
+  "checks": [
+    {
+      "check": "Selection and source",
+      "passed": true,
+      "evidence": "Loads tuning-chosen primary_settings from the immutable finalist manifest, selects exactly the requested declared seed42/123, default42 fixed in argparse, verifies actual checkpoint bytes and experiment source SHA. Does not choose by confirmation score."
+    },
+    {
+      "check": "Checkpoint semantic guard",
+      "passed": true,
+      "evidence": "Requires loaded checkpoint experiment_source_sha256 and full config equality except epochs. Excluding only epochs correctly permits selected checkpoints originating before a later training extension, while binding architecture/size/interpolation/LR/seed/batch/horizon/name."
+    },
+    {
+      "check": "Imported implementation bindings",
+      "passed": true,
+      "evidence": "The actual quality-go frozen map mixes backslash work paths and forward-slash tracked paths. Loader now normalizes map keys before all six dependency checks. Actual current bytes for factory/model/execution/letterbox/preparation dependencies match the frozen map."
+    },
+    {
+      "check": "Whole-photo preprocessing",
+      "passed": true,
+      "evidence": "ImageOps.exif_transpose thenRGB conversion, shared letterbox_geometry, whitelisted128/224 and bilinear/bicubic, resize directly from original source image, exact rounded dimensions and centered FILL_RGB=(124,116,104), CHW uint8/255 and exactly one ImageNet mean/std normalization. Same prepare.py:65-79 and experiment.py:144-158 evaluation definitions; no crop or stretch."
+    },
+    {
+      "check": "Canonical inference and output semantics",
+      "passed": true,
+      "evidence": "Strict checkpoint state loading followed by eval(), inference_mode and EXACT_GELU execution_policy; FP32 channels-last CUDA input and finite[1,2] raw logits required before softmax/argmax. Class labels match training0=other_primary_class,1=domestic_cat_primary_class. Output explicitly warns scores are uncalibrated and other primary label does not prove no visible cat. JSONallow_nan=False."
+    },
+    {
+      "check": "Single writer protection",
+      "passed": true,
+      "evidence": "CLI owns gpu-writer.lock with os.O_CREAT|O_EXCL and releases in finally. It therefore fails before starting an image forward if the training/replay writer already owns that path. It does not alter any frozen training source, protocol or candidate selection."
+    }
+  ],
+  "cpu_only_verification": {
+    "AST_syntax_parse": true,
+    "actual_normalized_six_dependency_hash_lookups_pass": true,
+    "actual_primary_seed42_and123_checkpoint_hashes_pass": true,
+    "pure_arithmetic_geometry_fixtures_passed": 7,
+    "geometry_cases": "Portrait/landscape/square, sizes128/224, extreme1x99999 and99999x1; positive bounded fit and exact padding sum verified by extracting only geometry function AST. No PIL image operation was run."
+  },
+  "resolved_findings": [
+    "Added loaded-checkpoint configuration equality ignoring epochs only.",
+    "Added direct imported-source hashes from the frozen quality map and interpolation/size whitelists.",
+    "Corrected concrete mixed-path-key failure: two work source names originally KeyErrored due backslashes in actual quality-go; normalization now resolves all six."
+  ],
+  "mandatory_findings": [],
+  "limits": [
+    "Static scope only: no actual user-photo forward, live output parity, model-checkpoint tensor load or pixel-for-pixel Pillow transform comparison was executed in this review.",
+    "A valid loader does not establish predictive accuracy, calibration, any-visible-cat detection or a heldout performance improvement. The study final confirmation requires its own review.",
+    "Defaultseed42 is a declared single model, not an ensemble or a test-picked better seed. Explicitseed123 remains a separately reported candidate.",
+    "Uses the current installed Pillow/torchvision/PyTorch environment and the WindowsRTX5070Ti require_gpu guard; this receipt is not a portable CPU/other-device compatibility certification.",
+    "An interrupted process can leave a stale O_EXCL lock requiring manual diagnosis after verifying no writer remains. No automatic lock removal or concurrent GPU execution was performed."
+  ],
+  "decision": "PASS for the bound optional local-image loader static implementation and preprocessing consistency. No change to frozen quality sources, queue, protocol, membership or selection."
+}

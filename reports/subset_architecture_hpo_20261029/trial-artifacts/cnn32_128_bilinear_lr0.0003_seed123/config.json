@@ -1,0 +1,19 @@
+{
+  "config": {
+    "name": "cnn32_128_bilinear_lr0.0003_seed123",
+    "architecture": "cnn32",
+    "size": 128,
+    "interpolation": "bilinear",
+    "lr": 0.0003,
+    "seed": 123,
+    "batch": 64,
+    "horizon": 20,
+    "epochs": 20
+  },
+  "config_hash": "03bba46c4a01905f84543dd26ea808bd1bd5a46fc442da27439e5039cc6f62e4",
+  "experiment_source_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+  "data_ready_sha256": "f2261b9028c909684a312be0215b69978abc885d9eb96d6f2406ec9362ac7229",
+  "folds_sha256": "f49079879498c877ee1e6c2215b51e0e5b30922dcfd1cf5127b5900e5ad9012c",
+  "params": 93730,
+  "scratch": true
+}

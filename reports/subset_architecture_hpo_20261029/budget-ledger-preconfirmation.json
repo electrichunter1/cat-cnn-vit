@@ -1,0 +1,66 @@
+{
+  "cap_s": 7200.0,
+  "spent_s": 3291.3760000000184,
+  "jobs": [
+    {
+      "mode": "profile",
+      "elapsed_s": 57.39000000001397,
+      "code_sha256": "e1b03e79ffbe80a493e75d104a4950ff7ca592894c283172143e9b9dcc159683",
+      "gpu_telemetry": {
+        "samples": 28,
+        "mean_gpu_utilization_percent": 59.214285714285715,
+        "maximum_vram_mib": 15509,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793291527.10775
+    },
+    {
+      "mode": "profile",
+      "elapsed_s": 46.625,
+      "code_sha256": "32620011e1a3417d9be7b83e5d4a236794d3cf9fff39fabeb610b2dafffd855d",
+      "gpu_telemetry": {
+        "samples": 23,
+        "mean_gpu_utilization_percent": 72.95652173913044,
+        "maximum_vram_mib": 15577,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793291904.9602427
+    },
+    {
+      "mode": "profile",
+      "elapsed_s": 45.85999999998603,
+      "code_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "gpu_telemetry": {
+        "samples": 23,
+        "mean_gpu_utilization_percent": 66.95652173913044,
+        "maximum_vram_mib": 15440,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793292235.1322942
+    },
+    {
+      "mode": "search",
+      "elapsed_s": 3139.485000000015,
+      "code_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "gpu_telemetry": {
+        "samples": 1516,
+        "mean_gpu_utilization_percent": 69.81662269129288,
+        "maximum_vram_mib": 10403,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793295616.804946
+    },
+    {
+      "mode": "loader-parity",
+      "elapsed_s": 2.0160000000032596,
+      "code_sha256": "88f8be28eacc3bc7f119683e474f97f45f249bf9d2bc6a67b2a538820137d065",
+      "gpu_telemetry": {
+        "samples": 1,
+        "mean_gpu_utilization_percent": 0.0,
+        "maximum_vram_mib": 2529,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793295825.8517337
+    }
+  ]
+}
