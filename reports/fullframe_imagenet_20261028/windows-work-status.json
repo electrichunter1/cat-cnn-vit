@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-10-29T03:36:11.890754+00:00",
+  "checked_at_utc": "2026-10-29T03:38:01.899870+00:00",
   "host": "BuzzPC",
   "platform": "Windows",
   "preparation_code_commit": "4c46011",
@@ -248,11 +248,11 @@
   },
   "postrun_outer_executor": {
     "snapshot": "postrun-outer-executor.py.txt",
-    "sha256": "b9f79b96713b4b2a4a3fc77a3f3fb381f89a02eef1a15b58fe4510ca131af243",
+    "sha256": "fdc9a79eca745c62eb9f648a81cdcfe5a1e94311dbcbc68d4c87ee56853fb6ba",
     "actual_execution_started": false,
-    "independent_implementation_review": "pending",
+    "independent_implementation_review": "Final exact-current executor review pending; plan review passed. All8 training jobs are finished; no producer inference/audits started yet.",
     "guards": "Fresh outputs, exact reviewed self/plan/protocol/source, exclusive writer,48original artifacts and generated output freezes, complete replay196batchproof/strict8/matrix ready/cert joins before maps, actual map checkpoint/CSV/fixed8/equivalence and paired geometry checks.",
-    "probe_report": "postrun-outer-executor-guard-probes.json",
-    "probe_scope": "13 CPU guard-function probes on earlier wrapper version; final additional administrative self/review binding is under independent source review."
+    "probe_report": "postrun-outer-executor-current-guard-probes.json",
+    "probe_scope": "CURRENT exactfdc9 wrapper rerun passed14 guard-function checks plus5 exact-current review/error-handler probes. Older804 probe receipt remains historical."
   }
 }
