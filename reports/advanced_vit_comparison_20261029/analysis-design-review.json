@@ -1,0 +1,35 @@
+{
+  "schema_version": "advanced_vit_scaling_analysis_design_review_v1",
+  "date": "2026-10-29",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "analysis_design_go": true,
+  "quality_training_go": false,
+  "analysis_plan_sha256": "60b18dd2b75e02df669154c7b3f1282cdc04f244efaf82b79d1a98f9edd95ca2",
+  "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+  "scope": "Prospective plan and bounded artifact/hash review only. No GPU/model calls, new predictions, images, holdout access, source mutations or broad cache/source rehash. Existing independent data/code reviews are separate.",
+  "checks": [
+    "Plan-to-protocol, plan-to-data-ready and data-ready-to-protocol SHA joins match current bytes; complete data-ready lists exactly six frozen EfficientNet size/seed references.",
+    "Primary is last-three-epoch tuning BA at epochs 18-20, per seed and arithmetic mean of two seed metrics, with all three sizes and both families. Differences are descriptive, without an unjustified per-photo or two-seed population CI.",
+    "Secondary selected-earliest-best checkpoint metrics and 2,000 shared seven-stratum paired photo bootstrap are distinct from the primary, conditional on the fixed two seeds and selected recipes/checkpoints.",
+    "The LR=0.001 matched control is genuinely the existing 224px/bicubic, batch64, seed42, 10-epoch snapshot with horizon20. Its result, checkpoint, history and prediction bytes all match the four plan hashes; result distinguishes epochs8-10 promotion mean from selected checkpoint metrics.",
+    "All sizes, seeds and LR-screen outcomes are prospectively reported regardless of direction; no winner, test threshold, fresh-test significance or multiplicity-adjusted claim is forced."
+  ],
+  "implementation_requirements_for_later_review": [
+    "Require exact six unique DeiT size/seed final runs and six unique frozen EfficientNet references, with canonical tuning IDs/order/labels and selected checkpoint/prediction/result/history hashes joined.",
+    "Compute each seed metric first, then average seeds. Use identical bootstrap sample indices for every model, size and seed within each replicate; sample independently within the same five cat-breed, dog and other strata at their fixed counts. Do not substitute averaged probabilities/an ensemble.",
+    "Use tie-correct AUC/AP and raw-logit argmax predictions; dog FPR denominator is the actual dog stratum. Report metric units explicitly: fractions internally, percentage points for differences.",
+    "Keep primary epochs18-20 curves and their per-seed differences separate from selected-best photo intervals. Label intervals as stratified, conditional fixed-seed tuning intervals, not seed-population, dataset-draw or fresh-test uncertainty.",
+    "Report the one-seed LR0.001 epochs8-10 matched diagnostic separately from final20-epoch separately tuned pipelines. Preserve every LR screen and deterministic selection rule.",
+    "Final analysis must recheck frozen inputs and completed inventory, and must not access confirmation or official ImageNet validation."
+  ],
+  "limitations": [
+    "The tuning fold has prior architecture/preprocessing exposure and now selects a DeiT LR and checkpoints. Secondary intervals do not correct that selection bias.",
+    "The two families have different historical HPO opportunities, parameter counts, native initialization/regularization and compute. This is a bounded tested-pipeline comparison, not architecture-only causality or a universal family ranking.",
+    "A shared LR screen does not retrospectively equalize HPO histories. Fixed epochs increase updates with training size; neither a data-only causal effect nor extrapolation to 100k/1m is established.",
+    "This review clears the prospective analysis design only. It does not independently certify the parent-reported runtime profile/parity, launch readiness, analysis implementation or actual outcomes."
+  ],
+  "findings": [],
+  "conclusion": "Analysis design GO with no material statistical blocker. The implementation and actual result checks remain separate."
+}

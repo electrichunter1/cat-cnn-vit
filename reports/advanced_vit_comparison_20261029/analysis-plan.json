@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+  "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+  "primary": "Per-seed and mean epochs18-20 tuning BA; descriptive DeiTminusEff at each size and DeiT adjacent-size differences. No primary photo CI.",
+  "secondary": "Selected-earliest-best checkpoints: independent raw metrics, 2000 shared seven-stratum paired photo bootstrap, seed20261029; conditional fixed two seeds/model choices, reused tuning and LR-selection bias. No ensemble or multiplicity-adjusted/fresh-test significance claim.",
+  "reference_methods": "Reuse the independently audited pure-CPU metric function from prior EfficientNet analysis; independently review new joins/comparisons/bootstrap.",
+  "EfficientNet10_matchedLR_reference": {
+    "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\result-e0010.json": "e01b996c5295d2b12cea47b0424140de9d083eadda6907091c6c5763a98fade0",
+    "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\best-e0010.pt": "d3930e8345fe01af14fe82069cc5171ae6083f18ca8e5414a83f9cc3d5547e69",
+    "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\history-e0010.jsonl": "0b6c29dac2430e2efc6e22bc71b99b020abdb755b8e86988655eb36d1cdf2b22",
+    "work\\subset-search-20261029\\runs\\efficientnet_b0_224_bicubic_lr0.001_seed42\\selected-tune-e0010.npz": "c3390559aa7ff70f8d38ad210da61d6f8a56a5304ae1ed036f2443f465abf352"
+  },
+  "matchedLR_scope": "One seed, same LR.001/224bicubic/B64/10epochs/horizon20 only; last3 epochs8-10 and selected metrics reported separately from final20epoch comparison.",
+  "figures": "Primary two-family/per-seed curves; secondary selected-best intervals clearly separate. All sizes/seeds/LR screens published regardless direction.",
+  "no_new_test_or_threshold_tuning": true
+}

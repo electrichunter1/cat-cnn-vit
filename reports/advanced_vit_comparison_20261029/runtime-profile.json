@@ -1,0 +1,12 @@
+{
+  "training_step_s": 0.03280000000086147,
+  "FP32_train_only_eval_batch_s": 0.022727272727272728,
+  "batch": 64,
+  "discarded_weights": true,
+  "quality_metrics_recorded": false,
+  "peak_allocated_bytes": 5754662400,
+  "parameters": 5524802,
+  "estimated_quality_s_with_25percent_margin": 1793.383636394025,
+  "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+  "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051"
+}

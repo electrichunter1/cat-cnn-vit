@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "scope": "New signed Python3.12.14 runtime; replay only already observed tuning data; all baseline artifacts remain unchanged.",
+  "runs": [
+    {
+      "train_size": 5000,
+      "seed": 42,
+      "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n5000_224_bicubic_lr0.001_seed42/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "b3e09425ed82773ee42451faa296f2cfba2279a0de07392ff84ed1361a41a45f",
+      "original_prediction_sha256": "4ddcd0bab3d44c6f2709d9ed22cc33637276bc1821c3ae602e0063691b8f021a",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 5000,
+      "seed": 123,
+      "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n5000_224_bicubic_lr0.001_seed123/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "79dd214a8945f38f1e2cf9aa7e7b43af89d7efd71ce438546b3eaa8731e39c51",
+      "original_prediction_sha256": "9d4ba864f7d8e49dbf40162c9a2ccebd7be5993adb9eb79fa2b1812d3234a307",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 10000,
+      "seed": 42,
+      "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n10000_224_bicubic_lr0.001_seed42/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "fa697a3f21b0d7d4c97c1380a030e32ccad771f919a62d67a8c29696cebb53d7",
+      "original_prediction_sha256": "309479a64dd0c4c0db14a125162d9f6cb312f7e5776703f291797d16e2abea12",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 10000,
+      "seed": 123,
+      "result": "work/efficientnet-data-scaling-20261029/runs/efficientnet_b0_n10000_224_bicubic_lr0.001_seed123/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "6ecc79a8805389f988b2f463dd56dbd1e7c00ade0f5a33a6b2ff34d0130bf6e2",
+      "original_prediction_sha256": "8268c5275a3dde710dacd93d0fa645c3eddaffb16cc225dcf0e77c2da8cf8e40",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 19994,
+      "seed": 42,
+      "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed42/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "original_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 19994,
+      "seed": 123,
+      "result": "work/subset-search-20261029/runs/efficientnet_b0_224_bicubic_lr0.001_seed123/result-e0020.json",
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "original_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    }
+  ],
+  "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e"
+}

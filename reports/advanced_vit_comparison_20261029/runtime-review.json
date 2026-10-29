@@ -1,0 +1,135 @@
+{
+  "schema": "advanced_vit_actual_diagnostics_training_review_v1",
+  "reviewer": "fullframe_training_review",
+  "reviewed_at_utc": "2026-10-29T21:00:13.088563+00:00",
+  "passed": true,
+  "quality_training_go": true,
+  "diagnostics_sha256": "3dd61a14945e0540b30317ba84c46243e092a6b06f9bbee6287d5bb3f0accc0b",
+  "scope": "Actual retained diagnostic profile and sixEfficientNet baseline-parity receipt audit, with current artifact/hash/ID checks. No reviewer GPU/model/inference/image calls. No newViT quality outcome is claimed.",
+  "binding_sha256": {
+    "diagnostics-complete.json": "3dd61a14945e0540b30317ba84c46243e092a6b06f9bbee6287d5bb3f0accc0b",
+    "runtime-profile.json": "ad1f5529e15361a81d9393343c6a0b59f9dcff97fb8334a3975d816dc235e45f",
+    "runtime-EfficientNet-parity.json": "7fad371657798f46b5ea2c5abb971e1f6a903804adbad0439ad1239264a22fc8",
+    "budget-ledger.json": "1df48264ccf6cc4d5853ad8f19860c9d7b933607f43a309dcf604026b4e00282",
+    "gpu-telemetry.jsonl": "d98e69c28bb2a31bb65fcc96a8d302223691b0e00099ccc7d7c2efc955d942da",
+    "diagnostic-go.json": "4400ff8511edfa7f6eb67687ee10e05695cb0d588bc81369fa045be11b815b07",
+    "implementation-review.json": "246fd04f69ecf9af3783861bf07f4be9a9f23e9848c6b15b319b6b3c7dee9f87",
+    "run_experiment.py": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+    "model_factory.py": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+    "protocol.json": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data-ready.json": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "environment.json": "486a09b9cab1f184e6d3fcbb27cba12030d2f32e524f6e40cd71008ec3d43f83",
+    "runtime-repair.json": "8f4c64d5e4fd8de7d2cefb6dc9a6c65f55e36d92e83fd24108a0adede8af51c0"
+  },
+  "profile": {
+    "parameters": 5524802,
+    "discarded_weights": true,
+    "quality_metrics_recorded": false,
+    "training_step_s": 0.03280000000086147,
+    "FP32_train_only_eval_batch_s": 0.022727272727272728,
+    "peak_allocated_bytes": 5754662400,
+    "planned_quality_updates_recomputed": 28220,
+    "planned_validation_epochs": 140,
+    "estimated_quality_seconds_25percent_margin_recomputed": 1793.383636394025,
+    "remaining_hard_budget_seconds": 3567.4530000000086,
+    "projected_total_including_diagnostics_seconds": 1825.9306363940163,
+    "remaining_after_projection_seconds": 1774.0693636059837
+  },
+  "six_baseline_replay_receipts": [
+    {
+      "train_size": 5000,
+      "seed": 42,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "b3e09425ed82773ee42451faa296f2cfba2279a0de07392ff84ed1361a41a45f",
+      "original_prediction_sha256": "4ddcd0bab3d44c6f2709d9ed22cc33637276bc1821c3ae602e0063691b8f021a",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 5000,
+      "seed": 123,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "79dd214a8945f38f1e2cf9aa7e7b43af89d7efd71ce438546b3eaa8731e39c51",
+      "original_prediction_sha256": "9d4ba864f7d8e49dbf40162c9a2ccebd7be5993adb9eb79fa2b1812d3234a307",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 10000,
+      "seed": 42,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "fa697a3f21b0d7d4c97c1380a030e32ccad771f919a62d67a8c29696cebb53d7",
+      "original_prediction_sha256": "309479a64dd0c4c0db14a125162d9f6cb312f7e5776703f291797d16e2abea12",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 10000,
+      "seed": 123,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "6ecc79a8805389f988b2f463dd56dbd1e7c00ade0f5a33a6b2ff34d0130bf6e2",
+      "original_prediction_sha256": "8268c5275a3dde710dacd93d0fa645c3eddaffb16cc225dcf0e77c2da8cf8e40",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 19994,
+      "seed": 42,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "8f277aec56be01a1a384dcda376192192b3b06a33ef23201ce6dd180a93e732d",
+      "original_prediction_sha256": "128abdf87e042c3fc143939733281a12cb3a083d286705ac84c3849d0401cfae",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    },
+    {
+      "train_size": 19994,
+      "seed": 123,
+      "rows": 5996,
+      "batches": 94,
+      "checkpoint_sha256": "eef1f7a768e5f25f31650bad27fbf6517cb54d244cb63b317705b7770d0b3d20",
+      "original_prediction_sha256": "9d60d82a98c052a1d35db5510744dee78fbe5a50c0b748597bf728dda183514c",
+      "maximum_logit_error": 0.0,
+      "maximum_score_error": 0.0,
+      "decision_differences": 0
+    }
+  ],
+  "checks": {
+    "all6_exact_size_seed_baseline_refs_and_checkpoint_prediction_result_hashes_match": true,
+    "all6_report5996rows_94batches_FP32finite_source_guard": true,
+    "all6_zero_rawlogit_score_and_argmax_errors": true,
+    "retained_original_FP32_logits_IDs_labels_argmax_independently_checked": true,
+    "all459_noncache_frozen_bindings_unchanged": true,
+    "prior_baseline_and_subset_reports_unchanged": true,
+    "diagnostic_review_gates_hashes_valid": true,
+    "old_EfficientNet_new_writer_locks_absent": true,
+    "no_ViT_quality_cohort_complete_before_this_review": true
+  },
+  "telemetry": {
+    "samples": 14,
+    "mean_device_utilization_percent": 58.0,
+    "maximum_device_used_vram_MiB": 8441,
+    "sample_window_seconds": 26.88418197631836,
+    "maximum_gap_seconds": 2.147442102432251,
+    "diagnostic_session_wall_seconds": 32.546999999991385,
+    "scope": "Device-wide monitor samples include startup,baseline replays,pipeline/saving waits and other apps; not kernel occupancy or model-only memory."
+  },
+  "mandatory_findings": [],
+  "limits": [
+    "Actual profile is25discarded BF16updates(first5excluded) plus train-only FP32evaluation/repeatability under boundsource; raw per-step times and intermediate tensors are not retained. It is a short warm proxy with unweightedCE, not full-epoch weighted-optimization parity or a completion-time guarantee.",
+    "Six baseline numerical-parity results are producer-run retained receipts joined to immutable original artifacts; this reviewer did not perform a second liveGPUforward. Original canonical5996-row arrays were checked onCPU.",
+    "Pixel cache was not independently reread; boundsource complete receipt can be written only after the full pre/postfrozen-input checks exit successfully.",
+    "Profile projection1793s plus32.547sdiagnostics is about1826s, slightly above the1800squality target if interpreted as total; safely below the3600s cumulative hardcap with about1774s projection reserve. Deadline/telemetry guards remain mandatory.",
+    "No newViT quality, fresh-heldout, calibration or architecture-superiority claim follows from diagnostics. Frozen three-LRscreen, selectedLR freeze, six-cell recipe,seed/membership/provenance rules and separate final actualresults review still apply."
+  ],
+  "decision": "GO for the already authorized frozen quality queue, subject to the second independent runtime/budget approval and its hash-bound quality-go gate. Diagnostic/parity artifacts pass; no training-readiness blocker found."
+}

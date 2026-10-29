@@ -1,0 +1,60 @@
+{
+  "schema_version": "advanced_vit_supervisor_actual_runtime_admission_v1",
+  "created_at_utc": "2026-10-29T21:00:41.260215+00:00",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "quality_training_go": true,
+  "diagnostics_sha256": "3dd61a14945e0540b30317ba84c46243e092a6b06f9bbee6287d5bb3f0accc0b",
+  "scope": "Actual receipt and runtime admission review only. No GPU work, model construction, classifier call, training, image access or expanded tests by this reviewer. This admits only the already authorized three LR screens and six final size/seed runs.",
+  "bindings": {
+    "diagnostics_sha256": "3dd61a14945e0540b30317ba84c46243e092a6b06f9bbee6287d5bb3f0accc0b",
+    "runner_sha256": "d644013ea3eb2ee4b568751243dad43401e88904ad67f92c23246ebaa1351c2e",
+    "factory_sha256": "152988c82b1cf8f8cf734a08ff5e466259850745b2580dfe6606400128bcf051",
+    "protocol_sha256": "116adacb486286c132352d2e861f7ab40879b954dcb88747366947abb8af3dc5",
+    "data_ready_sha256": "ae6820a9fa19cfbbb8853e4e9fb8de9cfa00469d37081f9874f599180c4723e9",
+    "runtime_profile_sha256": "ad1f5529e15361a81d9393343c6a0b59f9dcff97fb8334a3975d816dc235e45f",
+    "EfficientNet_parity_sha256": "7fad371657798f46b5ea2c5abb971e1f6a903804adbad0439ad1239264a22fc8",
+    "environment_sha256": "486a09b9cab1f184e6d3fcbb27cba12030d2f32e524f6e40cd71008ec3d43f83",
+    "budget_ledger_sha256": "1df48264ccf6cc4d5853ad8f19860c9d7b933607f43a309dcf604026b4e00282",
+    "static_diagnostic_review_sha256": "84f4155f8e66d05f195c0d83679768484aab12fbcc6cf91029883ae13ab98d89"
+  },
+  "actual_diagnostics_pass": {
+    "discarded_training_ID_profile_complete": true,
+    "training_step_s": 0.03280000000086147,
+    "FP32_training_only_eval_batch_s": 0.022727272727272728,
+    "parameters": 5524802,
+    "peak_torch_allocated_bytes": 5754662400,
+    "device_wide_peak_MiB": 8441,
+    "GPU": "NVIDIA GeForce RTX 5070 Ti",
+    "all_six_baseline_checkpoints_replayed": true,
+    "rows_per_checkpoint": 5996,
+    "batches_per_checkpoint": 94,
+    "total_replayed_rows": 35976,
+    "maximum_raw_logit_error": 0.0,
+    "maximum_score_error": 0.0,
+    "decision_differences": 0,
+    "baseline_checkpoint_prediction_hashes_unchanged": true
+  },
+  "independent_budget_arithmetic": {
+    "training_updates": 28220,
+    "full_tuning_evaluations": 140,
+    "maximum_distinct_configurations": 8,
+    "training_epochs_including_LR_screens": 140,
+    "measured_quality_estimate_including25percent_margin_s": 1793.383636394025,
+    "actual_diagnostics_already_spent_s": 32.546999999991385,
+    "extra_startup_hash_checkpoint_allowance_s": 180.0,
+    "projected_cumulative_s": 2005.9306363940163,
+    "projected_cumulative_minutes": 33.432177273233606,
+    "headroom_to3600_s": 1594.0693636059837,
+    "note": "The estimate is not a completion-time guarantee. The separate 180-second allowance covers unmeasured startup/hash overhead beyond the profile allowance; actual cumulative source-bound session limits remain enforced."
+  },
+  "fair_comparison_contract": [
+    "The signed Python patch upgrade produced exactly identical observable FP32 baseline tuning logits, scores and decisions for all six frozen EfficientNet references. No baseline results were rewritten.",
+    "Complete all three predeclared LR screens at 19,994 photos, seed 42 and 10-epoch fidelity on the fixed 20-epoch horizon. Select the LR once by the declared last-three-epoch rule and keep it for every final size/seed.",
+    "Resume the winning trajectory to 20 without resetting optimizer/schedule/RNG, then complete the five other final runs. No per-size retuning, extra controls, confirmation or official-test calls.",
+    "Primary last-three-epoch means remain descriptive. Selected-best checkpoint paired photo intervals are secondary and exploratory on reused tuning data.",
+    "Native architectures, parameter counts and HPO histories differ; this is a bounded 20-epoch pipeline comparison, not matched FLOPs, wall time, parameter counts or global family capability."
+  ],
+  "launch_condition": "Root must bind this actual runtime review and the other independent passed review into quality-go before launching. Preserve frozen source, memberships and receipts through the cohort.",
+  "remaining_material_findings": []
+}
