@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+  "analysis_artifacts_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+  "checks": {
+    "prediction_sets": 480,
+    "prediction_rows": 2878080,
+    "history_epochs": 3600,
+    "sampler_digests": 3600,
+    "primary_cells": 30,
+    "bootstrap_repeats": 2000,
+    "contrasts": 13,
+    "max_metric_error_excluding_CE": 3.3306690738754696e-16,
+    "max_CE_error": 3.440781415342542e-07,
+    "max_score_vs_FP64softmax_error": 9.301564396491102e-08,
+    "max_primary_error": 0.0,
+    "max_point_error": 4.773959005888173e-15,
+    "max_saved_draw_error": 3.885780586188048e-15,
+    "max_CI_endpoint_error": 2.3314683517128287e-15,
+    "NumPy_version": "2.5.4"
+  },
+  "primary_percent": {
+    "deit_tiny": {
+      "5000": {
+        "20": 66.68009015273344,
+        "50": 68.4750274949809,
+        "100": 68.29500314487747,
+        "200": 65.58400574939265,
+        "300": 64.54129806863338
+      },
+      "10000": {
+        "20": 69.3743290604825,
+        "50": 71.83309243268086,
+        "100": 71.83472967223616,
+        "200": 69.3282181753918,
+        "300": 68.08553352659648
+      },
+      "19994": {
+        "20": 71.46597407155151,
+        "50": 74.49668605600752,
+        "100": 75.02233595454449,
+        "200": 73.59618238727606,
+        "300": 72.1778017947986
+      }
+    },
+    "efficientnet_b0": {
+      "5000": {
+        "20": 74.62093156405443,
+        "50": 71.47046004532362,
+        "100": 71.749148687606,
+        "200": 71.37589041727136,
+        "300": 70.73270675372065
+      },
+      "10000": {
+        "20": 78.99293509740313,
+        "50": 76.26844325836942,
+        "100": 77.25201205158582,
+        "200": 76.59754301786938,
+        "300": 76.36373915712281
+      },
+      "19994": {
+        "20": 84.45428729073443,
+        "50": 84.53438054890134,
+        "100": 85.5396748536158,
+        "200": 85.1484392964374,
+        "300": 85.22128549997622
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "delta_pp": 3.5442354579630964,
+      "CI_pp": [
+        2.615887577511096,
+        4.446019387504133
+      ],
+      "by_seed_pp": {
+        "42": 2.757568460718085,
+        "123": 4.3309024552081965
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "delta_pp": 4.092268268202126,
+      "CI_pp": [
+        3.2038178495967538,
+        5.018883873029636
+      ],
+      "by_seed_pp": {
+        "42": 3.791108017364875,
+        "123": 4.3934285190392774
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "delta_pp": 5.6310324034021475,
+      "CI_pp": [
+        4.7482085218350285,
+        6.534328249062833
+      ],
+      "by_seed_pp": {
+        "42": 6.609946177080062,
+        "123": 4.652118629724189
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "delta_pp": 8.857546342853418,
+      "CI_pp": [
+        8.02931511337198,
+        9.662602858609823
+      ],
+      "by_seed_pp": {
+        "42": 9.14918681264374,
+        "123": 8.565905873063173
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        5000,
+        20
+      ],
+      "delta_pp": -2.1387920841000607,
+      "CI_pp": [
+        -3.188309309216772,
+        -1.068472055628617
+      ],
+      "by_seed_pp": {
+        "42": -1.380657299193766,
+        "123": -2.896926869006511
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        10000,
+        20
+      ],
+      "delta_pp": -1.2887955338860224,
+      "CI_pp": [
+        -2.283645392862232,
+        -0.31413049598561354
+      ],
+      "by_seed_pp": {
+        "42": -1.7656517284053042,
+        "123": -0.8119393393666297
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        19994,
+        20
+      ],
+      "delta_pp": 0.7118277232470827,
+      "CI_pp": [
+        -0.32688160773290037,
+        1.7084843892912458
+      ],
+      "by_seed_pp": {
+        "42": 0.12345349732525435,
+        "123": 1.3002019491686445
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        20
+      ],
+      "delta_pp": -3.8882248103337735,
+      "CI_pp": [
+        -4.6225551077722695,
+        -3.1582730069516396
+      ],
+      "by_seed_pp": {
+        "42": -4.773088615168309,
+        "123": -3.00336100549925
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        20
+      ],
+      "delta_pp": -2.6291959402803267,
+      "CI_pp": [
+        -3.361671038691135,
+        -1.8845470683728376
+      ],
+      "by_seed_pp": {
+        "42": -2.7823054912451184,
+        "123": -2.4760863893155904
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        19994,
+        20
+      ],
+      "delta_pp": 0.7669982092417871,
+      "CI_pp": [
+        0.17259846696780046,
+        1.3680676157186917
+      ],
+      "by_seed_pp": {
+        "42": 0.8223575673587891,
+        "123": 0.7116388511248961
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "delta_pp": -6.191408685087274,
+      "CI_pp": [
+        -7.23838325839175,
+        -5.158312977927274
+      ],
+      "by_seed_pp": {
+        "42": -4.052473642530153,
+        "123": -8.330343727644474
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "delta_pp": -8.278205630526326,
+      "CI_pp": [
+        -9.29807139336992,
+        -7.226408713678999
+      ],
+      "by_seed_pp": {
+        "42": -7.904851358892129,
+        "123": -8.651559902160466
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "delta_pp": -13.043483705177616,
+      "CI_pp": [
+        -14.09911339564989,
+        -12.058649964402285
+      ],
+      "by_seed_pp": {
+        "42": -13.262930154170993,
+        "123": -12.824037256184361
+      }
+    }
+  ],
+  "best40": [
+    {
+      "arch": "deit_tiny",
+      "N": 5000,
+      "seed": 42,
+      "epoch": 40,
+      "BA": 0.6847152449103764,
+      "checkpoint_sha256": "74aca1564c90e10e8ae881defa5d48d6e750752f94d31ce566b2e1ab3e3dc16f"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 5000,
+      "seed": 42,
+      "epoch": 19,
+      "BA": 0.7537735084747652,
+      "checkpoint_sha256": "788182f67b3b4cb689e4e623e9df76c51ed1c71916584b725d644fe609c03a8b"
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 5000,
+      "seed": 123,
+      "epoch": 100,
+      "BA": 0.6995883297314063,
+      "checkpoint_sha256": "3e140e60cf085cfed39127696e4a67c3589f20f3aacc5d9bd53c00114b497cad"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 5000,
+      "seed": 123,
+      "epoch": 40,
+      "BA": 0.7612468966014663,
+      "checkpoint_sha256": "661fd06b5a4a64ae0bd275d431b28334a747bdf8c8bcce7edda081404f3f9dae"
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 10000,
+      "seed": 42,
+      "epoch": 98,
+      "BA": 0.7267583044985082,
+      "checkpoint_sha256": "2947fd8aee929cf2cdaf2fda28c2df147958a79e1481e6928a121b3edebd29ca"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 10000,
+      "seed": 42,
+      "epoch": 20,
+      "BA": 0.7897900238705144,
+      "checkpoint_sha256": "8ba4f3219e458a2648bf3bc70d7e53085d08e1f834810e5297cbb83cad81ca6d"
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 10000,
+      "seed": 123,
+      "epoch": 50,
+      "BA": 0.7272531077185922,
+      "checkpoint_sha256": "216b4f182668b5a457ae35e1f5340b4f81d72e9388f45f051c525412f4f137d3"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 10000,
+      "seed": 123,
+      "epoch": 19,
+      "BA": 0.8035807149083215,
+      "checkpoint_sha256": "3a960f4a46f3cd9a4f9d40c86a2b6f64e61c07f88d6f2e625f015d30fa369a25"
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 19994,
+      "seed": 42,
+      "epoch": 180,
+      "BA": 0.7599821838283807,
+      "checkpoint_sha256": "20ad0c5db9d2b87a2ba74742cb032fd4513c71822b2f88d77e8b926386a297ee"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 19994,
+      "seed": 42,
+      "epoch": 190,
+      "BA": 0.8682065358603046,
+      "checkpoint_sha256": "569fcfe9daa73147cae504840943df395bd341d534156aa685f9bc8216208555"
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 19994,
+      "seed": 123,
+      "epoch": 99,
+      "BA": 0.7555449202811468,
+      "checkpoint_sha256": "7454bf2ddbc8954bc4355c0e8d97b225892fee2e6ff366ec797b9df29293f214"
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 19994,
+      "seed": 123,
+      "epoch": 130,
+      "BA": 0.8653308169305721,
+      "checkpoint_sha256": "fec2fe8cb988cf3a86c0924fbf9a800280548d69f848f4f04414040cd76bc277"
+    }
+  ],
+  "old20_new300": [
+    {
+      "arch": "deit_tiny",
+      "N": 5000,
+      "old20_BA": 0.6711400350504919,
+      "new300_BA": 0.6454129806863338,
+      "delta_pp": -2.572705436415812,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 10000,
+      "old20_BA": 0.7045423515785473,
+      "new300_BA": 0.6808553352659648,
+      "delta_pp": -2.368701631258252,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    },
+    {
+      "arch": "deit_tiny",
+      "N": 19994,
+      "old20_BA": 0.7213634905972361,
+      "new300_BA": 0.721778017947986,
+      "delta_pp": 0.041452735074987146,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 5000,
+      "old20_BA": 0.7143824534835095,
+      "new300_BA": 0.7073270675372065,
+      "delta_pp": -0.705538594630295,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 10000,
+      "old20_BA": 0.7710398848251538,
+      "new300_BA": 0.763637391571228,
+      "delta_pp": -0.7402493253925835,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    },
+    {
+      "arch": "efficientnet_b0",
+      "N": 19994,
+      "old20_BA": 0.8306718016509635,
+      "new300_BA": 0.8522128549997622,
+      "delta_pp": 2.1541053348798633,
+      "scope": "Differentrecipe/schedulehorizon; no isolatedepochcausalclaim and no oldprimaryphotoCI."
+    }
+  ],
+  "actual_GPU_or_model_calls": false,
+  "scope": "Independent saved-array/rawmetric/history/sampler/bootstrap and boundedartifacthash audit only; no checkpoint tensorparse,imagecache/corpusread,confirmation/officialtest/newmodelscoring."
+}

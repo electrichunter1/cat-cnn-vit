@@ -1,0 +1,8 @@
+{
+  "epoch": 300,
+  "global_steps": 93900,
+  "checkpoint_sha256": "46b446e5bf7ad98cc64767a66dbde0f2c7b86ce0a2e7f97b99cd4150cb994b00",
+  "history_sha256": "503619ff7e0c20b293dbac97505ab34ff36f336b534a8c61a3d6aaf8101fd94e",
+  "provenance_hash": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "trainer_sha256": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f"
+}

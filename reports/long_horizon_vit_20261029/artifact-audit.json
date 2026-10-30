@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "runs": 12,
+  "epochs": 3600,
+  "updates": 658800,
+  "looks_per_run": 40,
+  "prediction_sets": 480,
+  "prediction_rows": 2878080,
+  "canonical_IDs_labels_F32_finiteness_rawargmax_metrics_ack_hashes": true,
+  "sampler_order_digests_matched_epochs": 3600,
+  "bootstrap_cells": 30,
+  "prespecified_comparisons": 13,
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "actual_GPU_or_model_calls": false,
+  "prior_failure_receipt_sha256": null
+}

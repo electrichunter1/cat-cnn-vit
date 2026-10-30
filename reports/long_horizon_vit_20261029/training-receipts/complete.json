@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "quality_runs_sha256": "ed3db5dc5082abadbb11f3d8fe8fe5c5eb61c4e51bd9501967853a15f2d0020e",
+  "budget_ledger_sha256": "cb1ccbaf0a3b469a54a5ecd4ff241ae5655733d815712054297bb8d5ac7c0db4",
+  "gpu_telemetry_sha256": "b2b0db5a2322096d3b16a80e460efe7fb00719dfa41adb0e8f5d054ecedf6f37",
+  "analysis_complete": false,
+  "independent_final_reviews_complete": false
+}

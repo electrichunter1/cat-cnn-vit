@@ -1,0 +1,12 @@
+{
+  "scientific_results_unchanged": true,
+  "changes": [
+    {
+      "file": "actual-training-audit.json",
+      "draft_sha256": "07c2019538990540cb2cbb5373cb0a98285fca95d79d8314777efb7274dde480",
+      "final_sha256": "dd7296313876f7c6a1a6bb61854bca863ebc5545ef3e08dc47ad42d57e9d1080",
+      "draft_preserved": "publication-history/actual-training-audit.draft.json",
+      "reason": "Publication staging initially copied an in-progress internal audit; replaced with the completed author audit before final approval/publication."
+    }
+  ]
+}

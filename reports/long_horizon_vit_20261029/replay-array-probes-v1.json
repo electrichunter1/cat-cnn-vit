@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "source_sha256": "0aa76b85cef2c6e5cb6b41cbd2e30eb8c7a1c81dc68ef36acd061379d16f9ea6",
+  "AST_only": true,
+  "author_self_test": {
+    "passed": true,
+    "synthetic_nonfinite_or_order_cases_rejected": 7,
+    "numeric_tolerance_failure_rejected": true,
+    "no_model_or_GPU_calls": true,
+    "no_actual_score_reads": true,
+    "replay_sha256": "0aa76b85cef2c6e5cb6b41cbd2e30eb8c7a1c81dc68ef36acd061379d16f9ea6"
+  },
+  "extra_mutations_rejected": [
+    "float64logits",
+    "scoreaboveone",
+    "wrongshape",
+    "wrongtargets",
+    "wronglabels",
+    "nonintegerIDs",
+    "invalidprediction",
+    "wrongargmax",
+    "wrongsoftmax"
+  ],
+  "within_tolerance_but_changed_rawargmax_rejected": true,
+  "actual_scores_read": false,
+  "model_or_GPU_calls": false
+}

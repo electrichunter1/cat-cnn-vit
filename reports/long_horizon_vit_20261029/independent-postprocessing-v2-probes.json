@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "replay_source_sha256": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+  "checks": [
+    "exact96manifest_allbound",
+    "missing_nonselected_manifest_entry_rejected",
+    "unacknowledged_partial_rejected",
+    "nonselected_interval_mutation_rejected",
+    "rehash_of_wrong_lastack_does_not_bypass_CP_join",
+    "exact_cap_accepted_overcap_nan_inf_rejected",
+    "original_history_snapshots_created_and_sha_bound",
+    "legitimate_live_append_retains_identical_immutable_dependencies",
+    "modified_original_ledger_prefix_rejected",
+    "modified_original_trace_prefix_rejected",
+    "malformed_live_suffix_rejected",
+    "changed_immutable_snapshot_rejected_without_overwrite",
+    "estimator_plot_functions_and_all_scientific_plan_fields_unchanged"
+  ],
+  "check_count": 13,
+  "unchanged_statistical_functions": [
+    "load_cpu_helpers",
+    "supplemented_metrics",
+    "compare_metrics",
+    "check_proof",
+    "bootstrap_primary",
+    "plot",
+    "_inventory"
+  ],
+  "actual_quality_scores_read": false,
+  "model_Torch_or_GPU_imports_calls": false,
+  "scope": "Independent AST-extracted guards and tinybyte/JSON/NumPy fixtures in deleted temporarydirectories only; no actualtraining artifact or score array opened."
+}

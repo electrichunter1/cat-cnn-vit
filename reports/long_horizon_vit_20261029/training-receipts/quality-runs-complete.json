@@ -1,0 +1,187 @@
+{
+  "complete": true,
+  "runs": [
+    {
+      "config": {
+        "name": "deit_tiny_n5000_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 5000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "afaa2dbae111513ba693464f0427585ddebfb9c9a7850f16c4acb306d3c0603c"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n5000_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 5000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "e07dff8ffcc55c39a4cde0345891212f11ed52679d21c989d79a791e667a7be7"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n5000_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 5000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "507975c84327f03016eb38664d6c1eecc472f15b67ab43e82fc0bd2eac62e8ff"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n5000_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 5000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "a253ad8ed6bbae0294f8802b0e0003056a1b2c41b17f3446e835704bca9f6d66"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n10000_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 10000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "bc8406614b549203fdcc75b6c08901df8da27c91cb91b81721aab654bf3381e4"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n10000_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 10000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "8188a3ffbfb38bb976fd6c18ed52468bc764dabdf8c3c33b3ac47b2afe80307c"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n10000_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 10000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "e366758648ba687450c9691821537ef472b24a83bc4c0280c60557abbb08bc9f"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n10000_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 10000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "1cd6aca9bc29e97452f79952ad9a6bfb360745d582aa9cbc3434e41a1f96bee3"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n19994_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 19994,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "12bb838235341c0208466b7d5d348ef9a8beb52a461d1ee40176cc05c7e95447"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n19994_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 19994,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "22bcb9417744ce18234d00ac68db976a5d43d44202d85554f0120404f4b3114f"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n19994_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 19994,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "result_sha256": "8ad08be827ccb979c9bc7bacc7f51ec4725f2c0723027cd993ef0c8fadbda08f"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n19994_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 19994,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "result_sha256": "ca28e88ec32982e0ae42ee4a5db6563ec543f6d7a7cc7e283371e05fa5ce15cd"
+    }
+  ],
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "quality_go_sha256": "a41830abc7b766f5f0d2c729b65ca41302df54a7a8a64cce3f1b588fde3e18f8"
+}

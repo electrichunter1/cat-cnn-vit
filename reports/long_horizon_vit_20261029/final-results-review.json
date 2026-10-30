@@ -1,0 +1,124 @@
+{
+  "schema_version": "long_horizon_independent_actual_final_results_review_v1",
+  "date": "2026-10-30",
+  "reviewer": "independent_fullframe_results_review",
+  "passed": true,
+  "actual_result_go": true,
+  "final_actual_results_go": true,
+  "publication_complete": false,
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "replay_complete_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+  "analysis_artifacts_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+  "README_sha256": "7a4433d680e60c252ba8de22f9f5a54218e8bd77d1b35fac725e3b9ebb83de25",
+  "bindings": {
+    "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+    "analysis_artifacts_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+    "original_analysis_artifacts_sha256": "19da62991dc4f06a0c8acac12c44a984a2761f5fc60995957f79050227a9a5ff",
+    "README_sha256": "7a4433d680e60c252ba8de22f9f5a54218e8bd77d1b35fac725e3b9ebb83de25",
+    "README_prelaunch_sha256": "cd47e829c92a7d554cc775efc1fbcc9b0145848dd680167a7214705f47f8290b",
+    "selected_replay_envelope_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+    "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+    "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+    "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+    "training_complete_sha256": "01a94022ac40ea5272aea8596aae49fb9e5bfc8994138dd4922a37aecfda2552",
+    "quality_runs_complete_sha256": "ed3db5dc5082abadbb11f3d8fe8fe5c5eb61c4e51bd9501967853a15f2d0020e",
+    "internal_training_audit_sha256": "dd7296313876f7c6a1a6bb61854bca863ebc5545ef3e08dc47ad42d57e9d1080",
+    "independent_statistics_receipt_sha256": "0d5f0a41f969ba924af287c213b0d791b31829b5ed8eb16428f3254d5996d6d7",
+    "independent_replay_publication_receipt_sha256": "2b5ddebcf2a6d2609ec1fa158a8386b65644cf9e65108ae3a8a20a875fcd38d7"
+  },
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76"
+  },
+  "scope": "Independent ACTUAL saved-output review,not reused codeapproval. Recomputed all480canonicaltuning predictionsets/metrics,3600epochsamplerorders,30fixedwindowcells,all2000bootstrapdraws and13pairedcontrasts. Verifiedall12freshCUDAreplayoutputs/receipts againstsavedselectedpredictions andexactcheckpoints,source/artifact/budget/publicationjoins. CPU/NumPy only; no newmodelconstruction/forward,GPU,imagecache/corpusread,confirmation/officialtest scoring. Modeltensorinternals were not parsed by this reviewer.",
+  "checks": {
+    "prediction_sets": 480,
+    "prediction_rows": 2878080,
+    "history_epochs": 3600,
+    "sampler_digests": 3600,
+    "primary_cells": 30,
+    "bootstrap_repeats": 2000,
+    "contrasts": 13,
+    "max_metric_error_excluding_CE": 3.3306690738754696e-16,
+    "max_CE_error": 3.440781415342542e-07,
+    "max_score_vs_FP64softmax_error": 9.301564396491102e-08,
+    "max_primary_error": 0.0,
+    "max_point_error": 4.773959005888173e-15,
+    "max_saved_draw_error": 3.885780586188048e-15,
+    "max_CI_endpoint_error": 2.3314683517128287e-15,
+    "NumPy_version": "2.5.4",
+    "replay_runs": 12,
+    "replay_rows": 71952,
+    "replay_batches": 1128,
+    "maximum_replay_logit_error": 0.0,
+    "maximum_replay_score_error": 0.0,
+    "replay_argmax_disagreements": 0,
+    "all_12_selected_checkpoint_original_fresh_prediction_joins": true,
+    "all_exact96_producer_manifests_and_result_ack_hashes": true,
+    "canonical5996_IDs_labels_raw_FP32_finiteness_argmax_score_rules": true,
+    "original_training_history_immutable_and_live_append_verified": true,
+    "all30_README_table_values_verified": true,
+    "both_actual_PNGs_visually_reviewed": true,
+    "current_manifest_all_mapped_files_verified": true,
+    "original_manifest_and_document_transition_verified": true,
+    "quality_wall_hours": 7.459505277777781,
+    "replay_wall_s": 46.562000000005355,
+    "total_owned_GPU_session_wall_s": 26931.968000000023,
+    "remaining_cap_s": 16268.031999999977
+  },
+  "primary_epoch300_BA_percent": {
+    "deit_tiny": {
+      "5000": 64.54129806863338,
+      "10000": 68.08553352659648,
+      "19994": 72.1778017947986
+    },
+    "efficientnet_b0": {
+      "5000": 70.73270675372065,
+      "10000": 76.36373915712281,
+      "19994": 85.22128549997622
+    }
+  },
+  "plain_conclusions": [
+    "Underthese frozenpipelines,DeiTTiny300epochendpointBA64.54/68.09/72.18percent is belowEfficientNet70.73/76.36/85.22percent at5k/10k/19994;thefamilygap isnegativeforbothfixedseeds ateverysize.",
+    "At300epochs,moretrainingphotos improveBA forbothfamilies andbothseeds acrossbothadjacentsizechanges. This is an observednestedsubset result;updatesincreasewithN and doesnotisolate dataonlycausality.",
+    "Longertraining didnotconsistentlyimproveBA. DeiT19994fixedwindowmean is75.02percentat100 versus72.18at300;smallerN endpoints alsofallafterearliermilestones. These observations do not prove a universalbestepoch or thatfuturetraining/otherrecipes cannothelp.",
+    "RawargmaxBA,rankingAUC,recall andFPR areseparate. DecliningBAalone doesnot establishworseningranking,calibration,underfit oroverfit. No thresholdwasretuned.",
+    "Old20versusnew300bundles Deitrecipe,LR,schedule anddurationchanges. New20of300windows are not the old independentlyoptimized20horizon runs;do not describe thecomparison as an isolatedepochcausaltest."
+  ],
+  "figure_and_README_review": {
+    "passed": true,
+    "figure_sha256": {
+      "trajectories.png": "ef8cd15011efaf2a8ab4a825534991ddf3dbe88b5818c0e48552ac515c6b4f2c",
+      "trajectories.pdf": "346b559d737e23176b5ae011f07b6b521475936cbf854e1989ebc5048f868173",
+      "n_vs_300.png": "c3c1c5cbbeeebb5ecfec4a0d6bc44c5df6d6ad1d4fdabcedff6f9b9de6f6e21e",
+      "n_vs_300.pdf": "d1a027683674817739563137f0ef91dc9ff61362032bfd7455dcbeecf5f4eabe"
+    },
+    "findings": "Allfixedmilestones andNendpointcurves agreewithrecomputedpoints;seedpoints andabsoluteCIendpoints arevisible. Percentageunits,familyrecipe labels,conditionalphoto/reusedvalidation captions areclear. Minorwordspacing iscosmetic,withnoclipping orrequiredrerender. Both30value tables,counts,runtime andconditionalcausalinterpretation claims pass.",
+    "late_registration_disclosed": true,
+    "administrative_manifest_revision": "Originalindex19da629... andprelaunchREADMEcd47e829... arepreserved;revision2 mapscurrentREADME7a4433... andallunchangednumeric/source/figurefiles. No scientificresultwaschanged."
+  },
+  "supporting_internal_checkpoint_audit": {
+    "author_report_sha256": "dd7296313876f7c6a1a6bb61854bca863ebc5545ef3e08dc47ad42d57e9d1080",
+    "trainer_author": true,
+    "not_counted_as_independent_GO": true,
+    "reported_tensor_states_inspected": 144,
+    "note": "Boundsupportingevidence only. Thisreview independentlycheckedbytes/ackjoins andactualselectedreplayarrays;it didnotrepeatauthorTorchstateinspection."
+  },
+  "findings": [],
+  "limits": [
+    "Pointwisepairedphoto intervals condition ononefrozenmembership,twofixedseeds,thesetrainedpipelines andthesevenstratumreusedtuningmixture. Theyarenotseedpopulation/trainingdraw/multiplicityadjusted/freshtest or deploymentgeneralization evidence.",
+    "Fortyscoringlooks makebest40secondarymetrics optimistic. Primarywindows average threeepochmetrics then twoseedmetrics;theynever substitute anensemble orbestlook. Alloutcomes/failedattempthistorymust remain visible.",
+    "Familyrecipes,parameters,FLOPs andruntimesdiffer;fixedepochs alsochangeupdateswithN. Noarchitectureonly,epochs-only ordata-onlycausalclaim,universalCNNsuperiority,100k/1mforecast orguaranteedimprovement follows.",
+    "Primaryclasslabels donotcertifyany-visible-cat truth. Wholephotoletterboxpadding/detailtradeoffs anduncalibratedweightedloss scoresremain;no highprecisiondetector/calibration/objectlocalization claim.",
+    "Originalmilestones/averaging/sharedresampling/generalcomparisonfamilies wereinprelaunchprotocol;detailedcontrastregistration andexecutableplans followedtraininglaunch. Bothregistrationversions andguardrevisions areexplicitlypreserved.",
+    "Historicalmodel/fullstatebundles retainstates butobsoletepriorbest.pt andparent-lastbyteswerenotallretained. Arbitraryoldermilestonesarenotguaranteedstandalonerestorable;thisdoesnotinvalidate savedlookstatistics orcurrentlast/currentbestackchain. No assurance of completehistoricalrollback isgiven.",
+    "Thisclears actualresult/artifactevidence. Finalpublication stillrequires thesecondindependentactualGO andthefinalcompletion/publicationmanifest;thisreceipt doesnotclaim Gitpublication alreadycompleted."
+  ],
+  "conclusion": "Actualstatistics,selectedcheckpointreplay andcurrentdocumentation/figures passindependentreview under thedeclaredexploratorylimits. No material finding remainsopen."
+}

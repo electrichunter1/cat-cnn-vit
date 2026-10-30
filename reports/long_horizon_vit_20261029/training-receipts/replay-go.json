@@ -1,0 +1,23 @@
+{
+  "approved": true,
+  "authorization": "All12human-authorized300epochjobscomplete;observedtuningvalidationreplayonly;noadditionaltrainingorselection.",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "replay_sha256": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+  "quality_runs_complete_sha256": "ed3db5dc5082abadbb11f3d8fe8fe5c5eb61c4e51bd9501967853a15f2d0020e",
+  "training_complete_sha256": "01a94022ac40ea5272aea8596aae49fb9e5bfc8994138dd4922a37aecfda2552",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9"
+  },
+  "reviews": {
+    "replay-code-review.json": "cf6a8012cc0d43278cdd2356e67fe738355bd6f68c77c5b819a183fb5f30cf43",
+    "supervisor-replay-code-review.json": "08cdeb549c4442ca3bd53d3017787ddf1d2bbcc75980bbf43c793b1d651fbffe"
+  },
+  "remaining_cap_s_at_launch": 16314.593999999983,
+  "required_reserve_s": 600,
+  "CPU_artifact_audit_sha256": "c3e61a02b584a566a650bf5782cc618f6d32e2609edcd53145907baa097c043b",
+  "time": 1793338007.1378949
+}

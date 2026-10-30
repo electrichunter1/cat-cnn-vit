@@ -1,0 +1,42 @@
+{
+  "cap_s": 43200.0,
+  "spent_s": 26931.968000000023,
+  "sessions": [
+    {
+      "mode": "diagnostics",
+      "elapsed_s": 31.187000000005355,
+      "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+      "gpu_telemetry": {
+        "samples": 13,
+        "mean_gpu_utilization_percent": 33.61538461538461,
+        "maximum_vram_mib": 10502,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793310650.7709317
+    },
+    {
+      "mode": "quality",
+      "elapsed_s": 26854.219000000012,
+      "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+      "gpu_telemetry": {
+        "samples": 12958,
+        "mean_gpu_utilization_percent": 79.71253279827134,
+        "maximum_vram_mib": 12439,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793337681.421822
+    },
+    {
+      "mode": "selected-checkpoint-replay",
+      "elapsed_s": 46.562000000005355,
+      "runner_sha256": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+      "gpu_telemetry": {
+        "samples": 21,
+        "mean_gpu_utilization_percent": 37.23809523809524,
+        "maximum_vram_mib": 7825,
+        "scope": "Device-wide samples include other applications and pipeline/validation/saving waits"
+      },
+      "time": 1793338066.911959
+    }
+  ]
+}

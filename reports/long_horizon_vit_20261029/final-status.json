@@ -1,0 +1,28 @@
+{
+  "phase": "complete",
+  "quality_jobs": 12,
+  "epochs_per_job": 300,
+  "optimizer_updates": 658800,
+  "independent_non_author_final_reviews": 2,
+  "raw_logit_replay_passed": true,
+  "actual_prediction_rows_replayed": 71952,
+  "actual_finite_batches_replayed": 1128,
+  "maximum_logit_error": 0.0,
+  "maximum_score_error": 0.0,
+  "argmax_disagreements": 0,
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "prepare_study.py": "14ef50e05cfc00b2cd495ee5b1326806810df15c11402f1c451f5d25b084e484",
+    "test_common.py": "82ab89b5593ccc6db8ea636fad72bc727fc3f8f22e4cc624128047231986f6c8",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76"
+  },
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "README_sha256": "7a4433d680e60c252ba8de22f9f5a54218e8bd77d1b35fac725e3b9ebb83de25",
+  "analysis_manifest_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+  "replay_complete_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+  "completed_utc": "2026-10-30T05:40:20.230083+00:00",
+  "scope": "Two fixed seeds, reused validation, distinct frozen family recipes; no new confirmation/test access or global optimality claim."
+}

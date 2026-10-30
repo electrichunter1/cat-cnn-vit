@@ -1,0 +1,512 @@
+{
+  "schema": "long_horizon_supervisor_independent_final_actual_review_v1",
+  "reviewer": "subset_search_supervisor",
+  "passed": true,
+  "final_actual_results_go": true,
+  "independent_non_author_result_review": true,
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "analysis_artifacts_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+  "historical_analysis_artifacts_sha256": "19da62991dc4f06a0c8acac12c44a984a2761f5fc60995957f79050227a9a5ff",
+  "README_sha256": "7a4433d680e60c252ba8de22f9f5a54218e8bd77d1b35fac725e3b9ebb83de25",
+  "replay_complete_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+  "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+  "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+  "source_sha256": {
+    "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+    "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+    "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+    "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76"
+  },
+  "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+  "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+  "training_complete_sha256": "01a94022ac40ea5272aea8596aae49fb9e5bfc8994138dd4922a37aecfda2552",
+  "quality_runs_complete_sha256": "ed3db5dc5082abadbb11f3d8fe8fe5c5eb61c4e51bd9501967853a15f2d0020e",
+  "computation_receipt_sha256": "c2b76b2b39bd800621b08c64eaa67d1c62637454be70111afa397c4a49e7c9da",
+  "current_state_receipt_sha256": "5ee1bda5724b440def776fab4e75b6001b21af97d839cca14cfbfca2a1bf8aa8",
+  "internal_author_training_audit_sha256": "dd7296313876f7c6a1a6bb61854bca863ebc5545ef3e08dc47ad42d57e9d1080",
+  "figure_sha256": {
+    "trajectories.png": "ef8cd15011efaf2a8ab4a825534991ddf3dbe88b5818c0e48552ac515c6b4f2c",
+    "n_vs_300.png": "c3c1c5cbbeeebb5ecfec4a0d6bc44c5df6d6ad1d4fdabcedff6f9b9de6f6e21e",
+    "trajectories.pdf": "346b559d737e23176b5ae011f07b6b521475936cbf854e1989ebc5048f868173",
+    "n_vs_300.pdf": "d1a027683674817739563137f0ef91dc9ff61362032bfd7455dcbeecf5f4eabe"
+  },
+  "bindings": {
+    "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+    "analysis_artifacts_sha256": "032d6f9d3b4f97b0f0d8f4d093744b98b731e19ac5425383aef26fe5ba9b54f4",
+    "historical_analysis_artifacts_sha256": "19da62991dc4f06a0c8acac12c44a984a2761f5fc60995957f79050227a9a5ff",
+    "README_sha256": "7a4433d680e60c252ba8de22f9f5a54218e8bd77d1b35fac725e3b9ebb83de25",
+    "replay_complete_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+    "analysis_source_sha256": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+    "analysis_plan_sha256": "4a6fcdeef53d84b1cee8a7c1cab382882d10c59fa0eb17ad4692b2a11a2c6b6a",
+    "source_sha256": {
+      "common.py": "a89de30b70ebe4c04cb220a0e02b00569660520dd67522dc3016462560272bc6",
+      "long_train.py": "b114fa63b09c926bc89c6f8e4ff60ca1ad5368e6427f0b997dc8c17b7aa5a64f",
+      "run_study.py": "0504e6d3414cad47b11cd807026684dd52a5b3965c3481d5d116e554a6e7b162",
+      "analyze_long.py": "4d45fced32a132208f0e6708e9fe062c356622b48c0fa729ee163d02a46f65a9",
+      "replay_selected.py": "56bc0b9d1ed903ec9bbafa559716f13bd1f5ce84d34c326d66220fe8fdfbfb76"
+    },
+    "protocol_sha256": "da0860e14edc1cf0f5dad8e283c55b792ecb2fe680508b87845b30223265b92c",
+    "data_ready_sha256": "4b8e0c210de85dfdb1611205995896df8fb9350bc4012cda3e0e086a7c3856b6",
+    "training_complete_sha256": "01a94022ac40ea5272aea8596aae49fb9e5bfc8994138dd4922a37aecfda2552",
+    "quality_runs_complete_sha256": "ed3db5dc5082abadbb11f3d8fe8fe5c5eb61c4e51bd9501967853a15f2d0020e",
+    "computation_receipt_sha256": "c2b76b2b39bd800621b08c64eaa67d1c62637454be70111afa397c4a49e7c9da",
+    "current_state_receipt_sha256": "5ee1bda5724b440def776fab4e75b6001b21af97d839cca14cfbfca2a1bf8aa8",
+    "internal_author_training_audit_sha256": "dd7296313876f7c6a1a6bb61854bca863ebc5545ef3e08dc47ad42d57e9d1080",
+    "figure_sha256": {
+      "trajectories.png": "ef8cd15011efaf2a8ab4a825534991ddf3dbe88b5818c0e48552ac515c6b4f2c",
+      "n_vs_300.png": "c3c1c5cbbeeebb5ecfec4a0d6bc44c5df6d6ad1d4fdabcedff6f9b9de6f6e21e",
+      "trajectories.pdf": "346b559d737e23176b5ae011f07b6b521475936cbf854e1989ebc5048f868173",
+      "n_vs_300.pdf": "d1a027683674817739563137f0ef91dc9ff61362032bfd7455dcbeecf5f4eabe"
+    }
+  },
+  "scope": "Independent actual numerical, artifact/provenance, interpretation and visual review after all12quality trajectories and complete12-entry CUDA replay. Reviewer performed only CPU reads/computation and image inspection; no model construction/forward, GPU call, new training, test/confirmation access, threshold search or executable edit.",
+  "actual_checks": {
+    "completed_trajectories": 12,
+    "epochs": 3600,
+    "optimizer_updates": 658800,
+    "unique_tuning_photos": 5996,
+    "prediction_sets_recomputed": 480,
+    "saved_prediction_rows": 2878080,
+    "reconstructed_sampler_epoch_order_checks": 3600,
+    "primary_cells": 30,
+    "bootstrap_replicates_independently_reproduced": 2000,
+    "paired_contrasts_checked": 13,
+    "protected_artifact_hashes_checked": 1645,
+    "current_final_checkpoint_files_independently_CPU_tensor_inspected": 24,
+    "selected_checkpoints_freshly_replayed_by_root": 12,
+    "fresh_replay_rows": 71952,
+    "fresh_replay_batches": 1128,
+    "all_fresh_replay_arrays_bitwise_equal_to_original_selected_arrays": true,
+    "fresh_replay_max_logit_error": 0,
+    "fresh_replay_max_score_error": 0,
+    "fresh_replay_argmax_disagreements": 0,
+    "independent_metric_max_errors": {
+      "BA": 0.0,
+      "AUC": 2.220446049250313e-16,
+      "AP": 0.0,
+      "cross_entropy": 3.440781415342542e-07,
+      "softmax": 9.301564396491102e-08
+    },
+    "independent_bootstrap_draw_max_error": 3.3306690738754696e-15,
+    "final_cumulative_GPU_session_wall_s": 26931.968000000023,
+    "cap_s": 43200
+  },
+  "independent_method": [
+    "Recomputed confusion/BA/recall/specificity/precision/dogFPR/otherFPR, stable CE, tie-aware Mann-Whitney AUROC and grouped-score AP directly from every saved canonicalFP32raw-logit array, independently from the analyzer metric implementation.",
+    "Independently regenerated shared seven-stratum sampled photo IDs and reconstructed all2000x30bootstrap draws,30primary points/intervals and13paired points/intervals, including both seed deltas. Maximum draw difference was3.34e-15, with matching percentile endpoints.",
+    "Reimplemented the stratified full-coverage sampler directly from its frozen specification rather than importing its class; matched actual little-endian raw-ID order digests for all3600recorded epochs.",
+    "Checked all96manifest files per run, exact configs/inputs/history/acknowledgement/earliest strict-best and milestone joins, and1645merged analysis/replay protected artifact hashes.",
+    "Independently CPU-loaded12last and12selected-best checkpoints without constructing a model: finiteFP32model tensors, finite shaped AdamW moments/nonnegative variances/exact steps, exact parameter-group metadata, fixed300scheduler metadata, source bindings, typedRNGstates and current-best/last acknowledgement joins passed.",
+    "Verified the actual root replay complete envelope and every12receipt/freshNPZ, each against the exact selected original prediction and checkpointSHA; all six stored arrays were bitwise equal. Verified completed producer exit through its closed complete envelope, absent writer locks and capped final ledger.",
+    "Verified immutable completed-training ledger/trace hashes and legitimate post-replay extensions, exact prelaunch source/protocol/ready and current environment/result dependencies.",
+    "Read finalREADME and both actualPNGfigures; all30table cells/plot points and caveats match the completed data. Current manifestrevision2 correctly binds the newREADME, preserves the historical manifest and originalREADME, and leaves numerical/source/figure files unchanged."
+  ],
+  "primary_endpoint_BA_percent": [
+    {
+      "architecture": "deit_tiny",
+      "training_photos": 5000,
+      "mean": 64.54129806863371,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 65.21338438432008
+        },
+        {
+          "seed": 123,
+          "BA": 63.86921175294658
+        }
+      ]
+    },
+    {
+      "architecture": "deit_tiny",
+      "training_photos": 10000,
+      "mean": 68.08553352659688,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 67.97095284503817
+        },
+        {
+          "seed": 123,
+          "BA": 68.20011420815479
+        }
+      ]
+    },
+    {
+      "architecture": "deit_tiny",
+      "training_photos": 19994,
+      "mean": 72.177801794799,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 71.76206086240305
+        },
+        {
+          "seed": 123,
+          "BA": 72.59354272719406
+        }
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "training_photos": 5000,
+      "mean": 70.73270675372109,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 69.26585802685024
+        },
+        {
+          "seed": 123,
+          "BA": 72.19955548059106
+        }
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "training_photos": 10000,
+      "mean": 76.36373915712318,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 75.8758042039303
+        },
+        {
+          "seed": 123,
+          "BA": 76.85167411031524
+        }
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "training_photos": 19994,
+      "mean": 85.22128549997582,
+      "per_seed": [
+        {
+          "seed": 42,
+          "BA": 85.02499101657403
+        },
+        {
+          "seed": 123,
+          "BA": 85.41757998337842
+        }
+      ]
+    }
+  ],
+  "contrasts_pp": [
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "mean_delta_pp": 3.544235457963163,
+      "paired_photo_percentile95_pp": [
+        2.6158875775111396,
+        4.446019387504221
+      ],
+      "both_seed_deltas_pp": {
+        "42": 2.757568460718085,
+        "123": 4.3309024552081965
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "mean_delta_pp": 4.092268268202126,
+      "paired_photo_percentile95_pp": [
+        3.203817849596776,
+        5.018883873029693
+      ],
+      "both_seed_deltas_pp": {
+        "42": 3.791108017364875,
+        "123": 4.3934285190392774
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "mean_delta_pp": 5.6310324034020915,
+      "paired_photo_percentile95_pp": [
+        4.748208521834995,
+        6.534328249062744
+      ],
+      "both_seed_deltas_pp": {
+        "42": 6.609946177080062,
+        "123": 4.652118629724189
+      }
+    },
+    {
+      "kind": "adjacent_N_at300",
+      "left": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "mean_delta_pp": 8.85754634285264,
+      "paired_photo_percentile95_pp": [
+        8.02931511337186,
+        9.662602858609812
+      ],
+      "both_seed_deltas_pp": {
+        "42": 9.14918681264374,
+        "123": 8.565905873063173
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        5000,
+        20
+      ],
+      "mean_delta_pp": -2.1387920841001273,
+      "paired_photo_percentile95_pp": [
+        -3.1883093092167933,
+        -1.0684720556286493
+      ],
+      "both_seed_deltas_pp": {
+        "42": -1.380657299193766,
+        "123": -2.896926869006511
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        10000,
+        20
+      ],
+      "mean_delta_pp": -1.2887955338859447,
+      "paired_photo_percentile95_pp": [
+        -2.2836453928621125,
+        -0.3141304959856807
+      ],
+      "both_seed_deltas_pp": {
+        "42": -1.7656517284053042,
+        "123": -0.8119393393666297
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "deit_tiny",
+        19994,
+        20
+      ],
+      "mean_delta_pp": 0.7118277232470049,
+      "paired_photo_percentile95_pp": [
+        -0.32688160773289704,
+        1.708484389291321
+      ],
+      "both_seed_deltas_pp": {
+        "42": 0.12345349732525435,
+        "123": 1.3002019491686445
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        20
+      ],
+      "mean_delta_pp": -3.8882248103337735,
+      "paired_photo_percentile95_pp": [
+        -4.622555107772069,
+        -3.15827300695143
+      ],
+      "both_seed_deltas_pp": {
+        "42": -4.773088615168309,
+        "123": -3.00336100549925
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        20
+      ],
+      "mean_delta_pp": -2.6291959402803267,
+      "paired_photo_percentile95_pp": [
+        -3.3616710386910458,
+        -1.8845470683728043
+      ],
+      "both_seed_deltas_pp": {
+        "42": -2.7823054912451184,
+        "123": -2.4760863893155904
+      }
+    },
+    {
+      "kind": "epoch20_to300",
+      "left": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        19994,
+        20
+      ],
+      "mean_delta_pp": 0.7669982092410987,
+      "paired_photo_percentile95_pp": [
+        0.17259846696774994,
+        1.3680676157188125
+      ],
+      "both_seed_deltas_pp": {
+        "42": 0.8223575673587891,
+        "123": 0.7116388511248961
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        5000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        5000,
+        300
+      ],
+      "mean_delta_pp": -6.191408685087374,
+      "paired_photo_percentile95_pp": [
+        -7.238383258391816,
+        -5.1583129779273635
+      ],
+      "both_seed_deltas_pp": {
+        "42": -4.052473642530153,
+        "123": -8.330343727644474
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        10000,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        10000,
+        300
+      ],
+      "mean_delta_pp": -8.278205630526303,
+      "paired_photo_percentile95_pp": [
+        -9.298071393369943,
+        -7.226408713678999
+      ],
+      "both_seed_deltas_pp": {
+        "42": -7.904851358892129,
+        "123": -8.651559902160466
+      }
+    },
+    {
+      "kind": "DeiT_minus_EfficientNet_at300",
+      "left": [
+        "deit_tiny",
+        19994,
+        300
+      ],
+      "right": [
+        "efficientnet_b0",
+        19994,
+        300
+      ],
+      "mean_delta_pp": -13.043483705176817,
+      "paired_photo_percentile95_pp": [
+        -14.099113395649812,
+        -12.058649964402264
+      ],
+      "both_seed_deltas_pp": {
+        "42": -13.262930154170993,
+        "123": -12.824037256184361
+      }
+    }
+  ],
+  "interpretation": [
+    "More unique training photos improved both tested families at300epochs in both fixed seeds. All four adjacent-size paired pointwise photo intervals are positive. This is evidence under the tested pipelines; fixed epochs also increase updates and presentations, so unique-data and compute effects are not isolated.",
+    "Longer training alone did not solve the observed DeiT result. Both5kand10kDeiT trajectories lost primaryBA from20to300in both seeds;20k rose only.712percentagepoints with its conditional interval spanning zero. The20k100-epoch window75.02percent exceeds its300-epoch window72.18percent. Do not treat a post-hoc peak as a proven optimal horizon.",
+    "EfficientNet also lost endpointBA on5kand10k. At19,994it improved only.767percentagepoints from20to300, with conditional pointwise interval[.173,1.368]points, and ended85.22percent. Its100-epochwindow85.54percent was slightly higher;300is not established as optimal.",
+    "At300EfficientNet remained ahead ofDeiT in both seeds at everyN. Mean gaps favorEfficientNet by6.19,8.28and13.04points asNincreases. This establishes a winner among these frozen pipelines, not universal architecture superiority, matchedHPOoptimality or a parameter-count law.",
+    "Falling training objectives with worse small-Nfixed-argmaxBA are consistent with overfitting and/or operating-point drift. Small-NDeiTAUC can rise slightly while recall/fixed-argmaxBA falls, so do not claim every aspect of ranking got worse. No threshold was retuned. Compare training losses only within their different objectives.",
+    "The new300schedule epoch20windows are not the historical independent20horizon endpoints. Old-versus-new DeiT also changes recipe, LR, regularization and augmentation, so it cannot identify a causal duration effect.",
+    "All scores use the same previously exposed tuning set, one nested training draw and two fixed seeds; intervals are conditional pointwise photo intervals, not seed-population, multiplicity-adjusted or fresh-test accuracy. No95percent forecast, convergence guarantee or guaranteed benefit from more parameters/data is justified."
+  ],
+  "visual_review": {
+    "passed": true,
+    "figures": [
+      "trajectories.png",
+      "n_vs_300.png"
+    ],
+    "checks": "Legible axes/legends, all planned sizes/milestones and both seed points, correct mean-of-metrics curves and conditional interval labels, no obscured main data. Minor footer spacing is cosmetic and does not change interpretation."
+  },
+  "known_retention_limit": "Historical milestone bundles retain model/optimizer/RNGstate and their original artifact manifests, but obsolete earlier mutablebest.ptversions and most previouslast.ptversions were not separately retained. Some older standalone restore/parent-link claims cannot be reverified or restored from those bundles alone. The final currentlast/currentbest chain is intact and independently checked. This limitation is disclosed in the finalREADME; no missing historical artifact is fabricated or additional run silently substituted.",
+  "internal_audit_attribution": "The separate144-checkpoint audit is explicitly by the trainer author, and is not counted as an independent approval. This reviewer independently checked24current checkpoints plus all saved outputs and exact freshselected-checkpoint replay.",
+  "resolved_findings": [
+    "V1analysis/replay live-ledger integration was fixed by shared immutable training-history snapshots and prefix validation without modifying live training source.",
+    "Historical analysis manifest and originalREADME are preserved; current manifestrevision2 binds finalREADME7a4433...and all current mapped files.",
+    "FinalREADME separates AUC/recall fromfixed-argmaxBA and discloses historicalcheckpointretention/postlaunch detailed-plan registration."
+  ],
+  "material_findings_remaining": [],
+  "decision": "GO for publication of these completed, qualified actual results and final artifact receipt. This review does not certify deck updates or authorize new training, architecture/threshold selection, new data or new test/confirmation scoring.",
+  "actual_result_go": true
+}

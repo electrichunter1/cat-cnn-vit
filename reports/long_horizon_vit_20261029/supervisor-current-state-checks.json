@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "scope": "Independent current final-state CPU-only tensor/optimizer metadata check, no model construction/forward or GPU API. Historical milestone restore retention is separately limited and disclosed.",
+  "checkpoint_files": 24,
+  "trajectories": [
+    {
+      "config": {
+        "name": "deit_tiny_n5000_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 5000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 23700,
+      "last_sha256": "f61f23608722c20938478a9c6ac12978c4870a8e519a2b12d0aff0820b239f4a",
+      "best_sha256": "74aca1564c90e10e8ae881defa5d48d6e750752f94d31ce566b2e1ab3e3dc16f"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n5000_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 5000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 23700,
+      "last_sha256": "32dbd77a6b2f6f68e9a95d8fa2d6fdd7dd518abd7392016093efe4f8eef701ff",
+      "best_sha256": "788182f67b3b4cb689e4e623e9df76c51ed1c71916584b725d644fe609c03a8b"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n5000_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 5000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 23700,
+      "last_sha256": "f50926149bfc6ffa22db959f217616bf9d4560c84072bb8aadb3e41c9b19f63a",
+      "best_sha256": "3e140e60cf085cfed39127696e4a67c3589f20f3aacc5d9bd53c00114b497cad"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n5000_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 5000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 23700,
+      "last_sha256": "a4a0458eb1fb341b79dc3c8ceefba6fbc7f3c288d663ffdf10798928687834af",
+      "best_sha256": "661fd06b5a4a64ae0bd275d431b28334a747bdf8c8bcce7edda081404f3f9dae"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n10000_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 10000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 47100,
+      "last_sha256": "efbd8f0e35276896d13676c152449b1e85a344f96dec62b1786963fbf17a81c4",
+      "best_sha256": "2947fd8aee929cf2cdaf2fda28c2df147958a79e1481e6928a121b3edebd29ca"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n10000_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 10000,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 47100,
+      "last_sha256": "f40ad469112ad37a6bf5445f4175f9dc6a0d4a91eb18c634b7d8fb65fdc346da",
+      "best_sha256": "8ba4f3219e458a2648bf3bc70d7e53085d08e1f834810e5297cbb83cad81ca6d"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n10000_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 10000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 47100,
+      "last_sha256": "c666a8f89cdd0ffd71890f68c579c36eba239086ea54b1a7b2ab78d92cb0eae3",
+      "best_sha256": "216b4f182668b5a457ae35e1f5340b4f81d72e9388f45f051c525412f4f137d3"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n10000_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 10000,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 47100,
+      "last_sha256": "e3a404a015ce83bff5ba5320921d0acc9104984e8d9cfc3f316d9278bb668f4d",
+      "best_sha256": "3a960f4a46f3cd9a4f9d40c86a2b6f64e61c07f88d6f2e625f015d30fa369a25"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n19994_seed42_long300",
+        "architecture": "deit_tiny",
+        "train_size": 19994,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 93900,
+      "last_sha256": "46b446e5bf7ad98cc64767a66dbde0f2c7b86ce0a2e7f97b99cd4150cb994b00",
+      "best_sha256": "20ad0c5db9d2b87a2ba74742cb032fd4513c71822b2f88d77e8b926386a297ee"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n19994_seed42_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 19994,
+        "seed": 42,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 93900,
+      "last_sha256": "67c14088903237cad1b2b40a5313b320d4a890f66da2ac83d3ce3d3d6c23004b",
+      "best_sha256": "569fcfe9daa73147cae504840943df395bd341d534156aa685f9bc8216208555"
+    },
+    {
+      "config": {
+        "name": "deit_tiny_n19994_seed123_long300",
+        "architecture": "deit_tiny",
+        "train_size": 19994,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 6.25e-05
+      },
+      "passed": true,
+      "optimizer_parameters": 152,
+      "optimizer_steps": 93900,
+      "last_sha256": "a42b3e7ddea56a29765915236a0fd5e236afd9f3bf149a9e4d4cd64b06f92af0",
+      "best_sha256": "7454bf2ddbc8954bc4355c0e8d97b225892fee2e6ff366ec797b9df29293f214"
+    },
+    {
+      "config": {
+        "name": "efficientnet_b0_n19994_seed123_long300",
+        "architecture": "efficientnet_b0",
+        "train_size": 19994,
+        "seed": 123,
+        "size": 224,
+        "interpolation": "bicubic",
+        "batch": 64,
+        "horizon": 300,
+        "epochs": 300,
+        "lr": 0.001
+      },
+      "passed": true,
+      "optimizer_parameters": 213,
+      "optimizer_steps": 93900,
+      "last_sha256": "622f89abcdac7e662f64090bd03f937d07927f35e3a4b4e1f761ce1e05e8fe3e",
+      "best_sha256": "fec2fe8cb988cf3a86c0924fbf9a800280548d69f848f4f04414040cd76bc277"
+    }
+  ],
+  "no_GPU_model_test_confirmation_calls": true
+}

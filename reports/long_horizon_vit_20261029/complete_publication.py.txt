@@ -1,0 +1,87 @@
+"""Finalize reviewed report metadata; no model, training or scientific recomputation."""
+from pathlib import Path
+import json
+import hashlib
+import shutil
+import datetime
+
+W=Path(__file__).resolve().parent
+OUT=W.parents[1]/'reports/long_horizon_vit_20261029'
+
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def main():
+    sources={n:sha(W/n) for n in ('common.py','long_train.py','run_study.py','prepare_study.py','test_common.py','analyze_long.py','replay_selected.py')}
+    required={'common.py','long_train.py','run_study.py','analyze_long.py','replay_selected.py'}
+    names=['final-results-review.json','supervisor-final-review.json']
+    reviewers=[]
+    for name in names:
+        r=json.loads((W/name).read_text())
+        assert r['passed'] and r['final_actual_results_go']
+        reviewers.append(r['reviewer'])
+        assert r['results_sha256']==sha(OUT/'results.json')
+        assert r['replay_complete_sha256']==sha(W/'selected-checkpoint-replay/complete.json')
+        assert r['README_sha256']==sha(OUT/'README.md')
+        assert r['analysis_artifacts_sha256']==sha(OUT/'analysis-artifacts.json')
+        assert required<=set(r['source_sha256'])
+        for n,digest in r['source_sha256'].items():assert sha(W/n)==digest,n
+    assert len(set(reviewers))==2
+    for name in names+['independent-actual-statistics.json','independent-replay-publication-review.json','supervisor-actual-computation.json','supervisor-current-state-checks.json','independent-postprocessing-v2-probes.json','replay-array-probes-v1.json']:
+        source=W/name
+        if source.exists():
+            target=OUT/name
+            if target.exists():assert target.read_bytes()==source.read_bytes(),name
+            else:shutil.copyfile(source,target)
+    shutil.copyfile(Path(__file__),OUT/'complete_publication.py.txt')
+    manifest=json.loads((OUT/'analysis-artifacts.json').read_text())
+    for n,digest in manifest['files'].items():assert sha(OUT/n)==digest,n
+    quality=json.loads((W/'quality-runs-complete.json').read_text())
+    assert quality['complete'] and len(quality['runs'])==12
+    steps=0
+    for item in quality['runs']:
+        p=W/'runs'/item['config']['name']/'result.json'
+        r=json.loads(p.read_text())
+        assert sha(p)==item['result_sha256'] and r['complete'] and r['trained_epochs']==300
+        assert r['config']==item['config']
+        steps+=r['optimizer_updates']
+    assert steps==658800
+    replay=json.loads((W/'selected-checkpoint-replay/complete.json').read_text())
+    assert replay['passed'] and replay['complete'] and len(replay['runs'])==12
+    rows=batches=0
+    for item in replay['runs']:
+        p=W/item['receipt_path'];r=json.loads(p.read_text())
+        assert sha(p)==item['receipt_sha256'] and r['passed']
+        assert r['maximum_logit_error']==r['maximum_score_error']==r['argmax_disagreements']==0
+        rows+=r['rows'];batches+=r['batches']
+    assert rows==71952 and batches==1128
+    ledger=json.loads((W/'budget-ledger.json').read_text())
+    assert ledger['spent_s']<=ledger['cap_s']==43200
+    status={'phase':'complete','quality_jobs':12,'epochs_per_job':300,'optimizer_updates':steps,
+            'independent_non_author_final_reviews':2,'raw_logit_replay_passed':True,
+            'actual_prediction_rows_replayed':rows,'actual_finite_batches_replayed':batches,
+            'maximum_logit_error':0.,'maximum_score_error':0.,'argmax_disagreements':0,
+            'source_sha256':sources,'results_sha256':sha(OUT/'results.json'),
+            'README_sha256':sha(OUT/'README.md'),'analysis_manifest_sha256':sha(OUT/'analysis-artifacts.json'),
+            'replay_complete_sha256':sha(W/'selected-checkpoint-replay/complete.json'),
+            'completed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'scope':'Two fixed seeds, reused validation, distinct frozen family recipes; no new confirmation/test access or global optimality claim.'}
+    (OUT/'final-status.json').write_text(json.dumps(status,indent=2)+'\n')
+    files={p.relative_to(OUT).as_posix():sha(p) for p in sorted(OUT.rglob('*')) if p.is_file() and p.name!='study-complete.json'}
+    receipt={'complete':True,'all_training_complete':True,'analysis_complete':True,
+             'independent_final_reviews_complete':True,'results_sha256':sha(OUT/'results.json'),
+             'README_sha256':sha(OUT/'README.md'),'source_sha256':sources,
+             'independent_final_reviews':{n:sha(W/n) for n in names},
+             'internal_author_audit_separate_sha256':sha(W/'actual-training-audit.json'),
+             'replay_complete_sha256':sha(W/'selected-checkpoint-replay/complete.json'),
+             'numerical_audit_prediction_sets':480,'numerical_audit_rows':2878080,
+             'optimizer_updates':steps,'quality_training_wall_s':next(s['elapsed_s'] for s in ledger['sessions'] if s['mode']=='quality'),
+             'cumulative_owned_GPU_process_wall_s':ledger['spent_s'],'wall_cap_s':43200,
+             'files_sha256':files,'scope':status['scope'],'completed_utc':status['completed_utc']}
+    p=OUT/'study-complete.json';assert not p.exists()
+    p.write_text(json.dumps(receipt,indent=2)+'\n')
+    shutil.copyfile(p,W/'final-study-complete.json')
+    for n,digest in files.items():assert sha(OUT/n)==digest,n
+    print(json.dumps({'complete':True,'report_files_bound':len(files),'study_complete_sha256':sha(p),
+                      'independent_reviewers':reviewers,'cumulative_GPU_hours':ledger['spent_s']/3600}))
+
+if __name__=='__main__':main()

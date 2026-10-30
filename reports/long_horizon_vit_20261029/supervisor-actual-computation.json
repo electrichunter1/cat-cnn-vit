@@ -1,0 +1,107 @@
+{
+  "passed": true,
+  "reviewer": "subset_search_supervisor",
+  "results_sha256": "25d24c28ac9fc0268d816eb5beb38966b9057ce066a30df1f829bac85055fd4c",
+  "replay_complete_sha256": "9ca8d756b6f87f5c1ac488fe3c52fc7fa7275f2c3db14e296568f37d406f31ae",
+  "analysis_artifacts_sha256": "19da62991dc4f06a0c8acac12c44a984a2761f5fc60995957f79050227a9a5ff",
+  "protected_hashes_checked": 1645,
+  "prediction_sets_independently_recomputed": 480,
+  "prediction_rows": 2878080,
+  "raw_metric_max_errors": {
+    "BA": 0.0,
+    "AUC": 2.220446049250313e-16,
+    "AP": 0.0,
+    "cross_entropy": 3.440781415342542e-07,
+    "softmax": 9.301564396491102e-08
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_draw_max_error": 3.3306690738754696e-15,
+  "bootstrap_cells": 30,
+  "contrasts_verified": 13,
+  "sampler_epoch_orders_verified": 3600,
+  "selected_replays_verified": 12,
+  "replay_numeric_errors_all_zero": true,
+  "final_spent_s": 26931.968000000023,
+  "cap_s": 43200,
+  "new_GPU_model_test_confirmation_calls": false,
+  "primary_endpoints": [
+    {
+      "architecture": "deit_tiny",
+      "train_size": 5000,
+      "primary_BA_mean": 0.6454129806863371,
+      "primary_BA_photo_percentile95": [
+        0.6370276989106246,
+        0.6543209791034822
+      ],
+      "seeds": [
+        0.6521338438432008,
+        0.6386921175294659
+      ]
+    },
+    {
+      "architecture": "deit_tiny",
+      "train_size": 10000,
+      "primary_BA_mean": 0.6808553352659688,
+      "primary_BA_photo_percentile95": [
+        0.671759254650503,
+        0.6900533332611254
+      ],
+      "seeds": [
+        0.6797095284503817,
+        0.6820011420815478
+      ]
+    },
+    {
+      "architecture": "deit_tiny",
+      "train_size": 19994,
+      "primary_BA_mean": 0.72177801794799,
+      "primary_BA_photo_percentile95": [
+        0.7118035716156565,
+        0.7310190279167207
+      ],
+      "seeds": [
+        0.7176206086240304,
+        0.7259354272719406
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "train_size": 5000,
+      "primary_BA_mean": 0.7073270675372109,
+      "primary_BA_photo_percentile95": [
+        0.6983771515091278,
+        0.7162773446136549
+      ],
+      "seeds": [
+        0.6926585802685024,
+        0.7219955548059106
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "train_size": 10000,
+      "primary_BA_mean": 0.7636373915712318,
+      "primary_BA_photo_percentile95": [
+        0.7543095586010525,
+        0.7727148228907522
+      ],
+      "seeds": [
+        0.758758042039303,
+        0.7685167411031525
+      ]
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "train_size": 19994,
+      "primary_BA_mean": 0.8522128549997582,
+      "primary_BA_photo_percentile95": [
+        0.8434096023484269,
+        0.8607652664292775
+      ],
+      "seeds": [
+        0.8502499101657404,
+        0.8541757998337842
+      ]
+    }
+  ]
+}
