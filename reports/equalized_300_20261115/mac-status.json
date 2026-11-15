@@ -27,12 +27,33 @@
   "current_progress": {
     "host": "mac",
     "device": "mps",
-    "run": "vit128_n5000_seed42_long300",
-    "epoch": 194,
+    "run": "vit256_n5000_seed42_long300",
+    "epoch": 19,
     "target": 300,
-    "time": 1794775040.9094799,
-    "elapsed_s": 1005.3031354999985,
-    "tune": null
+    "time": 1794775814.550532,
+    "elapsed_s": 198.77480054101034,
+    "tune": {
+      "accuracy": 0.688292194796531,
+      "balanced_accuracy": 0.6848427805499196,
+      "cat_precision": 0.5249415432579891,
+      "cat_recall": 0.6745117676514772,
+      "not_cat_recall": 0.695173793448362,
+      "cat_f1": 0.5904010519395135,
+      "not_cat_f1": 0.7484183604792031,
+      "macro_f1": 0.6694097062093582,
+      "confusion_matrix": [
+        [
+          2780,
+          1219
+        ],
+        [
+          650,
+          1347
+        ]
+      ],
+      "roc_auc": 0.7582047615058497,
+      "cross_entropy": 0.5760018229484558
+    }
   },
   "quality_source_sha256": {
     "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
@@ -53,5 +74,24 @@
     "server_pid": 17806
   },
   "postprocess": "mac_finish.py will independently audit all300epochorders/all40lookmetrics, run native MPS fullreplay+heatmaps onboth endpoints ofall11cells, render22checkpointsets and publishmac-owned artifacts viaanisolated Gitworktree.",
-  "critical_explanation_compatibility_fix": "Mac verified actualnewbest.pt failsweights_only load onTorchVersion metadata. Root applied bounded safe_globals([torch.torch_version.TorchVersion]) to explain.py; weights_only=True remains. Pull this nontraining-source fix before running Windows explanations; never modifythe11frozen training sources. Mac actualtrainedcheckpoint MPSrollout maxlogiterror4.77e-7,zeroargmaxdisagreements,finite14x14occlusion passed on1fixedexample."
+  "critical_explanation_compatibility_fix": "Mac verified actualnewbest.pt failsweights_only load onTorchVersion metadata. Root applied bounded safe_globals([torch.torch_version.TorchVersion]) to explain.py; weights_only=True remains. Pull this nontraining-source fix before running Windows explanations; never modifythe11frozen training sources. Mac actualtrainedcheckpoint MPSrollout maxlogiterror4.77e-7,zeroargmaxdisagreements,finite14x14occlusion passed on1fixedexample.",
+  "first_fresh_mac_cell_verified": {
+    "complete": true,
+    "scope": "First completed fresh Mac cell only; global study remains in progress",
+    "run": "vit128_n5000_seed42_long300",
+    "epochs": 300,
+    "all_epoch_order_digests_verified": 300,
+    "all_saved_prediction_set_metrics_verified": 40,
+    "artifact_sha256_checks": 49,
+    "result_sha256": "b2461ed1be42ae04a6714e51f29c2adc85b87b72c5fc10f90d64f4765715d8a0",
+    "source_device": "mps"
+  },
+  "automatic_finish_pid": 21209,
+  "automatic_finish_state": {
+    "phase": "waiting_for_quality",
+    "quality_pid": 17805
+  },
+  "explanation_unit_tests_passed": 4,
+  "explanation_test_environment": "timm1.0.30 in isolated work/analysis-deps; active training environment unchanged",
+  "explanation_loader_fix_confirmed": "Windows follow-up reports both verified checkpoints of its first completed fresh run opened successfully with updated loader."
 }

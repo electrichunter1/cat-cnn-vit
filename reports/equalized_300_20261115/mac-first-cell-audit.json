@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "scope": "First completed fresh Mac cell only; global study remains in progress",
+  "run": "vit128_n5000_seed42_long300",
+  "epochs": 300,
+  "all_epoch_order_digests_verified": 300,
+  "all_saved_prediction_set_metrics_verified": 40,
+  "artifact_sha256_checks": 49,
+  "result_sha256": "b2461ed1be42ae04a6714e51f29c2adc85b87b72c5fc10f90d64f4765715d8a0",
+  "source_device": "mps"
+}
