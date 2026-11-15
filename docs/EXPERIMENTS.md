@@ -11,6 +11,7 @@ generations. Record the study folder with every result you use.
 
 | Study | Code to read | Results and protocol |
 | --- | --- | --- |
+| In progress: all nine architectures, matched 300-epoch grid on Mac and Windows | [Shared worker](../experiments/equalized_300/worker.py), [model definitions](../experiments/equalized_300/models.py), [protocol](../experiments/equalized_300/protocol.json), [run ownership](../experiments/equalized_300/ownership.json) | [Study status and scope](../experiments/equalized_300/README.md); complete combined results pending |
 | Original CNN / ViT: 100 photos | [Current shared trainer](../training/train.py) for the general loop; use saved run config for historical settings | [Comparison](../reports/cnn_vs_vit_100_images_20261007/comparison/comparison.md) |
 | Original CNN / ViT: 1,000 then 10,000 photos | [Saved experiment driver](../reports/cnn_vs_vit_scaling_20261013/run_experiment.py) | [Report](../reports/cnn_vs_vit_scaling_20261013/REPORT.md) and [metrics CSV](../reports/cnn_vs_vit_scaling_20261013/scaling_results.csv) |
 | Original CNN / ViT: 100,000 photos | [Driver](../reports/cnn_vs_vit_100000_20261013/run_experiment.py) and [frozen trainer](../reports/cnn_vs_vit_100000_20261013/source/training/train.py) | [Report](../reports/cnn_vs_vit_100000_20261013/REPORT.md) |

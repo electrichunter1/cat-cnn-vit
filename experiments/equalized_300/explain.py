@@ -208,7 +208,11 @@ def explain(run, data, sample, destination):
         digest = sha(path)
         if digest != result["files_sha256"][filename]:
             raise ValueError("Checkpoint hash does not match result")
-        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        # New-worker metadata contains PyTorch's string-like TorchVersion.
+        # Permit that benign metadata type while keeping the weights-only
+        # loader; the checkpoint's byte hash was verified immediately above.
+        with torch.serialization.safe_globals([torch.torch_version.TorchVersion]):
+            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
         if checkpoint["epoch"] != epoch or checkpoint["config"] != cfg:
             raise ValueError("Checkpoint epoch or configuration does not match result")
         model = make_model(architecture).to(data.device, memory_format=torch.channels_last)

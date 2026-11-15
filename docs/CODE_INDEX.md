@@ -2,7 +2,7 @@
 
 [Start here](../START_HERE.md) · [Walkthrough](CODE_WALKTHROUGH.md) · [Experiment guide](EXPERIMENTS.md)
 
-This index covers **129 `.py` files** and **41 `.py.txt` source snapshots**. Report folders include frozen historical copies as well as study-specific drivers.
+This index covers **148 `.py` files** and **41 `.py.txt` source snapshots**. Report folders include frozen historical copies as well as study-specific drivers.
 
 The active pipeline lives in `data/`, `models/`, `training/`, `evaluation/`, and `inference/`; `scripts/` contains preparation and maintenance tools. `docs/` builders produce presentation materials. Saved files under `reports/` belong to the named experiment and may depend on its original environment.
 
@@ -17,6 +17,7 @@ Generated from the Git file inventory and source docstrings with `python scripts
 - [inference](#inference) (2 files)
 - [scripts](#scripts) (8 files)
 - [docs](#docs) (4 files)
+- [experiments](#experiments) (19 files)
 - [reports/advanced_vit_comparison_20261029](#reportsadvanced_vit_comparison_20261029) (8 files)
 - [reports/cnn_vs_vit_100000_20261013](#reportscnn_vs_vit_100000_20261013) (24 files)
 - [reports/cnn_vs_vit_all_images_20261014](#reportscnn_vs_vit_all_images_20261014) (21 files)
@@ -124,6 +125,30 @@ Generated from the Git file inventory and source docstrings with `python scripts
 | [evaluation_update_20261014/build_update.py](../docs/evaluation_update_20261014/build_update.py) | Refresh the existing training/evaluation slides from saved experiment results |
 | [weekly_progress_20261007/build_drafts.py](../docs/weekly_progress_20261007/build_drafts.py) | Prepare native Slides requests for three drafts in the copied class deck |
 | [weekly_progress_20261014/build_week.py](../docs/weekly_progress_20261014/build_week.py) | Prepare a new weekly section while restoring the previous week's slides |
+
+## experiments
+
+| File | Purpose |
+| --- | --- |
+| [__init__.py](../experiments/__init__.py) | Versioned, reproducible comparison studies. |
+| [equalized_300/__init__.py](../experiments/equalized_300/__init__.py) | Shared data and workers for the matched nine-architecture 300-epoch grid. |
+| [equalized_300/data.py](../experiments/equalized_300/data.py) | Hash-verified shared train/tune pixels; no confirmation/test loading. |
+| [equalized_300/explain.py](../experiments/equalized_300/explain.py) | Replay one completed run and produce matched, numeric checkpoint explanations. |
+| [equalized_300/inventory.py](../experiments/equalized_300/inventory.py) | Freeze the matched grid and validation-only historical learning-rate choices. |
+| [equalized_300/mac_finish.py](../experiments/equalized_300/mac_finish.py) | Finish the Mac queue with independent metrics, native MPS maps and publication |
+| [equalized_300/models.py](../experiments/equalized_300/models.py) | Portable definitions matching the historical nine scratch architectures. |
+| [equalized_300/serve_results.py](../experiments/equalized_300/serve_results.py) | Read-only, direct-link export of completed Mac run artifacts to BuzzPC. |
+| [equalized_300/test_explain.py](../experiments/equalized_300/test_explain.py) | Check signed occlusion, finite map guards and native-logit equivalence. |
+| [equalized_300/test_worker.py](../experiments/equalized_300/test_worker.py) | Check model equivalence, fixed inventory, historical batching and saved state. |
+| [equalized_300/windows_audit_fresh.py](../experiments/equalized_300/windows_audit_fresh.py) | Independently verify completed fresh runs against exact data and fixed schedules. |
+| [equalized_300/windows_benchmark.py](../experiments/equalized_300/windows_benchmark.py) | Measure full 5,000-photo training-only epochs on BuzzPC with discarded weights. |
+| [equalized_300/windows_build_gallery.py](../experiments/equalized_300/windows_build_gallery.py) | Bind each pair of model maps and render a readable, fixed-order gallery. |
+| [equalized_300/windows_export_cache.py](../experiments/equalized_300/windows_export_cache.py) | Export the exact train/tune cache used by the published long-horizon study. |
+| [equalized_300/windows_freeze_explanation_sample.py](../experiments/equalized_300/windows_freeze_explanation_sample.py) | Freeze a shared, model-blind sample of tuning photos and verify their content bounds. |
+| [equalized_300/windows_import_mac.py](../experiments/equalized_300/windows_import_mac.py) | Copy acknowledged Mac run outputs over the existing private Ethernet link. |
+| [equalized_300/windows_serve_cache.py](../experiments/equalized_300/windows_serve_cache.py) | Temporary read-only direct-link transfer of the five verified cache files. |
+| [equalized_300/windows_verify_reuse.py](../experiments/equalized_300/windows_verify_reuse.py) | Rebind the twelve completed 300-epoch runs to their published evidence and local weights. |
+| [equalized_300/worker.py](../experiments/equalized_300/worker.py) | Run disjoint equalized-grid cells on MPS or CUDA with auditable full coverage |
 
 ## reports/advanced_vit_comparison_20261029
 

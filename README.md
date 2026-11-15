@@ -1,5 +1,16 @@
 # Cat vision baselines
 
+## Running: matched nine-model comparison on both GPUs
+
+[The equalized 300-epoch study](experiments/equalized_300/README.md) is in progress:
+all nine architectures on 5,000 / 10,000 / 19,994 photos, seeds 42/123, and
+300 epochs. The 42 fresh cells are split between Mac MPS (11) and Windows CUDA
+(31); 12 verified historical cells are reused. Completion requires matched
+explanations for both selected and epoch-300 weights in every cell. Follow the
+[Mac status](reports/equalized_300_20261115/mac-status.json),
+[Windows status](reports/equalized_300_20261115/windows-status.json), and
+[already verified historical endpoint gallery](reports/equalized_300_20261115/windows-gallery/README.md).
+
 ## Read the code and write up the experiments
 
 **[Start here](START_HERE.md)** for an ordered reading route through data, CNN,

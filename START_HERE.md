@@ -36,6 +36,11 @@ tests, dataset tools, experiment drivers, and presentation builders.
 
 ## Choose which experiment your write-up describes
 
+The [equalized nine-architecture study](experiments/equalized_300/README.md) is
+currently training on both Mac and Windows. It uses the same three dataset sizes,
+two seeds, 300 epochs, and shared heatmap examples. Its whole-study results are
+pending; do not treat the frozen plan or partial gallery as final coverage.
+
 | Question | Start here |
 | --- | --- |
 | What happened with 1,000 and 10,000 training photos? | [Original size comparison](reports/cnn_vs_vit_scaling_20261013/REPORT.md) |
