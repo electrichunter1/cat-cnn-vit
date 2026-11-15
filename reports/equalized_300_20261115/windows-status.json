@@ -1,0 +1,25 @@
+{
+  "schema": "equalized-300-windows-status-v1",
+  "phase": "transfer_ready",
+  "updated_utc": "2026-11-15T20:04:45.3075850Z",
+  "host": "BuzzPC",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "protocol_commit": "a6fa6e7",
+  "transfer": {
+    "allowed_peer": "10.10.10.2",
+    "tune_rows": 5996,
+    "server_pid": 61984,
+    "train_rows": 19994,
+    "receipt_sha256": "3d331fa09be68e7bda2772a20620cf243a3fb9cc830cd0d4212a328e3ac26428",
+    "files": [
+      "receipt.json",
+      "folds.npz",
+      "raw_ids.npy",
+      "source_labels.npy",
+      "images.npy"
+    ],
+    "base_url": "http://10.10.10.1:8765"
+  },
+  "quality_launched": false,
+  "notes": "Export verified against the original pinned source and every reopened 224px pixel. Waiting for portable worker and disjoint run ownership."
+}
