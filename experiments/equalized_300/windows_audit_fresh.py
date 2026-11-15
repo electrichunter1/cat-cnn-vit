@@ -157,14 +157,15 @@ if __name__ == "__main__":
     parser.add_argument("--ownership", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--prelaunch", action="store_true")
+    parser.add_argument("--host", choices=("mac", "windows"), default="windows")
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
     if args.prelaunch:
         current = read(args.ownership)
         source = source_parity(current)
-        verified = assignments(current, "windows")
+        verified = assignments(current, args.host)
         save(args.output, {"complete": True, "run_names": [cfg["name"] for cfg in verified],
                            "source_sha256": source, "ownership_sha256": sha(args.ownership)})
     else:
-        save(args.output, audit_fresh(args.work, args.cache, args.ownership, "windows"))
+        save(args.output, audit_fresh(args.work, args.cache, args.ownership, args.host))
