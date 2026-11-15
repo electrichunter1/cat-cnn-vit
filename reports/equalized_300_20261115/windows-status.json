@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "transfer_ready",
-  "updated_utc": "2026-11-15T20:04:45.3075850Z",
+  "phase": "windows_reuse_and_benchmark_verified",
+  "updated_utc": "2026-11-15T20:08:12.0327536Z",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -21,5 +21,8 @@
     "base_url": "http://10.10.10.1:8765"
   },
   "quality_launched": false,
-  "notes": "Export verified against the original pinned source and every reopened 224px pixel. Waiting for portable worker and disjoint run ownership."
+  "notes": "Mac reached the allowlisted cache server. Windows train-only profiles cover seven architectures with BF16. Ready to compare actual shared worker and cross-host profiles before disjoint ownership freeze.",
+  "reuse_runs_verified": 12,
+  "reuse_audit_sha256": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
+  "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420"
 }
