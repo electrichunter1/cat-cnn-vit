@@ -1,0 +1,320 @@
+{
+  "schema": "equalized-300-explanation-sample-v1",
+  "seed": 20261115,
+  "selection": "PCG64, sorted candidate IDs within cat/dog/other, without replacement, before new outcomes",
+  "sample_counts": {
+    "cat": 6,
+    "dog": 5,
+    "other": 5
+  },
+  "cache_sha256": "e8db4cfd983fef83a78ae1a484ecc5e786b065b52258f882016f7538a78b7bf9",
+  "cache_receipt_sha256": "3d331fa09be68e7bda2772a20620cf243a3fb9cc830cd0d4212a328e3ac26428",
+  "folds_sha256": "3c5490552bb1da3904f9c17a384e201d0ec53e7a5811541e9066e86d399f7d9f",
+  "bounds": "x0,y0 inclusive; x1,y1 exclusive, independently reconstructed from EXIF-oriented originals",
+  "examples": [
+    {
+      "raw_id": 361077,
+      "source_label": 282,
+      "stratum": "cat",
+      "source_identity": "n02123159_5678_n02123159.JPEG",
+      "source_pixel_sha256": "7943ca0e04b58acf81e9a9bc1b6fd36120a28f4e49b4e37f163d4d2558c745a8",
+      "original_wh": [
+        500,
+        341
+      ],
+      "content_bounds_xyxy": [
+        0,
+        35,
+        224,
+        188
+      ],
+      "prepared_sha256": "c9e2cde618e69b9fa17cf457228ce596adfd6ac70034cb1e5fa537559e5a974a",
+      "original_shard_sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1"
+    },
+    {
+      "raw_id": 361922,
+      "source_label": 283,
+      "stratum": "cat",
+      "source_identity": "n02123394_2314_n02123394.JPEG",
+      "source_pixel_sha256": "74dbb4541831b4734f00e976b80ddc7787798dcc8820bf9dc1114fc54a9cc1f5",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "008318e47f9d5a6e5b4537d9df9dc8c310054357b91e8cc7d9b55d12fee87d42",
+      "original_shard_sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1"
+    },
+    {
+      "raw_id": 359878,
+      "source_label": 281,
+      "stratum": "cat",
+      "source_identity": "n02123045_5703_n02123045.JPEG",
+      "source_pixel_sha256": "fbc2bb9f1b056f4fb27ea57fd05fd717fcf9e84dafb48f1980f91b3c6e935656",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "d393a3a62fe869870e5ea65e3ffb5cf6d333552c31f96f7ebcf57403eda41623",
+      "original_shard_sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1"
+    },
+    {
+      "raw_id": 362800,
+      "source_label": 283,
+      "stratum": "cat",
+      "source_identity": "n02123394_8592_n02123394.JPEG",
+      "source_pixel_sha256": "9411ec27f995e3eada1e2112373e2085db27fd4e6b4684cc20d84986d3b56516",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "8d34e45d443b3e90b61218da1ab7b33ea127830caed220c5ee5098bc54401fba",
+      "original_shard_sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1"
+    },
+    {
+      "raw_id": 362244,
+      "source_label": 283,
+      "stratum": "cat",
+      "source_identity": "n02123394_4232_n02123394.JPEG",
+      "source_pixel_sha256": "016744bd00a66fce69889849bb32b7a7c8ccdc48d45c9b3c2bd600165462e2a2",
+      "original_wh": [
+        500,
+        382
+      ],
+      "content_bounds_xyxy": [
+        0,
+        26,
+        224,
+        197
+      ],
+      "prepared_sha256": "f94c52da15860c4a8dc04a7f7f2456e83aae6d6d01740d661be81b669aea20aa",
+      "original_shard_sha256": "b470e14178d6c8dbcace7884d21e2a4fd0edff5b5078627f95bc84a3b8b72cc1"
+    },
+    {
+      "raw_id": 364369,
+      "source_label": 285,
+      "stratum": "cat",
+      "source_identity": "n02124075_11774_n02124075.JPEG",
+      "source_pixel_sha256": "eb470bdf252559c74ed93d41d0a1d1e3d3a42f3a47d42aaff1a15e642cce7709",
+      "original_wh": [
+        375,
+        500
+      ],
+      "content_bounds_xyxy": [
+        28,
+        0,
+        196,
+        224
+      ],
+      "prepared_sha256": "4146672909f559b25714515b9236dca094a73eae37bf609151dfe3f92ef04b84",
+      "original_shard_sha256": "5ff562e4a89771eee66890907e32d4c4de64994843079143c3ac5e01a0900531"
+    },
+    {
+      "raw_id": 256864,
+      "source_label": 201,
+      "stratum": "dog",
+      "source_identity": "n02097658_2152_n02097658.JPEG",
+      "source_pixel_sha256": "f3571e8650fa2df86800d70144db991cfcbdb2e8bcf9f539159bc3e215e27797",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "9b548aa954bedc1faeb988821765a0f8a5c91c2a103e97587feb68e2b12f29c2",
+      "original_shard_sha256": "139a0bd4d6e0eee67bf282a85b8959e6a8f2ccf78aaf10e25ccfab1fb7dad17b"
+    },
+    {
+      "raw_id": 278029,
+      "source_label": 217,
+      "stratum": "dog",
+      "source_identity": "n02102040_5214_n02102040.JPEG",
+      "source_pixel_sha256": "57384650ab4829fe854a4aa6a3df6f18e3670d9bb77271b31564aee679fd16c2",
+      "original_wh": [
+        333,
+        500
+      ],
+      "content_bounds_xyxy": [
+        37,
+        0,
+        186,
+        224
+      ],
+      "prepared_sha256": "8f60bf0d4e44422650b169b680be5f5e738d0ae90d38c04775046d73baa798c1",
+      "original_shard_sha256": "f049783592d4676ac751613e94474c5064c11418ef3fba3ff57b3205839c8887"
+    },
+    {
+      "raw_id": 247458,
+      "source_label": 193,
+      "stratum": "dog",
+      "source_identity": "n02096294_8557_n02096294.JPEG",
+      "source_pixel_sha256": "c3a3d3bced9e3258b48ca9d086a3d6b2220f35030446cb0bf339f81ced3eca6f",
+      "original_wh": [
+        374,
+        500
+      ],
+      "content_bounds_xyxy": [
+        28,
+        0,
+        196,
+        224
+      ],
+      "prepared_sha256": "15da8d48d2502796fc29768059b18971efdce6ca482f41fe55cf8542a00b867f",
+      "original_shard_sha256": "47cee868829eebb25d10bf865ffefec4e0107eb6d68cf5f6b2c49cc82ff53420"
+    },
+    {
+      "raw_id": 296415,
+      "source_label": 232,
+      "stratum": "dog",
+      "source_identity": "n02106166_10051_n02106166.JPEG",
+      "source_pixel_sha256": "8116e14f385a3f9a4960b6bd89a26489801d3e3f681101644ad0f7609d565bed",
+      "original_wh": [
+        500,
+        500
+      ],
+      "content_bounds_xyxy": [
+        0,
+        0,
+        224,
+        224
+      ],
+      "prepared_sha256": "1d9df9756a278061738cc4829c6031049dfa08212fbb462fb6f1aa71a18789d2",
+      "original_shard_sha256": "5f72f157859efabbf4a49c01af7cebb1b63549603987fab39c878260c8b9e441"
+    },
+    {
+      "raw_id": 252839,
+      "source_label": 198,
+      "stratum": "dog",
+      "source_identity": "n02097209_2058_n02097209.JPEG",
+      "source_pixel_sha256": "a5fce68213eb943a4c6bbebd972cc1ec9a1943a087a917aca88bd150b498c8e1",
+      "original_wh": [
+        266,
+        400
+      ],
+      "content_bounds_xyxy": [
+        37,
+        0,
+        186,
+        224
+      ],
+      "prepared_sha256": "5fb53448ad824b61baa81cde6112e038d004134fec07fb846fafbfc1d16b83c9",
+      "original_shard_sha256": "f4fd88f49f6f9f2104e7dadd6e564d59c805d782e1153fdbd16194170ed613f3"
+    },
+    {
+      "raw_id": 1126505,
+      "source_label": 879,
+      "stratum": "other",
+      "source_identity": "n04507155_7017_n04507155.JPEG",
+      "source_pixel_sha256": "e881218579fbe3b917c1a7acb1f06fdaf0500ddbcb45fc6ce2d1b951b48c7545",
+      "original_wh": [
+        500,
+        333
+      ],
+      "content_bounds_xyxy": [
+        0,
+        37,
+        224,
+        186
+      ],
+      "prepared_sha256": "438490b84139e85b26f8ce45859f8f278090c93edf27d00dc618cbd29ee885e9",
+      "original_shard_sha256": "47834a8368dc7a82be0bb2f740bd339feb031d7950e1f93c40f7fe318ae9863d"
+    },
+    {
+      "raw_id": 840230,
+      "source_label": 654,
+      "stratum": "other",
+      "source_identity": "n03769881_8063_n03769881.JPEG",
+      "source_pixel_sha256": "98bf57a835a95dcae1cb123c3d82bbb158812e3ea25ca77b6f837dcd6d57c2f7",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "d3c7529a2ccf48cbcd3a008d103a493d8eed431eb755fca3ca5679daba8806bc",
+      "original_shard_sha256": "7b82384bd4061c6da36a8e14c2a1d57dd5a4e71e00bbb4b70d6655f79e434ab6"
+    },
+    {
+      "raw_id": 842153,
+      "source_label": 656,
+      "stratum": "other",
+      "source_identity": "n03770679_1881_n03770679.JPEG",
+      "source_pixel_sha256": "2ec8a065eb95d38b89afb9ce2c070fc4d7497b513b74447fc26119f0f39eaafa",
+      "original_wh": [
+        395,
+        240
+      ],
+      "content_bounds_xyxy": [
+        0,
+        44,
+        224,
+        180
+      ],
+      "prepared_sha256": "7ff18c7c8db828cf5457bef67a1ab56bf212ab63607d457e3581c728e1619a8e",
+      "original_shard_sha256": "7b82384bd4061c6da36a8e14c2a1d57dd5a4e71e00bbb4b70d6655f79e434ab6"
+    },
+    {
+      "raw_id": 1256573,
+      "source_label": 981,
+      "stratum": "other",
+      "source_identity": "n09835506_11925_n09835506.JPEG",
+      "source_pixel_sha256": "c3ed9b0d856f2a0874759f8feeb28fc6356350c9a28115e1461229ac8542f5a3",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "fde99ceb4e7d2e84dad4d1e6cf4a1f89911c08110d172c004d9a2fd3dea3b9db",
+      "original_shard_sha256": "e26e4e0e89e8cd93282d6dfd31388294f7a0f1be3b80d8e2a671c500de013742"
+    },
+    {
+      "raw_id": 1032657,
+      "source_label": 805,
+      "stratum": "other",
+      "source_identity": "n04254680_9045_n04254680.JPEG",
+      "source_pixel_sha256": "01345a38ab9ae23ce2c42ede748fcfc2dfe5144327f3855bd60ac33731e31862",
+      "original_wh": [
+        500,
+        375
+      ],
+      "content_bounds_xyxy": [
+        0,
+        28,
+        224,
+        196
+      ],
+      "prepared_sha256": "4ed8eee16faf6394ecc865732adbf9d2f36d1e19597dcd27cb12f38069910ce2",
+      "original_shard_sha256": "ff7d98cce495168448fb4f1e4cf44a8fbe719b5c3d96e98aa630933fd8f95db2"
+    }
+  ]
+}

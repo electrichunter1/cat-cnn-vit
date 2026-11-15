@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "windows_reuse_and_benchmark_verified",
-  "updated_utc": "2026-11-15T20:08:12.0327536Z",
+  "phase": "windows_shared_worker_preflight_pass",
+  "updated_utc": "2026-11-15T20:10:26.7896639Z",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -18,11 +18,16 @@
       "source_labels.npy",
       "images.npy"
     ],
-    "base_url": "http://10.10.10.1:8765"
+    "base_url": "http://10.10.10.1:8765",
+    "server_state": "all_five_files_served_listener_stopped"
   },
   "quality_launched": false,
-  "notes": "Mac reached the allowlisted cache server. Windows train-only profiles cover seven architectures with BF16. Ready to compare actual shared worker and cross-host profiles before disjoint ownership freeze.",
+  "notes": "All seven missing model classes passed CUDA BF16 training-only preflight with the full cache resident and finite canonical FP32 train-only inference. All five files served to Mac and server stopped. Waiting for disjoint ownership.",
   "reuse_runs_verified": 12,
   "reuse_audit_sha256": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
-  "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420"
+  "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420",
+  "worker_commit": "3f0fcb3",
+  "worker_benchmark_sha256": "1b23a70b08d0a5a3755b1704fc403265f3b5d84f1853ab774f7b2cb07c93babe",
+  "worker_unit_tests_passed": 6,
+  "explanation_sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc"
 }
