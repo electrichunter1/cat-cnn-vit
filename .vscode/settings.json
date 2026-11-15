@@ -20,5 +20,12 @@
         "**/*_manifest.csv": true,
         "**/predictions.csv": true,
         "**/history.jsonl": true
-    }
+    },
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }
