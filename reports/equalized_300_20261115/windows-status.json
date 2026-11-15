@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "windows_reused_checkpoint_gallery_verified",
-  "updated_utc": "2026-11-15T20:16:27.8203757Z",
+  "phase": "windows_quality_running",
+  "updated_utc": "2026-11-15T20:21:49.4213086Z",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -21,8 +21,8 @@
     "base_url": "http://10.10.10.1:8765",
     "server_state": "all_five_files_served_listener_stopped"
   },
-  "quality_launched": false,
-  "notes": "12 historical results, 24 matched explanation and endpoint CUDA replay receipts, all zero raw logit/score error, no decision mismatches. No new training yet. Awaiting disjoint run ownership.",
+  "quality_launched": true,
+  "notes": "Fresh queue is running with CUDA BF16 after exact Git source and immutable 42-cell disjoint ownership checks. Previously verified historical runs and gallery remain available.",
   "reuse_runs_verified": 12,
   "reuse_audit_sha256": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
   "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420",
@@ -34,5 +34,25 @@
   "completed_reuse_example_panels": 384,
   "reuse_full_replay_rows_per_checkpoint": 5996,
   "explanation_tests_passed": 4,
-  "gallery_index_sha256": "2cb11f0a9ddb912a3107b10a852ad6b812d080baea16b182d11bf8ef626019c2"
+  "gallery_index_sha256": "2cb11f0a9ddb912a3107b10a852ad6b812d080baea16b182d11bf8ef626019c2",
+  "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
+  "launch_source_commit": "ab80206dcdb1b5bcde0200623dc8c41f50c426f8",
+  "windows_assigned": 31,
+  "mac_assigned": 11,
+  "windows_compute_estimate_s": 60556.106000116386,
+  "mac_compute_estimate_s": 59372.39950549387,
+  "windows_quality_launch": {
+    "phase": "quality",
+    "detail": "CUDA BF16 with a frozen 31-cell Windows queue",
+    "driver_pid": 55532,
+    "utc": "2026-11-15T20:21:17.3797354Z",
+    "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
+    "source_head": "ab80206dcdb1b5bcde0200623dc8c41f50c426f8"
+  },
+  "first_actual_cuda_progress": {
+    "run": "cnn32_n5000_seed42_long300",
+    "epoch": 15,
+    "device": "cuda"
+  },
+  "source_git_blob_parity_files": 11
 }
