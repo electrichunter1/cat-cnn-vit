@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "windows_shared_worker_preflight_pass",
-  "updated_utc": "2026-11-15T20:10:26.7896639Z",
+  "phase": "windows_reused_checkpoint_gallery_verified",
+  "updated_utc": "2026-11-15T20:16:27.8203757Z",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -22,12 +22,17 @@
     "server_state": "all_five_files_served_listener_stopped"
   },
   "quality_launched": false,
-  "notes": "All seven missing model classes passed CUDA BF16 training-only preflight with the full cache resident and finite canonical FP32 train-only inference. All five files served to Mac and server stopped. Waiting for disjoint ownership.",
+  "notes": "12 historical results, 24 matched explanation and endpoint CUDA replay receipts, all zero raw logit/score error, no decision mismatches. No new training yet. Awaiting disjoint run ownership.",
   "reuse_runs_verified": 12,
   "reuse_audit_sha256": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
   "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420",
   "worker_commit": "3f0fcb3",
   "worker_benchmark_sha256": "1b23a70b08d0a5a3755b1704fc403265f3b5d84f1853ab774f7b2cb07c93babe",
   "worker_unit_tests_passed": 6,
-  "explanation_sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc"
+  "explanation_sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc",
+  "completed_reuse_checkpoint_sets": 24,
+  "completed_reuse_example_panels": 384,
+  "reuse_full_replay_rows_per_checkpoint": 5996,
+  "explanation_tests_passed": 4,
+  "gallery_index_sha256": "2cb11f0a9ddb912a3107b10a852ad6b812d080baea16b182d11bf8ef626019c2"
 }

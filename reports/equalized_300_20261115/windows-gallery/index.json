@@ -1,0 +1,222 @@
+{
+  "sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc",
+  "checkpoint_sets": 24,
+  "items": [
+    {
+      "run": "deit_tiny_n10000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 50,
+      "jpeg": "deit_tiny_n10000_seed123_long300_selected_best.jpg",
+      "maps": "deit_tiny_n10000_seed123_long300_selected_best.npz",
+      "binding": "deit_tiny_n10000_seed123_long300_selected_best.json",
+      "binding_sha256": "02bcf7ef3be74fe456f714cdc7a2a226048c479dc210946cef622541c198df25"
+    },
+    {
+      "run": "deit_tiny_n10000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n10000_seed123_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n10000_seed123_long300_epoch_300.npz",
+      "binding": "deit_tiny_n10000_seed123_long300_epoch_300.json",
+      "binding_sha256": "6ca7e9c40ae308b7602702e5fc3386422ff9a9cd65b46acf72acf20c29094a56"
+    },
+    {
+      "run": "deit_tiny_n10000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 98,
+      "jpeg": "deit_tiny_n10000_seed42_long300_selected_best.jpg",
+      "maps": "deit_tiny_n10000_seed42_long300_selected_best.npz",
+      "binding": "deit_tiny_n10000_seed42_long300_selected_best.json",
+      "binding_sha256": "0a837af00bfc883393591f0819186e4f721bffe2fda42a3063830f7db19bdfc0"
+    },
+    {
+      "run": "deit_tiny_n10000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n10000_seed42_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n10000_seed42_long300_epoch_300.npz",
+      "binding": "deit_tiny_n10000_seed42_long300_epoch_300.json",
+      "binding_sha256": "148f8cb767a44d0c6051ced36812b43b040a5bcb62e7b34299f240dc393ee67e"
+    },
+    {
+      "run": "deit_tiny_n19994_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 99,
+      "jpeg": "deit_tiny_n19994_seed123_long300_selected_best.jpg",
+      "maps": "deit_tiny_n19994_seed123_long300_selected_best.npz",
+      "binding": "deit_tiny_n19994_seed123_long300_selected_best.json",
+      "binding_sha256": "a3436c32e6430eec20c781b9b0f93a5d1cbb58867173c5f23fe4f926a58b8918"
+    },
+    {
+      "run": "deit_tiny_n19994_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n19994_seed123_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n19994_seed123_long300_epoch_300.npz",
+      "binding": "deit_tiny_n19994_seed123_long300_epoch_300.json",
+      "binding_sha256": "bdbe5af63a3dd550c102f08a2e84910947603ff4ac64abe8814fab40891d5970"
+    },
+    {
+      "run": "deit_tiny_n19994_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 180,
+      "jpeg": "deit_tiny_n19994_seed42_long300_selected_best.jpg",
+      "maps": "deit_tiny_n19994_seed42_long300_selected_best.npz",
+      "binding": "deit_tiny_n19994_seed42_long300_selected_best.json",
+      "binding_sha256": "807422923f46bd17aab3ea881b94dc0d4cf2c5a061910ac82c111229a66b2c20"
+    },
+    {
+      "run": "deit_tiny_n19994_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n19994_seed42_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n19994_seed42_long300_epoch_300.npz",
+      "binding": "deit_tiny_n19994_seed42_long300_epoch_300.json",
+      "binding_sha256": "f5dc00924607909ad10822a313f579b8a6a6a9d8b9f472ceb8101543d8b8a5ff"
+    },
+    {
+      "run": "deit_tiny_n5000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 100,
+      "jpeg": "deit_tiny_n5000_seed123_long300_selected_best.jpg",
+      "maps": "deit_tiny_n5000_seed123_long300_selected_best.npz",
+      "binding": "deit_tiny_n5000_seed123_long300_selected_best.json",
+      "binding_sha256": "2a75c2d9a6cf8c06b527b8ad14db4bfe196a3193ec8abf8ac59d3ab4e8730861"
+    },
+    {
+      "run": "deit_tiny_n5000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n5000_seed123_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n5000_seed123_long300_epoch_300.npz",
+      "binding": "deit_tiny_n5000_seed123_long300_epoch_300.json",
+      "binding_sha256": "99bcebc9dbcb8be9a3915870d7f9611bacd977df87ede377b631ff8ea5e09c15"
+    },
+    {
+      "run": "deit_tiny_n5000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 40,
+      "jpeg": "deit_tiny_n5000_seed42_long300_selected_best.jpg",
+      "maps": "deit_tiny_n5000_seed42_long300_selected_best.npz",
+      "binding": "deit_tiny_n5000_seed42_long300_selected_best.json",
+      "binding_sha256": "9f2b8ebefd41dea5e7f48165d33a8f1fe46c806931726ae37fc4b0c9ca3bf888"
+    },
+    {
+      "run": "deit_tiny_n5000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "deit_tiny_n5000_seed42_long300_epoch_300.jpg",
+      "maps": "deit_tiny_n5000_seed42_long300_epoch_300.npz",
+      "binding": "deit_tiny_n5000_seed42_long300_epoch_300.json",
+      "binding_sha256": "86bfd01ae19b26d396a7fa4530983c2991064dc7d370c02272f64a77d23c2faf"
+    },
+    {
+      "run": "efficientnet_b0_n10000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 19,
+      "jpeg": "efficientnet_b0_n10000_seed123_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n10000_seed123_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n10000_seed123_long300_selected_best.json",
+      "binding_sha256": "0ff7fa53e84347d972248f63519aa48695a24bbdf689edca6052496827e5048c"
+    },
+    {
+      "run": "efficientnet_b0_n10000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n10000_seed123_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n10000_seed123_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n10000_seed123_long300_epoch_300.json",
+      "binding_sha256": "79fe10749533d4e9a488c4cc478b07ff75729243f5e1e0d79a243af251f4af21"
+    },
+    {
+      "run": "efficientnet_b0_n10000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 20,
+      "jpeg": "efficientnet_b0_n10000_seed42_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n10000_seed42_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n10000_seed42_long300_selected_best.json",
+      "binding_sha256": "9690cfc7dabc526efe118e4340d31368363f087df75fcaabb6610f053ef74156"
+    },
+    {
+      "run": "efficientnet_b0_n10000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n10000_seed42_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n10000_seed42_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n10000_seed42_long300_epoch_300.json",
+      "binding_sha256": "fa9c12a331af81c0deea9225a54adb3bd3244de89bba0252160e482a038c6886"
+    },
+    {
+      "run": "efficientnet_b0_n19994_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 130,
+      "jpeg": "efficientnet_b0_n19994_seed123_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n19994_seed123_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n19994_seed123_long300_selected_best.json",
+      "binding_sha256": "fb48fbd029c9adc2f4158ee606511fae225ada5f06457a8dec02573da257a5a2"
+    },
+    {
+      "run": "efficientnet_b0_n19994_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n19994_seed123_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n19994_seed123_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n19994_seed123_long300_epoch_300.json",
+      "binding_sha256": "bab2be180f40cec56c49675d3c70895d11986a93073dc0a4334603d23ebf4d99"
+    },
+    {
+      "run": "efficientnet_b0_n19994_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 190,
+      "jpeg": "efficientnet_b0_n19994_seed42_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n19994_seed42_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n19994_seed42_long300_selected_best.json",
+      "binding_sha256": "7d8b0aecc9a035f6f448a6c726fb07d2ba325d458216bdb5bc4b812f9e87b61d"
+    },
+    {
+      "run": "efficientnet_b0_n19994_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n19994_seed42_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n19994_seed42_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n19994_seed42_long300_epoch_300.json",
+      "binding_sha256": "bfe5ce900407a7a75b1f5d38a2e52c1ffbd661b2a3bb2e1fa298bf19af7e5c42"
+    },
+    {
+      "run": "efficientnet_b0_n5000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 40,
+      "jpeg": "efficientnet_b0_n5000_seed123_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n5000_seed123_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n5000_seed123_long300_selected_best.json",
+      "binding_sha256": "3a8f44231fda2d654e92a57e271153ec9380f73c324a2bab711648c25a69bd15"
+    },
+    {
+      "run": "efficientnet_b0_n5000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n5000_seed123_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n5000_seed123_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n5000_seed123_long300_epoch_300.json",
+      "binding_sha256": "a58b06a7974cc45bcd8a067750732eb9e9b6d18cacc57b2c47bd9271d066c01e"
+    },
+    {
+      "run": "efficientnet_b0_n5000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 19,
+      "jpeg": "efficientnet_b0_n5000_seed42_long300_selected_best.jpg",
+      "maps": "efficientnet_b0_n5000_seed42_long300_selected_best.npz",
+      "binding": "efficientnet_b0_n5000_seed42_long300_selected_best.json",
+      "binding_sha256": "6ed25817aff905dca5e59812194aca5309fb4bcbb05d8d9b4888b3ba4f7525ee"
+    },
+    {
+      "run": "efficientnet_b0_n5000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "efficientnet_b0_n5000_seed42_long300_epoch_300.jpg",
+      "maps": "efficientnet_b0_n5000_seed42_long300_epoch_300.npz",
+      "binding": "efficientnet_b0_n5000_seed42_long300_epoch_300.json",
+      "binding_sha256": "2af4f7eb58a4a619d5490c5abe775b8114a1a1ec7c751e9cbc9dcc78f1002557"
+    }
+  ]
+}
