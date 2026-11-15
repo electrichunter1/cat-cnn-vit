@@ -782,5 +782,34 @@
     "windows": "BuzzPC RTX 5070 Ti CUDA; independent assigned runs"
   },
   "scheduling": "Benchmark training-only throughput and peak memory on both hosts. Assign distinct run cells to keep both GPUs busy with one worker per GPU; do not synchronize gradients between heterogeneous devices or duplicate a run. Freeze a disjoint ownership file before quality training. Rebalance only unstarted cells with an explicit ownership revision. Record actual host/device/library/precision per run.",
-  "transfer": "Transfer only the exact train+tune224bicubic uint8 cache/IDs/labels/folds and hashes between the two owned machines over their existing private direct link; keep confirmation/test excluded. Verify all hashes on each host before loading."
+  "transfer": "Transfer only the exact train+tune224bicubic uint8 cache/IDs/labels/folds and hashes between the two owned machines over their existing private direct link; keep confirmation/test excluded. Verify all hashes on each host before loading.",
+  "new_worker_recipe": {
+    "architectures": [
+      "cnn32",
+      "cnn64",
+      "cnn128",
+      "resnet18_half",
+      "vit128",
+      "vit256",
+      "convstem_vit128"
+    ],
+    "learning_rates": {
+      "cnn32": 0.001,
+      "cnn64": 0.0003,
+      "cnn128": 0.0003,
+      "resnet18_half": 0.001,
+      "vit128": 0.0001,
+      "vit256": 0.0001,
+      "convstem_vit128": 0.001
+    },
+    "learning_rate_selection": "Historical architecture-screen last3 tuning BA per architecture; smallest LR wins exact ties; no new validation outcomes used. Transfer recipe at224, not claimed tuned300 optimum.",
+    "selection_file": "reports/subset_architecture_hpo_20261029/architecture-screen-results.csv",
+    "selection_file_sha256": "aac7e3d1d33ad171b3f4b6ec4fd7471c87ff494cdaa2763f3305de77a151f288",
+    "optimizer": "AdamW betas(.9,.999),eps1e-8,wd1e-4; fused on CUDA",
+    "loss": "Mean source-example-weighted binary cross entropy on finite FP32 raw logits",
+    "schedule": "2epoch linear warmup from0.1peak,then cosine to0.1peak over fixed300horizon; per-batch stepping",
+    "gradient_clip_norm": 1.0,
+    "augmentation": "Full-canvas horizontalflip0.5, brightness/contrast/saturation0.9..1.1 in random order; CPU generator seeded seed+100000 on both new hosts. Historical reused CUDA recipes/streams unchanged, including DeiT Mixup and stronger regularization.",
+    "precision": "Benchmark validatedBF16; FP32 if MPS BF16 unsupported or slower. Freeze host/precision in ownership, record library/device, canonicalFP32eval; no claim of identical numerical training across devices."
+  }
 }
