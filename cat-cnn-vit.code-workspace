@@ -1,0 +1,8 @@
+{
+  "folders": [{"name": "Cat classifiers - code and write-up", "path": "."}],
+  "settings": {
+    "workbench.startupEditor": "none",
+    "workbench.editor.enablePreview": false,
+    "explorer.sortOrder": "foldersNestsFiles"
+  }
+}

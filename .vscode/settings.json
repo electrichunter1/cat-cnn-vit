@@ -1,4 +1,24 @@
 {
-    "python-envs.defaultEnvManager": "ms-python.python:conda",
-    "python-envs.defaultPackageManager": "ms-python.python:conda"
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+    "python.analysis.extraPaths": ["${workspaceFolder}"],
+    "files.associations": {"*.py.txt": "python"},
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.DS_Store": true,
+        ".venv": true,
+        "data/assets/.venv": true,
+        "data/assets/downloaded_images": true,
+        "data/external": true,
+        "data/imagenet_cache": true,
+        "work": true,
+        "tmp": true
+    },
+    "search.exclude": {
+        "**/*.pt": true,
+        "**/*.npz": true,
+        "**/*.npy": true,
+        "**/*_manifest.csv": true,
+        "**/predictions.csv": true,
+        "**/history.jsonl": true
+    }
 }

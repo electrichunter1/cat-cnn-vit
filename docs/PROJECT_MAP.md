@@ -1,6 +1,7 @@
 # Cat vision project map
 
-[Poster PDF](</Users/maxnguyen/Desktop/Bruh Moment/docs/pdf/cat_vision_architecture_poster.pdf>) · [Poster PNG](</Users/maxnguyen/Desktop/Bruh Moment/docs/diagrams/cat_vision_architecture_poster.png>)
+[Start here](../START_HERE.md) · [Current walkthrough](CODE_WALKTHROUGH.md) ·
+[Poster PNG](diagrams/cat_vision_architecture_poster.png)
 
 ```mermaid
 flowchart TD
@@ -8,7 +9,7 @@ flowchart TD
         A["Annotations + source URLs"] --> B["Cat downloads + integrity audit"]
         B --> D["Official train / validation / test splits"]
         X["Existing explicitly labeled<br/>not-cat images"] --> D
-        D --> P["RGB → resize → normalize<br/>Train only: flip + color jitter"]
+        D --> P["RGB → full-photo letterbox → normalize<br/>Train only: flip + color jitter"]
         P --> L["Separate DataLoaders<br/>Images + known labels"]
     end
 
@@ -50,4 +51,8 @@ flowchart TD
 
 Only **TRAIN** changes weights. CNN filters learn local patterns; ViT attention connects patches across an image. Both start from scratch and output the same two logits. All model stages use the project runtime; validation, test, and inference disable training behavior. Softmax scores are not calibrated confidence estimates.
 
-This maps the implemented pipeline; full training has not run. Download coverage and missing images remain separately recorded in `data/assets/dataset_status.json`.
+This maps the current small-model pipeline. Multiple training studies have
+completed; see [the experiment guide](EXPERIMENTS.md) for their exact sources,
+preprocessing, protocols, and results. The training CLI now defaults to full-photo
+letterboxing; old checkpoints retain their saved historical preprocessing.
+Download coverage and missing images are recorded separately in data receipts.

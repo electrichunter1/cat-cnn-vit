@@ -1,5 +1,22 @@
 # Cat vision baselines
 
+## Read the code and write up the experiments
+
+**[Start here](START_HERE.md)** for an ordered reading route through data, CNN,
+ViT, training, evaluation, and prediction. Open
+[cat-cnn-vit.code-workspace](cat-cnn-vit.code-workspace) in VS Code to use the
+project Python environment and view saved `.py.txt` sources as Python.
+
+- [Current code walkthrough](docs/CODE_WALKTHROUGH.md): computation, shapes, learning, and metrics.
+- [Complete Python code index](docs/CODE_INDEX.md): active modules, tests, tools, and frozen experiment sources.
+- [Experiment guide](docs/EXPERIMENTS.md): connect each result to its code and protocol.
+- [Write-up outline](docs/WRITEUP_OUTLINE.md): questions and evidence to develop in your own words.
+
+The latest published study is the [twelve-run, 300-epoch DeiT-Tiny / EfficientNet-B0
+comparison](reports/long_horizon_vit_20261029/README.md). Its main results use a
+reused validation set. The dated sections below document earlier experiments;
+their architectures, inputs, recipes, and evaluation splits differ.
+
 ## October 28: million-image Windows GPU update
 
 All eight new scratch runs (CNN and ViT at 1,000 / 10,000 / 100,000 / 1,000,000 distinct images) completed on the Windows RTX 5070 Ti CUDA GPU. The new source has 1,281,167 raw training rows. Selected training images are unique and disjoint from validation/test pixels. The million-image subset includes 5,000 cats. On the full 50,000-row test, balanced accuracy is 79.67% for CNN and 73.46% for ViT, with important false-alarm and prevalence limits.

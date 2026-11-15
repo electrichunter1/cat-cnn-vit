@@ -1,10 +1,20 @@
 # Where everything lives
 
+[Start here](../START_HERE.md) · [All Python files](CODE_INDEX.md) ·
+[Experiment sources and results](EXPERIMENTS.md)
+
+The active code is grouped by its job below. Exact source copies for completed
+experiments remain with their reports. Use the experiment guide when describing
+a historical result rather than assuming today's modules are the same version.
+
 **DATA — `data/`**
 
 | Useful file | Input | Output / job |
 | --- | --- | --- |
 | `cat_data.py` | Local photographs + label manifests | RGB tensors and labels for either model |
+| `full_frame.py` | A rectangular photograph | Aspect-preserving resize, padding, and preprocessing contracts |
+| `imagenet128.py`, `imagenet128_source.py` | Provider-prepared ImageNet source | Verified historical cache and subsets |
+| `imagenet_fullframe.py`, `imagenet_fullframe_source.py` | Original-resolution ImageNet source | Verified full-photo cache and provenance |
 | `dataset_picker.py` | Official annotation CSVs | Six train/validation/test ID lists |
 | `build_cat_sources.py` | Training cat IDs + official source metadata | Image URL lookup and filtered CSV |
 | `recover_cat_public_urls.py` | Missing IDs + existing source metadata | Supplemental public URLs |
@@ -22,6 +32,8 @@ The old `assets/.venv/` is retained; use the project-root `.venv/` for this pipe
 `cat_CNN.py` learns local image patterns with convolutional layers.
 `cat_ViT.py` turns patches into tokens and relates them through attention.
 Both accept an image batch and return two raw scores per image.
+`execution.py` restores checkpoint-specific numerical execution settings.
+The later EfficientNet / DeiT model factories are linked in the experiment guide.
 
 **TRAIN + VALIDATE — `training/train.py`**
 
@@ -30,6 +42,10 @@ Training changes weights; validation measures them without updates.
 Output: `runs/<run>/best.pt`, `last.pt`, settings, image manifests, and metrics.
 Shared device, checkpoint, and metric helpers also live here; importing those
 helpers from another stage does not execute its training entry point.
+
+`training/imagenet_scale.py` is the separate protocol-controlled Windows/CUDA
+size-study runner. Later subset and 300-epoch trainer snapshots live under
+their study folders in `reports/`; see the experiment guide for dependencies.
 
 **TEST — `evaluation/evaluate.py`**
 
@@ -44,10 +60,21 @@ recalculates metrics from saved predictions, and writes Markdown/CSV/JSON report
 `test_metrics.py` contains small automated checks of metric math and the evaluation
 loop; those code checks do not train either image model.
 
+`interpret.py` / `imagenet_explain.py` produce saved-model explanations.
+The audit, replay, result-verification, and paired-preprocessing programs check
+the identity and numerical consistency of experiment artifacts. The complete
+index lists these tools and the existing `test_*.py` implementation checks.
+
 **INFERENCE — `inference/predict.py`**
 
 Input: a saved checkpoint + one new image, with no known label required.
 Output: a cat/not-cat prediction and softmax scores. No weights are updated.
+
+**DATASET TOOLS — `scripts/`**
+
+Dataset restoration and archive audits live here alongside ImageNet preparation,
+streaming coordination, and benchmark preparation tools. `build_code_index.py`
+rebuilds the complete linked Python catalog without importing experiment code.
 
 **RESULTS + DOCUMENTATION**
 
