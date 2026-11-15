@@ -1,0 +1,358 @@
+{
+  "estimates": [
+    {
+      "name": "cnn32_n5000_seed42_long300",
+      "architecture": "cnn32",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 540.5180000188411,
+      "mac": 13478.596943643466
+    },
+    {
+      "name": "cnn64_n5000_seed42_long300",
+      "architecture": "cnn64",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 1042.36399999258,
+      "mac": 18835.730110862554
+    },
+    {
+      "name": "cnn128_n5000_seed42_long300",
+      "architecture": "cnn128",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 2528.9359999891894,
+      "mac": 38842.839058531186
+    },
+    {
+      "name": "resnet18_half_n5000_seed42_long300",
+      "architecture": "resnet18_half",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 331.387999999366,
+      "mac": 6609.484061073804
+    },
+    {
+      "name": "vit128_n5000_seed42_long300",
+      "architecture": "vit128",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 498.10600000282284,
+      "mac": 1598.0717344374573
+    },
+    {
+      "name": "vit256_n5000_seed42_long300",
+      "architecture": "vit256",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 395.40200001746416,
+      "mac": 2951.3281849179184
+    },
+    {
+      "name": "convstem_vit128_n5000_seed42_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 5000,
+      "seed": 42,
+      "windows": 366.9379999979865,
+      "mac": 4165.91415588223
+    },
+    {
+      "name": "cnn32_n5000_seed123_long300",
+      "architecture": "cnn32",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 540.5180000188411,
+      "mac": 13478.596943643466
+    },
+    {
+      "name": "cnn64_n5000_seed123_long300",
+      "architecture": "cnn64",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 1042.36399999258,
+      "mac": 18835.730110862554
+    },
+    {
+      "name": "cnn128_n5000_seed123_long300",
+      "architecture": "cnn128",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 2528.9359999891894,
+      "mac": 38842.839058531186
+    },
+    {
+      "name": "resnet18_half_n5000_seed123_long300",
+      "architecture": "resnet18_half",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 331.387999999366,
+      "mac": 6609.484061073804
+    },
+    {
+      "name": "vit128_n5000_seed123_long300",
+      "architecture": "vit128",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 498.10600000282284,
+      "mac": 1598.0717344374573
+    },
+    {
+      "name": "vit256_n5000_seed123_long300",
+      "architecture": "vit256",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 395.40200001746416,
+      "mac": 2951.3281849179184
+    },
+    {
+      "name": "convstem_vit128_n5000_seed123_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 5000,
+      "seed": 123,
+      "windows": 366.9379999979865,
+      "mac": 4165.91415588223
+    },
+    {
+      "name": "cnn32_n10000_seed42_long300",
+      "architecture": "cnn32",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 1015.5380000389996,
+      "mac": 26681.354202995248
+    },
+    {
+      "name": "cnn64_n10000_seed42_long300",
+      "architecture": "cnn64",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 1954.9639999912176,
+      "mac": 37200.68873662347
+    },
+    {
+      "name": "cnn128_n10000_seed42_long300",
+      "architecture": "cnn128",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 4503.895999982924,
+      "mac": 76490.65251398986
+    },
+    {
+      "name": "resnet18_half_n10000_seed42_long300",
+      "architecture": "resnet18_half",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 588.7880000007281,
+      "mac": 13061.062472003456
+    },
+    {
+      "name": "vit128_n10000_seed42_long300",
+      "architecture": "vit128",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 828.0460000104504,
+      "mac": 3137.7450327865376
+    },
+    {
+      "name": "vit256_n10000_seed42_long300",
+      "architecture": "vit256",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 762.7820000327192,
+      "mac": 5790.07090835378
+    },
+    {
+      "name": "convstem_vit128_n10000_seed42_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 10000,
+      "seed": 42,
+      "windows": 659.4379999979865,
+      "mac": 8230.439945193677
+    },
+    {
+      "name": "cnn32_n10000_seed123_long300",
+      "architecture": "cnn32",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 1015.5380000389996,
+      "mac": 26681.354202995248
+    },
+    {
+      "name": "cnn64_n10000_seed123_long300",
+      "architecture": "cnn64",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 1954.9639999912176,
+      "mac": 37200.68873662347
+    },
+    {
+      "name": "cnn128_n10000_seed123_long300",
+      "architecture": "cnn128",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 4503.895999982924,
+      "mac": 76490.65251398986
+    },
+    {
+      "name": "resnet18_half_n10000_seed123_long300",
+      "architecture": "resnet18_half",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 588.7880000007281,
+      "mac": 13061.062472003456
+    },
+    {
+      "name": "vit128_n10000_seed123_long300",
+      "architecture": "vit128",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 828.0460000104504,
+      "mac": 3137.7450327865376
+    },
+    {
+      "name": "vit256_n10000_seed123_long300",
+      "architecture": "vit256",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 762.7820000327192,
+      "mac": 5790.07090835378
+    },
+    {
+      "name": "convstem_vit128_n10000_seed123_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 10000,
+      "seed": 123,
+      "windows": 659.4379999979865,
+      "mac": 8230.439945193677
+    },
+    {
+      "name": "cnn32_n19994_seed42_long300",
+      "architecture": "cnn32",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 1965.5780000793166,
+      "mac": 53086.86872169881
+    },
+    {
+      "name": "cnn64_n19994_seed42_long300",
+      "architecture": "cnn64",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 3780.1639999884933,
+      "mac": 73930.60598814531
+    },
+    {
+      "name": "cnn128_n19994_seed42_long300",
+      "architecture": "cnn128",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 8453.815999970393,
+      "mac": 151786.2794249072
+    },
+    {
+      "name": "resnet18_half_n19994_seed42_long300",
+      "architecture": "resnet18_half",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 1103.5880000034522,
+      "mac": 25964.21929386276
+    },
+    {
+      "name": "vit128_n19994_seed42_long300",
+      "architecture": "vit128",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 1487.9260000257054,
+      "mac": 6217.091629484698
+    },
+    {
+      "name": "vit256_n19994_seed42_long300",
+      "architecture": "vit256",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 1497.5420000632294,
+      "mac": 11467.556355225504
+    },
+    {
+      "name": "convstem_vit128_n19994_seed42_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 19994,
+      "seed": 42,
+      "windows": 1244.4379999979865,
+      "mac": 16359.49152381657
+    },
+    {
+      "name": "cnn32_n19994_seed123_long300",
+      "architecture": "cnn32",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 1965.5780000793166,
+      "mac": 53086.86872169881
+    },
+    {
+      "name": "cnn64_n19994_seed123_long300",
+      "architecture": "cnn64",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 3780.1639999884933,
+      "mac": 73930.60598814531
+    },
+    {
+      "name": "cnn128_n19994_seed123_long300",
+      "architecture": "cnn128",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 8453.815999970393,
+      "mac": 151786.2794249072
+    },
+    {
+      "name": "resnet18_half_n19994_seed123_long300",
+      "architecture": "resnet18_half",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 1103.5880000034522,
+      "mac": 25964.21929386276
+    },
+    {
+      "name": "vit128_n19994_seed123_long300",
+      "architecture": "vit128",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 1487.9260000257054,
+      "mac": 6217.091629484698
+    },
+    {
+      "name": "vit256_n19994_seed123_long300",
+      "architecture": "vit256",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 1497.5420000632294,
+      "mac": 11467.556355225504
+    },
+    {
+      "name": "convstem_vit128_n19994_seed123_long300",
+      "architecture": "convstem_vit128",
+      "train_size": 19994,
+      "seed": 123,
+      "windows": 1244.4379999979865,
+      "mac": 16359.49152381657
+    }
+  ],
+  "owned": {
+    "mac": 59372.39950549387,
+    "windows": 60556.106000116386
+  },
+  "sources": {
+    "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
+    "experiments/equalized_300/data.py": "e58aa0d667b1bde85d41bccaaf4ebc3443f1dc87d496e0dcfa116eb57a63596c",
+    "experiments/equalized_300/models.py": "41f2ca12b6a8ccd43399c6e5d11e2c100852aa44348c164e97f244550944e8dc",
+    "experiments/equalized_300/inventory.py": "df02297914d0995fa238e9c9f10d14e50dcb0e014c7d50c7084d5bb4a0b5c05a",
+    "experiments/equalized_300/protocol.json": "ab8c6e731dce40ad47fb8eced4732848bcf6460a8e4a163e2c9ea22f1ab7d687",
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
+  },
+  "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a"
+}

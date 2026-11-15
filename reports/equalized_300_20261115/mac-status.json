@@ -1,7 +1,6 @@
 {
-  "phase": "benchmarking",
+  "phase": "quality_ready",
   "cache_verified": true,
-  "cache_rows": 25990,
   "cache_receipt_sha256": "3d331fa09be68e7bda2772a20620cf243a3fb9cc830cd0d4212a328e3ac26428",
   "source_sha256": {
     "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
@@ -18,10 +17,9 @@
   },
   "shared_worker": "experiments/equalized_300/worker.py",
   "cpu_tests_passed": 6,
-  "historical_factory_state_and_forward_exact": true,
-  "historical_sampler_digests_matched": true,
-  "real_mps_synthetic_bf16_and_fp32_updates_passed": true,
-  "actual_data_benchmark_running": true,
+  "both_real_MPS_precision_benchmarks_passed": true,
+  "ownership_file": "experiments/equalized_300/ownership.json",
+  "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
   "quality_launched": false,
-  "windows_actions": "Transfer verified; can stop read-only export server. Pull shared worker; test/benchmark all7 missing architectures on CUDA BF16. Source ownership pending measured profiles. Please publish full reusable12 verification and Windows benchmark in this report folder. Coordination tool currently returned app-server unavailable; this committed file is authoritative task progress, not a completed-study claim."
+  "windows_actions": "Pull main then launch shared worker quality using this exact ownershipfile, device cuda,host windows,precision bf16,local verifiedtransfercache. Windows owns allocated Windows cells, portable GPU replay/heatmaps and final report. Mac launches its own disjoint cells. No more shared-worker source edits after quality starts. Tool follow-up returned earlierturnsubmissionnotconfirmed; use this Git coordination record."
 }

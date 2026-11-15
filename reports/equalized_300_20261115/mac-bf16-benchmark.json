@@ -1,0 +1,158 @@
+{
+  "complete": true,
+  "trials": [
+    {
+      "architecture": "cnn32",
+      "training_step_s": 0.5642203956987941,
+      "eval_batch_s": 0.042310758400708436,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 93730,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "cnn64",
+      "training_step_s": 0.7848272916991845,
+      "eval_batch_s": 0.0739206500002183,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 371778,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "cnn128",
+      "training_step_s": 1.6088809168999432,
+      "eval_batch_s": 0.20191823320055846,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 1480834,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "resnet18_half",
+      "training_step_s": 0.27570847909955776,
+      "eval_batch_s": 0.11386448340199422,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 2799394,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "vit128",
+      "training_step_s": 0.06579800420295215,
+      "eval_batch_s": 0.05256318339961581,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 917378,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "vit256",
+      "training_step_s": 0.12131379159982317,
+      "eval_batch_s": 0.027063474999158642,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 3407618,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    },
+    {
+      "architecture": "convstem_vit128",
+      "training_step_s": 0.17369768330390797,
+      "eval_batch_s": 0.024550891597755253,
+      "discarded_weights": true,
+      "validation_access": false,
+      "parameters": 916626,
+      "batch": 64,
+      "environment": {
+        "host": "dhcp-10-250-218-224.harvard.edu",
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+        "torch": "2.14.1",
+        "device": "mps",
+        "precision": "bf16",
+        "gpu": "Apple MPS",
+        "augmentation_rng": "dedicated CPU generator; common new-worker stream",
+        "evaluation": "canonical exact-GELU FP32; no mixed-precision evaluation"
+      }
+    }
+  ],
+  "sources": {
+    "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
+    "experiments/equalized_300/data.py": "e58aa0d667b1bde85d41bccaaf4ebc3443f1dc87d496e0dcfa116eb57a63596c",
+    "experiments/equalized_300/models.py": "41f2ca12b6a8ccd43399c6e5d11e2c100852aa44348c164e97f244550944e8dc",
+    "experiments/equalized_300/inventory.py": "df02297914d0995fa238e9c9f10d14e50dcb0e014c7d50c7084d5bb4a0b5c05a",
+    "experiments/equalized_300/protocol.json": "ab8c6e731dce40ad47fb8eced4732848bcf6460a8e4a163e2c9ea22f1ab7d687",
+    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
+    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
+    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
+    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
+    "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
+    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
+  }
+}
