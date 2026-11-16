@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-16T08:30:03.358281+00:00",
+  "basis": "Verified current-draft Overleaf snapshot plus complete rough-draft sections requested by Max",
+  "live_original_project": "https://www.overleaf.com/project/6af4d2b0f55f2b369f99e07c",
+  "purpose": "Separate editable rough-draft Overleaf copy for Max to review and send",
+  "scientific_status": "Small-subset two-seed results and historical results included. Remaining 19994-image entries and final gallery are explicitly pending.",
+  "changes": [
+    "Completed Abstract, Introduction, Discussion, Limitations and Conclusion",
+    "Added agent-assisted implementation and verification account",
+    "Updated million-photo source citation to published evidence",
+    "Replaced internal completion TODO with an explicit in-progress statement",
+    "Added a safe line break in a long bibliography identifier"
+  ],
+  "files": {
+    "main.tex": "6f0d97bd8e9fdd1610b981a87cfa020597a41b788efd123ec7195ec1bb7e666a",
+    "references.tex": "133850f66f701e4336cd6714ec4898c3cdd0cecb4f49300a6a9bedcf6104da93"
+  }
+}

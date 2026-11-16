@@ -1,0 +1,1082 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[skip=0.65em,indent=0pt]{parskip}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{float}
+\definecolor{linkblue}{HTML}{17476E}
+\usepackage[colorlinks=true,linkcolor=linkblue,urlcolor=linkblue]{hyperref}
+\allowdisplaybreaks[1]
+\title{CNNs and Vision Transformers for Domestic Cat Classification with Limited Training Data}
+\author{Max Nguyen\\[0.4em]\small FYSEMR 54I Letting Claude Cook}
+\date{Rough draft, 16 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I compare convolutional neural networks and Vision Transformers on binary classification of photographs with domestic-cat primary labels. The paper combines a mathematical account of the models with two sets of experiments. A historical comparison trained a small CNN and ViT on subsets ranging from 1,000 to one million photographs, then evaluated selected checkpoints on the same 50,000-image ImageNet cohort. At one million photographs, the CNN reached 78.89\% balanced accuracy and the ViT reached 69.81\%. A matched four-model extension gave EfficientNet-B0 78.24\% and DeiT-Tiny 57.00\%. A second study compares nine architectures on enriched subsets of 5,000, 10,000, and 19,994 photographs, with 300 epochs and two seeds. Its complete smaller-subset results favor the small CNNs at the final training window, while the largest-subset comparison is still finishing. The experiments show how the recorded rankings depend on the training pipeline, evaluation metric, and data composition. Shared image identities, saved logits, checkpoint replay, and matched explanations support verification of the comparisons. Reused validation data, limited seeds, and differences among recipes constrain the conclusions.
+\end{abstract}
+
+\section{Introduction}
+
+Recognizing a cat in a photograph is a small classification problem with several choices hidden inside it. A model needs a numerical representation of the image, an architecture that can combine those numbers, a loss that expresses which errors matter, and examples from which to learn. A CNN and a Vision Transformer supply different ways to build the representation. Convolutions reuse local filters across positions. Self-attention learns image-dependent mixtures of patch features. Those mechanisms suggest different ways of using a limited training sample, but the outcome also depends on the architecture's size and the procedure used to train it.
+
+Published comparisons make the role of the training regime clear. The original ViT study examined changes in performance with large-scale pretraining, while DeiT showed that a carefully chosen training recipe could produce competitive transformers using ImageNet alone (Dosovitskiy et al., 2021; Touvron et al., 2021). These findings motivate a specific empirical question for this project. How do the tested CNN and ViT pipelines perform as the number of distinct labeled photographs and the amount of training change?
+
+I approach that question through two connected experiments. The first follows a small CNN and ViT across four full-photo ImageNet training subsets, then extends the million-photo comparison to EfficientNet-B0 and DeiT-Tiny. The second uses smaller subsets enriched with cat and dog examples and compares nine architectures under matched image identities, epoch counts, and seeds. The two experiments have different class mixtures, image resolutions, schedules, and evaluation cohorts. Each result is reported with those settings.
+
+The literature review develops the calculations needed to understand the experiments. It follows pixels through convolution or patch projection, explains attention and feature aggregation, and derives the loss and parameter updates. It also connects the model outputs to balanced accuracy, precision, and the visual explanation methods. The experimental sections then ask which differences appear in the recorded results and which further controls would be needed to explain them.
+
+\section{Literature Review}
+
+Both a convolutional neural network (CNN) and a Vision Transformer (ViT) can learn to assign a cat score to a photograph. The difference is how each architecture builds and combines evidence before producing that score. A CNN repeatedly applies the same learned local filters at different positions. A ViT turns the image into a sequence of patch vectors and learns how strongly those vectors should exchange information for each image. This review follows the mathematics from pixels to a prediction, then asks what the architecture and training papers actually establish about when each approach works.
+
+\subsection{From image to prediction}
+An image is a grid of numbers. Let \(X\in\mathbb{R}^{n\times n\times C}\) be a square
+image with \(C\) channels. The first two indices identify a row and column.
+The third selects a channel, such as red, green, or blue. Thus \(X[i,j,:]\)
+is the vector of channel values at one pixel.
+
+\textbf{Normalization.} Before the model reads the pixel values, we put
+those values on a common scale. First, divide each 8-bit intensity by
+255. This maps the stored integers from 0 to 255 into the unit interval
+\([0,1]\). For example, a red-channel value of 204 becomes \(204/255=0.80\).
+Second, compare that value with a fixed reference for its color channel.
+Subtract the reference mean (the average) to find how far the intensity
+is above or below it. Divide by the reference standard deviation to
+measure that difference in units of the reference spread. For a raw value
+\(v\) in channel \(c\), the two steps give
+\[
+ x_{\mathrm{norm}}=\frac{v/255-\mu_c}{\sigma_c},
+\]
+where \(\mu_c\) is the reference mean and \(\sigma_c\) is the reference
+standard deviation. With an illustrative red-channel mean of 0.50 and
+standard deviation of 0.20, the value 204 becomes
+\[
+ \frac{0.80-0.50}{0.20}=1.5.
+\]
+It sits 1.5 standard deviations above the reference mean. A value equal
+to the mean becomes zero, and a value below it becomes negative. The final
+values can fall outside \([0,1]\). The reference numbers are \emph{fixed}
+because each channel uses the same mean and standard deviation for every
+image in training and prediction. These operations change the numbers
+in the grid and preserve its \(n\times n\times C\) shape. For the current comparison, the fixed RGB means are \((0.485,0.456,0.406)\) and the standard deviations are \((0.229,0.224,0.225)\). The red intensity 204 would therefore become \((0.80-0.485)/0.229\approx1.38\) under that convention (Nguyen, 2026a).
+
+Both architectures turn this grid into an image representation \(h\). The
+values in \(h\) are \emph{activations}: the layers compute them afresh for
+each image. The filters and projection matrices used to compute them
+are \emph{parameters}: training updates their values, and inference
+reuses them across images. A single \(h\) is a vector. We write it as a
+column with shape \(F\times 1\). If we stack \(B\) such vectors as rows,
+the result is a \(B\times F\) feature matrix. Figure~\ref{fig:image-to-prediction}
+shows where the spatial grid goes in each architecture.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!30, rounded corners=2pt, align=center,
+    text width=2.35cm, minimum height=1.13cm, inner sep=3pt, font=\small},
+  conv/.style={box, fill=orange!11},
+  vit/.style={box, fill=blue!8},
+  shared/.style={box, fill=black!4},
+  flow/.style={-{Latex[length=2mm]}, semithick, draw=black!65}
+]
+\node[shared] (input) at (0,0) {Normalized image\\\(n\times n\times C\)};
+\node[conv] (conv) at (3,1) {CNN feature maps\\\(m\times m\times F\)};
+\node[conv] (pool) at (6,1) {Average each\\feature map};
+\node[vit] (tokens) at (3,-1) {ViT tokens\\\((N+1)\times D\)};
+\node[vit] (cls) at (6,-1) {Read final\\class-token row};
+\node[shared] (features) at (9,0) {Feature vector\\\(h\in\mathbb{R}^{F}\)};
+\node[shared] (scores) at (12,0) {Linear classifier\\\(z=W_{\mathrm{cls}}h+b\)};
+\draw[flow] (input.north east) |- (conv.west);
+\draw[flow] (input.south east) |- (tokens.west);
+\draw[flow] (conv) -- (pool);
+\draw[flow] (tokens) -- (cls);
+\draw[flow] (pool.east) -| (features.north);
+\draw[flow] (cls.east) -| (features.south);
+\draw[flow] (features) -- (scores);
+\end{tikzpicture}
+\caption{Two routes from pixels to logits. The CNN reduces its spatial axes by
+averaging each channel. The ViT mixes information across patch rows before
+reading the class-token row, so \(F=D\) for that path. \(N\) counts image
+patches and the additional row is the class token.}
+\label{fig:image-to-prediction}
+\end{figure}
+
+\textbf{CNN path.} A convolutional filter reads a \(k\times k\times C\) neighborhood.
+At one location, it multiplies the neighborhood values by the corresponding
+filter weights and sums those products. Moving the same filter across the grid
+builds one spatial feature map. Applying different filters builds different
+channels. A first layer with \(F_1\) filters therefore learns \(k^2CF_1\)
+kernel weights, plus \(F_1\) biases if it uses them. A bias is a learned
+offset added after the weighted sum. A filter that uses a bias adds the
+same offset at every position. The filter count does
+not grow with the number of positions where the layer uses those weights.
+Later layers filter the earlier maps, while pooling reduces their spatial
+dimensions. If the last block yields \(A\in\mathbb{R}^{m\times m\times F}\),
+global average pooling turns it into a vector by computing one mean per
+channel:
+\[
+ h_f = \frac{1}{m^2}\sum_{i=1}^{m}\sum_{j=1}^{m} A[i,j,f].
+\]
+For example, the entry \(h_f\) for a channel that responds to a contour
+summarizes how strongly that channel responds across the whole map.
+Averaging removes the explicit location of that response. Earlier
+layers can already encode which patterns occurred together.
+
+\textbf{ViT path.} Divide the image into nonoverlapping \(P\times P\) patches,
+with \(P\) dividing \(n\), so \(N=(n/P)^2\). Flatten the pixels in each patch
+into one row of length \(P^2C\). Flattening only rearranges entries. A shared
+learned projection \(E\in\mathbb{R}^{P^2C\times D}\) then converts each row into
+\(D\) features by taking \(D\) weighted sums of its pixel values:
+\[
+ \underbrace{X_{\mathrm{patch}}}_{N\times P^2 C}
+ \underbrace{E}_{P^2 C\times D}
+ + \mathbf{1}_{N} a^\top
+ =
+ \underbrace{T}_{N\times D}.
+\]
+Here \(a\in\mathbb{R}^{D}\) is the projection bias and \(\mathbf{1}_{N}\)
+is a column of ones, so each patch receives the same bias. The projection
+learns \(P^2CD+D\) parameters including that bias. Adding a learned class-token
+row and positional vectors gives an \((N+1)\times D\) token matrix.
+Attention lets the class-token row gather information from other rows.
+After the last encoder block, the model normalizes the resulting class-token
+features and uses that row as the image summary, written as the column \(h\)
+with \(F=D\). Later subsections explain how the attention weights are computed.
+
+\textbf{Classifier.} With \(K\) classes, the head learns a weight matrix
+\(W_{\mathrm{cls}}\in\mathbb{R}^{K\times F}\) and a bias vector
+\(b\in\mathbb{R}^{K}\), for \(KF+K\) trainable parameters. Each row of
+\(W_{\mathrm{cls}}\) contains one weight per feature. Its dot product with
+\(h\) plus the corresponding bias gives a single class score, called a
+\emph{logit}. Each bias shifts its class score by a fixed amount. For
+example, a weighted sum of \(0.4\) and a bias of \(-0.6\) give a logit of
+\(-0.2\). If all the features are zero, the logit is just the bias. A miniature classifier with three features and two classes gives a complete matrix multiplication:
+\[
+\begin{bmatrix}1&0&-1\\[1pt]0&2&1\end{bmatrix}
+\begin{bmatrix}2\\1\\3\end{bmatrix}
++
+\begin{bmatrix}0.5\\-0.5\end{bmatrix}
+=
+\begin{bmatrix}2-3+0.5\\[1pt]2+3-0.5\end{bmatrix}
+=
+\begin{bmatrix}-0.5\\4.5\end{bmatrix}.
+\]
+The top row gives the non-cat score and the bottom row gives the cat score. A
+positive weight makes that logit rise as the feature increases,
+holding the other features fixed. For cat versus non-cat, the two rows give
+\(z_0\) for non-cat and \(z_1\) for cat. The score difference
+\(\Delta=z_1-z_0\) depends on the \emph{difference} between the two sets of
+weights and biases, so a feature that raises both logits equally leaves the
+prediction probability unchanged.
+
+\begin{gather*}
+z = W_{\mathrm{cls}} h + b, \qquad \Delta = z_1 - z_0\\
+p = \frac{\exp(z_1)}{\exp(z_0)+\exp(z_1)} = \frac{1}{1+\exp(-\Delta)}
+\end{gather*}
+
+When \(\Delta\) is positive, the model assigns more than half its probability to cat. Softmax exponentiates the scores and divides each exponential by their sum. If the model is calibrated, roughly 20\% of images assigned a cat probability near 0.20 will carry the cat label. The softmax formula by itself gives no such guarantee.
+
+With a training label \(y\) equal to 1 for cat and 0 for non-cat, cross-entropy charges \(-\log(p)\) on a positive example and \(-\log(1-p)\) on a negative example. The logarithm penalizes a confident error more heavily. The slope with respect to \(\Delta\) is \(p-y\). The chain rule multiplies the derivative with respect to \(p\) by the derivative of \(p\) with respect to \(\Delta\). In this case the factors cancel as follows.
+\[
+\left(-\frac{y}{p}+\frac{1-y}{1-p}\right)p(1-p)=-y(1-p)+(1-y)p=p-y.
+\]
+
+\begin{gather*}
+L = -y\log(p)-(1-y)\log(1-p), \qquad \frac{\partial L}{\partial\Delta} = p-y
+\end{gather*}
+
+For a cat photo with \(p=0.20\), that slope is \(-0.80\). Raising \(\Delta\) locally lowers the loss. For a negative example with the same prediction, the slope is \(+0.20\). Backpropagation applies the chain rule from this output error through the classifier and into every earlier operation. A simple gradient-descent step changes each parameter \(\theta\) by \(-\eta\,\partial L/\partial\theta\), where \(\eta\) is the learning rate. Across many images, the filter or attention parameters move in directions that reduce training loss. The architecture determines which features can share those updates and which pieces of the image can interact.
+
+\subsection{From likelihood to a parameter update}
+\label{sec:training-math}
+
+Let \(p_i\) be the model's cat probability for photograph \(i\) and \(y_i\) its recorded binary label. With independent labels conditional on their inputs and the model, the probability of the training labels is
+\[
+  L=\prod_{i=1}^{n}p_i^{y_i}(1-p_i)^{1-y_i}.
+\]
+When \(y_i=1\), the factor is \(p_i\). When \(y_i=0\), it is \(1-p_i\). Taking a negative logarithm converts the product to a sum and changes maximization to minimization. Dividing by \(n\) gives mean cross-entropy. For a cat photograph scored at \(p_i=0.20\), its loss is \(-\log(0.20)\approx1.61\). For a non-cat photograph scored at \(p_i=0.20\), its loss is \(-\log(0.80)\approx0.22\). Thus the same probability can earn very different losses depending on the label. The head derivatives follow from the two-logit slope above. If \(h_i\) is the pooled CNN vector or final class-token vector, one photo gives the cat row of the head gradient \((p_i-y_i)h_i^\top\). The non-cat row gets the opposite sign. Backpropagation carries this signal into the layers that computed \(h_i\).
+
+\textbf{Class weighting.} A batch is a group of \(B\) photographs used for one update. Suppose a training set has \(n_0\) negatives and \(n_1\) positives, with \(n=n_0+n_1\). Weighting a class-\(k\) example by \(\omega_k=n/(2n_k)\) makes the sum of weights in each class equal to \(n/2\). For instance, with 20 cats and 80 non-cats, the individual weights are \(2.5\) and \(0.625\), respectively, and the summed weights are 50 for either class. The fresh-run implementation averages weighted per-image losses over the batch:
+\[
+  L_B=\frac{1}{B}\sum_{i=1}^{B}\omega_{y_i}
+    \bigl[-y_i\log(p_i)-(1-y_i)\log(1-p_i)\bigr].
+\]
+The derivative from example \(i\) is scaled by \(\omega_{y_i}/B\). Over the full training set, this scheme gives equal total coefficients to the two classes. Changing the weights changes the objective and can change the numbers output by softmax. Those numbers can be checked for calibration against observed label frequencies on held-out data (Guo et al., 2017; Nguyen, 2026a).
+
+\textbf{AdamW and the learning-rate schedule.} Let \(g_t\) be the gradient at update \(t\). Adam forms an exponentially weighted average \(m_t\) of recent gradients and \(v_t\) of their elementwise squares:
+\[
+\begin{aligned}
+m_t&=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
+\widehat m_t&=m_t/(1-\beta_1^t),\qquad
+\widehat v_t=v_t/(1-\beta_2^t).
+\end{aligned}
+\]
+The divisions correct for the moment estimates starting at zero. Squaring, dividing, and taking a square root in these equations act separately on each parameter's gradient history. For a parameter \(\theta\) subject to decay, AdamW then updates
+\[
+  \theta_t=(1-\eta_t\lambda)\theta_{t-1}
+     -\eta_t\frac{\widehat m_t}{\sqrt{\widehat v_t}+\varepsilon}.
+\]
+The first term shrinks the old parameter by a factor set by the learning rate \(\eta_t\) and decay coefficient \(\lambda\). The second uses the adaptively scaled direction suggested by recent gradients. The decay acts separately from the gradient used in the two moments (Kingma and Ba, 2015; Loshchilov and Hutter, 2019). The study also uses gradient clipping in the fresh runs. With clip bound \(c\), replace \(g_t\) by \(g_t\min(1,c/\|g_t\|_2)\) when \(g_t\ne0\), limiting the norm while preserving its direction. A warmup raises the learning rate at the start. In cosine decay, if \(u\) is the fraction of the decay phase completed, the rate is \(\eta_{\min}+(\eta_{\max}-\eta_{\min})(1+\cos(\pi u))/2\). It starts at \(\eta_{\max}\) and ends at \(\eta_{\min}\). An epoch is one pass through the training examples. Equal numbers of epochs control the number of passes, while schedules control the size and path of the updates (Nguyen, 2026a).
+
+\textbf{Augmentation changes what a model sees.} A horizontal flip gives the model a second version of a photograph with the same label. A color transformation changes channel values while retaining the scene. Mixup instead forms \(\widetilde X=\rho X_i+(1-\rho)X_j\) and combines the corresponding target vectors with the same coefficients. For a cat and a non-cat mixed with \(\rho=0.75\) on the cat image, the mixed cat target is \(0.75\). Cross-entropy can use this soft target in the same expression \(-y\log p-(1-y)\log(1-p)\). Label smoothing is another way to soften a target. For two classes it changes the one-hot target vector \(q\) to \((1-\varepsilon)q+\varepsilon(1/2,1/2)\). The earlier DeiT recipe uses soft targets, while the fresh-run recipe described above uses weighted hard labels. These choices affect what gradient the learner receives even when input size, epoch count, and model family are held fixed (Szegedy et al., 2016; Zhang et al., 2018; Touvron et al., 2021; Nguyen, 2026a, 2026c).
+
+\subsection{The training calculation in matrix form}
+\label{sec:batch-gradient}
+
+In Stat 110 notation, an image \(X\) and its label \(Y\) are random variables drawn together. After observing a training sample \((x_i,y_i)_{i=1}^n\), those particular inputs and labels are held fixed during an update. The model's prediction for \(x_i\) changes because the weights change. The population risk of a prediction rule \(f\) is \(\mathbb E[\ell(f(X),Y)]\). Its training objective replaces that expectation by an average over the available observations. A batch uses a smaller group of observations to calculate one update.
+
+Write each image representation as a column \(h_i\in\mathbb R^F\), and stack the transposes as the rows of \(H\in\mathbb R^{B\times F}\). Let \(W\in\mathbb R^{2\times F}\) hold one row of classifier weights per class, and \(b\in\mathbb R^2\) hold one bias per class. Then the logits for a batch of \(B\) images are
+\[
+ \underbrace{Z}_{B\times2}
+ =
+ \underbrace{H}_{B\times F}\underbrace{W^\top}_{F\times2}
+ +\underbrace{\mathbf 1_B b^\top}_{B\times2}.
+\]
+Row \(i\) contains the two scores for image \(i\). The product \(\mathbf 1_B b^\top\) repeats the same bias row for all \(B\) images. The weights in \(W\) are shared across the batch. The activations in \(H\) differ by image because each image passed through the model's earlier layers.
+
+Let \(P\) be the \(B\times2\) matrix of row-wise softmax probabilities, and \(Y_{ic}=\mathbf 1\{y_i=c\}\) the one-hot target matrix, with a 1 in the recorded class column. To see the cross-entropy derivative directly, write the loss on row \(i\) as
+\[
+ \ell_i=-z_{i,y_i}+\log\!\left(e^{z_{i,0}}+e^{z_{i,1}}\right).
+\]
+Differentiating the first term gives \(-Y_{ic}\). The derivative of the logarithm divides the derivative of its inside, \(e^{z_{i,c}}\), by the sum of exponentials. That fraction is \(P_{ic}\). Thus \(\partial\ell_i/\partial z_{i,c}=P_{ic}-Y_{ic}\). If the batch averages example weights \(\omega_{y_i}\) as in the fresh training code, the matrix of slopes with respect to the scores is
+\[
+ G=\frac1B\,\operatorname{diag}\bigl(\omega_{y_1},\ldots,\omega_{y_B}\bigr)(P-Y).
+\]
+The diagonal matrix scales one row at a time. For ordinary unweighted cross-entropy every \(\omega_{y_i}\) is 1. This display uses hard labels. A soft target gives the same derivative with its target probabilities in the row of \(Y\) when the row's target probabilities sum to 1.
+
+Backpropagation applies the chain rule to the same matrix product:
+\[
+ \underbrace{\nabla_W L}_{2\times F}=G^\top H,\qquad
+ \underbrace{\nabla_b L}_{2\times1}=G^\top\mathbf 1_B,\qquad
+ \underbrace{\nabla_H L}_{B\times F}=GW.
+\]
+For example, \(z_{ic}=\sum_f W_{cf}H_{if}+b_c\). A change to \(W_{cf}\) changes score \(z_{ic}\) by \(H_{if}\) times that change. Multiplying by \(G_{ic}\) and summing across images gives \((G^\top H)_{cf}\). The last matrix, \(GW\), is how the loss tells the feature-producing layers which entries of their outputs to raise or lower. A CNN uses this signal to update its filters. A ViT uses it to update its token projection, attention matrices, and other encoder weights.
+
+For a two-image example, use \(h_1=(1,2)^\top\), \(h_2=(2,1)^\top\), zero biases, a zero non-cat row in \(W\), and a cat row \((\log 3,0)\). The two cat probabilities are \(3/(1+3)=0.75\) and \(9/(1+9)=0.90\). If the labels are \(1,0\), the slopes of the individual losses with respect to their cat logits are \(-0.25\) and \(+0.90\). For the unweighted mean, the cat row's gradient is
+\[
+ \frac{-0.25(1,2)+0.90(2,1)}{2}=(0.775,0.20).
+\]
+Its two entries are slopes for the two learned cat weights. The prediction for image 2 supplies most of this update because it was confidently wrong. An ordinary gradient step moves in the opposite direction from this vector. With AdamW, the actual update uses the gradient history and decay described above.
+
+The historical DeiT training code makes a separate choice. Write \(q(y)=0.9\,\mathrm{onehot}(y)+0.1(1/2,1/2)\) for the smoothed target of one source image. When two images are mixed in proportions \(\rho\) and \(1-\rho\), the code weights each source before combining its target:
+\[
+ u=\rho\,\omega_y q(y)+(1-\rho)\,\omega_{y'}q(y').
+\]
+The row \(u\) may sum to a number \(m\) other than one. Expanding its loss gives \(-u^\top z+m\log(\sum_c e^{z_c})\). The derivative for score \(c\) is \(mP_c-u_c\). Thus \(u/m\) specifies the desired class proportions and \(m\) determines how much this example contributes to the batch update. The two source weights can shift the desired proportions toward the more heavily weighted class even when that source image supplies fewer of the mixed pixels (Nguyen, 2026c).
+
+\subsubsection{What a class weight changes probabilistically}
+
+Class weighting changes which errors the training objective emphasizes. Let \(\pi(x)=P(Y=1\mid X=x)\) describe the conditional probability under the sampled population. A predictor that outputs \(q\) at input \(x\) has conditional weighted log-loss
+\[
+ -\omega_1\pi(x)\log q-\omega_0(1-\pi(x))\log(1-q).
+\]
+For \(0<\pi(x)<1\), differentiating in \(q\), setting the derivative to zero, and solving gives
+\[
+ q^*(x)=\frac{\omega_1\pi(x)}
+ {\omega_1\pi(x)+\omega_0(1-\pi(x))},
+ \qquad
+ \frac{q^*(x)}{1-q^*(x)}
+ =\frac{\omega_1}{\omega_0}\frac{\pi(x)}{1-\pi(x)}.
+\]
+The ratio on the right is the original odds multiplied by the relative weight. This is a population calculation for an ideal predictor. A finite network trained on a finite dataset can depart from it. It explains why a softmax score of 0.5 under a heavily weighted objective can have a different meaning from a 50\% chance of a cat in the original population. It also separates two design choices in this project. Varying the number of distinct positive photos changes the information available to learn. Varying their loss weights changes how strongly those examples affect the objective. Calibration and the decision threshold are separate things to check on held-out labels (Guo et al., 2017).
+
+\subsection{CNNs: local filtering and weight sharing}
+
+A filter, also called a \emph{kernel}, is a small grid of weights that the
+layer places over one neighborhood at a time. Line up the weights with
+the pixels, multiply each pair, and add the products. The resulting
+number is the filter's \emph{response} at that location. Repeat with the
+same weights at each new position. The responses form a grid called a \emph{feature map}. Each output channel has its
+own filter. Figure~\ref{fig:filter-sliding} traces two steps for one filter.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.55cm,y=.55cm, font=\small,
+  flow/.style={-{Latex[length=2mm]},semithick,draw=black!70}]
+\foreach \offset/\col/\panel in {0/0/First position,10/1/One pixel to the right}{
+  \begin{scope}[shift={(\offset,0)}]
+  \node at (2,4.65) {\panel};
+  \fill[black!5] (0,0) rectangle (4,4);
+  \fill[linkblue!16] (\col,1) rectangle ++(3,3);
+  \draw[black!37] (0,0) grid (4,4);
+  \draw[linkblue,thick] (\col,1) rectangle ++(3,3);
+  \draw[flow] (2,-.15) -- (2,-.93);
+  \fill[black!5] (1,-3.1) rectangle (3,-1.1);
+  \fill[linkblue!25] ({1+\col},-2.1) rectangle ++(1,1);
+  \foreach \xx in {1,2,3} {\draw[black!42] (\xx,-3.1)--(\xx,-1.1);}
+  \foreach \yy in {-3.1,-2.1,-1.1} {\draw[black!42] (1,\yy)--(3,\yy);}
+  \node at ({1.5+\col},-1.6) {\(\bullet\)};
+  \end{scope}
+}
+\draw[flow] (4.35,2.5) -- (9.65,2.5)
+  node[midway,above=2pt] {Same filter moves};
+\node[align=center] at (7,-2.1) {Feature map\\(one response per window)};
+\end{tikzpicture}
+\caption{A toy \(3\times3\) filter visits two overlapping windows of the same image. Each
+outlined window produces one number, placed in the marked output cell.
+Here the filter moves one pixel at a time and stops at the edge, so the
+four possible windows produce a two-by-two map.}
+\label{fig:filter-sliding}
+\end{figure}
+
+For kernel size \(K\times K\), stride \(s\), and zero padding \(p_0\) on each edge, one output entry is given below. The subscripts on the summation sign specify which indices are summed. Spatial indices u and v run from 0 to \(K-1\), and c runs over the input channels. The input is treated as zero beyond its bounds. Libraries conventionally call this operation convolution, although the displayed formula is cross-correlation because it uses the kernel in its stored orientation.
+
+\begin{gather*}
+Y[i,j,o] = b[o] + \sum_{u,v,c} W[u,v,c,o] X[si+u-p_0,\,sj+v-p_0,\,c]\\
+H' = \left\lfloor\frac{H+2p_0-K}{s}\right\rfloor+1, \qquad W' = \left\lfloor\frac{W+2p_0-K}{s}\right\rfloor+1
+\end{gather*}
+
+The spatial size formula assumes unit dilation. Stride determines how far the window moves for each output position. Padding controls how many windows can be placed at the edges. A \(3\times 3\) layer with stride 1 and one pixel of padding preserves the input's spatial dimensions. With \(C\) input channels and \(F\) output channels, it has \(9CF\) kernel weights and, if used, \(F\) biases. That parameter count is the same at every image size. Each output channel can specialize in a different local pattern, while the spatial grid records where each pattern occurred.
+
+Consider a one-channel kernel with a left column of \(-1\), a middle
+column of 0, and a right column of \(+1\). In each row, the filter subtracts
+the left pixel value from the right one. Adding those three differences
+gives a positive response when the right side is brighter, zero for a
+flat window, and a negative response when the left side is brighter.
+Figure~\ref{fig:filter-edge} shows two cases before adding a bias.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.54cm,font=\small]
+\node at (1.5,3.62) {\textbf{Filter weights}};
+\fill[orange!20] (0,0) rectangle (1,3);
+\fill[black!5] (1,0) rectangle (2,3);
+\fill[linkblue!19] (2,0) rectangle (3,3);
+\draw[black!45] (0,0) grid (3,3);
+\foreach \row in {.5,1.5,2.5}{
+  \node at (.5,\row) {\(-1\)};
+  \node at (1.5,\row) {\(0\)};
+  \node at (2.5,\row) {\(+1\)};
+}
+\node[align=center] at (1.5,-.87) {Subtract left\\Add right};
+\foreach \offset/\leftvalue/\rightvalue/\leftshade/\rightshade/\panel in
+  {7/0.2/0.8/80/20/Vertical edge,14/0.5/0.5/50/50/Flat patch}{
+  \begin{scope}[shift={(\offset,0)}]
+  \node at (1.5,3.62) {\textbf{\panel}};
+  \fill[black!\leftshade] (0,0) rectangle (1,3);
+  \fill[black!50] (1,0) rectangle (2,3);
+  \fill[black!\rightshade] (2,0) rectangle (3,3);
+  \draw[black!45] (0,0) grid (3,3);
+  \foreach \row in {.5,1.5,2.5}{
+    \ifnum\leftshade=80\relax
+      \node[text=white] at (.5,\row) {\(\leftvalue\)};
+    \else
+      \node at (.5,\row) {\(\leftvalue\)};
+    \fi
+    \node at (1.5,\row) {\(0.5\)};
+    \node at (2.5,\row) {\(\rightvalue\)};
+  }
+  \node at (1.5,-.60) {\(3\times(\rightvalue-\leftvalue)\)};
+  \end{scope}
+}
+\node at (8.5,-1.25) {\textbf{Response} \(=1.8\)};
+\node at (15.5,-1.25) {\textbf{Response} \(=0\)};
+\end{tikzpicture}
+\caption{The same toy filter applied to two grayscale windows. For each
+row, the weight zero removes the middle pixel from the sum. The other
+weights yield \((-1)(0.2)+(+1)(0.8)=0.6\) for the edge and zero for the
+flat patch. The diagrams show the sum over all three rows, before bias.}
+\label{fig:filter-edge}
+\end{figure}
+
+These weights were chosen by hand to illustrate one pattern. In a trained CNN, the task loss determines the coefficients. The same kernel sees the same pattern wherever it lands in the interior of the image. Its gradient accumulates contributions from every place it was used.
+
+\begin{gather*}
+\frac{\partial L}{\partial W[u,v,c,o]} = \sum_{i,j} \frac{\partial L}{\partial Y[i,j,o]} X[si+u-p_0,\,sj+v-p_0,\,c]
+\end{gather*}
+
+This sharing is a reason CNNs can learn useful detectors without independently learning the same feature at every location. A stride-1 convolution is translation equivariant away from boundary effects. If a pattern shifts, its response map shifts with it. Striding, padding, and pooling qualify that property. A one-pixel shift can change which features fall inside a pooled window. LeCun et al. (1998, \S{}II) used local receptive fields, shared weights, and subsampling in document recognition. Krizhevsky et al. (2012, \S{}\S{}3--4) showed how a much larger CNN with nonlinearities and regularization could learn from ImageNet. Those results concern complete systems, including their data and training procedures.
+
+\subsection{How local filters build larger features}
+
+An activation adds nonlinearity. The rectified linear unit, or ReLU, passes a positive input through and maps a negative input to zero. Its derivative is 1 on the positive side and 0 on the negative side. A stack of convolutions with no nonlinear operations could be collapsed into one affine mapping. With activations between them, later layers can learn to respond to combinations of earlier patterns, such as a specific arrangement of edges and textures.
+
+\[
+\operatorname{ReLU}(a)=\max(0,a).
+\]
+
+Figure~\ref{fig:cnn-squares} follows the square grids through a CNN. Each
+filter produces a map of responses at different locations. A stack of
+maps represents several patterns at once, such as edges of different
+orientations. Pooling makes the spatial grid coarser, so a later filter
+can combine responses that came from a wider area of the original image.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  flow/.style={-{Latex[length=1.8mm]},semithick,draw=black!65},
+  labeltext/.style={align=center,font=\small,text width=2.3cm}]
+% The input is a schematic image and each stack represents feature channels.
+\begin{scope}[shift={(0,0)}]
+  \filldraw[fill=black!4,draw=black!55] (-.69,-.69) rectangle (.69,.69);
+  \filldraw[fill=orange!28,draw=black!65,rounded corners=1pt]
+    (-.46,-.16)--(-.45,.48)--(-.15,.24)--(.15,.24)--(.45,.48)
+    --(.46,-.16) .. controls (.38,-.54) and (-.38,-.54) .. cycle;
+  \fill (-.19,-.08) circle (.035);
+  \fill (.19,-.08) circle (.035);
+  \draw[black!70] (-.06,-.24)--(0,-.28)--(.06,-.24);
+  \node[labeltext] at (0,-1.21) {Image};
+\end{scope}
+\foreach \xpos/\half/\gridstep/\heading in
+  {2.65/.61/.305/Convolution + ReLU,5.30/.48/.48/Local max pooling,7.95/.48/.48/Later CNN layers}{
+  \begin{scope}[shift={(\xpos,0)}]
+    \foreach \dx/\shade/\hx/\hy in {.27/7/1/0,.18/11/0/1,.09/17/1/1,0/26/0/0}{
+      \begin{scope}[shift={(\dx,\dx)}]
+        \filldraw[fill=linkblue!\shade,draw=black!55]
+          (-\half,-\half) rectangle (\half,\half);
+        \fill[linkblue!55] ({-\half+\hx*\half},{\half-\gridstep-\hy*\half})
+          rectangle ++(\gridstep,\gridstep);
+        \draw[black!45,step=\gridstep cm] (-\half,-\half) grid (\half,\half);
+      \end{scope}
+    }
+    \node[labeltext] at (0,-1.21) {\heading};
+  \end{scope}
+}
+\foreach \ypos/\shade in {.42/12,.14/24,-.14/38,-.42/55}{
+  \filldraw[fill=linkblue!\shade,draw=black!52] (10.43,\ypos) rectangle ++(.34,.28);
+}
+\node[labeltext] at (10.6,-1.21) {Global average\\pooling};
+\node[draw=black!40,rounded corners=2pt,fill=black!4,align=center,
+      font=\small,inner sep=4pt] at (13.15,.08) {Cat\\Non-cat};
+\node[labeltext] at (13.15,-1.21) {Class scores};
+\foreach \leftx/\rightx in {.79/1.93,3.56/4.70,6.13/7.35,8.77/10.28,10.90/12.33}{
+  \draw[flow] (\leftx,.08)--(\rightx,.08);
+}
+\end{tikzpicture}
+\caption{A schematic CNN. Convolution and ReLU build a stack of spatial
+feature maps. Local pooling shrinks each map while keeping its channel.
+Later layers combine the features. Global average pooling gives one
+number per final channel, and the classifier uses those numbers to score
+cat and non-cat.}
+\label{fig:cnn-squares}
+\end{figure}
+
+Local pooling summarizes small neighborhoods in a feature map. Imagine
+that one channel responds to an ear-like edge. Each cell records the
+strength of that response at a location. Max pooling asks how strong the
+largest response was in a small region. For the example in
+Figure~\ref{fig:max-pooling}, put a \(2\times2\) window over the top-left
+corner. The four responses are 0, 1, 4, and 2, so write 4 in the top-left
+cell of the output. Then move the window two cells to the right and
+repeat. The two-cell step is called a \emph{stride} of 2. With this window
+size and stride, the windows do not overlap.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.65cm,y=.61cm,font=\small,
+  flow/.style={-{Latex[length=2mm]},semithick,draw=black!65}]
+\node[font=\small\bfseries] at (2,4.55) {One input feature map};
+\fill[linkblue!13] (0,2) rectangle (2,4);
+\fill[orange!20] (2,2) rectangle (4,4);
+\fill[teal!17] (0,0) rectangle (2,2);
+\fill[violet!15] (2,0) rectangle (4,2);
+\draw[black!44] (0,0) grid (4,4);
+\draw[black!70,thick] (0,0) rectangle (4,4) (2,0)--(2,4) (0,2)--(4,2);
+\foreach \xx/\yy/\value in
+  {.5/3.5/0,1.5/3.5/1,2.5/3.5/2,3.5/3.5/1,
+   1.5/2.5/2,3.5/2.5/3,.5/1.5/1,1.5/1.5/0,
+   2.5/1.5/5,3.5/1.5/2,1.5/.5/2,3.5/.5/4}{
+  \node at (\xx,\yy) {\value};
+}
+\foreach \xx/\yy/\value in {.5/2.5/4,2.5/2.5/7,.5/.5/3,2.5/.5/8}{
+  \node[draw=black!65,circle,inner sep=1pt,minimum size=3.9mm,
+        font=\small\bfseries] at (\xx,\yy) {\value};
+}
+\draw[flow] (4.45,2) -- (10.05,2)
+  node[midway,above=2pt] {Keep each maximum};
+\node[font=\small\bfseries] at (11.5,3.55) {Pooled map};
+\fill[linkblue!13] (10.5,2) rectangle (11.5,3);
+\fill[orange!20] (11.5,2) rectangle (12.5,3);
+\fill[teal!17] (10.5,1) rectangle (11.5,2);
+\fill[violet!15] (11.5,1) rectangle (12.5,2);
+\foreach \xx/\yy/\value in {11/2.5/4,12/2.5/7,11/1.5/3,12/1.5/8}{
+  \node[font=\small\bfseries] at (\xx,\yy) {\value};
+}
+\draw[black!70] (10.5,1) rectangle (12.5,3) (11.5,1)--(11.5,3) (10.5,2)--(12.5,2);
+\end{tikzpicture}
+\caption{A toy example of max pooling. Each outlined region on the left
+contributes its circled maximum to the corresponding cell on the right.
+The four-by-four grid becomes a two-by-two grid.}
+\label{fig:max-pooling}
+\end{figure}
+
+For a feature tensor \(A\), the equation below gives the value at output
+row \(i\), column \(j\), and channel \(c\). With indices starting at zero,
+\((2i,2j)\) is the top-left cell of the window and \(u,v\) choose its four
+positions.
+\[
+ M[i,j,c] = \max_{u,v\in\{0,1\}} A[2i+u,\,2j+v,\,c].
+\]
+The same operation runs independently on each channel. For a square
+\(m\times m\times F\) input with even \(m\), the result has shape
+\((m/2)\times(m/2)\times F\). If the largest response moves within the same
+window, the pooled value stays the same as long as the maximum stays the
+same. A move across a window boundary can change which output cell
+records it. The model keeps the strongest response in each region and
+loses its exact position inside that region. Average pooling uses the
+mean of the window instead. In the top-left window of the example, it
+would give \((0+1+4+2)/4=1.75\), which reflects all four responses.
+
+The receptive field is the input region that can affect a given feature. Let r be its width in input pixels and j the distance, in input pixels, between adjacent features on the current grid. Start with \(r_0=j_0=1\). For a convolution or pooling layer \(\ell\) with kernel width \(k_\ell\) and stride \(s_\ell\), and unit dilation, the recurrence is
+
+\begin{gather*}
+r_\ell=r_{\ell-1}+(k_\ell-1)j_{\ell-1}, \qquad j_\ell=s_\ell j_{\ell-1}
+\end{gather*}
+
+Two \(3\times 3\) stride-1 convolutions have a \(5\times 5\) theoretical receptive field. A \(3\times 3\) convolution followed by \(2\times 2\) stride-2 pooling gives \(r=4\) and \(j=2\). A subsequent \(3\times 3\) convolution then gives \(r=8\). The field describes possible dependencies. Learned weights can place much more emphasis on some pixels than on others (Luo et al., 2016). As the field grows, a CNN can build features that depend on several neighboring parts. It can use a texture, combine it with a nearby contour, and build larger features from those combinations.
+
+Global average pooling takes the mean of the \emph{entire} final feature
+map for each channel. For example, if a map's four cells are 2, 0, 0, and
+6, its contribution to the feature vector is \((2+0+0+6)/4=2\). Repeat
+for every channel to turn the final stack of grids into one vector. For a
+map \(A\) with spatial dimensions \(H'\times W'\), the classifier receives
+
+\begin{gather*}
+h[c] = \frac{1}{H'W'}\sum_{i,j} A[i,j,c].
+\end{gather*}
+
+A feature that responds to an ear-like contour, for instance, can contribute to the image score wherever the activation appears. Earlier layers can learn arrangement-sensitive features before this final averaging. The pooling step also discards the exact location of each response and can dilute evidence that occurs in very few positions.
+
+\subsection{Residual blocks, inverted bottlenecks, and channel gates}
+
+A residual block learns an update \(F(x)\) to a tensor x. When input and output shapes match, the block can add x directly to \(F(x)\). In the formula below, J is the matrix of partial derivatives with respect to x and I is the identity matrix. If dimensions change, a projection can map the shortcut to the required shape.
+
+\begin{gather*}
+y=x+F(x), \qquad J(y)=I+J(F)
+\end{gather*}
+
+This is the derivative at the addition. In the original ResNet block, a ReLU follows that sum (He et al., 2016, Fig. 2). The identity term gives an input feature and its gradient a direct route through the addition even when the learned branch is small. It also gives the block a simple starting point for learning a refinement. He et al. (2016, \S{}4.1 and Table 2) compared plain and residual networks. At 34 layers, identity shortcuts reduced ImageNet validation top-1 error from 28.54\% to 25.03\% under ten-crop evaluation. The improvement was much smaller at 18 layers. Figure 4 also shows lower training error for the 34-layer residual network than for its plain counterpart. That training-error comparison supports the claim that the shortcuts helped optimize the deeper network.
+
+Many CNNs also normalize intermediate features during training. In convolutional batch normalization, each channel's mean \(\mu\) and variance v are calculated across the batch and spatial positions. Learned per-channel parameters \(\gamma\) and \(\beta\) allow the layer to choose a new scale and offset. At inference, the layer uses running estimates of the statistics from training (Ioffe and Szegedy, 2015, \S{}\S{}3.1--3.2). Keeping activation scales under control changes the optimization problem and lets larger learning rates work in the settings the authors studied.
+
+\begin{gather*}
+\operatorname{BN}(a)=\gamma\frac{a-\mu}{\sqrt{v+\varepsilon}}+\beta
+\end{gather*}
+
+An inverted bottleneck separates spatial filtering from channel mixing. First, a \(1\times 1\) convolution expands C channels to E channels, mixing values at each spatial position. A \(K\times K\) depthwise convolution then applies a different spatial kernel to each of the E channels. Finally a \(1\times 1\) convolution projects back to \(C'\) channels. In the MobileNetV2 design the projection is linear, and eligible identity shortcuts connect the narrow endpoints (Sandler et al., 2018, \S{}\S{}3 and 6.4). A linear projection avoids clipping the already compressed representation with a final activation. Nonlinearities in the expanded representation still let the block learn nonlinear features.
+
+\begin{gather*}
+\text{Weights in the three kernels} = CE + K^2E + EC'
+\end{gather*}
+
+For \(C=C'=32,\ E=96,\ \text{and }K=3\), the three kernels use 7,008 weights, excluding biases and normalization. The depthwise middle step uses 864 weights. A dense \(3\times 3\) middle layer with 96 input and 96 output channels would instead use 82,944, because it would learn a different spatial filter for every pair of input and output channels. This comparison isolates why the depthwise operation is cheaper. The pointwise layers supply the channel interactions it omits.
+
+Squeeze-and-excitation gives a convolutional block input-dependent channel weights. First it averages each channel of its feature map over the whole image, giving a vector m. Two learned linear maps, an intermediate activation \(\phi\), and a sigmoid \(\sigma\) then produce one gate \(g[c]\) per channel. Biases are omitted in this display. The same gate rescales every position within the corresponding channel.
+
+\begin{gather*}
+m[c]=\frac{1}{H'W'}\sum_{i,j} A[i,j,c]\\
+g=\sigma\bigl(W_2\phi(W_1m)\bigr), \qquad B[i,j,c]=g[c]A[i,j,c]
+\end{gather*}
+
+The sigmoid gives gates between 0 and 1. A channel can be suppressed more or less strongly depending on the image-wide statistics of other channels. For example, evidence spread across several channels can change how much weight the block gives a particular texture channel. Hu et al. (2018, \S{}3 and Table 2) found that adding these gates to their retrained ResNet-50 reduced single-crop ImageNet top-1 error from 24.80\% to 23.29\%, with a small increase in reported FLOPs. The result supports the usefulness of channel reweighting in that setting. The same gate applies across the spatial grid, so it differs from attention between individual patches.
+
+Tan and Le (2019, \S{}\S{}3--4) used an accuracy-and-computation search to choose EfficientNet-B0, which combines mobile inverted bottlenecks and squeeze-and-excitation. They then generated a family of larger models by scaling depth, width, and resolution together. If those three multipliers are d, w, and r, the cost of a typical dense convolutional stack scales approximately as \(d\times w^2\times r^2\). Width affects both input and output channels, while resolution affects both spatial dimensions. The authors express the three multipliers as \(\alpha^\varphi\), \(\beta^\varphi\), and \(\gamma^\varphi\) and constrain \(\alpha\beta^2\gamma^2\) to be approximately 2, so each unit increase in \(\varphi\) roughly doubles the budget in the approximation. B0 is the searched starting design. Its building blocks explain its operation, while the scaling rule describes how the family is enlarged.
+
+\subsection{Vision Transformers: converting pixels to tokens}
+
+Dosovitskiy et al. (2021, \S{}3.1) adapt the Transformer of Vaswani et al. (2017) to images. They divide the image into nonoverlapping \(P\times P\) squares. For H and W divisible by P, this gives \(N=(H/P)(W/P)\) patches. Flattening each patch creates a row vector \(x_i\) with \(3P^2\) entries. A learned matrix E of shape \(3P^2\times D\) maps this vector to a token of width D. The same projection is used on every patch. A learned positional vector \(e_i\) is added to tell the model where that patch came from.
+
+\begin{gather*}
+t_i=x_iE+e_i\\
+N=(H/P)(W/P), \qquad \text{length with a class token}=N+1
+\end{gather*}
+
+A square \(n\times n\) image with \(P\times P\) patches gives \(N=(n/P)^2\) image tokens. Each patch starts with \(3P^2\) pixel values for RGB. A ViT with a class token therefore processes a sequence of \(N+1\) vectors. The class token is a learned vector inserted before the image tokens. It has no corresponding input patch. After several encoder blocks, its updated representation goes to the classifier.
+
+The patch projection is mathematically equivalent to a convolution with kernel size and stride both equal to P, no padding, and D output channels. It gives ViT shared weights at the input, but each token initially combines a separate block of pixels. A stack of \(3\times 3\) convolutions instead combines many overlapping neighborhoods. A large patch may combine a small object with a great deal of background in a single token. Smaller patches give the model a finer grid on which to compare regions and increase the number of tokens. Whether that change helps depends on the information in the image, the projection, and the computational budget.
+
+Self-attention without position information is permutation equivariant across the sequence. Reordering the input tokens reorders the output tokens in the same way. If the class token stays fixed, its result stays the same when the image tokens are reordered. Positional vectors tie patch content to the image grid, so two otherwise identical patches can be treated differently at different locations. The token can still encode spatial structure within its own patch through the patch projection.
+
+\subsection{How self-attention moves information}
+
+Stack the T tokens, including the class token, as the rows of a matrix Z of shape \(T\times D\). One attention head makes three learned projections. Queries Q describe what information each token is looking for. Keys K determine how compatible other tokens are with a query. Values V carry the information that can be combined. For head width d, each projection matrix below is \(D\times d\) and each projected matrix is \(T\times d\). This display omits biases.
+
+\begin{gather*}
+Q=ZW_Q, \qquad K=ZW_K, \qquad V=ZW_V\\
+S=\frac{QK^\top}{\sqrt{d}}, \qquad A=\operatorname{softmax}_{\mathrm{row}}(S), \qquad O=AV
+\end{gather*}
+
+S and A have shape \(T\times T\). Entry \(S[i,j]\) is the dot product of query i and key j divided by \(\sqrt{d}\). The dot product multiplies corresponding coordinates and sums their products. In a toy head of width \(d=2\), a query \((1,2)\) and key \((3,-1)\) give \(1\cdot3+2\cdot(-1)=1\), hence a scaled score \(1/\sqrt{2}\). The projection matrices are learned, so a high compatibility score can relate different visual features. For example, a query from a patch containing a possible ear could learn to give a high score to a key from a patch containing a nearby face contour.
+
+\begin{gather*}
+A[i,j]=\frac{\exp(S[i,j])}{\sum_k \exp(S[i,k])}\\
+O[i,:]=\sum_j A[i,j] V[j,:]
+\end{gather*}
+
+The softmax makes each row a set of nonnegative weights that sums to one. Each output vector is a weighted mixture of value vectors, with a different mixture for each querying token. For a query with only two keys and scaled scores \(\ln(3)\) and 0, the weights are 3/4 and 1/4. If the respective value vectors are (2, 0) and (0, 4), the head returns (1.5, 1). Changing the patch content can change the queries, keys, and values, so the effective mixing weights depend on the photograph. The learned projection matrices are shared across images.
+
+Vaswani et al. (2017, \S{}3.2.1) scale by \(\sqrt{d}\) to control the typical size of dot products. If each coordinate of a query and key is independent with mean zero and variance one, the sum of d coordinate products has variance d. Dividing by \(\sqrt{d}\) gives variance one under those assumptions. Without the scaling, large score differences can make the softmax saturate. For one row, \(\frac{\partial A[i,j]}{\partial S[i,k]}=A[i,j](\delta[j,k]-A[i,k])\), where \(\delta[j,k]\) is 1 when j = k and 0 otherwise. A nearly one-hot row has small derivatives, which can make those attention weights harder to adjust.
+
+Every token can exchange information with every other token in one layer. That gives the architecture a short path between distant regions. It can also learn to put most weight on nearby patches. Raghu et al. (2021, \S{}\S{}4--5) measured the distances covered by attention heads and found both early long-range aggregation and local heads in the ViTs they studied. Access to the full image is a mathematical property of full attention. Which distances the network uses is an empirical question. An attention weight measures one part of one layer's computation. Values, output projections, residual additions, and later layers also determine the class score.
+
+\subsubsection{An attention head with every matrix written out}
+
+For a worked calculation, take three rows of width two as the input to one attention head. Row 1 plays the role of the class token, while rows 2 and 3 stand for two image tokens. Choose the following matrices for illustration:
+\[
+ Z=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix},\qquad
+ W_Q=\sqrt{2}I,\qquad W_K=\begin{bmatrix}0&0\\1&0\end{bmatrix},
+ \qquad W_V=I.
+\]
+Then \(Q=\sqrt{2}Z\), the rows of \(K\) are \((0,0),(1,0),(1,0)\), and \(V=Z\). The query for row 1 is \((\sqrt{2},0)\). Its dot products with the three keys, divided by \(\sqrt{2}\), give scores \((0,1,1)\). The head calculates all the rows at once:
+\[
+ S=\frac{QK^\top}{\sqrt{2}}
+ =\begin{bmatrix}0&1&1\\0&0&0\\0&1&1\end{bmatrix},
+ \qquad
+ A_{1,:}=\frac{(1,e,e)}{1+2e}.
+\]
+The entry \(A_{1,2}\), for example, is the weight row 1 gives to value row 2. The response at the class-token row is
+\[
+ O_{1,:}=\frac{1(1,0)+e(0,1)+e(1,1)}{1+2e}
+       =\left(\frac{1+e}{1+2e},\frac{2e}{1+2e}\right)
+       \approx(0.58,0.84).
+\]
+The head started with \((1,0)\) at row 1 and returned a vector with a large second coordinate because it collected information from the other rows. In a full encoder block, the head's output passes through the head concatenation and output projection before the residual addition. The final class-token row emerges only after the remaining encoder blocks.
+
+This calculation also explains the shape of the attention matrix. Its rows index the source of a query, and its columns index available keys and values. With \(197\) tokens, \(A\) is \(197\times197\) for each head, even though an individual token has width \(128\), \(192\), or \(256\), depending on the model. The product \(AV\) turns each row of \(197\) weights into one new vector of head width. The weight matrix is recomputed for the next image from its tokens. The projection matrices \(W_Q,W_K,W_V\) retain their learned values.
+
+\subsection{Multihead attention, normalization, and encoder blocks}
+
+A ViT runs several attention heads in parallel with separate learned projection matrices. With M heads of width \(d=D/M\), their outputs concatenate to a \(T\times D\) matrix. A learned \(D\times D\) output projection \(W_O\) then mixes the heads. Multiple heads give the model separate sets of attention weights, so a token can combine different information in parallel. The heads can also learn redundant patterns.
+
+\begin{gather*}
+\operatorname{MHSA}(Z)=\operatorname{concat}(O[1],\ldots,O[M])W_O
+\end{gather*}
+
+The original ViT uses a pre-normalized encoder (Dosovitskiy et al., 2021, \S{}3.1). Each block first normalizes the features of each token, applies multihead self-attention, and adds the update to the input. It then normalizes again, applies a feedforward network to each token separately, and adds that update. The same feedforward network is reused at every token position. The attention branch combines information across tokens. The feedforward branch transforms the features within each token.
+
+\begin{gather*}
+U=Z+\operatorname{MHSA}(\operatorname{LN}(Z))\\
+Z'=U+\operatorname{MLP}(\operatorname{LN}(U))\\
+\operatorname{MLP}(x)=\operatorname{GELU}(xW_1+b_1)W_2+b_2
+\end{gather*}
+
+Layer normalization (Ba et al., 2016, \S{}3) computes a mean \(\mu\) and variance v across the D features of one token x. Each normalized feature is then scaled and shifted by learned parameters \(\gamma[c]\) and \(\beta[c]\). A small positive \(\varepsilon\) keeps the denominator from vanishing. Since the operation uses the features of a single token, its output for that token does not depend on which other images share the training batch.
+
+\begin{gather*}
+\mu=\frac{1}{D}\sum_c x[c], \qquad v=\frac{1}{D}\sum_c (x[c]-\mu)^2\\
+\operatorname{LN}(x)[c]=\gamma[c]\frac{x[c]-\mu}{\sqrt{v+\varepsilon}}+\beta[c]
+\end{gather*}
+
+The Gaussian error linear unit (GELU) is a smooth activation (Hendrycks and Gimpel, 2016) given by \(\operatorname{GELU}(a)=a\Phi(a)\), where \(\Phi\) is the cumulative distribution function of a standard normal variable. It attenuates many negative inputs smoothly and approaches the identity on large positive inputs. The feedforward network typically expands the feature width from D to \(D'\) and projects back. Its weight matrices \(W_1\) and \(W_2\) have shapes \(D\times D'\) and \(D'\times D\). Its nonlinear transformation can turn a mixture of several patch features into a new feature for later blocks to use. The residual paths preserve the running representation while these updates are learned. After the final block, the original ViT normalizes the class token and uses it as the image representation. The fine-tuning head is linear, as in the example above. The pretraining head uses a one-hidden-layer MLP (Dosovitskiy et al., 2021, \S{}3.1).
+
+\subsection{The nine classifiers used in the comparison}
+\label{sec:study-architectures}
+
+The current comparison has nine model configurations. The input is a \(224\times224\times3\) RGB tensor, and each model produces two logits in the order non-cat, cat. The following dimensions describe one image. The stored code uses a batch axis and places channels first for convolutions. For example, a tensor written below as \(28\times28\times128\) is stored for \(B\) images as \(B\times128\times28\times28\). The rearrangement changes how the entries are indexed. Throughout this section, a parameter count means the number of trainable scalar entries, including biases and learned normalization parameters. The model definitions and the study protocol record the exact configurations (Nguyen, 2026a).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}l l l r@{}}
+\hline
+Model & Tensor immediately before readout & Head weights & Parameters\\
+\hline
+CNN-32 & \(28\times28\times128\) & \(2\times128\) & 93,730\\
+CNN-64 & \(28\times28\times256\) & \(2\times256\) & 371,778\\
+CNN-128 & \(28\times28\times512\) & \(2\times512\) & 1,480,834\\
+Half-width ResNet-18 & \(7\times7\times256\) & \(2\times256\) & 2,799,394\\
+EfficientNet-B0 & \(7\times7\times1280\) & \(2\times1280\) & 4,010,110\\
+ViT-128 & \(197\times128\) & \(2\times128\) & 917,378\\
+ViT-256 & \(197\times256\) & \(2\times256\) & 3,407,618\\
+Conv-stem ViT-128 & \(197\times128\) & \(2\times128\) & 916,626\\
+DeiT-Tiny & \(197\times192\) & \(2\times192\) & 5,524,802\\
+\hline
+\end{tabular}
+\caption{Model shapes at the common input size. The CNN readout averages the spatial positions in each channel. The transformer readout uses the final class-token row and its normalization. Each classifier has a vector of two biases. Counts include the binary head.}
+\label{tab:study-architectures}
+\end{table}
+
+\subsubsection{CNN-32, CNN-64, and CNN-128}
+The three small CNNs use the same sequence of operations, with different numbers of filters. Let \(w\) be the first stage's width, which is 32, 64, or 128. Each stage applies a bias-free \(3\times3\) convolution with stride 1 and padding 1, then batch normalization, ReLU, and \(2\times2\) max pooling with stride 2.
+\[
+\begin{aligned}
+224\times224\times3
+&\longrightarrow112\times112\times w\\
+&\longrightarrow56\times56\times (2w)\\
+&\longrightarrow28\times28\times (4w)\\
+&\longrightarrow4w\ \text{averages}
+\longrightarrow 2\ \text{logits}.
+\end{aligned}
+\]
+Each arrow between image-shaped tensors includes pooling. For example, CNN-32 first produces \(224\times224\times32\) convolution responses. A \(2\times2\) maximum in each of those 32 maps gives \(112\times112\times32\). Its second convolution computes 64 new maps. At one position it reads a \(3\times3\times32\) patch, and its 64 flattened filters form a \(64\times288\) matrix. The same matrix is used at every position. The third convolution similarly changes 64 input channels into 128. The final average in each channel adds \(28^2=784\) values and divides by 784. The classifier applies dropout with probability 0.1 during training before the final linear layer. Dropout is the identity during evaluation, so an image's prediction uses all of its pooled features (Nguyen, 2026a).
+
+The three convolution banks have \(9(3w+2w^2+8w^2)\) weights. Batch normalization adds two trainable numbers per output channel, giving \(2(w+2w+4w)=14w\). The head adds \(2(4w)+2\). Therefore
+\[
+\#\text{parameters}=90w^2+49w+2.
+\]
+Substituting \(w=32,64,128\) gives the first three counts in Table~\ref{tab:study-architectures}. Doubling the width roughly quadruples the large terms because each later convolution has both twice as many input channels and twice as many output channels. All three models keep the same spatial grids.
+
+\subsubsection{Half-width ResNet-18}
+The ResNet comparison follows the two-convolution basic block of He et al. (2016, Fig.~2 and Table~1) with stage widths \(32,64,128,256\). A \(7\times7\) convolution with stride 2 and padding 3 first maps the image to \(112\times112\times32\). Batch normalization and ReLU precede a \(3\times3\) max pool with stride 2 and padding 1, giving \(56\times56\times32\). Four stages have two residual blocks each. The first block of each of the last three stages uses stride 2 in its first spatial convolution and doubles the channel count.
+\[
+56^2\times32 \longrightarrow 28^2\times64
+\longrightarrow 14^2\times128 \longrightarrow 7^2\times256.
+\]
+Here \(56^2\times32\) abbreviates \(56\times56\times32\). Each stage's second block preserves its shape. The basic block can be written as follows, with \(C_1,C_2\) denoting the two spatial convolutions.
+\[
+F(x)=\operatorname{BN}_2\!\left(C_2\!\left(
+\operatorname{ReLU}(\operatorname{BN}_1(C_1(x)))\right)\right),
+\qquad y=\operatorname{ReLU}\!\bigl(F(x)+S(x)\bigr).
+\]
+\(S(x)=x\) when the shape stays the same. At the first transition, \(F(x)\) has shape \(28\times28\times64\) and \(x\) has shape \(56\times56\times32\). The shortcut uses a stride-2 \(1\times1\) convolution to read one 32-number vector at each sampled position, produces 64 numbers with a \(64\times32\) weight matrix, then applies batch normalization. Now both tensors have \(28\times28\times64\) entries in the same arrangement, so the block can add corresponding entries. Image-wide averaging of the final 256 maps gives a vector of 256 entries for the head (Nguyen, 2026a).
+
+\subsubsection{EfficientNet-B0}
+EfficientNet-B0 starts with a stride-2 \(3\times3\) convolution yielding \(112\times112\times32\), followed by batch normalization and SiLU. The main stages apply the mobile inverted bottleneck and channel gate described above. This implementation uses the smooth activation \(\operatorname{SiLU}(u)=u/(1+\exp(-u))\). For example, \(\operatorname{SiLU}(2)\approx1.76\) and \(\operatorname{SiLU}(-2)\approx-0.24\). The sigmoid multiplier is between zero and one and is larger for more positive inputs. The \(1\times1\) output projection uses batch normalization and no activation before any shortcut addition. An identity shortcut is used when the stride is 1 and the input and output channel counts match. During training, stochastic depth sometimes sets the residual update to zero for a sample. The identity route then still carries its input (Huang et al., 2016; Tan and Le, 2019; Nguyen, 2026a).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}c r c c c l@{}}
+\hline
+Stage & Blocks & Expansion & Spatial kernel & First stride & Output shape\\
+\hline
+1 & 1 & 1 & \(3\times3\) & 1 & \(112\times112\times16\)\\
+2 & 2 & 6 & \(3\times3\) & 2 & \(56\times56\times24\)\\
+3 & 2 & 6 & \(5\times5\) & 2 & \(28\times28\times40\)\\
+4 & 3 & 6 & \(3\times3\) & 2 & \(14\times14\times80\)\\
+5 & 3 & 6 & \(5\times5\) & 1 & \(14\times14\times112\)\\
+6 & 4 & 6 & \(5\times5\) & 2 & \(7\times7\times192\)\\
+7 & 1 & 6 & \(3\times3\) & 1 & \(7\times7\times320\)\\
+\hline
+\end{tabular}
+\caption{EfficientNet-B0 bottleneck stages. After the first block in a stage, any remaining blocks use stride 1 and keep that stage's output width.}
+\label{tab:efficientnet-stages}
+\end{table}
+
+For the first block of stage 2, \(C=16\), the expansion is \(E=6C=96\), and \(C'=24\). A \(1\times1\) convolution expands each 16-value input vector to 96 values. The stride-2 depthwise convolution uses 96 different \(3\times3\) filters. Each filter reads nine values from its own map, giving \(56\times56\times96\). Squeeze-and-excitation averages those 96 maps into 96 numbers, feeds them through a hidden layer of width \(\lfloor C/4\rfloor=4\), and returns 96 sigmoid gates. Each gate multiplies its whole \(56\times56\) map. For example, multiplying a channel by 0.3 leaves 30\% of each response in that channel. The \(1\times1\) projection then makes 24 maps. Because this block changes the grid and width, its output is the projected tensor. The final stage's \(7\times7\times320\) tensor goes through a pointwise convolution to \(7\times7\times1280\), batch normalization and SiLU, global averaging, dropout of 0.2 during training, and the binary head. The study uses the TorchVision B0 architecture initialized without pretrained weights and equips it with a two-class classifier (Tan and Le, 2019, Table~1; Nguyen, 2026a).
+
+\subsubsection{ViT-128 and ViT-256}
+For both custom patch transformers, \(224/16=14\). There are \(14^2=196\) nonoverlapping patches and the class token makes \(T=197\). A single patch has \(16^2\cdot3=768\) pixel values. For ViT-128, applying \(E\) and adding its bias gives
+\[
+\underbrace{X_{\mathrm{patch}}}_{196\times768}
+\underbrace{E}_{768\times128}
++\mathbf{1}_{196}a^\top
+\quad\longrightarrow\quad
+196\times128\quad\longrightarrow\quad197\times128
+\]
+after inserting the class token and adding a separate position vector to each row. A convolution with size 16 and stride 16 implements this same projection for all patches. It covers the entire grid. The first row of the resulting token matrix is the learned class token, followed by all 196 image tokens. The historical \(128\times128\) configuration had \(8^2+1=65\) tokens. The same patch width on the \(224\times224\) grid gives 197, and the learned position table grows with it (Dosovitskiy et al., 2021; Nguyen, 2026a).
+
+Both models use four pre-normalized attention and feedforward blocks. ViT-128 has four heads, giving \(d=128/4=32\) coordinates per head. Its feedforward path sends \(128\to512\to128\) for every token. ViT-256 has eight heads of \(256/8=32\) coordinates each and a \(256\to1024\to256\) feedforward path. Each head compares all 197 queries to all 197 keys, giving \(197^2=38{,}809\) scores per image. Separate layers use their own learned weights. The custom models use dropout of 0.1 in the encoder and token embedding path during training. At the readout, the final layer normalization converts the updated class-token row to the feature vector \(h\), which goes to the two-logit head (Nguyen, 2026a).
+
+For these encoder blocks, the query, key, and value projections together have \(3D^2+3D\) parameters, and the output projection has \(D^2+D\). The two feedforward linear layers have \(8D^2+5D\), including biases. Two layer normalizations add \(4D\). So the total per block is \(12D^2+13D\). The two patch models also have \(769D\) patch parameters, \(197D\) position parameters, \(D\) class-token entries, \(2D\) in the final normalization, and \(2D+2\) in the classifier. Thus at 224 pixels,
+\[
+\#\text{parameters}=4(12D^2+13D)+971D+2.
+\]
+The term that grows fastest as \(D\) increases is quadratic. Changing the head count changes the number of attention matrices, while the combined projection width stays \(D\).
+
+\subsubsection{Convolutional-stem ViT-128}
+This model has the same encoder and classifier designs as ViT-128, with weights trained independently from scratch. Four bias-free \(3\times3\) convolutions with stride 2, padding 1, batch normalization, and ReLU replace the single patch projection. They give
+\[
+224^2\times3\ \longrightarrow\ 112^2\times16\
+\longrightarrow\ 56^2\times32\
+\longrightarrow\ 28^2\times64\
+\longrightarrow\ 14^2\times128.
+\]
+Flatten the two spatial axes into 196 rows and add the class token as before. To see what one row can depend on, keep track of the distance \(j\) between adjacent sites in original-image pixels and the side length \(r\) of the corresponding input window. Begin at \(j=r=1\). A \(3\times3\) stride-2 layer changes \(r\) to \(r+2j\) and \(j\) to \(2j\). Four applications give window sizes \(3,7,15,31\) and final spacing \(16\). At evaluation with fixed batch-normalization statistics, an interior token can therefore depend on a \(31\times31\) window, so neighboring tokens have overlapping input neighborhoods even though both ViT-128 versions use a \(14\times14\) token grid. These are geometric receptive fields, which describe possible input dependencies. The trained model can respond more strongly to some locations than others (Luo et al., 2016).
+
+The stem has \(9(3\cdot16+16\cdot32+32\cdot64+64\cdot128)=97{,}200\) kernel weights and \(2(16+32+64+128)=480\) normalization parameters. That is 752 fewer than the \(769\cdot128=98{,}432\) in the ordinary ViT-128 patch projection. Xiao et al. (2021, \S{}\S{}3--6) provide the published motivation for an overlapping convolutional stem. Their experiments vary the early image processing in a particular ImageNet recipe. The patch-based and convolutional-stem ViT-128 use the same four-block encoder design, so this comparison changes the stem without changing the encoder design (Nguyen, 2026a).
+
+\subsubsection{DeiT-Tiny}
+The study's DeiT-Tiny is the nondistilled \(224\)-pixel configuration. Its size-16 patch projection gives the same 196 spatial tokens. Its learned class token makes 197, and its token width is \(D=192\). Each of 12 encoder blocks has three attention heads with \(192/3=64\) coordinates per head and a feedforward path \(192\to768\to192\). After normalization the class token supplies 192 values to the two-class head. The study initializes it from scratch, uses stochastic depth in the encoder, and forms soft training targets from the binary labels through Mixup and label smoothing. Touvron et al. (2021, Table~1 and \S{}\S{}3--4) also describe a teacher-distillation variant with a separate distillation token and supervision from a teacher model. Here the sequence has one summary token, and the supervised experiment uses the dataset targets. DeiT is the name of the architecture and training lineage. The exact study recipe is recorded separately in the protocol (Nguyen, 2026a, 2026c).
+
+\subsection{What the architectures make easy to learn}
+
+A CNN can express the same local feature at different positions with one set of weights. It builds larger spatial dependencies by stacking layers and reducing the resolution of the intermediate maps. For a dense convolution, the number of multiplications is proportional to \(H'\times W'\times K^2\times C\times C'\), where C and \(C'\) are the input and output channel counts. At fixed kernel and channel widths this cost grows with the number of output positions. A ViT shares its patch projection and its per-token transformations, then lets input-dependent attention connect any pair of positions. For a standard full-attention block, the query, key, value, and output projections cost on the order of \(TD^2\), while the two attention matrix products cost on the order of \(T^2D\). An implementation that explicitly stores the attention matrix uses \(T^2\) entries per head.
+
+At fixed image size, halving the patch width changes the sequence length from \(N+1\) to \(4N+1\). The number of pairwise scores per head grows by \(((4N+1)/(N+1))^2\), approaching sixteen times as many as the number of patches grows. The encoder's per-token projections and feedforward layers grow roughly in cost in proportion to token count at fixed widths. Smaller patches thus make a finer spatial grid available at a higher cost, while larger patches reduce cost by representing more pixels in each token.
+
+The local structure built into CNNs gives them a different starting assumption about images. A CNN's shared local kernels already encode the assumption that nearby pixels often form useful patterns and that the same pattern can appear in different places. A ViT also shares weights, but its attention can learn a wider range of spatial interaction patterns. It can combine distant evidence directly, while learning from data which relationships are useful. A convolutional stem can give a transformer overlapping local features before attention begins. Xiao et al. (2021, \S{}\S{}3--6) found that this change improved optimization stability and ImageNet accuracy in their comparisons. In their compute-matched design, they added the stem and removed an encoder block. The measured difference is the combined effect of that substitution.
+
+Training conditions help explain why published rankings differ. In the original ViT study, the relative performance of ViTs and convolutional baselines changed with upstream dataset scale and compute (Dosovitskiy et al., 2021, \S{}\S{}4.3--4.4). Touvron et al. (2021, \S{}\S{}4--6) trained DeiT on ImageNet-1k alone using a long, carefully regularized recipe and evaluated teacher distillation as a separate variant. Their DeiT-Tiny has 12 blocks, a token width of 192, and three attention heads (Table 1), so each head operates on 64-dimensional query, key, and value vectors. Steiner et al. (2022, \S{}\S{}4.1--4.4) found that suitable augmentation and regularization could partly compensate for a smaller pretraining dataset when combined with enough computation. Those gains depended on model size and schedule. Convolution reuses local evidence, and attention learns input-dependent interactions. Training choices determine how well either system uses those capacities. The stronger empirical claim that one family should win at a particular data size requires a comparison with specified models, recipes, and budgets.
+
+\subsection{From fitting the training set to predicting new images}
+\label{sec:generalization}
+
+The model's hypothesis class is the set of prediction functions it can express as its weights vary. The training algorithm picks one function from that set. If \(D\) is a training dataset and \(\widehat f_D\) is the fitted classifier, its risk is an expectation over a fresh labeled example,
+\[
+ R(\widehat f_D)=\mathbb E_{X,Y}
+       \bigl[\ell(\widehat f_D(X),Y)\bigr].
+\]
+Here \(D\) stays fixed while \(X,Y\) vary together. An expectation is an average weighted by how likely the outcomes are. Averaging the risk over \(D\) would mean fitting again on each possible training dataset and taking a second average across those fits. The empirical risk averages a chosen loss on the observed training data. The generalization gap is the difference between population and training risk, with held-out risk used to estimate the population quantity. A gap depends on the loss being measured. For example, classification error scores the chosen class, while cross-entropy also uses the confidence.
+
+A squared-loss example explains why a model's flexibility and its risk are separate questions. Hold an input \(x\) fixed and let \(m(x)=\mathbb E_D[\widehat f_D(x)]\) be the average numerical prediction over possible training sets. For a target mean \(f(x)\), write the error as \((\widehat f_D(x)-m(x))+(m(x)-f(x))\). Squaring and averaging gives
+\[
+ \mathbb E_D[(\widehat f_D(x)-f(x))^2]
+ =\underbrace{\mathbb E_D[(\widehat f_D(x)-m(x))^2]}_{\text{variance}}
+  +\underbrace{(m(x)-f(x))^2}_{\text{squared bias}} .
+\]
+The cross term averages to zero because \(\mathbb E_D[\widehat f_D(x)-m(x)]=0\). With independent mean-zero noise on a new outcome, its variance adds to the right side. The first term measures changes across training datasets. The second measures how far the average fit lies from the target mean. The familiar tradeoff as models grow more flexible describes a possible empirical pattern. This equality is the squared-loss identity in that setup (Hastie et al., 2009, \S{}7.3).
+
+Zhang et al. (2017, Fig.~1 and Table~1) trained the same small Inception architecture on CIFAR-10 with real labels or with fixed random labels. With weight decay and cropping off, both runs had 100\% training accuracy. Test accuracy was 85.75\% with real training labels and 9.78\% with random training labels, near the ten-class chance level. Every random assignment was held fixed across training epochs, so SGD could learn the individual pairing without finding a pattern that extends to unseen examples. The researchers also fitted inputs whose pixels had been shuffled or sampled from noise. Their weight-decay and cropping experiments show that regularization can improve test performance on real labels and can coexist with memorization under the tested settings.
+
+The paper explains one reason arbitrary fitting is mathematically possible. Choose distinct training inputs and project them to distinct coordinates \(t_1<\cdots<t_n\) on a line. Pick thresholds \(b_j\) so \(b_j\) falls just before \(t_j\) and, for \(j>1\), just after \(t_{j-1}\). Hidden unit \(j\) outputs \(A_{ij}=\max(0,t_i-b_j)\) at point \(i\). The resulting feature matrix has zeros above its diagonal and positive diagonal entries. For two points, take \(t=(1,3)\), \(b=(0,2)\), and targets \(y=(4,7)^\top\):
+\[
+ \begin{bmatrix}1&0\\3&1\end{bmatrix}
+ \begin{bmatrix}w_1\\w_2\end{bmatrix}
+ =\begin{bmatrix}4\\7\end{bmatrix}.
+\]
+The first equation fixes \(w_1=4\). The second gives \(w_2=7-3\cdot4=-5\). The zero allows the second weight to correct the second prediction without changing the first. By the same reasoning, each new row of a lower triangular system can be solved once the previous rows are fixed. The network can realize any target vector on the training points. This construction establishes that particular weights exist for a finite sample. The paper's Inception experiments establish that an optimizer can find fits in tested networks (Zhang et al., 2017, Theorem~1 and Appendix~C).
+
+Their linear example asks a further question about solution choice. If a feature matrix \(X\) has \(n\) independent rows and \(d>n\) columns, its output \(Xw\) can reach every \(n\)-number target vector. Any nonzero \(v\) with \(Xv=0\) can be added to a solution and leave all training predictions fixed. The prediction for a new row \(x^\top\) changes by \(x^\top v\). In a linear model trained from zero, each SGD update is a linear combination of the input rows. If training reaches an exact fit, the weight vector stays in the row span, orthogonal to every null-space vector \(v\). Adding any such \(v\) would increase the squared length by \(\|v\|^2\). Thus the optimizer chooses the minimum-length fit even without an explicit penalty. This is an example of \emph{implicit bias}. It describes solution selection in the stated linear setting. Which solution a deep network selects, and how those features behave on fresh images, remains the further question (Zhang et al., 2017, \S{}5).
+
+The published ViT, DeiT, and AugReg results give reasons that the training regime matters for this question. When reading a claim about data efficiency, ask how many images were used before evaluation, whether any weights were pretrained, what transformations and penalties were used, and what computation was available. A long scratch schedule measures learning from the named labeled examples under its recipe. A pretrained encoder brings in features learned from earlier examples. Head size, architecture size, and number of gradient updates also measure different things. A comparison can equalize data and training passes while comparing complete training pipelines with different compute and recipes (Dosovitskiy et al., 2021; Touvron et al., 2021; Steiner et al., 2022).
+
+\subsection{What the binary label and evaluation scores measure}
+
+A supervised model learns to predict the label it is given. ImageNet's classification task assigns a primary class to an image. An ImageNet binary conversion can use selected domestic-cat primary classes as positive and the other primary classes as negative. Under this rule, a photograph whose primary subject is a television receives a negative label even if a cat is visible beside it. Open Images provides a different kind of evidence through human-verified image-level positives and negatives for individual categories. Explicitly verifying a negative for a category and recording a different primary category are different annotation operations. The original Open Images work describes the annotation framework that motivates that distinction. The two tasks ask different questions of similar pixels (Russakovsky et al., 2015; Kuznetsova et al., 2020).
+
+If \(\mathrm{TP}\), \(\mathrm{FN}\), \(\mathrm{TN}\), and \(\mathrm{FP}\) are the counts of correct cat decisions, missed cats, correct non-cat decisions, and false cat decisions, then positive and negative recall and balanced accuracy are
+\[
+ r_+=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}},\qquad
+ r_-=\frac{\mathrm{TN}}{\mathrm{TN}+\mathrm{FP}},\qquad
+ \mathrm{BA}=\frac{r_++r_-}{2}.
+\]
+Balanced accuracy gives either class half of the score. Precision among predicted cats is \(\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})\). If the prevalence of positive labels is \(\pi\), the expected precision for the same conditional error rates is
+\[
+ \frac{\pi r_+}{\pi r_+ + (1-\pi)(1-r_-)}.
+\]
+For instance, at 1\% prevalence, with \(r_+=0.80\) and \(r_-=0.90\), balanced accuracy is 85\%. Out of 10,000 examples, the model identifies 80 of 100 positives and flags 990 of the 9,900 negatives. Only about 7.5\% of its cat predictions are correct. This is why performance at one class mixture, or by one aggregate metric, gives an incomplete picture of deployment at a different mixture (Brodersen et al., 2010).
+
+Model selection introduces another distinction. When a checkpoint or configuration is chosen for the highest measured validation accuracy, its score is the maximum of several noisy measurements. It can benefit from random upward fluctuations specific to that validation set. A fixed epoch estimates performance for a declared training duration. An independent test of a selected checkpoint estimates how that choice transfers to new examples. The choice of preprocessing, architecture, hyperparameters, and stopping time all belong to the selection procedure (Cawley and Talbot, 2010).
+
+\subsection{What a heatmap measures}
+
+The comparison uses three operations that assign numbers to image regions. Each defines those numbers differently. The common one is input occlusion. Let \(x^{(r)}\) be \(x\) with one \(16\times16\) region \(r\) replaced by zero in normalized coordinates. By the input normalization equation, zero corresponds to the channel reference mean. For all model families, the signed response is
+\[
+ \Delta_r=p_{\mathrm{cat}}(x)-p_{\mathrm{cat}}\bigl(x^{(r)}\bigr).
+\]
+A drop from 0.80 to 0.56 gives \(\Delta_r=0.24\). A negative value means replacing the tile increased the cat probability. At 224 pixels there are \(14^2=196\) possible nonoverlapping tiles. Occlusion directly changes the input and measures the change in output, conditional on the selected replacement and the surrounding pixels. A tile can change overlapping features in a CNN or a convolutional stem (Zeiler and Fergus, 2014; Nguyen, 2026b).
+
+For CNNs, Grad-CAM asks how the class score depends on a late feature map. With \(A_{ijc}\) the activation at location \(i,j\) in channel \(c\), the study uses \(m=z_{\mathrm{cat}}-z_{\mathrm{noncat}}\) as the score to differentiate. It averages the gradient across the \(H\times W\) grid to get \(\alpha_c\) and constructs a positive map:
+\[
+ \alpha_c=\frac{1}{HW}\sum_{i,j}\frac{\partial m}{\partial A_{ijc}},
+ \qquad
+ G_{ij}=\operatorname{ReLU}\left(\sum_c\alpha_c A_{ijc}\right).
+\]
+In these CNNs the tapped feature maps feed global average pooling and then a linear head in evaluation mode. Write \(d_c=W_{\mathrm{cat},c}-W_{\mathrm{noncat},c}\). Then
+\[
+ m=b_{\mathrm{cat}}-b_{\mathrm{noncat}}
+     +\frac1{HW}\sum_{i,j,c}d_c A_{ijc},
+ \qquad
+ \frac{\partial m}{\partial A_{ijc}}=\frac{d_c}{HW}.
+\]
+Before ReLU the map therefore contains each feature-grid cell's signed contribution to the margin beyond the bias. The ReLU keeps the positive part. The grid is coarser than the input image and each cell can summarize many input pixels (Selvaraju et al., 2017, \S{}3.1; Nguyen, 2026b).
+
+For the transformers, attention rollout tracks mixing across layers. Let \(A_{\ell h}\) be the token attention matrix in head \(h\) of layer \(\ell\). Average the heads, add the identity matrix to represent a residual route, and scale each row to sum to one:
+\[
+ \overline A_\ell=\frac1M\sum_h A_{\ell h},\qquad
+ B_\ell=\operatorname{rowNorm}(\overline A_\ell+I),\qquad
+ R_0=I,\quad R_\ell=B_\ell R_{\ell-1}.
+\]
+The product follows paths across layers. A large entry in the final class-token row means that, by this simplified account of token mixing, the class token received a substantial share through paths from that input token. To plot the image map, remove the class-token entry, renormalize the 196 spatial weights, and reshape them into a \(14\times14\) grid. This calculation uses attention matrices shared by every output class. To interpret the cat logit, the value and output projections, feedforward layers, normalization, and classifier also matter (Abnar and Zuidema, 2020; Nguyen, 2026b).
+
+The three maps can help formulate questions about what regions a trained model uses. A visually plausible highlight supplies a hypothesis to test. Occlusion measures response to a specified replacement, Grad-CAM displays positive contributions on a late feature grid, and rollout approximates token mixing. Using the same photograph controls the input to the comparison. Each method's colors encode a different quantity. Checks that randomize a model's weights or its training labels give further evidence about whether a saliency method responds to what was learned (Adebayo et al., 2018).
+
+\section{Data}
+\label{sec:experiment-data}
+
+\subsection{What the labels mean}
+
+I began with a cat-presence task using Open Images, where a human verification label can record whether a cat appears in the photograph (Kuznetsova et al., 2020). The ImageNet experiments ask a different question. I set \(Y=1\) when the official primary label is tabby, tiger cat, Persian cat, Siamese cat, or Egyptian cat, and \(Y=0\) for the other ImageNet classes. A photograph with a dog as its primary label belongs to \(Y=0\) even if a cat also appears in the background. Throughout the ImageNet analysis, a cat recall or false-alarm count refers to these labels (Russakovsky et al., 2015; Nguyen, 2026a,d).
+
+\subsection{Two architectures at four data sizes}
+
+I first compared the original small CNN and small patch ViT at four amounts of training data. I fit the whole photograph inside a \(128\times128\) square with bilinear resizing and padding, preserving its aspect ratio. Both models used the same training examples at a given size and the same ImageNet evaluation cohort of 50,000 photos, including 250 cat-primary examples. For each run I retained the checkpoint with the best balanced accuracy at the ten scheduled validation looks on a separate 2,000-photo balanced fold, with ties going to the earlier checkpoint. I then evaluated that checkpoint on the 50,000-photo cohort. The training cat share stayed at \(0.5\%\), so a tenfold increase in total size also meant ten times as many distinct cat examples. Table~\ref{tab:historical-sizes} distinguishes the number of distinct photos from how many times the training procedure presents them to the model (Nguyen, 2026d).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\hline
+\textbf{Training photos} & \textbf{Cat photos} & \textbf{Epochs} & \textbf{Updates} & \textbf{Photo presentations} \\
+\hline
+1,000 & 5 & 125 & 500 & 125,000 \\
+10,000 & 50 & 13 & 520 & 130,000 \\
+100,000 & 500 & 10 & 3,910 & 1,000,000 \\
+1,000,000 & 5,000 & 10 & 39,070 & 10,000,000 \\
+\hline
+\end{tabular}
+\caption{Training budgets for the \(128\times128\) whole-photo CNN and ViT comparison. An epoch is one pass through the training subset. The last three columns describe the full scheduled runs. The retained checkpoints could come from an earlier epoch.}
+\label{tab:historical-sizes}
+\end{table}
+
+With at most \(B=256\) photos per batch, a pass through \(N\) photos takes \(\lceil N/B\rceil\) optimizer updates. At \(N=1{,}000\), this gives \(4\) updates per epoch, or \(125\cdot4=500\) total. At \(N=10{,}000\), \(13\cdot40=520\). These two budgets are close even though the smaller training set contains only five distinct positive examples. Showing the same five images 125 times gives the optimizer many opportunities to change its weights. Showing fifty different images exposes it to more variation in pose, background, and lighting. At the two largest sizes, both the amount of distinct data and the number of updates increase. The four points therefore describe performance under the corresponding training schedules.
+
+At one million photos I extended the comparison to EfficientNet-B0 and DeiT-Tiny. For that four-model comparison I matched the \(128\times128\) whole-photo input, the training images and order, the external AdamW training recipe, seed 42, and the ten-epoch schedule of 39,070 updates. Validation selected the retained checkpoint separately for each run. The four architectures still differ in how they process an image and in their per-update computational costs (Nguyen, 2026d,e).
+
+\subsection{Nine architectures at three data sizes}
+
+The second study crosses the nine models in the literature review with three enriched training subsets at \(224\times224\) pixels. I resized the full photograph with bicubic interpolation and padded it to a square. The smaller subsets are nested inside the larger ones. Each contains about \(20\%\) cat-primary photos, \(40\%\) dog-primary photos, and \(40\%\) photos from other classes. Dogs supply an explicit group of visually similar negatives while the other classes retain broader negative examples. The evaluation fold contains 5,996 photos, including 1,997 cat-primary examples, 1,999 dog-primary examples, and 2,000 other examples. This is the same tuning fold for every row in this study (Nguyen, 2026a,c,f).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{rrrrrr}
+\hline
+\textbf{Training photos} & \textbf{Cat} & \textbf{Dog} & \textbf{Other} & \textbf{Updates/epoch} & \textbf{Updates/run} \\
+\hline
+5,000 & 1,000 & 2,000 & 2,000 & 79 & 23,700 \\
+10,000 & 2,000 & 4,000 & 4,000 & 157 & 47,100 \\
+19,994 & 3,997 & 7,997 & 8,000 & 313 & 93,900 \\
+\hline
+\end{tabular}
+\caption{Composition and recorded update counts of the \(224\times224\) training subsets. All runs were scheduled for 300 epochs with batches of up to 64 photos. Dog and other are both \(Y=0\) at the classifier output.}
+\label{tab:enriched-sizes}
+\end{table}
+
+A \emph{seed} sets the starting state of a pseudorandom generator. I used seeds 42 and 123 and matched the ordered photo identities for each combination of training size and seed across architectures. Within one size, this matches unique examples, epoch count, and optimizer update count. Different model widths, layers, and training recipes still affect the comparison. The seven fresh architecture runs use a horizontal flip with probability 0.5 and mild color jitter. The reused DeiT recipe applies stronger color jitter, Mixup, and label smoothing. An identical photo identity can therefore produce different pixel inputs during training. The EfficientNet-B0 and DeiT-Tiny runs reuse verified trajectories from the historical 300-epoch protocol. In a larger training subset, each epoch also contains more batches. As a result, the change across training sizes includes both more unique images and more weight updates. The 5,996-photo fold is used for comparing these configurations. The separately sealed confirmation experiment and the 50,000-photo evaluation set in the earlier \(128\)-pixel study answer different questions and have different compositions.
+
+\subsection{Agent-assisted implementation and verification}
+
+I used coding agents to prepare datasets, implement and train the classifiers, organize the repository, and generate comparison figures and explanations. My requests progressively expanded the dataset sizes and then required the models to receive corresponding training amounts, epochs, and seeds. The matched study records those choices in a shared protocol and assigns separate runs to the Mac and Windows GPUs.
+
+The agents' output was checked against executable sources and retained artifacts. The checks include hashes of the prepared pixels and training sources, per-epoch image-identity coverage and order, recomputation of metrics from saved logits, and replay of saved checkpoints. Earlier inspection identified a center crop in provider-prepared image inputs, leading to the full-photo preparation and its subsequent experiments. This history illustrates why code and narrative summaries need to be evaluated against the actual data path. The mathematical explanations and worked examples in the literature review connect those implementation choices to the operations being performed.
+
+\section{Analysis}
+\label{sec:experiment-analysis}
+
+\subsection{What I measured}
+
+For a classifier that outputs a binary decision \(\widehat Y\), write \(r_+=\Pr(\widehat Y=1\mid Y=1)\) for cat recall and \(r_-=\Pr(\widehat Y=0\mid Y=0)\) for non-cat recall. Their sample estimates are the fraction correct within each true label group. If \(I\{\cdot\}\) is an indicator equal to one when its condition holds, the estimate of cat recall is \(\sum_i I\{y_i=1,\widehat y_i=1\}/\sum_i I\{y_i=1\}\). Non-cat recall is computed using the rows with \(y_i=0\). The law of total probability gives
+\[
+\begin{split}
+ \mathrm{Accuracy}&=\pi r_+ +(1-\pi)r_-, \qquad \pi=\Pr(Y=1),\\
+ \mathrm{Balanced\ accuracy}&=\frac{r_++r_-}{2}.
+\end{split}
+\]
+The 50,000-photo cohort has \(\pi=250/50{,}000=0.005\). Calling every photo non-cat earns \(99.5\%\) ordinary accuracy and \(50\%\) balanced accuracy with zero cat recall. Balanced accuracy gives both label groups equal influence, which makes it a useful primary metric in the 128-pixel study. I also report area under the ROC curve (AUC), which measures how well the cat scores rank positives above negatives across thresholds (Brodersen et al., 2010; Nguyen, 2026d).
+
+\subsection{How the small CNN and ViT changed with data}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{r r r r r}
+\hline
+& \multicolumn{2}{c}{\textbf{Small CNN}} & \multicolumn{2}{c}{\textbf{Small ViT}} \\
+\textbf{Training photos} & \textbf{BA (\%)} & \textbf{AUC} & \textbf{BA (\%)} & \textbf{AUC} \\
+\hline
+1,000     & 61.53 & .6616 & 51.16 & .5451 \\
+10,000    & 63.90 & .7009 & 59.04 & .6174 \\
+100,000   & 72.75 & .8025 & 61.15 & .6613 \\
+1,000,000 & 78.89 & .8635 & 69.81 & .7592 \\
+\hline
+\end{tabular}
+\caption{Historical \(128\times128\) whole-photo comparison at four training sizes. The eight selected checkpoints were evaluated on the same 50,000 ImageNet photos. BA is balanced accuracy. These are single-seed results (Nguyen, 2026d).}
+\label{tab:historical-scaling}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.55cm,y=.115cm,font=\small]
+\foreach \v in {50,60,70,80} {
+  \draw[black!15] (0,\v)--(3.25,\v);
+  \node[anchor=east] at (0,\v) {\v};
+}
+\draw[->] (0,49)--(3.4,49);
+\draw[->] (0,49)--(0,83);
+\node[anchor=west,font=\small\bfseries] at (0,84) {Balanced accuracy (\%)};
+\foreach \i/\size in {0/{1,000},1/{10,000},2/{100,000},3/{1,000,000}} {
+  \draw (\i,49)--(\i,48.3);
+  \node[anchor=north] at (\i,48.1) {\size};
+}
+\node[anchor=north] at (1.5,44.5) {Distinct training photos (log scale)};
+\draw[linkblue,thick] (0,61.53)--(1,63.90)--(2,72.75)--(3,78.89);
+\draw[orange!55!black,thick,dashed] (0,51.16)--(1,59.04)--(2,61.15)--(3,69.81);
+\foreach \i/\v in {0/61.53,1/63.90,2/72.75,3/78.89}
+  \fill[linkblue] (\i,\v) circle [radius=2pt];
+\foreach \i/\v in {0/51.16,1/59.04,2/61.15,3/69.81}
+  \fill[orange!55!black] (\i,\v) circle [radius=2pt];
+\node[anchor=west,text=linkblue] at (3.08,78.89) {Small CNN};
+\node[anchor=west,text=orange!55!black] at (3.08,69.81) {Small ViT};
+\end{tikzpicture}
+\caption{The original CNN and ViT at four \(128\times128\) training sizes. Equal horizontal spacing means ten times as many training photos. The lines join the measured points from Table~\ref{tab:historical-scaling}.}
+\label{fig:historical-scaling}
+\end{figure}
+
+The CNN led at each measured size. From the smallest to the largest run, the CNN gained 17.36 percentage points in balanced accuracy and the ViT gained 18.65. The gap between their scores was 10.37 points at 1,000 photos, 4.86 at 10,000, 11.60 at 100,000, and 9.08 at one million, calculated from the displayed scores. One can see the value of reporting both recalls in the first ViT comparison. From 1,000 to 10,000 photos, cat recall rose from \(10.4\%\) to \(75.2\%\), while non-cat recall fell from \(91.92\%\) to \(42.88\%\). Averaging the two sides still gives an improvement from \(51.16\%\) to \(59.04\%\). AUC increased from .5451 to .6174 (Nguyen, 2026d).
+
+At one million photos the four-model comparison ranked the small CNN first by balanced accuracy at \(78.89\%\), followed by EfficientNet-B0 at \(78.24\%\), the small ViT at \(69.81\%\), and DeiT-Tiny at \(57.00\%\). The CNN caught 199 of the 250 cat-primary photos, for \(79.6\%\) recall, and made 10,859 false alarms. EfficientNet-B0 caught 150, for \(60.0\%\) recall, and made 1,756 false alarms. If a user wanted to review the predictions manually, the positive prediction lists would contain \(199+10{,}859=11{,}058\) photos and \(150+1{,}756=1{,}906\) photos, respectively. The fractions of those lists with cat-primary labels were \(1.80\%\) and \(7.87\%\). Balanced accuracy represents one specific way to value the two recalls. The recall and false-alarm counts expose the practical choice between missing more cats and flagging more negatives (Nguyen, 2026d,e).
+
+\subsection{What changes when I compare all nine architectures}
+
+I used two comparisons. At a fixed size \(N\), I asked which architecture has higher balanced accuracy under its implemented training recipe. For each architecture, I also asked how its balanced accuracy changes between training sizes. To summarize a trajectory near epoch \(t\), let \(\mathrm{BA}(a,N,s,e)\) be its balanced accuracy for architecture \(a\), training size \(N\), seed \(s\), and epoch \(e\). I average three consecutive measurements within each seed, then give each seed equal weight:
+\[
+ \overline B(a,N,t)
+ =\frac12\sum_{s\in\{42,123\}}\frac13\sum_{j=0}^{2}
+       \mathrm{BA}(a,N,s,t-j).
+\]
+Thus the 300-epoch value averages six scores on the same fold. The three adjacent epochs are measurements from a single trajectory within a seed. The procedure averages metric values, and each reported mean has two fixed seeds paired across architectures on the same photos. Two seeds give a check on consistency and limited information about the spread over possible seeds (Nguyen, 2026a,c,f).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+\textbf{Model} & \textbf{5,000} & \textbf{10,000} & \textbf{19,994} \\
+\hline
+CNN-32                    & 79.05 & 82.71 & --- \\
+CNN-64                    & 78.91 & 80.79 & --- \\
+CNN-128                   & 79.06 & 80.12 & --- \\
+Half-width ResNet-18      & 69.66 & 76.47 & --- \\
+ViT-128                   & 63.18 & 65.78 & --- \\
+ViT-256                   & 62.20 & 66.27 & --- \\
+Conv-stem ViT-128         & 67.10 & 72.45 & --- \\
+EfficientNet-B0           & 70.73 & 76.36 & 85.22 \\
+DeiT-Tiny                 & 64.54 & 68.09 & 72.18 \\
+\hline
+\end{tabular}
+\caption{Balanced accuracy (\%) on the shared \(224\times224\) tuning cohort, averaged over epochs 298--300 within seed and then over both seeds. Column labels are training-photo counts. A dash marks a pending two-seed result in this rough draft (Nguyen, 2026a,c,f).}
+\label{tab:enriched-scaling}
+\end{table}
+
+All nine two-seed means rose from 5,000 to 10,000 photos at the window ending at epoch 300. Using the scores displayed in Table~\ref{tab:enriched-scaling}, CNN-32 improved by \(82.71-79.05=3.66\) percentage points, while EfficientNet-B0 improved by \(76.36-70.73=5.63\). At a fixed size, the difference \(G(N)=\overline B(\mathrm{CNN\mbox{-}32},N,300)-\overline B(\mathrm{B0},N,300)\) fell from 8.32 to 6.35 percentage points. Algebraically, \(G(10{,}000)-G(5{,}000)=3.66-5.63=-1.97\) points. This change in the gap describes a difference in the gains of these two pipelines. It combines the increase in sample diversity with the increase in updates described in Table~\ref{tab:enriched-sizes}. The 5,000-photo result for CNN-128 is within \(0.02\) point of CNN-32, and the two seeds reverse their ordering. At 10,000 photos CNN-32 has the highest 300-epoch mean and leads in both seeds (Nguyen, 2026f).
+
+The conv-stem ViT-128 improved on the patch-only ViT-128 by \(67.10-63.18=3.92\) points at 5,000 photos and \(72.45-65.78=6.67\) at 10,000. Each seed showed the same direction of difference. In these implementations the stem and recipe both differ, so the gap measures the difference between the two trained systems. It motivates a controlled test of the stem operation with the remaining training choices fixed (Xiao et al., 2021; Nguyen, 2026a,f).
+
+Time in training changes the comparison as well. EfficientNet-B0 led the nine-model comparison at the epoch-20 window at both smaller sizes, with \(74.62\%\) and \(78.99\%\). By the epoch-300 window, CNN-32 was ahead of B0 at both sizes. At 19,994 photos the completed two-seed EfficientNet-B0 and DeiT-Tiny results were \(85.54\%\) and \(75.02\%\) at the epoch-100 window, then \(85.22\%\) and \(72.18\%\) at the epoch-300 window. Those trajectories show the difference between increasing the number of distinct photos and repeating the same set for more epochs. The remaining 19,994-photo runs are in progress. Their two-seed results will complete Table~\ref{tab:enriched-scaling}. (Nguyen, 2026c,f).
+
+\section{Discussion}
+
+The completed experiments give two examples of how a model ranking depends on what is measured. In the million-photo comparison, the small CNN has the highest balanced accuracy, while EfficientNet-B0 has higher AUC and cat precision. The CNN identifies more of the 250 cat-primary examples, and EfficientNet produces fewer false cat decisions. A screening task that values a shorter review list could therefore value the EfficientNet output differently from a task that emphasizes catching more positives. Reporting the two recalls and false-alarm counts makes that choice visible.
+
+The smaller enriched subsets also show that training duration matters. EfficientNet-B0 leads the nine-model comparison at the epoch-20 window for the two completed smaller sizes. By the epoch-300 window, CNN-32 is ahead at both sizes. A result at one point along a training trajectory cannot describe the entire trajectory. The final window, the selected-best checkpoint, and the learning curve answer related questions, and the paper reports their selection rules separately.
+
+The three small CNNs are close at 5,000 photographs. Their displayed means differ by less than two tenths of a percentage point, and the ordering of CNN-32 and CNN-128 reverses between the two seeds. That is limited evidence for choosing among their widths. At 10,000 photographs, CNN-32 leads the final-window means in both seeds. The lower score of a wider model in this setting motivates checking its training and regularization choices, alongside its parameter count.
+
+The conv-stem ViT improves on the patch-only ViT-128 at both completed sizes. Convolutional preprocessing offers one possible architectural explanation because it combines overlapping local features before attention. The implementations also have different learning rates. A controlled stem comparison would keep that training choice fixed while changing the input stage. The present result describes the two trained systems and supplies a reason to run that follow-up.
+
+The comparison between the historical million-photo experiment and the enriched study also needs the label counts. The million-photo training set contains 5,000 domestic-cat primary labels, while the 19,994-photo enriched subset contains 3,997. Much of the difference in total size is negative examples. Resolution, the balance of hard negatives, the schedule, and the evaluation fold change as well. These settings help frame the results as evidence about specific pipelines.
+
+Matched heatmaps provide another way to examine the fitted models. Occlusion measures the response to a defined replacement, Grad-CAM measures positive contributions on a late feature grid, and attention rollout summarizes token mixing. Their numerical definitions support focused questions about an individual prediction. Interpretation also depends on the masking baseline, the model score, and the source label. The complete matched gallery is being generated as the remaining training runs finish.
+
+\section{Limitations}
+
+The historical scaling and four-model million-photo comparisons use one seed. The enriched study uses two fixed seeds and one nested draw of training photographs. These runs reveal consistency and variation within the recorded experiment, with limited information about variation across other seeds or training draws.
+
+The enriched study uses a tuning fold that has been observed in earlier architecture and training comparisons. Its reported scores therefore describe reused validation performance. The selected-best checkpoint also uses that fold to choose among forty validation looks, which can favor upward fluctuations in the measured score. The primary three-epoch windows reduce dependence on a single epoch while retaining the same evaluation scope.
+
+Matching training photos and epochs leaves several settings that affect interpretation. The model families have different parameter counts, computation, regularization, and learning rates. Some fresh runs execute on Apple MPS and others on Windows CUDA. Their device, library, precision, and source records accompany the results. Across training sizes, a fixed epoch count also gives the larger subsets more optimizer updates.
+
+The binary target is derived from ImageNet's primary-class label. Other-primary photographs can contain visible cats, and source labels can have errors. In the frozen explanation sample, raw ID 361077 carries a domestic-cat primary label but visibly depicts a tiger. Letterboxing preserves the full photograph while changing object scale and introducing padding. These properties belong to the task definition and to the interpretation of its errors.
+
+The softmax cat scores have not been calibrated for a deployment population. Their meaning can change with class weighting and prevalence. Heatmaps also depend on the chosen method and display scale. A faint probability-change map can occur when the original and masked scores are both close to zero or one.
+
+This rough draft includes the completed smaller-subset results and the verified historical results. The remaining two-seed entries at 19,994 photographs are marked as pending. The full nine-model ranking at that size and the final gallery will be added after training and verification finish.
+
+\section{Conclusion}
+
+The project links the mathematical operations of CNNs and Vision Transformers to measured behavior in cat-primary image classification. The historical full-photo experiments record higher balanced accuracy at the larger training sizes under their stated schedules. At one million photographs, the small CNN leads balanced accuracy, while EfficientNet-B0 offers a different recall and false-alarm tradeoff. In the completed enriched-subset comparisons, the small CNNs remain competitive after 300 epochs and the conv-stem transformer improves on the tested patch-only version.
+
+The immediate remaining work is to complete and verify the largest enriched-subset results and the full explanation gallery. Further experiments can test the effect of the convolutional stem under a matched recipe and repeat the comparisons over additional seeds or training draws. The saved sources, shared image identities, raw predictions, and replay records provide the basis for checking those comparisons and revising the paper as the evidence develops.
+
+\input{references}
+\end{document}
