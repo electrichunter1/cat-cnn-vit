@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
   "phase": "windows_quality_running",
-  "updated_utc": "2026-11-15T20:21:49.4213086Z",
+  "updated_utc": "2026-11-16T07:47:32.0927524Z",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -54,5 +54,21 @@
     "epoch": 15,
     "device": "cuda"
   },
-  "source_git_blob_parity_files": 11
+  "source_git_blob_parity_files": 11,
+  "paper_context": {
+    "sha256": "48d0c0bccd52c2e42950a5f0bace91afbd5b765d63314b3ef9819ded9b26a870",
+    "complete_study_claim": false,
+    "path": "windows-paper-context.md"
+  },
+  "progress": {
+    "verified_historical_runs": 12,
+    "windows_completed": 24,
+    "windows_phase": "quality",
+    "windows_active_run": "resnet18_half_n19994_seed42_long300",
+    "mac_observation": "Direct-link status endpoint",
+    "windows_active_epoch": 228,
+    "mac_completed": 8,
+    "published_checkpoint_sets": 24,
+    "observed_utc": "2026-11-16T07:47:32.0927524Z"
+  }
 }
