@@ -1,6 +1,6 @@
 {
   "requested_utc": "2026-11-16T01:26:46.324499+00:00",
-  "status": "pending_windows_diagnosis",
+  "status": "identified",
   "user_request": "Smart App Control has blocked part of this app. User explicitly asks us to identify the app/file ourselves and permits a legitimate workaround or guidance.",
   "delivery": "Direct Codex follow-up submission failed with an earlier turn submission is not yet confirmed. This versioned request is for the already authorized Windows task when it next checks Mac status.",
   "windows_task": "Cat-ViT \u2014 DeiT-Tiny vs EfficientNet-B0",
@@ -16,5 +16,7 @@
   "official_event_reference": "https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/test-your-app-with-smart-app-control#checking-event-logs",
   "expected_output": "reports/equalized_300_20261115/windows-smart-app-control-diagnosis.json",
   "security_settings_changed": false,
-  "diagnosis_complete": false
+  "diagnosis_complete": true,
+  "diagnosis_file": "reports/equalized_300_20261115/windows-smart-app-control-diagnosis.json",
+  "resolved_utc": "2026-11-16T01:32:59.848819+00:00"
 }

@@ -21,7 +21,7 @@
   "ownership_file": "experiments/equalized_300/ownership.json",
   "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
   "quality_launched": true,
-  "windows_actions": "NEW USER-REQUESTED DIAGNOSTIC: Read reports/equalized_300_20261115/windows-smart-app-control-request.json and identify the exact recent SAC-blocked file from local Windows event logs. Read-only; keep all training and security settings intact. Keep31CUDAcellsrunning. Pull safe explanation-loader fix; inspect Mac-native22set gallery after Macqueuefinishes. Aggregate54totalruns/108sets onlyafter all actualaudits/replays/figures pass. Macnativeexplanation verification avoids treatingcross-deviceFP32roundoff aswrongweights.",
+  "windows_actions": "SAC diagnosis completed: the two recent blocks were Okta Verify installer components; installed signed Okta 7.2.2 remains running. No repeat diagnosis or security changes requested. Keep the CUDA queue running and complete the existing audit/replay/heatmap plan; combine all 54 runs only after actual verification.",
   "quality_pid": 17805,
   "assigned_runs": 11,
   "current_progress": {
@@ -95,9 +95,9 @@
   "explanation_test_environment": "timm1.0.30 in isolated work/analysis-deps; active training environment unchanged",
   "explanation_loader_fix_confirmed": "Windows follow-up reports both verified checkpoints of its first completed fresh run opened successfully with updated loader.",
   "windows_smart_app_control_request": {
-    "status": "pending_windows_diagnosis",
-    "request_file": "reports/equalized_300_20261115/windows-smart-app-control-request.json",
-    "direct_submission_failed": true
+    "status": "identified",
+    "diagnosis_file": "reports/equalized_300_20261115/windows-smart-app-control-diagnosis.json",
+    "security_settings_changed": false
   },
   "progress_updated_utc": "2026-11-16T01:26:46.324907+00:00"
 }
