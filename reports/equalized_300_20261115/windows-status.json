@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
   "phase": "windows_quality_running",
-  "updated_utc": "2026-11-16T07:47:32.0927524Z",
+  "updated_utc": "2026-11-16T08:35:33.547961+00:00",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -62,13 +62,14 @@
   },
   "progress": {
     "verified_historical_runs": 12,
-    "windows_completed": 24,
+    "windows_completed": 26,
     "windows_phase": "quality",
-    "windows_active_run": "resnet18_half_n19994_seed42_long300",
-    "mac_observation": "Direct-link status endpoint",
-    "windows_active_epoch": 228,
-    "mac_completed": 8,
+    "windows_active_run": "cnn32_n19994_seed123_long300",
+    "windows_active_epoch": 227,
+    "mac_completed_last_observed": 9,
+    "mac_observed_utc": "2026-11-16T08:17:23.894Z",
+    "mac_observation": "Previously confirmed 9 of 11 and an active run. Current direct peer Ethernet link has no carrier on Windows. Completion and import will be rechecked.",
     "published_checkpoint_sets": 24,
-    "observed_utc": "2026-11-16T07:47:32.0927524Z"
+    "observed_utc": "2026-11-16T08:35:33.547961+00:00"
   }
 }
