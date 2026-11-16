@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "windows_quality_running",
-  "updated_utc": "2026-11-16T09:41:12.377988+00:00",
+  "phase": "windows_fp32_replay_and_explanations",
+  "updated_utc": "2026-11-16T12:31:56.687121+00:00",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -62,15 +62,20 @@
   },
   "progress": {
     "verified_historical_runs": 12,
-    "windows_completed": 28,
-    "windows_phase": "quality",
-    "windows_active_run": "cnn64_n19994_seed123_long300",
-    "windows_active_epoch": 300,
-    "mac_completed": 9,
-    "mac_active_run": "vit128_n19994_seed123_long300",
-    "mac_active_epoch": 218,
-    "mac_observation": "Direct Ethernet and peer status endpoint are reachable. The private Git export remains an available alternative after the Mac queue completes.",
+    "windows_completed": 31,
+    "windows_phase": "fp32_replay_and_explanations",
+    "mac_completed": 10,
+    "mac_active_run": "vit256_n19994_seed123_long300",
+    "mac_active_epoch": 225,
+    "mac_observation": "Direct Ethernet status endpoint observed. Combined analysis waits for the complete Mac prediction evidence.",
     "published_checkpoint_sets": 24,
-    "observed_utc": "2026-11-16T09:41:12.377988+00:00"
+    "observed_utc": "2026-11-16T12:31:56.687121+00:00"
+  },
+  "training_complete": {
+    "windows_runs": 31,
+    "queue_receipt_sha256": "2081bd7a4272311ce2f339643b83675726004c493c3189ac6db606f5690ae635",
+    "fresh_run_audit_sha256": "9854a85339e187f65dc56693cfeaa98144ec2182b037b56e0ff2a899235098a5",
+    "verified_epoch_orders": 9300,
+    "verified_saved_validation_sets": 1240
   }
 }
