@@ -1,0 +1,43 @@
+{
+  "phase": "training_and_paper_preparation",
+  "updated_utc": "2026-11-16T08:04:33.160863+00:00",
+  "whole_study_complete": false,
+  "paper_materials_complete": false,
+  "current_mac": {
+    "host": "mac",
+    "device": "mps",
+    "run": "vit256_n19994_seed42_long300",
+    "epoch": 282,
+    "target": 300,
+    "time": 1794816250.256887,
+    "elapsed_s": 11598.062961375006,
+    "tune": null
+  },
+  "mac_quality_pid": 17805,
+  "mac_finish_pid": 21209,
+  "mac_finish_keep_awake_pid": 80646,
+  "local_heartbeat": "finish-cat-classifier-paper-materials",
+  "windows_heartbeat": "finish-dual-gpu-equalized-300-epoch-study-on-windows",
+  "paper_entry": "paper/README.md",
+  "combined_analysis_source": "experiments/equalized_300/analyze.py",
+  "analysis_owner": "Windows raw-prediction CPU execution and publication; Mac verification, figure inspection and final paper packet",
+  "analysis_output": "reports/equalized_300_20261115/analysis",
+  "current_draft_snapshot": "paper/current-draft, being exported from authoritative Overleaf source by the Windows task",
+  "remaining": [
+    "Complete both quality queues and full Mac artifact import",
+    "Complete all native replay and 108 matched checkpoint explanation sets",
+    "Run combined CPU analysis and verify all 54 runs and 2160 saved prediction sets",
+    "Inspect all new explanation galleries and statistical figures",
+    "Finish result captions, source links, manuscript/evidence guide and portable research packet",
+    "Verify publication, VS Code access and final completion receipt; remove finite monitors"
+  ],
+  "direct_assignment_message": {
+    "source": "Douglas Finkbeiner, Example class papers and deadlines, November 4, 2026",
+    "read_from_school_gmail_utc": "2026-11-16",
+    "canvas_conversation": "https://canvas.harvard.edu/conversations/4975897",
+    "presentation_date": "2026-11-18",
+    "final_date": "2026-12-02"
+  },
+  "science_scope": "User-selected existing 5000/10000/19994-image, 300-epoch, seeds42/123 grid; reused validation results with recipe and hardware differences recorded",
+  "analysis_probes": "Historical metric aliases and history SHA; all40 actual fresh Mac metrics; deterministic seven-stratum bootstrap with perfect, zero, always-positive and always-negative boundary cases passed"
+}

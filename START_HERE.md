@@ -55,6 +55,11 @@ also differ across studies; keep those details attached to their own results.
 
 ## Start writing
 
+The [seminar paper materials](paper/README.md) bring together the current
+manuscript snapshot, course requirements, model and training settings, and
+evidence guide. The complete matched-study tables and figures are being
+prepared as the two GPU queues finish.
+
 Use [the write-up outline](docs/WRITEUP_OUTLINE.md) for questions to answer and
 places to record your own explanation. Anchor claims in a study's protocol,
 result files, and saved source version. Understanding the small pipeline first

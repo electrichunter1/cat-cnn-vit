@@ -31,12 +31,14 @@ rollout supplement it where appropriate. That is 108 checkpoint sets and 1,728
 matched example panels. The reused validation split remains reused validation,
 not a new test result.
 
-Training data and checkpoints are on BuzzPC under
-`C:/Users/maxhu/Documents/GitHub/cat-cnn-vit/work/`. This Mac has MPS but no CUDA
-and does not contain those caches or the later checkpoints. Both the Mac MPS GPU and Windows CUDA GPU will run disjoint assigned cells
-concurrently. A verified copy of the same train+tune pixel cache must first be
-transferred to this Mac; actual runtime and memory are measured on both GPUs.
-Host, library and numerical precision differences must be recorded.
+Historical training data and checkpoints are on BuzzPC under
+`C:/Users/maxhu/Documents/GitHub/cat-cnn-vit/work/`. The new Windows queue is in
+the sibling `cat-cnn-vit-equalized-300-20261115` checkout. The Mac has the exact
+hash-verified train-plus-validation cache in
+`work/equalized-300-20261115/cache` and trains its assigned cells through MPS.
+Both GPUs are running disjoint assignments using the measured allocation.
+Completed Mac artifacts transfer to Windows over the existing direct Ethernet
+link. Host, library and numerical precision differences accompany each run.
 
 Historical results and their exact source bytes stay intact. The new study's
 working output belongs in `work/equalized-300-20261115/`. Final reports will be
@@ -52,3 +54,9 @@ generates native MPS replay/maps, and publishes Mac-owned outputs through an
 isolated Git worktree. The Windows pipeline does the corresponding work for its
 31 cells. The final combined report requires 54 verified runs and 108 endpoint
 explanation sets on the identical 16 source-labeled photos.
+
+The [CPU analysis](analyze.py) recomputes all saved prediction metrics and
+exports the combined per-seed tables, epoch-window and data-size plots, vector
+PDF figures, and a LaTeX table. It runs when both quality queues and the full
+Mac import are complete. The [paper materials](../../paper/README.md) explain
+the scientific scope and connect the measurements to the manuscript.
