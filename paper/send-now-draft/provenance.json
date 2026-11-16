@@ -9,10 +9,13 @@
     "Added agent-assisted implementation and verification account",
     "Updated million-photo source citation to published evidence",
     "Replaced internal completion TODO with an explicit in-progress statement",
-    "Added a safe line break in a long bibliography identifier"
+    "Shortened the interim archive citation to keep bibliography within the text margin"
   ],
   "files": {
     "main.tex": "6f0d97bd8e9fdd1610b981a87cfa020597a41b788efd123ec7195ec1bb7e666a",
     "references.tex": "a8ba115bc11f682dc2e0661c702b593a8a18fdc476bd8cdf82066b49ce6772c0"
-  }
+  },
+  "editable_copy": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
+  "overleaf_compile_passed": true,
+  "pages": 32
 }

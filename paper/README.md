@@ -10,6 +10,14 @@ recorded in [the study reports](../reports/equalized_300_20261115).
 
 ## Start with the manuscript
 
+The [editable rough-draft copy](https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d)
+has a complete Abstract, Introduction, Discussion, Limitations, and Conclusion.
+It compiled to 32 pages on Overleaf. The
+[send-now source snapshot](send-now-draft/main.tex) records that version, and the
+[verification receipt](../reports/equalized_300_20261115/overleaf-send-now-copy.json)
+records the exported source hashes and compilation check. The largest-subset
+results and final gallery are marked as pending in this rough draft.
+
 The [current-draft snapshot](current-draft/main.tex) comes from the November 16
 Overleaf source export. It includes the [references](current-draft/references.tex)
 and inline figures. Check the [provenance record](current-draft/provenance.json)
@@ -35,12 +43,12 @@ photos. Each set includes signed occlusion, a model-specific map, numerical
 arrays, labels, scores, photo boundaries, and checkpoint hashes. The published
 gallery links and final completion receipt will identify its actual coverage.
 
-## Write the remaining sections
+## Continue revising
 
-The November 16 draft has substantial literature review, Data, and Analysis
-sections. Its Abstract, Introduction, Discussion, and Limitations have
-placeholders, and a Conclusion still needs to be written. Use the final largest
-subset results to replace the provisional column and claims in Analysis.
+The earlier `current-draft` snapshot has placeholders. The editable rough-draft
+copy and `send-now-draft` include the completed sections. Use the final largest
+subset results to replace the provisional column and claims in Analysis when
+the complete matched-study analysis is available.
 
 Explain the empirical research question in the Introduction. In Results, report
 the fixed-window comparisons with their data and selection rules. In Discussion,

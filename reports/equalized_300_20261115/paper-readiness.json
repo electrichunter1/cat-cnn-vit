@@ -1,16 +1,16 @@
 {
   "phase": "training_and_paper_preparation",
-  "updated_utc": "2026-11-16T08:04:33.160863+00:00",
+  "updated_utc": "2026-11-16T08:36:06.635893+00:00",
   "whole_study_complete": false,
   "paper_materials_complete": false,
   "current_mac": {
     "host": "mac",
     "device": "mps",
-    "run": "vit256_n19994_seed42_long300",
-    "epoch": 282,
+    "run": "vit128_n19994_seed123_long300",
+    "epoch": 51,
     "target": 300,
-    "time": 1794816250.256887,
-    "elapsed_s": 11598.062961375006,
+    "time": 1794818161.8752499,
+    "elapsed_s": 1194.6870610839978,
     "tune": null
   },
   "mac_quality_pid": 17805,
@@ -39,5 +39,14 @@
     "final_date": "2026-12-02"
   },
   "science_scope": "User-selected existing 5000/10000/19994-image, 300-epoch, seeds42/123 grid; reused validation results with recipe and hardware differences recorded",
-  "analysis_probes": "Historical metric aliases and history SHA; all40 actual fresh Mac metrics; deterministic seven-stratum bootstrap with perfect, zero, always-positive and always-negative boundary cases passed"
+  "analysis_probes": "Historical metric aliases and history SHA; all40 actual fresh Mac metrics; deterministic seven-stratum bootstrap with perfect, zero, always-positive and always-negative boundary cases passed",
+  "rough_draft_copy": {
+    "complete": true,
+    "url": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
+    "pages": 32,
+    "source_directory": "paper/send-now-draft",
+    "receipt": "reports/equalized_300_20261115/overleaf-send-now-copy.json",
+    "owner_editing_handoff": true,
+    "future_results_delivery": "Prepare updated tables, captions and figures as separate research materials. Preserve Max edits in the editable Overleaf copy."
+  }
 }
