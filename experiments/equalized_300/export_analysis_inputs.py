@@ -41,7 +41,11 @@ def run(args):
     queue_path = work / "mac-queue-complete.json"
     save(state, {"phase": "waiting_for_quality", "quality_pid": args.quality_pid})
     while not queue_path.exists():
-        os.kill(args.quality_pid, 0)
+        try:
+            os.kill(args.quality_pid, 0)
+        except ProcessLookupError:
+            require(queue_path.exists(), "Mac worker exited before queue completion")
+            break
         time.sleep(15)
     ownership_path = ROOT / "experiments/equalized_300/ownership.json"
     ownership, queue = read(ownership_path), read(queue_path)
@@ -72,7 +76,8 @@ def run(args):
     save(state, {"phase": "publishing_prediction_evidence"})
     publisher_work = work / "analysis-export-publication"
     publisher_work.mkdir(exist_ok=True)
-    commit = publish([destination.relative_to(ROOT).as_posix()], publisher_work)
+    commit = publish([destination.relative_to(ROOT).as_posix()], publisher_work,
+                     message="Publish complete Mac prediction evidence for combined CPU analysis")
     save(state, {"phase": "published", "commit": commit, "runs": len(expected),
                  "path": destination.relative_to(ROOT).as_posix()})
     print(json.dumps({"published": True, "commit": commit, "runs": len(expected)}), flush=True)

@@ -72,7 +72,7 @@ def audit_all_metrics(work, names):
             "checks": checked}
 
 
-def publish(paths, work):
+def publish(paths, work, message="Publish audited Mac 300-epoch cells and native MPS explanations"):
     """Use an isolated Git worktree so user edits/staging are never included."""
     checkout = work / "publication-checkout"
     if checkout.exists():
@@ -90,7 +90,9 @@ def publish(paths, work):
                     shutil.copyfile(source, target)
             subprocess.run(["git", "add", "--", *paths], cwd=checkout, check=True)
             subprocess.run(["git", "diff", "--cached", "--check"], cwd=checkout, check=True)
-            subprocess.run(["git", "commit", "-m", "Publish audited Mac 300-epoch cells and native MPS explanations"], cwd=checkout, check=True)
+            if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=checkout).returncode == 0:
+                return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
+            subprocess.run(["git", "commit", "-m", message], cwd=checkout, check=True)
             result = subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=checkout)
             if result.returncode == 0:
                 return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip()
