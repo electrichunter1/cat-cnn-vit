@@ -98,6 +98,9 @@ def render_common(photos, records, sample, output):
         example = sample["examples"][index]
         axes[0, column].imshow(photos[index].transpose(1, 2, 0))
         axes[0, column].set_title(f"Source {example['stratum']} label · ID {example['raw_id']}", fontsize=8)
+        x1, y1, x2, y2 = example["content_bounds_xyxy"]
+        axes[0, column].add_patch(plt.Rectangle((x1 - .5, y1 - .5), x2 - x1, y2 - y1,
+                                               fill=False, edgecolor="#23e6d2", lw=.6))
         for row, architecture in enumerate(ARCHITECTURES, start=1):
             ax = axes[row, column]
             maps = selected[architecture]["maps"]
@@ -107,7 +110,8 @@ def render_common(photos, records, sample, output):
             ax.imshow(ratio, extent=(-.5, 223.5, 223.5, -.5), cmap=cmap, vmin=-1, vmax=1,
                       interpolation="nearest", alpha=np.sqrt(np.abs(ratio)) * .8)
             x1, y1, x2, y2 = example["content_bounds_xyxy"]
-            ax.add_patch(plt.Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, edgecolor="#23e6d2", lw=.6))
+            ax.add_patch(plt.Rectangle((x1 - .5, y1 - .5), x2 - x1, y2 - y1,
+                                       fill=False, edgecolor="#23e6d2", lw=.6))
             prediction = "cat" if maps["predictions"][index] else "non-cat"
             ax.set_title(f"{prediction} · cat score {maps['score_cat'][index]:.4g}", fontsize=8)
             if column == 0:
@@ -199,7 +203,7 @@ mask that raises it. The shared nonlinear color scale clips at ±0.25. Cyan
 outlines the photograph's content within the letterboxed input.
 
 The source-cat example, raw ID 361077, carries ImageNet class 282 and visibly
-depicts a tiger. Its source label is retained. This is a concrete annotation
+depicts a tiger. This is a concrete annotation
 limitation to discuss with the classification task. Cat scores close to zero
 or one can also produce visually faint probability-change maps. The CSV gives
 the actual score and signed range for every example across all 108 checkpoints.

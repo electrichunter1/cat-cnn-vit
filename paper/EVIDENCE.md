@@ -43,6 +43,8 @@ depends on that operation and its baseline.
   presentations. The run inventory records these quantities separately.
 - Primary-class cat labels and visible cat presence are different annotation
   targets. Some photos can contain another visible animal or multiple objects.
+  The frozen example with raw ID 361077 has source class 282 and visibly depicts
+  a tiger. This supplies a concrete source-label issue for the figure caption.
 - Letterboxing changes scale and introduces padding. Map displays retain the
   photo boundaries so those regions can be inspected.
 - Softmax cat scores have no measured calibration guarantee in this study.
