@@ -1,0 +1,27 @@
+{
+  "mac_training_complete": true,
+  "runs": [
+    "vit128_n10000_seed123_long300",
+    "vit128_n10000_seed42_long300",
+    "vit128_n19994_seed123_long300",
+    "vit128_n19994_seed42_long300",
+    "vit128_n5000_seed123_long300",
+    "vit128_n5000_seed42_long300",
+    "vit256_n10000_seed123_long300",
+    "vit256_n10000_seed42_long300",
+    "vit256_n19994_seed123_long300",
+    "vit256_n19994_seed42_long300",
+    "vit256_n5000_seed42_long300"
+  ],
+  "run_count": 11,
+  "checkpoint_sets": 22,
+  "example_panels": 352,
+  "all_epoch_orders_and_metrics_audited": true,
+  "native_mps_replays_complete": true,
+  "all_gallery_images_decoded": true,
+  "visual_review": "pending independent inspection",
+  "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
+  "gallery_sha256": "bcc35586d35d781ea4820f6798c23c91bb3ccb24fe987f0a3273c6b4f5161a80",
+  "whole_study_complete": false,
+  "scope": "Mac11 of42fresh cells; Windows31 and historical12 remain separate audit/publication responsibilities."
+}

@@ -1,103 +1,28 @@
 {
-  "phase": "mac_quality_running",
-  "cache_verified": true,
-  "cache_receipt_sha256": "3d331fa09be68e7bda2772a20620cf243a3fb9cc830cd0d4212a328e3ac26428",
-  "source_sha256": {
-    "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
-    "experiments/equalized_300/data.py": "e58aa0d667b1bde85d41bccaaf4ebc3443f1dc87d496e0dcfa116eb57a63596c",
-    "experiments/equalized_300/models.py": "41f2ca12b6a8ccd43399c6e5d11e2c100852aa44348c164e97f244550944e8dc",
-    "experiments/equalized_300/inventory.py": "df02297914d0995fa238e9c9f10d14e50dcb0e014c7d50c7084d5bb4a0b5c05a",
-    "experiments/equalized_300/protocol.json": "ab8c6e731dce40ad47fb8eced4732848bcf6460a8e4a163e2c9ea22f1ab7d687",
-    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
-    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
-    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
-    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
-    "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
-    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
-  },
-  "shared_worker": "experiments/equalized_300/worker.py",
-  "cpu_tests_passed": 6,
-  "both_real_MPS_precision_benchmarks_passed": true,
-  "ownership_file": "experiments/equalized_300/ownership.json",
+  "phase": "mac_complete_awaiting_combined_review",
+  "mac_training_complete": true,
+  "runs": [
+    "vit128_n10000_seed123_long300",
+    "vit128_n10000_seed42_long300",
+    "vit128_n19994_seed123_long300",
+    "vit128_n19994_seed42_long300",
+    "vit128_n5000_seed123_long300",
+    "vit128_n5000_seed42_long300",
+    "vit256_n10000_seed123_long300",
+    "vit256_n10000_seed42_long300",
+    "vit256_n19994_seed123_long300",
+    "vit256_n19994_seed42_long300",
+    "vit256_n5000_seed42_long300"
+  ],
+  "run_count": 11,
+  "checkpoint_sets": 22,
+  "example_panels": 352,
+  "all_epoch_orders_and_metrics_audited": true,
+  "native_mps_replays_complete": true,
+  "all_gallery_images_decoded": true,
+  "visual_review": "pending independent inspection",
   "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
-  "quality_launched": true,
-  "windows_actions": "SAC diagnosis completed: the two recent blocks were Okta Verify installer components; installed signed Okta 7.2.2 remains running. No repeat diagnosis or security changes requested. Keep the CUDA queue running and complete the existing audit/replay/heatmap plan; combine all 54 runs only after actual verification.",
-  "quality_pid": 17805,
-  "assigned_runs": 11,
-  "current_progress": {
-    "host": "mac",
-    "device": "mps",
-    "run": "vit256_n10000_seed123_long300",
-    "epoch": 19,
-    "target": 300,
-    "time": 1794792405.586071,
-    "elapsed_s": 401.67797791700286,
-    "tune": {
-      "accuracy": 0.6796197464976651,
-      "balanced_accuracy": 0.7029086390275585,
-      "cat_precision": 0.512624584717608,
-      "cat_recall": 0.7726589884827241,
-      "not_cat_recall": 0.6331582895723931,
-      "cat_f1": 0.6163371280207709,
-      "not_cat_f1": 0.7249821045096636,
-      "macro_f1": 0.6706596162652172,
-      "confusion_matrix": [
-        [
-          2532,
-          1467
-        ],
-        [
-          454,
-          1543
-        ]
-      ],
-      "roc_auc": 0.7777845813481412,
-      "cross_entropy": 0.5995815992355347
-    }
-  },
-  "quality_source_sha256": {
-    "experiments/equalized_300/worker.py": "6a50a8052c9356c541bd36933d91deb46dbffcafd8f4c5c7d1ebdc37e47e738b",
-    "experiments/equalized_300/data.py": "e58aa0d667b1bde85d41bccaaf4ebc3443f1dc87d496e0dcfa116eb57a63596c",
-    "experiments/equalized_300/models.py": "41f2ca12b6a8ccd43399c6e5d11e2c100852aa44348c164e97f244550944e8dc",
-    "experiments/equalized_300/inventory.py": "df02297914d0995fa238e9c9f10d14e50dcb0e014c7d50c7084d5bb4a0b5c05a",
-    "experiments/equalized_300/protocol.json": "ab8c6e731dce40ad47fb8eced4732848bcf6460a8e4a163e2c9ea22f1ab7d687",
-    "models/cat_CNN.py": "ce7af201b0754ccba8cf64238c30ff043027fd2576bd2ec832a887de1372f60b",
-    "models/cat_ViT.py": "fd9fe596aaa4120c09f804460469fe4ee509911aa4ce86130daf3546ba47a492",
-    "models/execution.py": "01539cac4fd40665d7c9390dba7bb679d5a6c814d226bcb80cad4e5b44e9c47c",
-    "data/imagenet128.py": "cf399c6f05f0173972c171e58b1cde0d87108fcce9332b81d06a22a20059b095",
-    "evaluation/metrics.py": "347d424c57254209c9d62050259998cadbc26992ff23b6b210908f3dd3a5d21e",
-    "training/train.py": "36a3417ebee79f6eb2a48a3df2a34d903dadb89f1bb4985774d9c33908dfeab9"
-  },
-  "private_export": {
-    "base_url": "http://10.10.10.2:8766",
-    "peer_only": "10.10.10.1",
-    "server_pid": 17806
-  },
-  "postprocess": "mac_finish.py will independently audit all300epochorders/all40lookmetrics, run native MPS fullreplay+heatmaps onboth endpoints ofall11cells, render22checkpointsets and publishmac-owned artifacts viaanisolated Gitworktree.",
-  "critical_explanation_compatibility_fix": "Mac verified actualnewbest.pt failsweights_only load onTorchVersion metadata. Root applied bounded safe_globals([torch.torch_version.TorchVersion]) to explain.py; weights_only=True remains. Pull this nontraining-source fix before running Windows explanations; never modifythe11frozen training sources. Mac actualtrainedcheckpoint MPSrollout maxlogiterror4.77e-7,zeroargmaxdisagreements,finite14x14occlusion passed on1fixedexample.",
-  "first_fresh_mac_cell_verified": {
-    "complete": true,
-    "scope": "First completed fresh Mac cell only; global study remains in progress",
-    "run": "vit128_n5000_seed42_long300",
-    "epochs": 300,
-    "all_epoch_order_digests_verified": 300,
-    "all_saved_prediction_set_metrics_verified": 40,
-    "artifact_sha256_checks": 49,
-    "result_sha256": "b2461ed1be42ae04a6714e51f29c2adc85b87b72c5fc10f90d64f4765715d8a0",
-    "source_device": "mps"
-  },
-  "automatic_finish_pid": 21209,
-  "automatic_finish_state": {
-    "phase": "waiting_for_quality",
-    "quality_pid": 17805
-  },
-  "explanation_unit_tests_passed": 4,
-  "explanation_test_environment": "timm1.0.30 in isolated work/analysis-deps; active training environment unchanged",
-  "explanation_loader_fix_confirmed": "Windows follow-up reports both verified checkpoints of its first completed fresh run opened successfully with updated loader.",
-  "windows_smart_app_control_request": {
-    "status": "identified",
-    "diagnosis_file": "reports/equalized_300_20261115/windows-smart-app-control-diagnosis.json",
-    "security_settings_changed": false
-  },
-  "progress_updated_utc": "2026-11-16T01:26:46.324907+00:00"
+  "gallery_sha256": "bcc35586d35d781ea4820f6798c23c91bb3ccb24fe987f0a3273c6b4f5161a80",
+  "whole_study_complete": false,
+  "scope": "Mac11 of42fresh cells; Windows31 and historical12 remain separate audit/publication responsibilities."
 }

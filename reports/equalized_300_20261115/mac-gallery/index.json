@@ -1,0 +1,204 @@
+{
+  "sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc",
+  "checkpoint_sets": 22,
+  "items": [
+    {
+      "run": "vit128_n10000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 60,
+      "jpeg": "vit128_n10000_seed123_long300_selected_best.jpg",
+      "maps": "vit128_n10000_seed123_long300_selected_best.npz",
+      "binding": "vit128_n10000_seed123_long300_selected_best.json",
+      "binding_sha256": "ab699435d2661e0907ed22d289f7f60beeb1375656ca2f15ee872af92be2cebe"
+    },
+    {
+      "run": "vit128_n10000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n10000_seed123_long300_epoch_300.jpg",
+      "maps": "vit128_n10000_seed123_long300_epoch_300.npz",
+      "binding": "vit128_n10000_seed123_long300_epoch_300.json",
+      "binding_sha256": "054851409f443037ed2f81f407557f1936b66773722f86e058adec4b5a6bb412"
+    },
+    {
+      "run": "vit128_n10000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 40,
+      "jpeg": "vit128_n10000_seed42_long300_selected_best.jpg",
+      "maps": "vit128_n10000_seed42_long300_selected_best.npz",
+      "binding": "vit128_n10000_seed42_long300_selected_best.json",
+      "binding_sha256": "82e33aa4f80f128c4f70e392462d585ea1505c9249e03f61038cbe813b25aabc"
+    },
+    {
+      "run": "vit128_n10000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n10000_seed42_long300_epoch_300.jpg",
+      "maps": "vit128_n10000_seed42_long300_epoch_300.npz",
+      "binding": "vit128_n10000_seed42_long300_epoch_300.json",
+      "binding_sha256": "3973245f710d77ee72050daeee7a0bece69093cbe43fc032322cd5d4a11f70ee"
+    },
+    {
+      "run": "vit128_n19994_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 90,
+      "jpeg": "vit128_n19994_seed123_long300_selected_best.jpg",
+      "maps": "vit128_n19994_seed123_long300_selected_best.npz",
+      "binding": "vit128_n19994_seed123_long300_selected_best.json",
+      "binding_sha256": "ee12b644e9f2270a26de2fa76809c477dc6508844f6319e5a971020f2844b100"
+    },
+    {
+      "run": "vit128_n19994_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n19994_seed123_long300_epoch_300.jpg",
+      "maps": "vit128_n19994_seed123_long300_epoch_300.npz",
+      "binding": "vit128_n19994_seed123_long300_epoch_300.json",
+      "binding_sha256": "d0217af3c13ece330a953822aeb72b761ac3dcfd5d077d10922a22dd3d59898b"
+    },
+    {
+      "run": "vit128_n19994_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 70,
+      "jpeg": "vit128_n19994_seed42_long300_selected_best.jpg",
+      "maps": "vit128_n19994_seed42_long300_selected_best.npz",
+      "binding": "vit128_n19994_seed42_long300_selected_best.json",
+      "binding_sha256": "982ef716756c326641911981bfa0aaaa7634f17d57f198d136c26c9878a61384"
+    },
+    {
+      "run": "vit128_n19994_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n19994_seed42_long300_epoch_300.jpg",
+      "maps": "vit128_n19994_seed42_long300_epoch_300.npz",
+      "binding": "vit128_n19994_seed42_long300_epoch_300.json",
+      "binding_sha256": "147fd34bd5c7dea7aedd6bc964d2791d25f0de91df8717750a9ad4f2565ba44c"
+    },
+    {
+      "run": "vit128_n5000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 30,
+      "jpeg": "vit128_n5000_seed123_long300_selected_best.jpg",
+      "maps": "vit128_n5000_seed123_long300_selected_best.npz",
+      "binding": "vit128_n5000_seed123_long300_selected_best.json",
+      "binding_sha256": "8af3a6912d33eefc5f12f7cf9675fc6ccaa2c0341eb85169bd718f8fa017622c"
+    },
+    {
+      "run": "vit128_n5000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n5000_seed123_long300_epoch_300.jpg",
+      "maps": "vit128_n5000_seed123_long300_epoch_300.npz",
+      "binding": "vit128_n5000_seed123_long300_epoch_300.json",
+      "binding_sha256": "d776bd14b855b2de799a863a09a509a4ce1474c6a49cd0023117bb35514e9ea7"
+    },
+    {
+      "run": "vit128_n5000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 40,
+      "jpeg": "vit128_n5000_seed42_long300_selected_best.jpg",
+      "maps": "vit128_n5000_seed42_long300_selected_best.npz",
+      "binding": "vit128_n5000_seed42_long300_selected_best.json",
+      "binding_sha256": "21ff5f6a6f078b31527f70bc6527baaf44d5fdca4c227ac9142290a6132ce821"
+    },
+    {
+      "run": "vit128_n5000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit128_n5000_seed42_long300_epoch_300.jpg",
+      "maps": "vit128_n5000_seed42_long300_epoch_300.npz",
+      "binding": "vit128_n5000_seed42_long300_epoch_300.json",
+      "binding_sha256": "f8209c7e7cba1fb5a5637dee8e7ee5fc4434227a56241ab63434c9984d9578ef"
+    },
+    {
+      "run": "vit256_n10000_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 19,
+      "jpeg": "vit256_n10000_seed123_long300_selected_best.jpg",
+      "maps": "vit256_n10000_seed123_long300_selected_best.npz",
+      "binding": "vit256_n10000_seed123_long300_selected_best.json",
+      "binding_sha256": "0dc867a1fa6fff2d321f5669e7c24bb95884304e36e2bb80cea3c6417918442f"
+    },
+    {
+      "run": "vit256_n10000_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit256_n10000_seed123_long300_epoch_300.jpg",
+      "maps": "vit256_n10000_seed123_long300_epoch_300.npz",
+      "binding": "vit256_n10000_seed123_long300_epoch_300.json",
+      "binding_sha256": "b55eca3ff79378234c523ed17aea5caf5b8817354876d1714a8399f85d2dde16"
+    },
+    {
+      "run": "vit256_n10000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 49,
+      "jpeg": "vit256_n10000_seed42_long300_selected_best.jpg",
+      "maps": "vit256_n10000_seed42_long300_selected_best.npz",
+      "binding": "vit256_n10000_seed42_long300_selected_best.json",
+      "binding_sha256": "24e74c166522569ee7ef731dd91a75fcdca4c6d022b3d03f8a2d11723dcac2c8"
+    },
+    {
+      "run": "vit256_n10000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit256_n10000_seed42_long300_epoch_300.jpg",
+      "maps": "vit256_n10000_seed42_long300_epoch_300.npz",
+      "binding": "vit256_n10000_seed42_long300_epoch_300.json",
+      "binding_sha256": "8a9352a01c9025d898acc44040b610db529e0108df4e46c1aedad3b19b34b0a9"
+    },
+    {
+      "run": "vit256_n19994_seed123_long300",
+      "kind": "selected_best",
+      "epoch": 50,
+      "jpeg": "vit256_n19994_seed123_long300_selected_best.jpg",
+      "maps": "vit256_n19994_seed123_long300_selected_best.npz",
+      "binding": "vit256_n19994_seed123_long300_selected_best.json",
+      "binding_sha256": "1326742749dd1977699a7fec907b7f102af5c5736642cb32eb6f6b743753a059"
+    },
+    {
+      "run": "vit256_n19994_seed123_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit256_n19994_seed123_long300_epoch_300.jpg",
+      "maps": "vit256_n19994_seed123_long300_epoch_300.npz",
+      "binding": "vit256_n19994_seed123_long300_epoch_300.json",
+      "binding_sha256": "020b3caa99984ad07baff243dea9602c3aca7aea1d77bd8cae817409f9be114f"
+    },
+    {
+      "run": "vit256_n19994_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 50,
+      "jpeg": "vit256_n19994_seed42_long300_selected_best.jpg",
+      "maps": "vit256_n19994_seed42_long300_selected_best.npz",
+      "binding": "vit256_n19994_seed42_long300_selected_best.json",
+      "binding_sha256": "68c6438d3470352dc64ed03ba47805385c5565fee05d7962797f9f0f199680b6"
+    },
+    {
+      "run": "vit256_n19994_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit256_n19994_seed42_long300_epoch_300.jpg",
+      "maps": "vit256_n19994_seed42_long300_epoch_300.npz",
+      "binding": "vit256_n19994_seed42_long300_epoch_300.json",
+      "binding_sha256": "4fb3a830559bbb2e3037fc43619a853b65ee5607c49a697b3ca4fca25fe35de5"
+    },
+    {
+      "run": "vit256_n5000_seed42_long300",
+      "kind": "selected_best",
+      "epoch": 19,
+      "jpeg": "vit256_n5000_seed42_long300_selected_best.jpg",
+      "maps": "vit256_n5000_seed42_long300_selected_best.npz",
+      "binding": "vit256_n5000_seed42_long300_selected_best.json",
+      "binding_sha256": "9dae9f986d4256b6fa00d36005d40a33819e9d71762749051278c7e28630a653"
+    },
+    {
+      "run": "vit256_n5000_seed42_long300",
+      "kind": "epoch_300",
+      "epoch": 300,
+      "jpeg": "vit256_n5000_seed42_long300_epoch_300.jpg",
+      "maps": "vit256_n5000_seed42_long300_epoch_300.npz",
+      "binding": "vit256_n5000_seed42_long300_epoch_300.json",
+      "binding_sha256": "b64455abf14b7f2d3c491429594b0dfd95e5c4587fe08cebf0a53ba0f6301a47"
+    }
+  ]
+}
