@@ -1,0 +1,46 @@
+{
+  "schema": "windows-smart-app-control-diagnosis-v1",
+  "diagnosis_complete": true,
+  "status": "identified",
+  "scope": "Read-only inspection of the last two days of Windows Code Integrity logs and the installed executable signature",
+  "policy": "VerifiedAndReputableDesktop",
+  "enforcement_event_id": 3077,
+  "correlated_signature_event_id": 3089,
+  "blocks": [
+    {
+      "local_time": "2026-11-15T20:15:04-05:00",
+      "file": "Okta.Installer.Foundations.dll",
+      "file_version": "7.2.3.0",
+      "location": "Windows Installer temporary extraction directory",
+      "loading_process": "Windows System32 rundll32.exe",
+      "recognized_signature_count": 0,
+      "flat_sha256_from_code_integrity": "8AF6F8D3766723E347B877054AFD915031031F88A69D1A1A2F82F95AE483F86B",
+      "temporary_file_present_at_inspection": false
+    },
+    {
+      "local_time": "2026-11-15T18:15:05-05:00",
+      "file": "OktaVerifyInstaller.CustomActions.dll",
+      "file_version": "1.0.0.0",
+      "location": "Windows Installer temporary extraction directory",
+      "loading_process": "Windows System32 rundll32.exe",
+      "recognized_signature_count": 0,
+      "flat_sha256_from_code_integrity": "A58EC2F5B5A6AE3136455FC5BDB6C2873B0FA8B04730EBE3F7D07DA4AE17E057",
+      "temporary_file_present_at_inspection": false
+    }
+  ],
+  "installed_app": {
+    "file": "OktaVerify.exe",
+    "version": "7.2.2.0",
+    "authenticode": "Valid",
+    "publisher": "Okta, Inc."
+  },
+  "assessment": "Both recent enforcement events were for Okta Verify installer components. The 7.2.3.0 installer component and the running 7.2.2.0 application suggest an attempted update. The exact notification could correspond to either event. Neither event names Python, CUDA, or a study process.",
+  "next_action": "If the warning recurs or the update is needed, obtain the current Okta Verify for Windows package through the organization's Okta administrator. If the trusted package repeats the block, give IT the DLL names and event times so the vendor can diagnose the installer component.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/test-your-app-with-smart-app-control#checking-event-logs",
+    "https://help.okta.com/oie/en-us/content/Topics/identity-engine/devices/ov-install-options-windows.htm",
+    "https://help.okta.com/oie/en-us/content/topics/releasenotes/ov/ov-release-notes-windows.htm"
+  ],
+  "training_impact_observed": false,
+  "security_settings_changed": false
+}
