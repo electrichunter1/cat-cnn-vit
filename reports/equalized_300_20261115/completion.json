@@ -110,7 +110,19 @@
     "experiments/equalized_300/explain.py": "5c80e4ed9933452345b558a040ba92878a55c1c07fe6420be34888fe13a4e953"
   },
   "finite_monitors": {
-    "mac": "Removal follows final receipt publication",
-    "windows": "Removal follows final receipt publication"
-  }
+    "mac": {
+      "automation_id": "finish-cat-classifier-paper-materials",
+      "status": "deleted",
+      "temporary_result_server": "stopped",
+      "quality_and_postprocessing_helpers": "exited"
+    },
+    "windows": {
+      "automation_id": "finish-dual-gpu-equalized-300-epoch-study-on-windows",
+      "status": "deleted",
+      "transfer_and_telemetry_helpers": "already exited",
+      "verified_by_thread": "01a179b8-f67a-79f2-a3dd-10c85fc742a6",
+      "verified_in_turn": "01a1e49d-a154-7481-bbdf-bf6c063a63d8"
+    }
+  },
+  "monitor_cleanup_verified_utc": "2026-11-16T13:53:38.227953+00:00"
 }
