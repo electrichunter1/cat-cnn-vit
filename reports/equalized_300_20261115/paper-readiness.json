@@ -1,6 +1,6 @@
 {
   "phase": "training_and_paper_preparation",
-  "updated_utc": "2026-11-16T08:36:06.635893+00:00",
+  "updated_utc": "2026-11-16T08:40:59.885066+00:00",
   "whole_study_complete": false,
   "paper_materials_complete": false,
   "current_mac": {
@@ -48,5 +48,14 @@
     "receipt": "reports/equalized_300_20261115/overleaf-send-now-copy.json",
     "owner_editing_handoff": true,
     "future_results_delivery": "Prepare updated tables, captions and figures as separate research materials. Preserve Max edits in the editable Overleaf copy."
+  },
+  "analysis_transfer_fallback": {
+    "reason": "Direct Ethernet has no carrier on either host. Both training workers continue locally.",
+    "method": "Compact prediction and metadata export through the existing authenticated private Git repository",
+    "export_pid": 89889,
+    "state": "work/equalized-300-20261115/mac-analysis-export-state.json",
+    "output": "reports/equalized_300_20261115/mac-analysis-inputs",
+    "windows_analysis_mac_work": "reports/equalized_300_20261115/mac-analysis-inputs",
+    "native_checkpoint_replay": "Existing Mac MPS finisher continues locally and publishes its native maps/receipts to GitHub."
   }
 }
