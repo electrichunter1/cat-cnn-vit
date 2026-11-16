@@ -21,38 +21,38 @@
   "ownership_file": "experiments/equalized_300/ownership.json",
   "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
   "quality_launched": true,
-  "windows_actions": "Keep31CUDAcellsrunning. Pull safe explanation-loader fix; inspect Mac-native22set gallery after Macqueuefinishes. Aggregate54totalruns/108sets onlyafter all actualaudits/replays/figures pass. Macnativeexplanation verification avoids treatingcross-deviceFP32roundoff aswrongweights.",
+  "windows_actions": "NEW USER-REQUESTED DIAGNOSTIC: Read reports/equalized_300_20261115/windows-smart-app-control-request.json and identify the exact recent SAC-blocked file from local Windows event logs. Read-only; keep all training and security settings intact. Keep31CUDAcellsrunning. Pull safe explanation-loader fix; inspect Mac-native22set gallery after Macqueuefinishes. Aggregate54totalruns/108sets onlyafter all actualaudits/replays/figures pass. Macnativeexplanation verification avoids treatingcross-deviceFP32roundoff aswrongweights.",
   "quality_pid": 17805,
   "assigned_runs": 11,
   "current_progress": {
     "host": "mac",
     "device": "mps",
-    "run": "vit256_n5000_seed42_long300",
+    "run": "vit256_n10000_seed123_long300",
     "epoch": 19,
     "target": 300,
-    "time": 1794775814.550532,
-    "elapsed_s": 198.77480054101034,
+    "time": 1794792405.586071,
+    "elapsed_s": 401.67797791700286,
     "tune": {
-      "accuracy": 0.688292194796531,
-      "balanced_accuracy": 0.6848427805499196,
-      "cat_precision": 0.5249415432579891,
-      "cat_recall": 0.6745117676514772,
-      "not_cat_recall": 0.695173793448362,
-      "cat_f1": 0.5904010519395135,
-      "not_cat_f1": 0.7484183604792031,
-      "macro_f1": 0.6694097062093582,
+      "accuracy": 0.6796197464976651,
+      "balanced_accuracy": 0.7029086390275585,
+      "cat_precision": 0.512624584717608,
+      "cat_recall": 0.7726589884827241,
+      "not_cat_recall": 0.6331582895723931,
+      "cat_f1": 0.6163371280207709,
+      "not_cat_f1": 0.7249821045096636,
+      "macro_f1": 0.6706596162652172,
       "confusion_matrix": [
         [
-          2780,
-          1219
+          2532,
+          1467
         ],
         [
-          650,
-          1347
+          454,
+          1543
         ]
       ],
-      "roc_auc": 0.7582047615058497,
-      "cross_entropy": 0.5760018229484558
+      "roc_auc": 0.7777845813481412,
+      "cross_entropy": 0.5995815992355347
     }
   },
   "quality_source_sha256": {
@@ -93,5 +93,11 @@
   },
   "explanation_unit_tests_passed": 4,
   "explanation_test_environment": "timm1.0.30 in isolated work/analysis-deps; active training environment unchanged",
-  "explanation_loader_fix_confirmed": "Windows follow-up reports both verified checkpoints of its first completed fresh run opened successfully with updated loader."
+  "explanation_loader_fix_confirmed": "Windows follow-up reports both verified checkpoints of its first completed fresh run opened successfully with updated loader.",
+  "windows_smart_app_control_request": {
+    "status": "pending_windows_diagnosis",
+    "request_file": "reports/equalized_300_20261115/windows-smart-app-control-request.json",
+    "direct_submission_failed": true
+  },
+  "progress_updated_utc": "2026-11-16T01:26:46.324907+00:00"
 }

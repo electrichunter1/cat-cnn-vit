@@ -1,0 +1,20 @@
+{
+  "requested_utc": "2026-11-16T01:26:46.324499+00:00",
+  "status": "pending_windows_diagnosis",
+  "user_request": "Smart App Control has blocked part of this app. User explicitly asks us to identify the app/file ourselves and permits a legitimate workaround or guidance.",
+  "delivery": "Direct Codex follow-up submission failed with an earlier turn submission is not yet confirmed. This versioned request is for the already authorized Windows task when it next checks Mac status.",
+  "windows_task": "Cat-ViT \u2014 DeiT-Tiny vs EfficientNet-B0",
+  "actions_requested": [
+    "Read recent CodeIntegrity enforcement events, especially ID 3077, and related 3089 signature records. Include time, file path, process path, policy name and ActivityID where available. Use Protection history or AppLocker logs if needed.",
+    "Determine the recent actual blocked component, rather than assuming it is the Python runtime repaired in October. Record uncertainty if multiple events cannot be correlated with the warning.",
+    "For identified files, inspect SHA256, Authenticode status and publisher, installed product/version, and trusted official download or replacement source.",
+    "Keep all existing training jobs running. Do not modify frozen source files, active Python environments, security policies, SAC, Defender, exclusions, services, or firewall settings.",
+    "A signed replacement may be proposed or prepared independently; do not replace active training dependencies during the quality queue.",
+    "Publish compact diagnosis and next action in windows-smart-app-control-diagnosis.json, including any event-log access failure. Use an independent publication checkout if needed, and preserve this request as evidence."
+  ],
+  "read_only_powershell_query": "Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-CodeIntegrity/Operational'; Id=3077,3089; StartTime=(Get-Date).AddDays(-2)} -MaxEvents 100 -ErrorAction Stop | Select-Object TimeCreated,Id,ActivityId,Message | ConvertTo-Json -Depth 5",
+  "official_event_reference": "https://learn.microsoft.com/en-us/windows/apps/develop/smart-app-control/test-your-app-with-smart-app-control#checking-event-logs",
+  "expected_output": "reports/equalized_300_20261115/windows-smart-app-control-diagnosis.json",
+  "security_settings_changed": false,
+  "diagnosis_complete": false
+}
