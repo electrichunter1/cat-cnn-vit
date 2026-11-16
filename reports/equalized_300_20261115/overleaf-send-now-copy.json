@@ -1,5 +1,5 @@
 {
-  "phase": "copy_ready_awaiting_revised_source",
+  "phase": "source_verified_and_compiled",
   "recorded_at_utc": "2026-11-16T08:26:21.586584+00:00",
   "title": "Cat Classifier — Rough Draft for Doug — 16 November 2026",
   "project_url": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
@@ -11,5 +11,31 @@
   "source_project_id": "6af4d2b0f55f2b369f99e07c",
   "creation_method": "Native Overleaf project copy in the signed-in author's account.",
   "share_settings_changed": false,
-  "updated_source_applied": false
+  "updated_source_applied": true,
+  "final_source_commit": "c7e6e576bd30715915fa9e2bede4767981ecbab9",
+  "final_source_sha256": {
+    "references.tex": "a8ba115bc11f682dc2e0661c702b593a8a18fdc476bd8cdf82066b49ce6772c0",
+    "main.tex": "6f0d97bd8e9fdd1610b981a87cfa020597a41b788efd123ec7195ec1bb7e666a"
+  },
+  "readback": {
+    "method": "Native Overleaf source export checked against the Git blobs and their declared hashes.",
+    "verified_at_utc": "2026-11-16T08:32:32.773Z",
+    "source_archive_sha256": "b9c91bf44861c44bcf20283a3c86903434b2c2af8cc34b12f7e2e6586bf8559d",
+    "completed_sections": [
+      "Abstract",
+      "Introduction",
+      "Discussion",
+      "Limitations",
+      "Conclusion"
+    ],
+    "literature_review_byte_identical_to_original": true,
+    "million_photo_citation_points_to_published_protocol": true
+  },
+  "compile": {
+    "service": "Overleaf",
+    "passed": true,
+    "pages": 32,
+    "verification": "Recompile produced a new PDF. The rendered abstract and 32-page viewer were read back."
+  },
+  "remaining": "The draft marks missing 19,994-photo results and the final heatmap gallery as pending."
 }
