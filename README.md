@@ -1,15 +1,14 @@
 # Cat vision baselines
 
-## Running: matched nine-model comparison on both GPUs
+## Completed matched nine-model comparison
 
-[The equalized 300-epoch study](experiments/equalized_300/README.md) is in progress:
-all nine architectures on 5,000 / 10,000 / 19,994 photos, seeds 42/123, and
-300 epochs. The 42 fresh cells are split between Mac MPS (11) and Windows CUDA
-(31); 12 verified historical cells are reused. Completion requires matched
-explanations for both selected and epoch-300 weights in every cell. Follow the
-[Mac status](reports/equalized_300_20261115/mac-status.json),
-[Windows status](reports/equalized_300_20261115/windows-status.json), and
-[already verified historical endpoint gallery](reports/equalized_300_20261115/windows-gallery/README.md).
+[The equalized 300-epoch study](experiments/equalized_300/README.md) completed all
+54 runs across nine architectures, 5,000 / 10,000 / 19,994 photos, seeds 42/123,
+and 300 epochs. Mac MPS completed 11 fresh runs and Windows CUDA completed 31,
+alongside 12 verified historical runs. All 108 checkpoint explanation sets use
+the same 16 photos. The [paper materials](paper/README.md) include the completed
+tables, figures, captions, methods, and evidence guide. Results use the reused
+validation fold and documented model-specific recipes.
 
 ## Read the code and write up the experiments
 
@@ -23,9 +22,9 @@ project Python environment and view saved `.py.txt` sources as Python.
 - [Experiment guide](docs/EXPERIMENTS.md): connect each result to its code and protocol.
 - [Write-up outline](docs/WRITEUP_OUTLINE.md): questions and evidence to develop in your own words.
 
-The latest published study is the [twelve-run, 300-epoch DeiT-Tiny / EfficientNet-B0
-comparison](reports/long_horizon_vit_20261029/README.md). Its main results use a
-reused validation set. The dated sections below document earlier experiments;
+The latest published study is the [matched nine-model comparison](reports/equalized_300_20261115/analysis/README.md).
+The [earlier twelve-run DeiT-Tiny / EfficientNet-B0 comparison](reports/long_horizon_vit_20261029/README.md)
+supplies its verified historical runs. The dated sections below document earlier experiments;
 their architectures, inputs, recipes, and evaluation splits differ.
 
 ## October 28: million-image Windows GPU update

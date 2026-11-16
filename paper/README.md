@@ -4,9 +4,12 @@ The working paper is *CNNs and Vision Transformers for Domestic Cat Classificati
 with Limited Training Data*. This folder gathers the manuscript snapshot,
 experimental methods, evidence, and writing notes in the code repository.
 
-The matched nine-model study is still running. The complete results table and
-figures become available after the 54-run analysis finishes. Current status is
-recorded in [the study reports](../reports/equalized_300_20261115).
+The matched nine-model study has completed all 54 runs and 108 checkpoint
+explanation sets. Start with the [completed results and interpretation notes](RESULTS.md),
+[figure captions](FIGURE_CAPTIONS.md), and
+[Overleaf materials archive](matched-study-overleaf-materials.zip).
+The [completion receipt](../reports/equalized_300_20261115/completion.json)
+binds the verified analysis, figures, and inspection records.
 
 ## Start with the manuscript
 
@@ -33,22 +36,22 @@ The matched study runs through
 
 ## Use the results with their experimental setting
 
-The complete analysis will supply a nine-model table at all three training
+The [complete analysis](../reports/equalized_300_20261115/analysis/README.md) supplies a nine-model table at all three training
 sizes, all five epoch windows, both seeds, checkpoint scores, parameter and
 update counts, and plots in PNG and vector PDF. Its CPU entry point is
 [analyze.py](../experiments/equalized_300/analyze.py).
 
-The common explanation comparison contains 108 checkpoint sets on 16 shared
+The [common explanation comparison](../reports/equalized_300_20261115/paper-figures/matched_occlusion.pdf) contains 108 checkpoint sets on 16 shared
 photos. Each set includes signed occlusion, a model-specific map, numerical
 arrays, labels, scores, photo boundaries, and checkpoint hashes. The published
-gallery links and final completion receipt will identify its actual coverage.
+gallery links and final completion receipt identify its actual coverage.
 
 ## Continue revising
 
 The earlier `current-draft` snapshot has placeholders. The editable rough-draft
-copy and `send-now-draft` include the completed sections. Use the final largest
-subset results to replace the provisional column and claims in Analysis when
-the complete matched-study analysis is available.
+copy and `send-now-draft` include the completed sections. The completed matched
+results are supplied separately for revising the provisional column and claims
+in Analysis. Your live Overleaf edits belong to the editable copy.
 
 Explain the empirical research question in the Introduction. In Results, report
 the fixed-window comparisons with their data and selection rules. In Discussion,

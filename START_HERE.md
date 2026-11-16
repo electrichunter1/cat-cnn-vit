@@ -37,16 +37,17 @@ tests, dataset tools, experiment drivers, and presentation builders.
 ## Choose which experiment your write-up describes
 
 The [equalized nine-architecture study](experiments/equalized_300/README.md) is
-currently training on both Mac and Windows. It uses the same three dataset sizes,
-two seeds, 300 epochs, and shared heatmap examples. Its whole-study results are
-pending; do not treat the frozen plan or partial gallery as final coverage.
+complete across Mac and Windows. All 54 runs use the selected three dataset sizes,
+two seeds, and 300 epochs. All 108 checkpoint explanation sets use the same
+16 photos. The [results and interpretation notes](paper/RESULTS.md) explain the
+completed measurements and their reused-validation setting.
 
 | Question | Start here |
 | --- | --- |
 | What happened with 1,000 and 10,000 training photos? | [Original size comparison](reports/cnn_vs_vit_scaling_20261013/REPORT.md) |
 | What happened with all available Open Images training photos? | [100,808-photo comparison](reports/cnn_vs_vit_all_images_20261014/REPORT.md) |
 | How did full-photo preprocessing change the later ImageNet experiments? | [Full-photo results and controls](reports/fullframe_imagenet_20261028/final_slides/results-summary.md) |
-| What happened in the latest 300-epoch study? | [DeiT-Tiny / EfficientNet-B0 report](reports/long_horizon_vit_20261029/README.md) |
+| What happened in the completed nine-model study? | [Matched results, figures, and tables](reports/equalized_300_20261115/analysis/README.md) |
 
 Use the [experiment guide](docs/EXPERIMENTS.md) to find each study's code, protocol,
 and results. The original `CatViT` is a different architecture from the later
@@ -57,8 +58,9 @@ also differ across studies; keep those details attached to their own results.
 
 The [seminar paper materials](paper/README.md) bring together the current
 manuscript snapshot, course requirements, model and training settings, and
-evidence guide. The complete matched-study tables and figures are being
-prepared as the two GPU queues finish.
+evidence guide. The completed matched-study tables, vector PDF figures, captions,
+and [Overleaf materials archive](paper/matched-study-overleaf-materials.zip)
+are available for revision.
 
 Use [the write-up outline](docs/WRITEUP_OUTLINE.md) for questions to answer and
 places to record your own explanation. Anchor claims in a study's protocol,

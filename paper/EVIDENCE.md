@@ -16,11 +16,11 @@ beside each numerical claim.
 
 ## Claims supported by the matched study
 
-The completed study can show observed differences among the nine tested
+The completed study shows observed differences among the nine tested
 pipelines, their individual-seed results, and how fixed-window metrics change
-with training size and training duration. Its order digests can establish that
-corresponding runs visited identical training IDs. Its replay receipts can
-establish that the saved checkpoints reproduce the recorded predictions within
+with training size and training duration. Its order digests establish that
+corresponding runs visited identical training IDs. Its replay receipts establish
+that the saved checkpoints reproduce the recorded predictions within
 the stated numerical tolerances.
 
 A source-bound heatmap can show how a particular method responds on the
@@ -81,6 +81,8 @@ from your actual review.
 - [Full-photo historical results](../reports/fullframe_imagenet_20261028/final_slides/results-summary.md)
 - [Historical 300-epoch report](../reports/long_horizon_vit_20261029/README.md)
 - [New matched-study directory](../reports/equalized_300_20261115)
+- [Completed numerical findings](RESULTS.md)
+- [Final completion receipt](../reports/equalized_300_20261115/completion.json)
 - [Reuse audit](../reports/equalized_300_20261115/windows-reuse-audit.json)
 - [Shared explanation sample](../reports/equalized_300_20261115/explanation-sample.json)
 - [Windows paper context](../reports/equalized_300_20261115/windows-paper-context.md)

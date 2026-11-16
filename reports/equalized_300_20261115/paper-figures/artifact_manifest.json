@@ -1,0 +1,19 @@
+{
+  "files_sha256": {
+    "CAPTION.md": "0b71d5ba8d7cb97efcd8ed397de1cdd27e602919bdd3a06c0565ea55ec296135",
+    "contact-01.jpg": "11df0e74ac044ee9c0db8d929cf3ee3f87fc2e655063f29c3f7a21851bcb7dda",
+    "contact-02.jpg": "181c760a10c01b28d001c4bc167144f0ede343a7ec200c9866f2af99a3de38e3",
+    "contact-03.jpg": "aabab3ffe5a9cbc9b7011e14c0886b32c4e889bcbeac36ad87aef7c8f2142d21",
+    "contact-04.jpg": "da18d5d8f8de8eefcf439342e6c054e686d7fce9e691c4e4dcf4725e0bb613a1",
+    "contact-05.jpg": "ad3ca84e66a16d295486302b17020dec8229954f7a4ed365ff9e858e9fda70ce",
+    "contact-06.jpg": "29f8cb20c58460784ffa052975582b683c989835105450aae923e51c86de8f65",
+    "contact-07.jpg": "553e55f2457955c07a2449f8143c2fd54d11a54196f34672b3965a4db9adc26e",
+    "contact-08.jpg": "73708dfe6fb197eda52a64035706942f5f5caae8a07e08b3c0d75546ce604d4c",
+    "contact-09.jpg": "1b3eebe4762a42af647f48f8bbc550b6a8fc8f0266547024360556a4bbab1f64",
+    "coverage.json": "e94455e38648d5e01dc9630bd568ad1801b36e836d682d612e6dee1fc5e31872",
+    "matched_occlusion.pdf": "f58f9cd7fc77c6bfd0b0ec68d4723d8cd3798c2ced83cc81b6ce947bd2579abb",
+    "matched_occlusion.png": "f50470dd330f020414c3345bfbd5dfcd23f437a044fc616aa557a82395c9883c",
+    "occlusion_diagnostics.csv": "df4a0c2c1c6fe383729a7b4b1a7ab94e2bf4573615b2dc1c2f034fd5b2040e4b",
+    "visual-review.json": "0c812475b52a6817569601af05c1525d14e236a20e5965075a8f642029ccf1c2"
+  }
+}

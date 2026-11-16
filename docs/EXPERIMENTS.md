@@ -11,7 +11,7 @@ generations. Record the study folder with every result you use.
 
 | Study | Code to read | Results and protocol |
 | --- | --- | --- |
-| In progress: all nine architectures, matched 300-epoch grid on Mac and Windows | [Shared worker](../experiments/equalized_300/worker.py), [model definitions](../experiments/equalized_300/models.py), [protocol](../experiments/equalized_300/protocol.json), [run ownership](../experiments/equalized_300/ownership.json) | [Study status and scope](../experiments/equalized_300/README.md); complete combined results pending |
+| Completed nine-architecture, matched 300-epoch grid on Mac and Windows | [Shared worker](../experiments/equalized_300/worker.py), [model definitions](../experiments/equalized_300/models.py), [protocol](../experiments/equalized_300/protocol.json), [run ownership](../experiments/equalized_300/ownership.json) | [Combined results](../reports/equalized_300_20261115/analysis/README.md), [paper materials](../paper/README.md), [completion receipt](../reports/equalized_300_20261115/completion.json) |
 | Original CNN / ViT: 100 photos | [Current shared trainer](../training/train.py) for the general loop; use saved run config for historical settings | [Comparison](../reports/cnn_vs_vit_100_images_20261007/comparison/comparison.md) |
 | Original CNN / ViT: 1,000 then 10,000 photos | [Saved experiment driver](../reports/cnn_vs_vit_scaling_20261013/run_experiment.py) | [Report](../reports/cnn_vs_vit_scaling_20261013/REPORT.md) and [metrics CSV](../reports/cnn_vs_vit_scaling_20261013/scaling_results.csv) |
 | Original CNN / ViT: 100,000 photos | [Driver](../reports/cnn_vs_vit_100000_20261013/run_experiment.py) and [frozen trainer](../reports/cnn_vs_vit_100000_20261013/source/training/train.py) | [Report](../reports/cnn_vs_vit_100000_20261013/REPORT.md) |
@@ -22,13 +22,33 @@ generations. Record the study folder with every result you use.
 | Architecture / learning-rate subset search | [Shared experiment implementation](../reports/subset_architecture_hpo_20261029/experiment.py.txt) and [driver](../reports/subset_architecture_hpo_20261029/driver.py.txt) | [Search protocol](../reports/subset_architecture_hpo_20261029/search-protocol.json), [confirmed results](../reports/subset_architecture_hpo_20261029/confirmed-results.json), [HTML report](../reports/subset_architecture_hpo_20261029/results.html) |
 | EfficientNet data scaling | [Preparation](../reports/efficientnet_data_scaling_20261029/prepare_scaling.py.txt), [runner](../reports/efficientnet_data_scaling_20261029/run_scaling.py.txt), [final analysis](../reports/efficientnet_data_scaling_20261029/analyze_scaling.final.py.txt) | [Protocol](../reports/efficientnet_data_scaling_20261029/protocol.json) and [results](../reports/efficientnet_data_scaling_20261029/results.json) |
 | DeiT-Tiny / EfficientNet comparison | [Model factory](../reports/advanced_vit_comparison_20261029/model_factory.py.txt), [runner](../reports/advanced_vit_comparison_20261029/run_experiment.py.txt), [analysis](../reports/advanced_vit_comparison_20261029/analyze_comparison.py.txt) | [Protocol](../reports/advanced_vit_comparison_20261029/protocol.json) and [results](../reports/advanced_vit_comparison_20261029/results.json) |
-| Latest: twelve 300-epoch trajectories | Follow the route below | [Report](../reports/long_horizon_vit_20261029/README.md), [protocol](../reports/long_horizon_vit_20261029/protocol.json), [results](../reports/long_horizon_vit_20261029/results.json) |
+| Historical twelve-run 300-epoch comparison | Follow the historical route below | [Report](../reports/long_horizon_vit_20261029/README.md), [protocol](../reports/long_horizon_vit_20261029/protocol.json), [results](../reports/long_horizon_vit_20261029/results.json) |
 
 An HTML report/gallery can be downloaded or opened locally; GitHub displays its
 source. Code and result snapshots stay in their original folders so their
 recorded paths and byte hashes remain meaningful.
 
 ## Read the latest study
+
+The completed matched study runs through `experiments/equalized_300/`.
+
+1. Read [data.py](../experiments/equalized_300/data.py) for shared cached pixels,
+   training folds, label definitions, and the GPU batch representation.
+2. Read [models.py](../experiments/equalized_300/models.py) for the nine factories,
+   then follow the imported baseline CNN and ViT classes.
+3. Read [worker.py](../experiments/equalized_300/worker.py) for learning rates,
+   augmentation, weighted loss, full epoch coverage, validation looks, and saved state.
+4. Read [analyze.py](../experiments/equalized_300/analyze.py) for independent
+   prediction checks, the within-seed window averages, bootstrap, and result plots.
+5. Read [explain.py](../experiments/equalized_300/explain.py) for native checkpoint
+   replay, signed masking, Grad-CAM, rollout, and numerical parity checks.
+6. Read [paper_figures.py](../experiments/equalized_300/paper_figures.py) for the
+   final gallery/checkpoint joins, common map scale, diagnostics, and contact sheets.
+
+The [writing notes](../paper/RESULTS.md) connect these source paths to the
+completed results, figures, and limitations.
+
+## Read the historical two-model study
 
 All links below point to `reports/long_horizon_vit_20261029/` unless noted.
 The published report records two architectures, three nested sizes (5,000,

@@ -1,0 +1,11 @@
+{
+  "rendered_utc": "2026-11-16T13:37:44.540439+00:00",
+  "numeric_results_sha256": "f04da8bbcb04bd0ad8bf4ea1e67de9003982c32e21d9442c1bbb60802287ed86",
+  "numeric_analysis_source_sha256": "e3d0991d724abbb621ab775c2dc228947b7f91bdecc6f627497849fc5075f835",
+  "final_rendering_source_sha256": "a5d6e37b0190a1c93c957c631fa238ed641ef76e6cc42ea4131d83374e38b511",
+  "files_updated": [
+    "data_scaling.pdf",
+    "data_scaling.png"
+  ],
+  "change": "Wrapped panel titles after inspecting the exported PDF. The Windows rendering patch also suppressed logarithmic minor-tick labels. Numerical results and bootstrap arrays retain their original verified bytes."
+}

@@ -272,7 +272,7 @@ def plot(payload, output):
             selected = [r for r in rows if r["architecture"] == architecture and r["milestone"] == 300]
             ax.plot(SIZES, [100 * r[metric] for r in selected], marker="o", ms=3,
                     color=colors[architecture], label=LABELS[architecture])
-        ax.set(title=f"{title} at the epoch-300 window", xlabel="Distinct training photos", ylabel=f"{title} (%)")
+        ax.set(title=f"{title}\nEpoch-300 window", xlabel="Distinct training photos", ylabel=f"{title} (%)")
         ax.set_xscale("log")
         ax.set_xticks(SIZES, [f"{n:,}" for n in SIZES])
         ax.xaxis.set_minor_formatter(NullFormatter())

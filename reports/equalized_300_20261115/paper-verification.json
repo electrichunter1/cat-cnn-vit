@@ -1,0 +1,72 @@
+{
+  "complete": true,
+  "verified_utc": "2026-11-16T13:41:28.916899+00:00",
+  "verifier_host": "Mac",
+  "primary_cells": 135,
+  "metrics_per_cell": 9,
+  "bootstrap_draws": 2000,
+  "bootstrap_max_abs_difference_from_windows": 1.4876988529977098e-14,
+  "source_files_verified": 11,
+  "native_gallery_checkpoint_sets_verified": 108,
+  "same_prepared_photos_on_both_hosts": true,
+  "checkpoint_bindings_joined_to_analysis": 108,
+  "analysis_results_sha256": "f04da8bbcb04bd0ad8bf4ea1e67de9003982c32e21d9442c1bbb60802287ed86",
+  "analysis_manifest_sha256": "02f1784d0a454111b43296b4c01a59648e89e6a69b8505a0daa18191ef4fb9af",
+  "original_metric_analysis_source_sha256": "e3d0991d724abbb621ab775c2dc228947b7f91bdecc6f627497849fc5075f835",
+  "published_rendering_source_sha256": "a5d6e37b0190a1c93c957c631fa238ed641ef76e6cc42ea4131d83374e38b511",
+  "exploratory_posthoc_contrasts": [
+    {
+      "left": "cnn32",
+      "right": "cnn128",
+      "train_size": 19994,
+      "window": [
+        298,
+        299,
+        300
+      ],
+      "difference_percentage_points": 0.26888503130624297,
+      "photo_ci95_percentage_points": [
+        -0.28627488411075347,
+        0.8153489507414154
+      ],
+      "selection": "Exploratory posthoc contrasts with pointwise intervals conditional on the fixed two seeds and training draw"
+    },
+    {
+      "left": "cnn32",
+      "right": "efficientnet_b0",
+      "train_size": 19994,
+      "window": [
+        298,
+        299,
+        300
+      ],
+      "difference_percentage_points": 0.7078749740848322,
+      "photo_ci95_percentage_points": [
+        -0.12478822843751097,
+        1.523688357200521
+      ],
+      "selection": "Exploratory posthoc contrasts with pointwise intervals conditional on the fixed two seeds and training draw"
+    },
+    {
+      "left": "convstem_vit128",
+      "right": "vit128",
+      "train_size": 19994,
+      "window": [
+        298,
+        299,
+        300
+      ],
+      "difference_percentage_points": 7.539373367795332,
+      "photo_ci95_percentage_points": [
+        6.513177727957473,
+        8.574168376220575
+      ],
+      "selection": "Exploratory posthoc contrasts with pointwise intervals conditional on the fixed two seeds and training draw"
+    }
+  ],
+  "raw_coverage_evidence": [
+    "windows-fresh-run-audit.json",
+    "mac-fresh-run-audit.json",
+    "windows-reuse-audit.json"
+  ]
+}

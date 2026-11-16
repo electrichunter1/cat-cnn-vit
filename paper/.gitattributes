@@ -1,0 +1,2 @@
+# Keep the paper packet's hashed Markdown identical across both computers.
+*.md text eol=lf

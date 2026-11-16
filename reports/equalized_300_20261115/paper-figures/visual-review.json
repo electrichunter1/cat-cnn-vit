@@ -1,0 +1,35 @@
+{
+  "complete": true,
+  "reviewed_utc": "2026-11-16T13:41:28.916899+00:00",
+  "reviewer": "Codex direct image inspection",
+  "scope": "All three statistical plots in PNG and exported PDF renderings, the common nine-model figure, all nine final contact sheets covering108checkpoint sets, and three full-size representative galleries",
+  "files_sha256": {
+    "reports/equalized_300_20261115/analysis/epoch_windows.png": "ef193550f2f4e84047925b9ff2437979753b33690783c920f02e5729d471e96f",
+    "reports/equalized_300_20261115/analysis/epoch_windows.pdf": "039baf01b57e6b991b276192cc916cac967be145115f6d18a154882317ef5b3f",
+    "reports/equalized_300_20261115/analysis/data_scaling.png": "b4d464b711b53a742bbb0192a6e0a582331d9ae6ed7a4374135d8958c92a0934",
+    "reports/equalized_300_20261115/analysis/data_scaling.pdf": "e6fd8b1b7131dee6f563f057d23f5f1c730c09284759a24c4067fa6028c16985",
+    "reports/equalized_300_20261115/analysis/seed_sensitivity.png": "b58b48aad1fd98f1ee0d46bd27fddc5c865aa999c9c6c2ef73bd3065f8b76b3d",
+    "reports/equalized_300_20261115/analysis/seed_sensitivity.pdf": "bc4b0b542aef89d30542ff0ad1c118713bda63a4f0440a4af3e9b9cb1fabbfae",
+    "reports/equalized_300_20261115/paper-figures/matched_occlusion.png": "f50470dd330f020414c3345bfbd5dfcd23f437a044fc616aa557a82395c9883c",
+    "reports/equalized_300_20261115/paper-figures/matched_occlusion.pdf": "f58f9cd7fc77c6bfd0b0ec68d4723d8cd3798c2ced83cc81b6ce947bd2579abb",
+    "reports/equalized_300_20261115/paper-figures/contact-01.jpg": "11df0e74ac044ee9c0db8d929cf3ee3f87fc2e655063f29c3f7a21851bcb7dda",
+    "reports/equalized_300_20261115/paper-figures/contact-02.jpg": "181c760a10c01b28d001c4bc167144f0ede343a7ec200c9866f2af99a3de38e3",
+    "reports/equalized_300_20261115/paper-figures/contact-03.jpg": "aabab3ffe5a9cbc9b7011e14c0886b32c4e889bcbeac36ad87aef7c8f2142d21",
+    "reports/equalized_300_20261115/paper-figures/contact-04.jpg": "da18d5d8f8de8eefcf439342e6c054e686d7fce9e691c4e4dcf4725e0bb613a1",
+    "reports/equalized_300_20261115/paper-figures/contact-05.jpg": "ad3ca84e66a16d295486302b17020dec8229954f7a4ed365ff9e858e9fda70ce",
+    "reports/equalized_300_20261115/paper-figures/contact-06.jpg": "29f8cb20c58460784ffa052975582b683c989835105450aae923e51c86de8f65",
+    "reports/equalized_300_20261115/paper-figures/contact-07.jpg": "553e55f2457955c07a2449f8143c2fd54d11a54196f34672b3965a4db9adc26e",
+    "reports/equalized_300_20261115/paper-figures/contact-08.jpg": "73708dfe6fb197eda52a64035706942f5f5caae8a07e08b3c0d75546ce604d4c",
+    "reports/equalized_300_20261115/paper-figures/contact-09.jpg": "1b3eebe4762a42af647f48f8bbc550b6a8fc8f0266547024360556a4bbab1f64",
+    "reports/equalized_300_20261115/windows-gallery/cnn128_n19994_seed42_long300_epoch_300.jpg": "09f4f5f16104a441134901e9a3f7b8e84053687222027a29551567ee7bf76d90",
+    "reports/equalized_300_20261115/mac-gallery/vit128_n19994_seed42_long300_epoch_300.jpg": "9c6b13fba26bf16a9f687f33ed54593a159efb5f29604591a7e7b27df81ac04c",
+    "reports/equalized_300_20261115/windows-gallery/efficientnet_b0_n19994_seed42_long300_epoch_300.jpg": "3c8dc9ec7595c381426cf1f797a81b23ca7511a11e872c9e5217a0fd794490ac"
+  },
+  "observations": [
+    "Labels, legends, photograph ordering, and padding outlines are visible.",
+    "Rewrapped data-scaling PDF titles to remove overlap and inspected the final exported PDF.",
+    "Some probability-change and Grad-CAM panels are faint or constant and are flagged.",
+    "The frozen source-cat example361077 visibly depicts a tiger; this limitation is recorded in the captions."
+  ],
+  "unresolved_visual_defects": []
+}

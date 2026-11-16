@@ -132,11 +132,14 @@ Generated from the Git file inventory and source docstrings with `python scripts
 | --- | --- |
 | [__init__.py](../experiments/__init__.py) | Versioned, reproducible comparison studies. |
 | [equalized_300/__init__.py](../experiments/equalized_300/__init__.py) | Shared data and workers for the matched nine-architecture 300-epoch grid. |
+| [equalized_300/analyze.py](../experiments/equalized_300/analyze.py) | Verify all 54 runs and saved predictions, summarize epoch windows, and export paired photo-bootstrap results. |
 | [equalized_300/data.py](../experiments/equalized_300/data.py) | Hash-verified shared train/tune pixels; no confirmation/test loading. |
 | [equalized_300/explain.py](../experiments/equalized_300/explain.py) | Replay one completed run and produce matched, numeric checkpoint explanations. |
+| [equalized_300/export_analysis_inputs.py](../experiments/equalized_300/export_analysis_inputs.py) | Publish compact, hash-bound Mac prediction evidence for combined CPU analysis. |
 | [equalized_300/inventory.py](../experiments/equalized_300/inventory.py) | Freeze the matched grid and validation-only historical learning-rate choices. |
 | [equalized_300/mac_finish.py](../experiments/equalized_300/mac_finish.py) | Finish the Mac queue with independent metrics, native MPS maps and publication |
 | [equalized_300/models.py](../experiments/equalized_300/models.py) | Portable definitions matching the historical nine scratch architectures. |
+| [equalized_300/paper_figures.py](../experiments/equalized_300/paper_figures.py) | Verify all 108 checkpoint sets and assemble the common figure, diagnostics, and contact sheets. |
 | [equalized_300/serve_results.py](../experiments/equalized_300/serve_results.py) | Read-only, direct-link export of completed Mac run artifacts to BuzzPC. |
 | [equalized_300/test_explain.py](../experiments/equalized_300/test_explain.py) | Check signed occlusion, finite map guards and native-logit equivalence. |
 | [equalized_300/test_worker.py](../experiments/equalized_300/test_worker.py) | Check model equivalence, fixed inventory, historical batching and saved state. |

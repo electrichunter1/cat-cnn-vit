@@ -1,11 +1,17 @@
 # Equalized nine-architecture comparison
 
-Status: **dual-GPU quality training is running; the whole study is incomplete**.
+The selected grid is complete with **54 verified runs, 108 checkpoint sets,
+and 1,728 matched checkpoint/photo examples**. The
+[completed analysis](../../reports/equalized_300_20261115/analysis/README.md),
+[paper figure](../../reports/equalized_300_20261115/paper-figures/matched_occlusion.pdf),
+and [paper materials](../../paper/README.md) contain the results and their
+evaluation scope. The [completion receipt](../../reports/equalized_300_20261115/completion.json)
+records the final verification.
 
 The immutable [ownership file](ownership.json) assigns 11 fresh cells to Mac MPS
 and 31 to Windows CUDA, using measured throughput to balance the two queues.
-Twelve historical EfficientNet/DeiT runs passed reuse verification and already
-have their 24 endpoint heatmap sets. See [live published status](../../reports/equalized_300_20261115/windows-status.json)
+Twelve historical EfficientNet/DeiT runs passed reuse verification. Windows
+published 86 checkpoint sets and Mac published 22. See [published Windows status](../../reports/equalized_300_20261115/windows-status.json)
 and [the Mac status](../../reports/equalized_300_20261115/mac-status.json).
 
 The user selected the existing audited training grid: **5,000 / 10,000 / 19,994
@@ -14,9 +20,8 @@ photos, 300 epochs, seeds 42 and 123**. The nine architectures are `cnn32`,
 `efficientnet_b0`, and `deit_tiny`.
 
 Read [protocol.json](protocol.json) for the complete 54-run inventory and
-acceptance rules. Twelve published EfficientNet/DeiT runs are candidates for
-verified reuse. The other 42 run fresh 300-epoch schedules. Individual cells and
-heatmaps are complete only when their actual endpoint audits/receipts pass.
+acceptance rules. Twelve published EfficientNet/DeiT runs passed verified reuse.
+The other 42 completed fresh 300-epoch schedules and endpoint audits.
 
 All runs use the exact existing source-image folds, 224px bicubic whole-photo
 letterboxing, effective batch 64, full image coverage, the same fixed validation
@@ -36,27 +41,23 @@ Historical training data and checkpoints are on BuzzPC under
 the sibling `cat-cnn-vit-equalized-300-20261115` checkout. The Mac has the exact
 hash-verified train-plus-validation cache in
 `work/equalized-300-20261115/cache` and trains its assigned cells through MPS.
-Both GPUs are running disjoint assignments using the measured allocation.
-Completed Mac artifacts transfer to Windows over the existing direct Ethernet
-link. Host, library and numerical precision differences accompany each run.
+Both GPUs completed disjoint assignments using the measured allocation. The Mac
+prediction evidence reached Windows through the verified compact private Git
+export, alongside the available direct Ethernet transfer. Host, library and
+numerical precision differences accompany each run.
 
-Historical results and their exact source bytes stay intact. The new study's
-working output belongs in `work/equalized-300-20261115/`. Final reports will be
-published only after actual training, numerical replay, heatmap and metric
-verification are complete.
+The study's local working output is in `work/equalized-300-20261115/`. The
+published reports include the completed training audits, native numerical
+replays, galleries, and metric verification.
 
-The planning estimate is roughly 17 hours of work on each machine, or about
-21 hours allowing for overhead, with final replay/maps afterward. This is a
-throughput estimate, not a completion promise or proof of maximum GPU utilization.
-The Mac training process and `mac_finish.py` run independently of the chat:
-the latter waits for all 11 cells, independently verifies metrics/order hashes,
-generates native MPS replay/maps, and publishes Mac-owned outputs through an
-isolated Git worktree. The Windows pipeline does the corresponding work for its
-31 cells. The final combined report requires 54 verified runs and 108 endpoint
-explanation sets on the identical 16 source-labeled photos.
+The Mac training process and `mac_finish.py` completed independently of the chat.
+The finisher verified metrics and order hashes for all 11 cells, generated native
+MPS replay/maps, and published through an isolated Git worktree. The Windows
+pipeline completed the corresponding work for its 31 fresh cells and the
+12 historical cells.
 
 The [CPU analysis](analyze.py) recomputes all saved prediction metrics and
 exports the combined per-seed tables, epoch-window and data-size plots, vector
-PDF figures, and a LaTeX table. It runs when both quality queues and the full
-Mac import are complete. The [paper materials](../../paper/README.md) explain
+PDF figures, and a LaTeX table. Its completed verification covers 16,200 epoch
+orders and 2,160 saved prediction sets. The [paper materials](../../paper/README.md) explain
 the scientific scope and connect the measurements to the manuscript.
