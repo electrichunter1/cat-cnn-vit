@@ -240,6 +240,7 @@ def plot(payload, output):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import NullFormatter
 
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "savefig.bbox": "tight", "pdf.fonttype": 42})
@@ -274,6 +275,7 @@ def plot(payload, output):
         ax.set(title=f"{title} at the epoch-300 window", xlabel="Distinct training photos", ylabel=f"{title} (%)")
         ax.set_xscale("log")
         ax.set_xticks(SIZES, [f"{n:,}" for n in SIZES])
+        ax.xaxis.set_minor_formatter(NullFormatter())
         ax.grid(alpha=.2)
     finish(fig, "data_scaling", *axes[0].get_legend_handles_labels())
 

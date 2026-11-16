@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
   "phase": "windows_postprocessing_published",
-  "updated_utc": "2026-11-16T13:03:37.466691+00:00",
+  "updated_utc": "2026-11-16T13:26:44.533444+00:00",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -84,5 +84,22 @@
     "reused_checkpoint_sets": 24,
     "artifact_receipt": "reports/equalized_300_20261115/windows-final-artifacts.json",
     "artifact_receipt_sha256": "d01ca117434ec7dd7ece24a9911efc1592b27b26f4177640f2c041e57e699bb2"
+  },
+  "combined_cpu_analysis": {
+    "complete": true,
+    "scope": "All 54 configured pipelines on the reused 5996-photo validation fold.",
+    "input_commit": "0c3cf5840aeb854e1052d1f81509725ca7deff94",
+    "windows_queue_sha256": "2081bd7a4272311ce2f339643b83675726004c493c3189ac6db606f5690ae635",
+    "mac_queue_sha256": "7c865c1d70b3d24781a380554ca8921cdef8b3834bae182a8fa8d71f2b1ed9c7",
+    "mac_git_export_sha256": "38ee8ad358deeef85f93aef59d9835fcb3769d0f71e280e61a95ded7ddbbae43",
+    "mac_native_replay_receipt_sha256": "2c73fa988fc7817b94f672e5eb59feb367f319f27acddf07500dd14cb18ef15f",
+    "analysis_source_sha256": "e3d0991d724abbb621ab775c2dc228947b7f91bdecc6f627497849fc5075f835",
+    "data_scaling_render_source_sha256": "5aa1229cd0f9ba7d9676b1d75183d7b102c954f7ae7b0109ec8e7d7d9753a0b0",
+    "notes": "Only overlapping minor tick labels were removed during figure rendering. The analysis results and all numerical outputs retain their original bytes.",
+    "independently_checked_epoch_orders": 16200,
+    "independently_checked_prediction_sets": 2160,
+    "artifact_manifest": "reports/equalized_300_20261115/analysis/artifact_manifest.json",
+    "artifact_manifest_sha256": "b3be5df8063fb45777f19af982b2dc2a8889002885451e839c224f087d43035a",
+    "results_sha256": "f04da8bbcb04bd0ad8bf4ea1e67de9003982c32e21d9442c1bbb60802287ed86"
   }
 }
