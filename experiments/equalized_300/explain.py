@@ -226,19 +226,42 @@ def explain(run, data, sample, destination):
                 x, _ = data.batch([position])
                 with torch.no_grad():
                     ordinary = checked_logits(model(x), 1)
-                expected = torch.as_tensor(logits[[replay_rows[int(raw_id)]]], device=data.device)
+                row = replay_rows[int(raw_id)]
+                expected = torch.as_tensor(logits[row:row + 1], device=data.device)
+                map_input = x
+                selected = slice(0, 1)
+                parity_detail = {}
+                singleton_error = float((expected - ordinary).abs().max())
+                if singleton_error > REPLAY_ATOL:
+                    if not torch.equal(expected.argmax(1), ordinary.argmax(1)):
+                        raise ValueError("Single-image execution changes the replay decision")
+                    # CUDA kernels can differ by input batch shape. Reuse the exact
+                    # unmodified validation batch when the singleton is out of tolerance.
+                    batch_start = row // 64 * 64
+                    batch_offset = row - batch_start
+                    if data.tune_loc[row] != position:
+                        raise ValueError("Explanation row does not match the validation batch")
+                    map_input, _ = data.batch(data.tune_loc[batch_start:batch_start + 64])
+                    selected = slice(batch_offset, batch_offset + 1)
+                    with torch.inference_mode():
+                        ordinary = checked_logits(model(map_input), len(map_input))[selected]
+                    parity_detail = {"singleton_max_logit_error": singleton_error,
+                                     "singleton_argmax_disagreements": 0,
+                                     "explanation_batch_size": len(map_input),
+                                     "explanation_batch_row": batch_offset}
                 batch_parity = parity(expected, ordinary)
                 if architecture in TRANSFORMERS:
-                    heat, instrumented = rollout(model, architecture, x)
+                    heat, instrumented = rollout(model, architecture, map_input)
                     method = "class-agnostic attention rollout"
                 else:
-                    heat, instrumented, layer = gradcam(model, architecture, x)
+                    heat, instrumented, layer = gradcam(model, architecture, map_input)
                     method = "cat-margin Grad-CAM"
-                tool_parity = parity(ordinary, instrumented)
+                tool_parity = parity(ordinary, instrumented[selected])
                 drop, changed = patch_occlusion(model, x, ordinary)
-                precision.append({"batch_shape_parity": batch_parity, "instrumentation_parity": tool_parity})
+                precision.append({"batch_shape_parity": batch_parity,
+                                  "instrumentation_parity": tool_parity, **parity_detail})
                 raw.append(ordinary.cpu().numpy()[0])
-                spatial.append(heat.cpu().numpy()[0])
+                spatial.append(heat[selected].cpu().numpy()[0])
                 occlusions.append(drop.cpu().numpy())
                 masked_logits.append(changed.cpu().numpy())
         arrays = {"prepared_uint8_nchw": pixels, "raw_ids": ids, "source_labels": data.classes[loc],
