@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
+  "runs": [
+    "vit128_n5000_seed42_long300",
+    "vit256_n5000_seed42_long300",
+    "vit128_n5000_seed123_long300",
+    "vit128_n10000_seed42_long300",
+    "vit256_n10000_seed42_long300",
+    "vit128_n10000_seed123_long300",
+    "vit256_n10000_seed123_long300",
+    "vit128_n19994_seed42_long300",
+    "vit256_n19994_seed42_long300",
+    "vit128_n19994_seed123_long300",
+    "vit256_n19994_seed123_long300"
+  ]
+}
