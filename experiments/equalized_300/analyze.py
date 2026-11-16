@@ -184,7 +184,9 @@ def collect(args):
                          "best_checkpoint_sha256": result["best"]["checkpoint_sha256"],
                          "epoch300_checkpoint_sha256": result["files_sha256"]["model-e0300.pt"],
                          "best_metrics": looks[chosen], "epoch300_metrics": looks[300], "looks": looks,
-                         "environment": result["inputs"].get("environment", {"device": "cuda", "historical": True})})
+                         "environment": result["inputs"].get("environment", {
+                             "device": "cuda", "historical": True, "precision": "bf16",
+                             "torch": result.get("torch_version"), "gpu": result.get("cuda_gpu")})})
         print(json.dumps({"verified_run": name, "complete": len(run_rows), "target": 54}), flush=True)
     seed_rows, group_rows, values = [], [], []
     lookup = {(r["architecture"], r["train_size"], r["seed"]): r for r in run_rows}
@@ -310,7 +312,7 @@ def write_report(payload, output):
     text += ["", "![Epoch windows](epoch_windows.png)", "", "![Data scaling](data_scaling.png)", "",
              "![Individual seeds](seed_sensitivity.png)", "", "## Reading these results", "",
              "The CSV supplement gives every seed, metric, and milestone. The full JSON also records each selected-best checkpoint and the exact epoch-300 score.", "",
-             "Photo-bootstrap intervals use 2,000 shared resamples within five cat primary classes, one dog stratum, and one other-negative stratum. They condition on the two trained seeds and the fixed training draw. The implementation was prepared after launch and partial outcomes.", "",
+             f"Photo-bootstrap intervals use {payload['bootstrap']['repetitions']:,} shared resamples within five cat primary classes, one dog stratum, and one other-negative stratum. They condition on the two trained seeds and the fixed training draw. The implementation was prepared after launch and partial outcomes.", "",
              "The comparison uses one reused validation fold. Recipes and hardware differ across some architectures. Distinct training photos, image presentations, optimizer updates, parameters, and runtime are reported separately in run_inventory.csv. These observations describe the tested pipelines.", "",
              "A high selected-best score uses the same validation fold for selection and measurement. The fixed-window table supplies the primary endpoint requested in the protocol.", ""]
     (output / "README.md").write_text("\n".join(text), encoding="utf-8")
