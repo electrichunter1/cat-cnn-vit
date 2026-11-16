@@ -1,0 +1,32 @@
+{
+  "project_url": "https://www.overleaf.com/project/6af4d2b0f55f2b369f99e07c",
+  "project_id": "6af4d2b0f55f2b369f99e07c",
+  "root_document": {
+    "file": "main.tex",
+    "id": "6af4d2b0f55f2b369f99e08a"
+  },
+  "read_at_utc": "2026-11-16T08:12:14.738Z",
+  "capture": "Signed-in Overleaf File > Download > Download as source (.zip). Both extracted files match the Windows MCP mirror byte for byte. No live edits.",
+  "archive_sha256": "695833aaaff3e95d3a0f2cc546f96113caa09dfb196cf9ad7c92960838d55611",
+  "files": {
+    "main.tex": {
+      "sha256": "6d49f5bfb1eecffcbf1b676c1583ea49cd18540b8c4f588d0e1941bcfa2ee188",
+      "bytes": 95970
+    },
+    "references.tex": {
+      "sha256": "60edb4b196be8490a10331c4a63111a735d5bc8e167bf7cecd01d807e1678f80",
+      "bytes": 8876
+    }
+  },
+  "figure_assets": {
+    "external_files_required": [],
+    "source": "TikZ figures are inline in main.tex."
+  },
+  "outstanding_items": [
+    "Abstract, Introduction, Discussion, and Limitations placeholders.",
+    "Conclusion section is absent.",
+    "Replace provisional 19,994-photo column and interpretation after the full matched study verifies.",
+    "Resolve the historical local-commit reference in references.tex to the published four-model report. The snapshot preserves the live citation verbatim."
+  ],
+  "four_model_report": "../../reports/deit_tiny_fullframe_million_20261111/README.md"
+}

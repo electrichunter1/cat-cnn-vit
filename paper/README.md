@@ -10,10 +10,11 @@ recorded in [the study reports](../reports/equalized_300_20261115).
 
 ## Start with the manuscript
 
-The Windows writing task is exporting a fresh snapshot of the current Overleaf
-source and its required assets into `current-draft`. Its provenance record will
-identify the source and retrieval time. The live manuscript may receive later
-edits, so consult that record before copying changes back.
+The [current-draft snapshot](current-draft/main.tex) comes from the November 16
+Overleaf source export. It includes the [references](current-draft/references.tex)
+and inline figures. Check the [provenance record](current-draft/provenance.json)
+for the capture time, file hashes, and outstanding sections before copying
+changes back to the live manuscript.
 
 Read [the paper requirements](REQUIREMENTS.md), [methods and model settings](METHODS.md),
 and [the evidence guide](EVIDENCE.md) alongside the draft. The

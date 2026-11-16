@@ -1,0 +1,153 @@
+"""Audit the matched million-image EfficientNet-B0 experiment and replay its test outputs."""
+import hashlib
+import json
+import platform
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from data.imagenet128 import CachedImages
+from data.imagenet_fullframe import atomic_json
+from evaluation.benchmark_fullframe_gpu import close_loader
+from evaluation.imagenet_explain import load_predictions
+from evaluation.replay_imagenet_scale_results import (
+    compare_live_predictions, replay_logit_guard, run_artifact_hashes,
+)
+from evaluation.verify_imagenet_scale_results import (
+    read_json, require, sha256, verify_data, verify_run,
+)
+from models.execution import checkpoint_execution
+from training.imagenet_scale import evaluate, keep_windows_awake, load_protocol, make_loader
+from training.train import load_checkpoint
+
+DATA = Path("data/external/imagenet_fullframe")
+HISTORICAL = Path("reports/fullframe_imagenet_20261028")
+BASELINE_RUNS = Path("runs/imagenet_fullframe_scale_20261028")
+REPORT = Path("reports/efficientnet_fullframe_million_20261111")
+RUN = Path("work/efficientnet-million-20261111/quality")
+N = 1_000_000
+
+
+def main():
+    output = REPORT / "verified-results.json"
+    require(not output.exists(), "A final receipt already exists")
+    require(platform.system() == "Windows" and torch.cuda.is_available()
+            and torch.cuda.get_device_name(0) == "NVIDIA GeForce RTX 5070 Ti",
+            "Independent forward replay requires the assigned Windows CUDA GPU")
+    torch.set_num_threads(4)
+    baseline_path, protocol_path = HISTORICAL / "approved-protocol.json", REPORT / "protocol.json"
+    baseline = load_protocol(baseline_path, DATA, require_approval=True)
+    protocol = load_protocol(protocol_path, DATA, require_approval=True)
+    baseline_sha, protocol_sha = sha256(baseline_path), sha256(protocol_path)
+    require(protocol["matched_baseline_protocol_sha256"] == baseline_sha,
+            "Frozen baseline protocol hash differs")
+    administrative_keys = {
+        "models", "sizes", "approved_train_sizes", "approval_scope", "approval_basis",
+        "runtime_selection", "approval_review_receipts", "test",
+    }
+    for key in baseline.keys() - administrative_keys:
+        require(protocol.get(key) == baseline[key], f"Matched scientific setting differs: {key}")
+    require(protocol["models"] == ["efficientnet_b0"] and protocol["sizes"] == [N]
+            and protocol["approved_train_sizes"] == [N], "Unexpected new experiment scope")
+
+    folders = {
+        "cnn": BASELINE_RUNS / f"cnn_{N}_seed42",
+        "vit": BASELINE_RUNS / f"vit_{N}_seed42",
+        "efficientnet_b0": RUN,
+    }
+    bound = run_artifact_hashes(folders)
+    for name in ("test-predictions.npz", "gpu-telemetry.jsonl"):
+        bound[str(RUN / name)] = sha256(RUN / name)
+    config = read_json(RUN / "config.json")
+    require(config["model"] == "efficientnet_b0" and config["training_images"] == N,
+            "Run architecture or training size differs")
+    for name, digest in config["code_sha256"].items():
+        require(sha256(Path(name)) == digest, f"Current executable differs from launch: {name}")
+
+    with keep_windows_awake():
+        evidence = verify_data(DATA, protocol)
+        baselines = {
+            name: verify_run(folders[name], baseline, baseline_sha, evidence)
+            for name in ("cnn", "vit")
+        }
+        require(all(record["training_images"] == N and record["model"] == name
+                    for name, record in baselines.items()), "Historical baseline identity differs")
+        labels = evidence["source_labels"]
+        checkpoint_path, predictions_path = RUN / "best.pt", RUN / "test-predictions.csv"
+        saved = load_predictions(predictions_path, labels)
+        device = torch.device("cuda")
+        model, checkpoint = load_checkpoint(checkpoint_path, device)
+        model.to(memory_format=torch.channels_last)
+        parameters = sum(p.numel() for p in model.parameters())
+        require(parameters == 4_010_110, "Unexpected EfficientNet-B0 parameter count")
+        dataset = CachedImages(DATA / "cache", "validation", np.arange(len(labels), dtype=np.int64))
+        loader = make_loader(dataset, protocol["batch_size"], protocol["workers"])
+        try:
+            with checkpoint_execution(checkpoint), replay_logit_guard(model) as raw:
+                live_metrics, live = evaluate(model, loader, device, channels_last=True)
+        finally:
+            close_loader(loader)
+        replay = {
+            "model": "efficientnet_b0",
+            "training_images": N,
+            "device": "cuda",
+            "decision_rule": "raw_logit_argmax",
+            "batch_size": protocol["batch_size"],
+            "checkpoint_sha256": bound[str(checkpoint_path)],
+            "predictions_sha256": bound[str(predictions_path)],
+            "protocol_sha256": protocol_sha,
+            "input_images_sha256": evidence["cache_sha256"]["validation-images.npy"],
+            "source_labels_sha256": evidence["cache_sha256"]["validation-labels.npy"],
+            "execution_semantics": checkpoint["execution_semantics"],
+            "raw_logit_validation": raw,
+            **compare_live_predictions(saved, live, labels),
+        }
+        new = verify_run(RUN, protocol, protocol_sha, evidence, replay=replay, require_replay=True)
+    require(new["updates"] == 39_070 and new["image_presentations"] == 10_000_000
+            and all(record["orders"] == new["orders"] for record in baselines.values()),
+            "New run did not match both baselines' budget and ten exact epoch orders")
+    with np.load(RUN / "test-predictions.npz", allow_pickle=False) as stored:
+        require(set(stored.files) == set(live)
+                and all(np.array_equal(stored[key], live[key]) if key != "cat_score"
+                        else np.allclose(stored[key], live[key], atol=2e-5, rtol=0) for key in live),
+                "Saved NPZ and independent replay differ")
+    for key, digest in bound.items():
+        require(sha256(Path(key)) == digest, f"Run artifact changed while verifying: {key}")
+    require(sha256(protocol_path) == protocol_sha and sha256(baseline_path) == baseline_sha,
+            "A protocol changed during verification")
+    load_protocol(protocol_path, DATA, require_approval=True)
+
+    result = read_json(RUN / "result.json")
+    telemetry = [json.loads(line) for line in (RUN / "gpu-telemetry.jsonl").read_text().splitlines()]
+    require(len(telemetry) == result["gpu_telemetry"]["samples"] > 0
+            and any(record["gpu_utilization_percent"] > 0 for record in telemetry),
+            "GPU telemetry missing")
+    ba = new["metrics"]["natural_test"]["balanced_accuracy"]
+    atomic_json(output, {
+        "complete": True,
+        "verified_at_utc": datetime.now(timezone.utc).isoformat(),
+        "scientific_scope": "One seed, shared fixed training recipe and input size, matched exposure and updates. Models differ in architecture, native regularizers, parameter count and compute. Labels are primary classes.",
+        "run_commit": config["code_commit"],
+        "verifier_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "baseline_protocol_sha256": baseline_sha,
+        "protocol_sha256": protocol_sha,
+        "cache_audit": evidence["receipt"],
+        "parameters": parameters,
+        "runs": {**baselines, "efficientnet_b0": new},
+        "full_test_balanced_accuracy_delta_percentage_points": {
+            name: 100 * (ba - record["metrics"]["natural_test"]["balanced_accuracy"])
+            for name, record in baselines.items()
+        },
+        "replay": replay,
+        "replay_loss": live_metrics["loss"],
+        "runtime_seconds": result["elapsed_seconds_including_validation_saving_test"],
+        "gpu_telemetry": result["gpu_telemetry"],
+        "run_artifact_sha256": bound,
+    })
+    print(f"Verified EfficientNet-B0 on all 50,000 rows: balanced accuracy {ba:.4%}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

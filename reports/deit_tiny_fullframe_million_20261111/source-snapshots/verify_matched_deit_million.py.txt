@@ -1,0 +1,185 @@
+"""Verify DeiT-Tiny and report the four models on one frozen million-photo benchmark."""
+import argparse
+from datetime import datetime, timezone
+from pathlib import Path
+import platform
+
+import numpy as np
+import torch
+
+from data.imagenet128 import CachedImages
+from data.imagenet_fullframe import atomic_json
+from evaluation.benchmark_fullframe_gpu import close_loader
+from evaluation.imagenet_explain import load_predictions
+from evaluation.replay_imagenet_scale_results import (
+    compare_live_predictions, replay_logit_guard, run_artifact_hashes,
+)
+from evaluation.verify_imagenet_scale_results import (
+    read_json, require, sha256, verify_data, verify_run,
+)
+from models.execution import checkpoint_execution
+from training.imagenet_scale import evaluate, keep_windows_awake, load_protocol, make_loader
+from training.train import load_checkpoint, make_model
+
+REPORT = Path("reports/deit_tiny_fullframe_million_20261111")
+B0_REPORT = Path("reports/efficientnet_fullframe_million_20261111")
+B0_STATE = Path("work/efficientnet-million-20261111/audit-state.json")
+RUN = Path("work/deit-million-20261111/quality")
+MODELS = {
+    "cnn": "CatCNN", "vit": "CatViT",
+    "efficientnet_b0": "EfficientNet-B0", "deit_tiny": "DeiT-Tiny",
+}
+
+
+def matched_inputs(main, protocol, protocol_path):
+    audit_path = REPORT / "input-audit.json"
+    audit = read_json(audit_path)
+    require(audit["passed"] and audit["protocol_sha256"]["deit_tiny"] == sha256(protocol_path),
+            "Frozen DeiT-Tiny input audit does not match launch protocol")
+    b0_protocol = main / B0_REPORT / "protocol.json"
+    require(audit["protocol_sha256"]["efficientnet_b0"] == sha256(b0_protocol),
+            "Input audit does not match EfficientNet protocol")
+    state, path = read_json(main / B0_STATE), main / B0_REPORT / "verified-results.json"
+    require(state["phase"] == "complete" and state["sha256"] == sha256(path),
+            "EfficientNet run must have a verified audit receipt")
+    comparison = read_json(path)
+    require(comparison["complete"] and comparison["protocol_sha256"] == sha256(b0_protocol)
+            and comparison["baseline_protocol_sha256"] == protocol["matched_baseline_protocol_sha256"]
+            and set(comparison["runs"]) == set(MODELS) - {"deit_tiny"},
+            "Historical and EfficientNet comparisons differ from the frozen input audit")
+    return comparison, state["sha256"], sha256(audit_path)
+
+
+def replay_selected(data, protocol, protocol_hash, evidence):
+    checkpoint_path, predictions = RUN / "best.pt", RUN / "test-predictions.csv"
+    labels = evidence["source_labels"]
+    saved = load_predictions(predictions, labels)
+    device = torch.device("cuda")
+    model, checkpoint = load_checkpoint(checkpoint_path, device)
+    require(checkpoint["model_config"]["name"] == "deit_tiny" and
+            sum(p.numel() for p in model.parameters()) == 5_499_458, "Unexpected DeiT checkpoint architecture")
+    require(tuple(model.pos_embed.shape) == (1, 65, 192), "Unexpected 8x8 patch grid")
+    dataset = CachedImages(data / "cache", "validation", np.arange(len(labels), dtype=np.int64))
+    loader = make_loader(dataset, protocol["batch_size"], protocol["workers"])
+    try:
+        with checkpoint_execution(checkpoint), replay_logit_guard(model) as raw:
+            metrics, live = evaluate(model, loader, device)
+    finally:
+        close_loader(loader)
+    return {
+        "model": "deit_tiny",
+        "training_images": 1_000_000,
+        "device": "cuda",
+        "decision_rule": "raw_logit_argmax",
+        "batch_size": protocol["batch_size"],
+        "checkpoint_sha256": sha256(checkpoint_path),
+        "predictions_sha256": sha256(predictions),
+        "protocol_sha256": protocol_hash,
+        "input_images_sha256": evidence["cache_sha256"]["validation-images.npy"],
+        "source_labels_sha256": evidence["cache_sha256"]["validation-labels.npy"],
+        "execution_semantics": checkpoint["execution_semantics"],
+        "raw_logit_validation": raw,
+        "fp32_cross_entropy": metrics["loss"],
+        **compare_live_predictions(saved, live, labels),
+    }, live
+
+
+def markdown(rows):
+    lines = [
+        "# Four scratch models on the same million photos",
+        "",
+        "The four runs used the same frozen one-million-photo training membership and batch order, "
+        "128×128 full-frame letterbox inputs, 39,070 updates over ten epochs, and earliest best "
+        "balanced accuracy on the same internal validation set. Each selected checkpoint was scored "
+        "on the same 50,000 official ImageNet validation rows.",
+        "",
+        "| Model | Parameters | Selected epoch | Balanced accuracy | Cat recall | Non-cat recall | Cat precision | ROC AUC |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name in MODELS:
+        row = rows[name]
+        metrics = row["metrics"]["natural_test"]
+        lines.append(f"| {MODELS[name]} | {row['parameters']:,} | {row['selected_epoch']} | "
+                     f"{metrics['balanced_accuracy']:.2%} | {metrics['cat_recall']:.2%} | "
+                     f"{metrics['not_cat_recall']:.2%} | {metrics['cat_precision']:.2%} | "
+                     f"{metrics['roc_auc']:.4f} |")
+    lines.extend([
+        "",
+        "Balanced accuracy averages cat recall and non-cat recall. The official set has 250 "
+        "cat-primary rows and 49,750 other-primary rows. The labels describe ImageNet's primary "
+        "class and do not verify absence of cats in other photographs.",
+        "",
+        "This comparison uses one seed, one recipe, and one resolution. Models retain different "
+        "parameter counts, native regularizers and compute costs. The earlier 224×224 subset "
+        "studies used different memberships and recipes and evaluated on internal validation.",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--main-checkout", type=Path, required=True)
+    cli.add_argument("--data", type=Path, required=True)
+    args = cli.parse_args()
+    output, summary = REPORT / "verified-results.json", REPORT / "README.md"
+    require(not output.exists() and not summary.exists(), "Preserve previous verified results")
+    require(platform.system() == "Windows" and torch.cuda.is_available()
+            and torch.cuda.get_device_name(0) == "NVIDIA GeForce RTX 5070 Ti",
+            "Assigned CUDA GPU is required")
+    torch.set_num_threads(4)
+
+    protocol_path = REPORT / "protocol.json"
+    protocol = load_protocol(protocol_path, args.data, require_approval=True)
+    protocol_hash = sha256(protocol_path)
+    previous, b0_hash, input_audit_hash = matched_inputs(args.main_checkout, protocol, protocol_path)
+    hashes = run_artifact_hashes({"deit_tiny": RUN})
+    for name in ("test-predictions.npz", "gpu-telemetry.jsonl"):
+        hashes[str(RUN / name)] = sha256(RUN / name)
+    config = read_json(RUN / "config.json")
+    require(all(sha256(Path(path)) == digest for path, digest in config["code_sha256"].items()),
+            "An executable source file differs from launch")
+    with keep_windows_awake():
+        evidence = verify_data(args.data, protocol)
+        replay, live = replay_selected(args.data, protocol, protocol_hash, evidence)
+        deit = verify_run(RUN, protocol, protocol_hash, evidence, replay=replay, require_replay=True)
+    with np.load(RUN / "test-predictions.npz", allow_pickle=False) as stored:
+        require(set(stored.files) == set(live) and all(
+            np.allclose(stored[key], live[key], atol=2e-5, rtol=0) if key == "cat_score"
+            else np.array_equal(stored[key], live[key]) for key in live
+        ), "Saved NPZ and genuine replay differ")
+    require(deit["model"] == "deit_tiny" and deit["training_images"] == 1_000_000
+            and deit["updates"] == 39_070 and deit["image_presentations"] == 10_000_000
+            and all(record["orders"] == deit["orders"] for record in previous["runs"].values()),
+            "Exposure budget or ten frozen epoch orders differ")
+    require(all(sha256(Path(path)) == digest for path, digest in hashes.items())
+            and sha256(protocol_path) == protocol_hash
+            and sha256(args.main_checkout / B0_REPORT / "verified-results.json") == b0_hash,
+            "Result or protocol changed during verification")
+    load_protocol(protocol_path, args.data, require_approval=True)
+    result = read_json(RUN / "result.json")
+    require(result["gpu_telemetry"]["samples"] > 0, "GPU telemetry is absent")
+    rows = {**previous["runs"], "deit_tiny": deit}
+    for name, record in rows.items():
+        record["parameters"] = sum(p.numel() for p in make_model(name, 128).parameters())
+    summary.write_text(markdown(rows), encoding="utf-8", newline="\n")
+    atomic_json(output, {
+        "complete": True,
+        "verified_at_utc": datetime.now(timezone.utc).isoformat(),
+        "run_commit": config["code_commit"],
+        "protocol_sha256": protocol_hash,
+        "input_audit_sha256": input_audit_hash,
+        "verified_three_run_receipt_sha256": b0_hash,
+        "summary_sha256": sha256(summary),
+        "cache_audit": evidence["receipt"],
+        "runs": rows,
+        "deit_tiny_cuda_replay": replay,
+        "deit_tiny_wall_seconds": result["elapsed_seconds_including_validation_saving_test"],
+        "deit_tiny_gpu_telemetry": result["gpu_telemetry"],
+        "run_artifact_sha256": hashes,
+    })
+    print(f"Four matched runs verified. DeiT-Tiny balanced accuracy: {deit['metrics']['natural_test']['balanced_accuracy']:.4%}")
+
+
+if __name__ == "__main__":
+    main()

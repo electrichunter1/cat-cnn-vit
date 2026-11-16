@@ -1,0 +1,9 @@
+{
+  "phase": "complete",
+  "queue_pid": 25724,
+  "updated_at_utc": "2026-11-11T20:30:05.2768984Z",
+  "detail": {
+    "sha256": "966bcf4d8b8008dc85d56bfe9bcc8e5dc5a1afc1916b93a6701d127d590ca902",
+    "receipt": "reports/deit_tiny_fullframe_million_20261111/verified-results.json"
+  }
+}

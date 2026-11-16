@@ -1,0 +1,48 @@
+{
+  "accuracy": 0.4480265728800313,
+  "balanced_accuracy": 0.5929214489909118,
+  "cat_precision": 0.005994358251057828,
+  "cat_recall": 0.7391304347826086,
+  "not_cat_recall": 0.4467124631992149,
+  "cat_f1": 0.011892270024484085,
+  "not_cat_f1": 0.6170530025755727,
+  "macro_f1": 0.3144726363000284,
+  "confusion_matrix": [
+    [
+      2276,
+      2819
+    ],
+    [
+      6,
+      17
+    ]
+  ],
+  "roc_auc": 0.5859538336817852,
+  "images": 5118,
+  "cat_count": 23,
+  "negative_count": 5095,
+  "loss": 0.8539582073991305,
+  "optimizer_steps": 20,
+  "batches_presented": 20,
+  "unique_ids_visited": 5118,
+  "visited_id_order_sha256": "f5c5bbb8a10a1fd283388da832f482458796c75880c5e8e977efee122a0e012b",
+  "coverage_complete": false,
+  "model": "efficientnet_b0",
+  "warm_pipeline_seconds": 5.052135000005364,
+  "numerical": {
+    "finite_loss_and_gradients": true,
+    "relative_loss_difference": 4.541390808299184e-06,
+    "gradient_cosine": 0.9999869465827942,
+    "preliminary_gate": true,
+    "scope": "One fixed real training batch, eval-mode gradients; no convergence claim"
+  },
+  "images_per_second": 1013.0370625477279,
+  "peak_gpu_allocated_gib": 7.01875114440918,
+  "scope": "Twenty real training batches on disposable random weights; no checkpoint, validation or test",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.14.1+cu132",
+  "torchvision_version": "0.29.1+cu132",
+  "parameters": 4010110,
+  "training_membership_size": 1000000,
+  "protocol_sha256": "9041e424bfc3ad211447f1d42b0af724878239aa4b60d96c5b19069a94f42771"
+}

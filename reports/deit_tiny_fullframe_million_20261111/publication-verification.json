@@ -1,0 +1,153 @@
+{
+  "complete": true,
+  "verified_at_utc": "2026-11-16T08:15:11.982921+00:00",
+  "scope": "Archived four-model 128 px, seed-42, ten-epoch ImageNet comparison. Rehashed original artifacts and joined existing CUDA replay receipts.",
+  "original_run_commits": {
+    "efficientnet_b0": "3c8b5f258242b750845709ff4d9669ca0ebb5082",
+    "deit_tiny": "45e2888f08a6f5338a01bd91379bec972e8d41a5"
+  },
+  "receipt_sha256": {
+    "reports/efficientnet_fullframe_million_20261111/gpu-smoke.json": "551789a1afe05274b1821605bb6d02a0ecef329a83a1f48743a1a08b0eca0d4e",
+    "reports/efficientnet_fullframe_million_20261111/protocol.json": "9041e424bfc3ad211447f1d42b0af724878239aa4b60d96c5b19069a94f42771",
+    "reports/efficientnet_fullframe_million_20261111/verified-results.json": "eea4f6181d6c76ae421966e352cd3d12b6765896b1125f6e7f064383329375f7",
+    "reports/efficientnet_fullframe_million_20261111/launch-receipt.json": "18193553a02e9ab9c044ffa8bc4fafaa2c94640d56c3d89db32234ed86f91955",
+    "reports/efficientnet_fullframe_million_20261111/completion-receipt.json": "7b2f0bacbbc44c8e62a3e9a0e9d2b64c495109787c6d7c82157ba17dcbd27423",
+    "reports/deit_tiny_fullframe_million_20261111/input-audit.json": "5337ebb78b3b48c484b6db530eaabf4cd302a62cb088af7a85030d97551191ed",
+    "reports/deit_tiny_fullframe_million_20261111/protocol.json": "4f8ea46f7642d0243790f165f9cbeb8384e338af2e167b24796dd3ab36233d24",
+    "reports/deit_tiny_fullframe_million_20261111/README.md": "ea7803533524f80a97bc1aec72a8bea829c7e7acc6aa96b7e68b6434f29713fa",
+    "reports/deit_tiny_fullframe_million_20261111/verified-results.json": "966bcf4d8b8008dc85d56bfe9bcc8e5dc5a1afc1916b93a6701d127d590ca902",
+    "reports/deit_tiny_fullframe_million_20261111/launch-receipt.json": "fe4281d71df1a2a13a7efa0f5b773063d5cf2d720ccac0a3ce0ecd2137ff4e77",
+    "reports/deit_tiny_fullframe_million_20261111/completion-receipt.json": "f403bbb2d5fe7b51e364a6c2ea26af7b485f0405ae05eefbb21b17412ca43872",
+    "reports/deit_tiny_fullframe_million_20261111/gpu-smoke.json": "d95c4a6d6d268217dd70e599e8326e57cab98f4bbc82a96251c4083c7412902a",
+    "reports/efficientnet_fullframe_million_20261111/source-snapshots/imagenet_scale.py.txt": "58a96bcbcbf754919c69de6df06e103eac245958fdc9be53fcc19900df9a6a44",
+    "reports/efficientnet_fullframe_million_20261111/source-snapshots/train.py.txt": "50d229f5f045dd7724208f7fd3362369843f547a46ad0f429870759a27535862",
+    "reports/deit_tiny_fullframe_million_20261111/source-snapshots/imagenet_scale.py.txt": "26f1058b75714129ec444e739b0d414273acc596234fc6cc6b4a212283f7de06",
+    "reports/deit_tiny_fullframe_million_20261111/source-snapshots/train.py.txt": "c87dd60fa4ba9dc904717700c209d9bd4947b0f5b95cd87fac61dd4973f82ec8",
+    "reports/deit_tiny_fullframe_million_20261111/source-snapshots/audit_matched_million_inputs.py.txt": "c65a643e5d8b32c50f732e5bffb32236212c53a3d41a2af2d16d234d81f70432",
+    "reports/deit_tiny_fullframe_million_20261111/source-snapshots/verify_matched_deit_million.py.txt": "434b31488874ca2591262b0d328237368e475e7aff8478068058a7dd9df9c8f5",
+    "reports/efficientnet_fullframe_million_20261111/source-snapshots/verify_million.py.txt": "4bb1558d840b7e8466fd40502d41db01d1c32ef1a0d6d51f7f6d379e1ad0f716",
+    "reports/fullframe_imagenet_20261028/approved-protocol.json": "5a4c4c1012cfdfb3283d1f97ac07c660fdced67d1b69200d3f38ab7dd07939b8",
+    "reports/fullframe_imagenet_20261028/all-row-cuda-replay.json": "c25389836fc7eb81400275127e0ffd163fff3b30bdc5a8ddceb2b8575ecfc18d"
+  },
+  "verified_raw_artifact_counts": {
+    "original_and_efficientnet": 20,
+    "deit_tiny": 8
+  },
+  "shared_epoch_order_sha256": [
+    "87f6b549abe776d41dc43cee0947d4ff42a9f110f930a6fa1e1f35cf9156b6d2",
+    "f26e539d2d3c4291c15db4c2f7d4634c655930a9ed5511f1c925ab07747cb06c",
+    "5fd8629ce9a4f897063eaebdfa39f16aa44e5ac36b5fb096cc0bb26679ee9952",
+    "8976ababc070a2e6716f761d07fb442495289d4e30bb9957f84160d440173a7e",
+    "43a18dd0b9f555f6553eabd2abc84166848598fb30a130cd45f9f74f78a0fd2a",
+    "ed3a8d8a766e95f8297e9c54d2d9010e1e163939f9ae992c669713e1cd44cc57",
+    "253be974cdd0cd0e5ee0f0f1ed4a04ccff85a18ff87292a0da39d95af10cfcd4",
+    "4411ff089f81ebbf20a0a47d6c71ac381a7df56cae5467cdf20011f46875ea3d",
+    "1ccdb429f26f4b5bf05f60b2385bcb24462e87117b41849a7b2d0ed9157b0f89",
+    "a70df0ec01f8b03805120e28b64c24f873c57c1b5a2c5fee1b243f751e27b784"
+  ],
+  "images": 1000000,
+  "optimizer_updates_per_run": 39070,
+  "cuda_replay_by_model": {
+    "cnn": {
+      "checkpoint_sha256": "b1e5d9787f8ba6528ea9f58c1992a6274e121455730d0813673c514c396d00fc",
+      "predictions_sha256": "ac854aa72f4fab00ee4638a4943be1013f76f73f5f52098a35c910615e2c8d92",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "rows": 50000,
+      "raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "prediction_disagreements": 0,
+      "max_score_abs_error": 0.0
+    },
+    "vit": {
+      "checkpoint_sha256": "bc3bc66e8b52eb7cc25f03508d37173e7dc9e9373f916a0dd5cbd9afc6b26a17",
+      "predictions_sha256": "92fd0560a4481fdfeaf58d7d515b72da0036446375892961af70093a9d8a650c",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "rows": 50000,
+      "raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "prediction_disagreements": 0,
+      "max_score_abs_error": 0.0
+    },
+    "efficientnet_b0": {
+      "checkpoint_sha256": "1bb486460dcd03880fc56f7e668dccf126abc40abae0a30f1309211d1349b652",
+      "predictions_sha256": "8f3d30dbbd4fee47d69ae00a43943ddfcdb27dac6d15e73bad047b34747575f1",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "rows": 50000,
+      "raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "prediction_disagreements": 0,
+      "max_score_abs_error": 0.0
+    },
+    "deit_tiny": {
+      "checkpoint_sha256": "0cf19fc679d2081f8c614e7f05bf737db20a2e4c21e454ef40a9f5c56c0391e0",
+      "predictions_sha256": "306a3843de00ce0ac3e408c91440be2f9dec349d257877c80104fd3503b22cb1",
+      "input_images_sha256": "0a284e4cbb12739ef0d361cd02cca2b96a6d93c4766462f135653cccad26500b",
+      "source_labels_sha256": "bd6a886b061fa64733bc2a4f96e0469b4af8931fdc418a26413b339867535ca8",
+      "rows": 50000,
+      "raw_logit_validation": {
+        "batches_checked": 196,
+        "all_finite": true,
+        "dtype": "float32",
+        "shape": "[batch,2]",
+        "validation_point": "before loss, softmax and argmax"
+      },
+      "prediction_disagreements": 0,
+      "max_score_abs_error": 0.0
+    }
+  },
+  "source_blob_bindings": {
+    "3c8b5f258242b750845709ff4d9669ca0ebb5082": {
+      "training/imagenet_scale.py": {
+        "archive_path": "reports/efficientnet_fullframe_million_20261111/source-snapshots/imagenet_scale.py.txt",
+        "sha256": "58a96bcbcbf754919c69de6df06e103eac245958fdc9be53fcc19900df9a6a44",
+        "byte_identical_to_local_git_blob": true
+      },
+      "training/train.py": {
+        "archive_path": "reports/efficientnet_fullframe_million_20261111/source-snapshots/train.py.txt",
+        "sha256": "50d229f5f045dd7724208f7fd3362369843f547a46ad0f429870759a27535862",
+        "byte_identical_to_local_git_blob": true
+      }
+    },
+    "45e2888f08a6f5338a01bd91379bec972e8d41a5": {
+      "training/imagenet_scale.py": {
+        "archive_path": "reports/deit_tiny_fullframe_million_20261111/source-snapshots/imagenet_scale.py.txt",
+        "sha256": "26f1058b75714129ec444e739b0d414273acc596234fc6cc6b4a212283f7de06",
+        "byte_identical_to_local_git_blob": true
+      },
+      "training/train.py": {
+        "archive_path": "reports/deit_tiny_fullframe_million_20261111/source-snapshots/train.py.txt",
+        "sha256": "c87dd60fa4ba9dc904717700c209d9bd4947b0f5b95cd87fac61dd4973f82ec8",
+        "byte_identical_to_local_git_blob": true
+      },
+      "evaluation/audit_matched_million_inputs.py": {
+        "archive_path": "reports/deit_tiny_fullframe_million_20261111/source-snapshots/audit_matched_million_inputs.py.txt",
+        "sha256": "c65a643e5d8b32c50f732e5bffb32236212c53a3d41a2af2d16d234d81f70432",
+        "byte_identical_to_local_git_blob": true
+      },
+      "evaluation/verify_matched_deit_million.py": {
+        "archive_path": "reports/deit_tiny_fullframe_million_20261111/source-snapshots/verify_matched_deit_million.py.txt",
+        "sha256": "434b31488874ca2591262b0d328237368e475e7aff8478068058a7dd9df9c8f5",
+        "byte_identical_to_local_git_blob": true
+      }
+    }
+  },
+  "efficientnet_verifier_sha256": "4bb1558d840b7e8466fd40502d41db01d1c32ef1a0d6d51f7f6d379e1ad0f716"
+}

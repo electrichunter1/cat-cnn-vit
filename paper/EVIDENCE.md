@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Original Open Images pilots | Human-verified cat-presence labels, original 128 px pipeline, changing downloaded training counts | Historical project development and small-model code examples |
 | Full-photo ImageNet scaling | Frozen 1,000 / 10,000 / 100,000 / 1,000,000-photo samples, 128 px full-photo inputs, ten epochs, seed 42 | Small CNN/ViT scaling on the shared 50,000-image official evaluation cohort |
-| Four-model million-photo comparison | The same 128 px million-photo source membership and batch order for CatCNN, CatViT, EfficientNet-B0, and DeiT-Tiny | A separate matched large-data comparison whose verified Windows reports are being published |
+| Four-model million-photo comparison | The same 128 px million-photo source membership and batch order for CatCNN, CatViT, EfficientNet-B0, and DeiT-Tiny | [Verified 50,000-photo results](../reports/deit_tiny_fullframe_million_20261111/README.md) and [publication verification](../reports/deit_tiny_fullframe_million_20261111/publication-verification.json) |
 | Architecture screen and confirmation | Enriched subset, its frozen validation/confirmation protocol, historical model/LR choices | Historical selection evidence, with its own confirmation result |
 | Equalized nine-model study | 5,000 / 10,000 / 19,994 nested photos, 224 px, 300 epochs, seeds 42/123 | Primary matched training-window comparison on the reused 5,996-image validation fold |
 

@@ -1,0 +1,208 @@
+"""Check raw-photo and model input parity for the four matched ImageNet runs."""
+import argparse
+import ast
+import io
+import json
+import math
+from pathlib import Path
+import subprocess
+
+import numpy as np
+from PIL import Image, ImageOps
+import pyarrow.parquet as pq
+import torch
+
+from data.full_frame import FILL_RGB, full_frame_spec
+from data.imagenet128 import CAT_CLASSES, CachedImages
+from data.imagenet_fullframe import atomic_json
+from data.imagenet128_source import sha256
+from training.imagenet_scale import preprocess_batch, load_protocol
+
+BASE_REPORT = Path("reports/fullframe_imagenet_20261028/approved-protocol.json")
+B0_REPORT = Path("reports/efficientnet_fullframe_million_20261111/protocol.json")
+DEIT_REPORT = Path("reports/deit_tiny_fullframe_million_20261111/protocol.json")
+BASE_RUNS = Path("runs/imagenet_fullframe_scale_20261028")
+B0_RUN = Path("work/efficientnet-million-20261111/quality")
+SCALE = Path("training/imagenet_scale.py")
+N = 1_000_000
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def ast_functions(source, names):
+    tree = ast.parse(source)
+    selected = {item.name: ast.dump(item) for item in tree.body
+                if isinstance(item, (ast.FunctionDef, ast.ClassDef)) and item.name in names}
+    require(selected.keys() == set(names), "Missing input or shared training implementation")
+    return selected
+
+
+def historic_file(root, commit, path):
+    return subprocess.check_output(["git", "-C", str(root), "show", f"{commit}:{path.as_posix()}"])
+
+
+def matching_sources(main, base_configs, b0):
+    names = ("preprocess_batch", "normalization_tensors", "weighted_example_loss",
+             "train_epoch", "evaluate", "make_loader", "schedule")
+    expected = ast_functions(SCALE.read_bytes(), names)
+    b0_source = (main / SCALE).read_bytes()
+    require(ast_functions(b0_source, names) == expected,
+            "EfficientNet-B0 and DeiT-Tiny shared trainer functions differ")
+    require(sha256(main / SCALE) == b0["code_sha256"][SCALE.as_posix()],
+            "Active B0 executable no longer matches its launch receipt")
+    preprocessing_paths = ("data/full_frame.py", "data/cat_data.py", "data/imagenet_fullframe.py",
+                           "data/imagenet128.py", "models/execution.py")
+    for config in base_configs:
+        commit = config["code_commit"]
+        require(ast_functions(historic_file(main, commit, SCALE), names) == expected,
+                f"Original shared training functions differ from {commit}")
+        for name in preprocessing_paths:
+            path = Path(name)
+            require(path.read_bytes() == (main / path).read_bytes() == historic_file(main, commit, path),
+                    f"Preprocessing/sampler source differs: {name}")
+    return {"same_shared_functions": list(names), "byte_identical_sources": list(preprocessing_paths)}
+
+
+def padded_reference(source_image):
+    """Reconstruct the expected canvas without using the repository resize class."""
+    with Image.open(io.BytesIO(source_image["bytes"])) as raw:
+        oriented = ImageOps.exif_transpose(raw).convert("RGB")
+        w, h = oriented.size
+        long = max(w, h)
+        dims = (max(1, round(w / long * 128)), max(1, round(h / long * 128)))
+        x, y = (128 - dims[0]) // 2, (128 - dims[1]) // 2
+        canvas = np.empty((128, 128, 3), dtype=np.uint8)
+        canvas[:] = (124, 116, 104)
+        canvas[y:y + dims[1], x:x + dims[0]] = np.asarray(
+            oriented.resize(dims, Image.Resampling.BILINEAR))
+    return np.ascontiguousarray(canvas.transpose(2, 0, 1)), (w, h), dims, (x, y)
+
+
+def raw_input_samples(data):
+    cache = data / "cache"
+    with np.load(cache / "frozen-indices.npz", allow_pickle=False) as frozen:
+        rows = np.sort(frozen[f"train_{N}"])
+    dims = np.load(cache / "train-source-dimensions.npy", mmap_mode="r", allow_pickle=False)
+    labels = np.load(cache / "train-labels.npy", mmap_mode="r", allow_pickle=False)
+    identities = np.load(cache / "train-source-identities.npy", mmap_mode="r", allow_pickle=False)
+    audit = json.loads((cache / "train-audit.json").read_bytes())
+    width, height = dims[rows].T
+    cats = np.isin(labels[rows], CAT_CLASSES)
+    selected = set()
+    for mask in (width > height, width < height, width == height, cats, ~cats):
+        candidates = np.flatnonzero(mask)
+        require(len(candidates) > 0, "A required sample stratum is empty")
+        selected.add(int(rows[candidates[0]]))
+    selected = sorted(selected)
+    dataset = CachedImages(cache, "train", np.array(selected, dtype=np.int64))
+    records, tensors = [], []
+    try:
+        for i, row in enumerate(selected):
+            shard = next(item for item in audit["split"]["shards"]
+                         if item["global_start"] <= row < item["global_start"] + item["rows"])
+            index = row - shard["global_start"]
+            with pq.ParquetFile(data / shard["path"]) as parquet:
+                for group in range(parquet.num_row_groups):
+                    group_size = parquet.metadata.row_group(group).num_rows
+                    if index < group_size:
+                        record = parquet.read_row_group(group, columns=["image", "label"]).slice(index, 1).to_pylist()[0]
+                        break
+                    index -= group_size
+                else:
+                    raise ValueError("Frozen row missing from original parquet")
+            expected, original_size, resized, offset = padded_reference(record["image"])
+            cached, target, returned_row = dataset[i]
+            require(returned_row == row and int(labels[row]) == record["label"]
+                    and target == int(record["label"] in CAT_CLASSES)
+                    and identities[row] == record["image"]["path"].encode("ascii")
+                    and tuple(dims[row]) == original_size, f"Source identity/label differs at row {row}")
+            require(np.array_equal(cached.numpy(), expected), f"Raw-source/cache pixels differ at row {row}")
+            tensors.append(cached)
+            records.append({"row": row, "target": target, "source_dimensions": original_size,
+                            "resize_dimensions": resized, "left_top_padding": offset,
+                            "all_49152_uint8_values_match": True})
+    finally:
+        dataset.close()
+    return records, torch.stack(tensors)
+
+
+def observed_orders(path):
+    return [json.loads(line)["train"]["visited_id_order_sha256"]
+            for line in path.read_text().split("\n")[:-1] if line.strip()]
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--main-checkout", type=Path, required=True)
+    cli.add_argument("--data", type=Path, required=True)
+    cli.add_argument("--output", type=Path, required=True)
+    args = cli.parse_args()
+    main = args.main_checkout
+    require(not args.output.exists(), "Preserve existing input-audit receipts")
+    torch.set_num_threads(2)
+    baseline = load_protocol(main / BASE_REPORT, args.data, require_approval=True)
+    b0_protocol = load_protocol(main / B0_REPORT, args.data, require_approval=True)
+    deit = load_protocol(DEIT_REPORT, args.data, require_approval=True)
+    preserved = {
+        "dataset", "revision", "cat_classes", "input_size", "preprocessing_spec",
+        "cache_audit_sha256", "identity_audit_sha256", "indices_sha256",
+        "batch_size", "epochs", "minimum_optimizer_steps", "lr", "weight_decay",
+        "optimizer", "optimizer_implementation", "gradient_clip_norm", "precision",
+        "workers", "persistent_workers", "loss", "augmentation", "seed",
+        "execution_semantics", "checkpoint_selection", "validation", "counts",
+        "combine_finite_checks", "cache_normalization",
+    }
+    require(all(baseline[key] == b0_protocol[key] == deit[key] for key in preserved),
+            "A frozen comparison setting differs")
+    base_configs = [json.loads((main / BASE_RUNS / f"{name}_{N}_seed42/config.json").read_bytes())
+                    for name in ("cnn", "vit")]
+    b0_config = json.loads((main / B0_RUN / "config.json").read_bytes())
+    require(all(config["protocol"] == baseline for config in base_configs)
+            and b0_config["protocol"] == b0_protocol, "Launch configuration differs from protocol")
+    source = matching_sources(main, base_configs, b0_config)
+    base_orders = [observed_orders(main / BASE_RUNS / f"{name}_{N}_seed42/history.jsonl")
+                   for name in ("cnn", "vit")]
+    actual = observed_orders(main / B0_RUN / "history.jsonl")
+    require(len(base_orders[0]) == 10 and base_orders[0] == base_orders[1]
+            and actual and base_orders[0][:len(actual)] == actual,
+            "Observed epoch row order mismatch")
+
+    samples, x = raw_input_samples(args.data)
+    dev = torch.device("cpu")
+    spec = full_frame_spec()
+    mean = torch.tensor(spec["normalization"]["mean"]).view(1, 3, 1, 1)
+    std = torch.tensor(spec["normalization"]["std"]).view(1, 3, 1, 1)
+    expected = (x.float() / 255 - mean) / std
+    require(tuple(FILL_RGB) == (124, 116, 104), "Padding convention differs")
+    for layout in (False, True):
+        torch.testing.assert_close(preprocess_batch(x, dev, channels_last=layout), expected, rtol=0, atol=0)
+    aug = [preprocess_batch(x, dev, training=True, channels_last=layout,
+                            generator=torch.Generator(device=dev).manual_seed(100043),
+                            order=(2, 0, 1)) for layout in (False, True)]
+    torch.testing.assert_close(*aug, rtol=0, atol=1e-6)
+    error = float((aug[0] - aug[1]).abs().max())
+    require(math.isfinite(error), "Nonfinite sampled normalization")
+    atomic_json(args.output, {
+        "passed": True,
+        "historical_commits": [config["code_commit"] for config in base_configs],
+        "efficientnet_launch_commit": b0_config["code_commit"],
+        "protocol_sha256": {"original": sha256(main / BASE_REPORT), "efficientnet_b0": sha256(main / B0_REPORT),
+                            "deit_tiny": sha256(DEIT_REPORT)},
+        "input_contract": spec,
+        "matched_settings": sorted(preserved),
+        "checked_sample_scope": "Original training photographs only; no official evaluation pixels or model scores used.",
+        "samples": samples,
+        "sampled_cpu_evaluation_layout_exact": True,
+        "sampled_cpu_training_layout_max_absolute_difference": error,
+        "baseline_epoch_orders_exact": 10,
+        "efficientnet_completed_orders_exact": len(actual),
+        **source,
+    })
+    print(f"Source and image checks passed: {len(samples)} raw photos; {len(actual)} live B0 epoch orders matched.")
+
+
+if __name__ == "__main__":
+    main()

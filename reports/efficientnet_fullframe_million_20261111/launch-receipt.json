@@ -1,0 +1,26 @@
+{
+  "phase": "training",
+  "launcher_pid": 13056,
+  "started_at_utc": "2026-11-11T19:30:35.4501480Z",
+  "code_commit": "3c8b5f258242b750845709ff4d9669ca0ebb5082",
+  "protocol_sha256": "9041e424bfc3ad211447f1d42b0af724878239aa4b60d96c5b19069a94f42771",
+  "arguments": [
+    "-u",
+    "-m",
+    "training.imagenet_scale",
+    "train",
+    "--data",
+    "data/external/imagenet_fullframe",
+    "--protocol",
+    "reports/efficientnet_fullframe_million_20261111/protocol.json",
+    "--model",
+    "efficientnet_b0",
+    "--size",
+    "1000000",
+    "--output",
+    "work/efficientnet-million-20261111/quality"
+  ],
+  "stdout": "work/efficientnet-million-20261111/quality.stdout.log",
+  "stderr": "work/efficientnet-million-20261111/quality.stderr.log",
+  "output": "work/efficientnet-million-20261111/quality"
+}
