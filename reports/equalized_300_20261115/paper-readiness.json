@@ -1,8 +1,8 @@
 {
-  "phase": "galleries_verified_analysis_pending",
-  "updated_utc": "2026-11-16T13:25:36.915098+00:00",
-  "whole_study_complete": false,
-  "paper_materials_complete": false,
+  "phase": "paper_materials_complete",
+  "updated_utc": "2026-11-16T13:47:15.606859+00:00",
+  "whole_study_complete": true,
+  "paper_materials_complete": true,
   "current_mac": {
     "host": "mac",
     "device": "mps",
@@ -44,12 +44,7 @@
   "analysis_owner": "Windows raw-prediction CPU execution and publication; Mac verification, figure inspection and final paper packet",
   "analysis_output": "reports/equalized_300_20261115/analysis",
   "current_draft_snapshot": "Original Overleaf source is preserved in paper/current-draft. The delivered editable copy has its initial source in paper/send-now-draft.",
-  "remaining": [
-    "Complete and publish Windows combined CPU analysis of54runs and2160saved prediction sets",
-    "Assemble hash-linked final paper figures and inspect statistical plots",
-    "Finish quantitative interpretations, captions, source links, and separate manuscript inserts",
-    "Verify GitHub publication, VS Code access, and final completion receipt; remove finite monitors"
-  ],
+  "remaining": [],
   "direct_assignment_message": {
     "source": "Douglas Finkbeiner, Example class papers and deadlines, November 4, 2026",
     "read_from_school_gmail_utc": "2026-11-16",
@@ -82,5 +77,7 @@
   "mac_training_complete": true,
   "windows_training_complete": true,
   "verified_training_runs": 54,
-  "native_checkpoint_sets_complete": 108
+  "native_checkpoint_sets_complete": 108,
+  "completion_receipt": "reports/equalized_300_20261115/completion.json",
+  "artifact_commit": "42a202ef15312954ff01a1e5460ca25e633a3b29"
 }

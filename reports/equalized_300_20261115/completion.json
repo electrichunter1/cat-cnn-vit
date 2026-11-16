@@ -1,0 +1,116 @@
+{
+  "schema": "equalized-300-paper-completion-v1",
+  "complete": true,
+  "paper_materials_complete": true,
+  "verified_utc": "2026-11-16T13:47:15.606859+00:00",
+  "artifact_commit": "42a202ef15312954ff01a1e5460ca25e633a3b29",
+  "repository": "https://github.com/electrichunter1/cat-cnn-vit",
+  "grid": {
+    "architectures": 9,
+    "training_photos": [
+      5000,
+      10000,
+      19994
+    ],
+    "epochs": 300,
+    "seeds": [
+      42,
+      123
+    ],
+    "runs": 54,
+    "fresh_mac_mps": 11,
+    "fresh_windows_cuda": 31,
+    "verified_historical_cuda": 12
+  },
+  "analysis": {
+    "epoch_orders": 16200,
+    "saved_prediction_sets": 2160,
+    "prediction_rows": 12951360,
+    "primary_cells": 135,
+    "individual_seed_windows": 270,
+    "primary_window": [
+      298,
+      299,
+      300
+    ],
+    "evaluation": "Reused 5,996-photo validation fold",
+    "bootstrap": "Exploratory 2,000-draw paired seven-stratum photo bootstrap, conditional on the fixed training draw and two trained seeds",
+    "independent_mac_reproduction": "All 135 primary cells across nine metrics and all 2,000 shared bootstrap draws matched within the recorded tolerances"
+  },
+  "explanations": {
+    "checkpoint_sets": 108,
+    "shared_photos": 16,
+    "checkpoint_photo_examples": 1728,
+    "full_replay_rows": 647568,
+    "argmax_disagreements": 0,
+    "native_cuda_sets": 86,
+    "native_mps_sets": 22,
+    "canonical_batch_fallback_examples": 2,
+    "visual_review_complete": true
+  },
+  "deliverables": {
+    "entry": "paper/README.md",
+    "results": "paper/RESULTS.md",
+    "captions": "paper/FIGURE_CAPTIONS.md",
+    "portable_materials": "paper/matched-study-overleaf-materials.zip",
+    "editable_overleaf": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
+    "manuscript_handoff": "The editable rough draft was delivered earlier. Completed results and captions are separate revision materials for that user-edited copy.",
+    "vscode_workspace": "cat-cnn-vit.code-workspace"
+  },
+  "publication": {
+    "artifact_commit": "42a202ef15312954ff01a1e5460ca25e633a3b29",
+    "remote_main_verified": true,
+    "github_file_api_readback_verified": true,
+    "readback_path": "paper/README.md",
+    "github_blob_sha": "169ebf64603f8f91296e9354494118a062ffb466",
+    "display_url": "https://github.com/electrichunter1/cat-cnn-vit/blob/42a202ef15312954ff01a1e5460ca25e633a3b29/paper/README.md"
+  },
+  "vscode": {
+    "opened": true,
+    "observed_window": "RESULTS.md \u2014 cat-cnn-vit (Workspace)",
+    "verification": "VS Code CLI live status"
+  },
+  "limits": [
+    "Model-specific recipes and hardware differ.",
+    "The evaluation fold was reused during development.",
+    "Two fixed seeds and one nested training draw limit training-variability inference.",
+    "Photo-bootstrap intervals are pointwise and exploratory/postlaunch.",
+    "Source labels include the frozen tiger photo under class 282.",
+    "Some probability-change maps are faint or constant."
+  ],
+  "files_sha256": {
+    "paper/README.md": "6520be1d5aa44bd26c11e80913c37a3afd629b3ded2556d391adf968586fc1d5",
+    "paper/RESULTS.md": "72ecb64d37e7e703a00aa9635feeb853b4dfc2c34a1f26cb8b0ac815ca84ae79",
+    "paper/FIGURE_CAPTIONS.md": "82546b2eb72c22dc7a44d1ecc81188ea2c9d9bf232ef10788c5410bfb0f510ad",
+    "paper/METHODS.md": "6f1d887076b0b123f1f584b5bc34ba961e2d553ceb4246a0717c87a255aa9001",
+    "paper/EVIDENCE.md": "3d1068a0fb8d393b5c5606b8f013e1d040712d564142c6c1e83e82d59e375d1c",
+    "paper/REQUIREMENTS.md": "818fa9c06e0a7a56e254c4a0ed30492400a700d491884a4d093721f0a03b3beb",
+    "paper/matched-study-overleaf-materials.zip": "6c5e1f8bde6e6064e2431f6e825203e3d490423e919d049f4747f91865fb8731",
+    "reports/equalized_300_20261115/analysis/artifact_manifest.json": "02f1784d0a454111b43296b4c01a59648e89e6a69b8505a0daa18191ef4fb9af",
+    "reports/equalized_300_20261115/analysis/results.json": "f04da8bbcb04bd0ad8bf4ea1e67de9003982c32e21d9442c1bbb60802287ed86",
+    "reports/equalized_300_20261115/analysis/rendering.json": "6a1b330a1b5e7b502226b4af7a0e9d77fd32539624575b5f75c30ba94c5b739b",
+    "reports/equalized_300_20261115/paper-figures/artifact_manifest.json": "e9fa15372d2a839874d904e644185af4878a613656589204863b6a6a24f80a3c",
+    "reports/equalized_300_20261115/paper-figures/coverage.json": "e94455e38648d5e01dc9630bd568ad1801b36e836d682d612e6dee1fc5e31872",
+    "reports/equalized_300_20261115/paper-figures/visual-review.json": "0c812475b52a6817569601af05c1525d14e236a20e5965075a8f642029ccf1c2",
+    "reports/equalized_300_20261115/paper-verification.json": "8a13324c82c5acbd8d315730645a132b7523755e9953ef90208f7ab5536b83fe",
+    "reports/equalized_300_20261115/windows-gallery/index.json": "be0391dd4ead54d4f1e8777c87cd6648dae678026f2703087155bde27ded066e",
+    "reports/equalized_300_20261115/mac-gallery/index.json": "bcc35586d35d781ea4820f6798c23c91bb3ccb24fe987f0a3273c6b4f5161a80",
+    "reports/equalized_300_20261115/windows-fresh-run-audit.json": "9854a85339e187f65dc56693cfeaa98144ec2182b037b56e0ff2a899235098a5",
+    "reports/equalized_300_20261115/mac-fresh-run-audit.json": "a17c74007abf088e0d09caba6156de47fe07dcfdaacf478c4f969347aa00ba07",
+    "reports/equalized_300_20261115/windows-reuse-audit.json": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
+    "reports/equalized_300_20261115/mac-all-metrics-audit.json": "0401eb4033bdf196f4b80a0a773ce649eca672e3805d53403d3647bc2b5a66fd",
+    "reports/equalized_300_20261115/windows-final-artifacts.json": "d01ca117434ec7dd7ece24a9911efc1592b27b26f4177640f2c041e57e699bb2",
+    "reports/equalized_300_20261115/mac-native-explanations-complete.json": "2c73fa988fc7817b94f672e5eb59feb367f319f27acddf07500dd14cb18ef15f",
+    "reports/equalized_300_20261115/explanation-sample.json": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc",
+    "reports/equalized_300_20261115/overleaf-send-now-copy.json": "0e3c95afa26d62eaf02a5132092d2d41909999352b3e96d3f3f979b7014ec7cf",
+    "experiments/equalized_300/protocol.json": "ab8c6e731dce40ad47fb8eced4732848bcf6460a8e4a163e2c9ea22f1ab7d687",
+    "experiments/equalized_300/ownership.json": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
+    "experiments/equalized_300/analyze.py": "a5d6e37b0190a1c93c957c631fa238ed641ef76e6cc42ea4131d83374e38b511",
+    "experiments/equalized_300/paper_figures.py": "b0cca05a60d5ffa0095be56e03e838a66f0fdf0ee19b19436b66571757aa17a9",
+    "experiments/equalized_300/explain.py": "5c80e4ed9933452345b558a040ba92878a55c1c07fe6420be34888fe13a4e953"
+  },
+  "finite_monitors": {
+    "mac": "Removal follows final receipt publication",
+    "windows": "Removal follows final receipt publication"
+  }
+}
