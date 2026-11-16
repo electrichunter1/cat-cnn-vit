@@ -1,7 +1,7 @@
 {
   "schema": "equalized-300-windows-status-v1",
-  "phase": "windows_fp32_replay_and_explanations",
-  "updated_utc": "2026-11-16T12:31:56.687121+00:00",
+  "phase": "windows_postprocessing_published",
+  "updated_utc": "2026-11-16T13:03:37.466691+00:00",
   "host": "BuzzPC",
   "gpu": "NVIDIA GeForce RTX 5070 Ti",
   "protocol_commit": "a6fa6e7",
@@ -22,7 +22,7 @@
     "server_state": "all_five_files_served_listener_stopped"
   },
   "quality_launched": true,
-  "notes": "Fresh queue is running with CUDA BF16 after exact Git source and immutable 42-cell disjoint ownership checks. Previously verified historical runs and gallery remain available.",
+  "notes": "The complete 31-run Windows queue and all 86 checkpoint replays and gallery cards have passed audit. The combined study awaits Mac evidence.",
   "reuse_runs_verified": 12,
   "reuse_audit_sha256": "84688e551ccf99214ef4a80ec01d1f0e371f2a8d044e658b97f0ac65e3609981",
   "cuda_profile_sha256": "2b6a74346fe5110e737056765095d98f23cb1bb9e003c5dce7dd3d369b424420",
@@ -34,7 +34,7 @@
   "completed_reuse_example_panels": 384,
   "reuse_full_replay_rows_per_checkpoint": 5996,
   "explanation_tests_passed": 4,
-  "gallery_index_sha256": "2cb11f0a9ddb912a3107b10a852ad6b812d080baea16b182d11bf8ef626019c2",
+  "gallery_index_sha256": "be0391dd4ead54d4f1e8777c87cd6648dae678026f2703087155bde27ded066e",
   "ownership_sha256": "e63aee29ee4cc710762aacb748e3e3f8069a217f26e7643666a7c756ad9c0b8a",
   "launch_source_commit": "ab80206dcdb1b5bcde0200623dc8c41f50c426f8",
   "windows_assigned": 31,
@@ -63,13 +63,13 @@
   "progress": {
     "verified_historical_runs": 12,
     "windows_completed": 31,
-    "windows_phase": "fp32_replay_and_explanations",
+    "windows_phase": "postprocessing_published",
     "mac_completed": 10,
     "mac_active_run": "vit256_n19994_seed123_long300",
     "mac_active_epoch": 225,
-    "mac_observation": "Direct Ethernet status endpoint observed. Combined analysis waits for the complete Mac prediction evidence.",
-    "published_checkpoint_sets": 24,
-    "observed_utc": "2026-11-16T12:31:56.687121+00:00"
+    "mac_observation": "Combined analysis awaits the completed Mac queue and prediction evidence.",
+    "published_checkpoint_sets": 86,
+    "observed_utc": "2026-11-16T13:03:37.466691+00:00"
   },
   "training_complete": {
     "windows_runs": 31,
@@ -77,5 +77,12 @@
     "fresh_run_audit_sha256": "9854a85339e187f65dc56693cfeaa98144ec2182b037b56e0ff2a899235098a5",
     "verified_epoch_orders": 9300,
     "verified_saved_validation_sets": 1240
+  },
+  "postprocessing_complete": {
+    "checkpoint_sets": 86,
+    "fresh_checkpoint_sets": 62,
+    "reused_checkpoint_sets": 24,
+    "artifact_receipt": "reports/equalized_300_20261115/windows-final-artifacts.json",
+    "artifact_receipt_sha256": "d01ca117434ec7dd7ece24a9911efc1592b27b26f4177640f2c041e57e699bb2"
   }
 }
