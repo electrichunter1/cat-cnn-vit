@@ -54,6 +54,21 @@ def load_gallery(directory, sample):
         require(replay["rows"] == 5996 and replay["argmax_disagreements"] == 0
                 and 0 <= replay["max_logit_error"] <= REPLAY_ATOL
                 and 0 <= replay["max_score_error"] <= 1e-5, "Full checkpoint replay differs")
+        precision = receipt["sample_logits_parity"]
+        require(len(precision) == 16 and receipt["raw_ids"] == expected_ids,
+                "Explanation parity rows differ from the sample")
+        for proof in precision:
+            for key in ("batch_shape_parity", "instrumentation_parity"):
+                require(proof[key]["argmax_disagreements"] == 0
+                        and 0 <= proof[key]["max_logit_error"] <= REPLAY_ATOL,
+                        "Explanation execution differs from the replay")
+            if "singleton_max_logit_error" in proof:
+                require(np.isfinite(proof["singleton_max_logit_error"])
+                        and proof["singleton_max_logit_error"] > REPLAY_ATOL
+                        and proof["singleton_argmax_disagreements"] == 0
+                        and proof["explanation_batch_size"] in (44, 64)
+                        and 0 <= proof["explanation_batch_row"] < proof["explanation_batch_size"],
+                        "Canonical explanation batch receipt is invalid")
         require(sha(directory / item["jpeg"]) == binding["gallery_jpeg_sha256"]
                 and sha(directory / item["maps"]) == binding["compact_maps_sha256"]
                 and sha(photos_path) == binding["shared_pixels_sha256"], "Exported gallery bytes differ")
@@ -182,6 +197,7 @@ def run(args):
                                 "source_label": example["source_label"], "cat_score": score,
                                 "prediction": int(maps["predictions"][index]), "delta_min": float(delta.min()),
                                 "delta_max": float(delta.max()), "delta_range": float(np.ptp(delta)),
+                                "canonical_batch_fallback": "singleton_max_logit_error" in receipt["sample_logits_parity"][index],
                                 "score_within_1e_minus6_of_endpoint": score <= 1e-6 or score >= 1 - 1e-6})
     destination = args.output.resolve()
     require(not destination.exists(), "Use a fresh figure output directory")
@@ -215,6 +231,7 @@ occlusion so each row depicts the same measurement.
     (stage / "CAPTION.md").write_text(caption, encoding="utf-8")
     save(stage / "coverage.json", {"numeric_and_image_decode_verification_complete": True,
                                    "checkpoint_sets": 108, "example_panels": 1728,
+                                   "canonical_batch_fallback_examples": sum(row["canonical_batch_fallback"] for row in diagnostics),
                                    "replayed_validation_rows": 108 * 5996,
                                    "sample_sha256": sha(report / "explanation-sample.json"),
                                    "analysis_sha256": sha(report / "analysis/results.json"),

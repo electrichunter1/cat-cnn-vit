@@ -158,6 +158,14 @@ quantities. Captions must name the method, checkpoint, source label, model
 decision, score, masking baseline, map scaling, and visible padding boundary.
 The source label and map brightness alone establish no semantic interpretation.
 
+Each checkpoint is replayed on all 5,996 validation photos. Explanation receipts
+also compare the sampled logits with this replay and with the instrumented
+forward pass, requiring zero decision disagreements and maximum absolute logit
+error at most 0.00002. If evaluating a photo alone exceeds this tolerance while
+preserving its decision, its Grad-CAM or rollout is computed within its original
+validation batch. The receipt records the singleton error, batch size, and row.
+The final figure diagnostics count these numerical batch-shape fallbacks.
+
 ## Sources
 
 - [Frozen matched protocol](../experiments/equalized_300/protocol.json)
