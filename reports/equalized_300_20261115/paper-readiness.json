@@ -1,35 +1,54 @@
 {
-  "phase": "training_and_paper_preparation",
-  "updated_utc": "2026-11-16T08:40:59.885066+00:00",
+  "phase": "galleries_verified_analysis_pending",
+  "updated_utc": "2026-11-16T13:25:36.915098+00:00",
   "whole_study_complete": false,
   "paper_materials_complete": false,
   "current_mac": {
     "host": "mac",
     "device": "mps",
-    "run": "vit128_n19994_seed123_long300",
-    "epoch": 51,
+    "run": "vit256_n19994_seed123_long300",
+    "epoch": 300,
     "target": 300,
-    "time": 1794818161.8752499,
-    "elapsed_s": 1194.6870610839978,
-    "tune": null
+    "time": 1794835162.2670138,
+    "elapsed_s": 11453.490479500004,
+    "tune": {
+      "accuracy": 0.7720146764509673,
+      "balanced_accuracy": 0.6963426510107747,
+      "cat_precision": 0.7528089887640449,
+      "cat_recall": 0.46970455683525286,
+      "not_cat_recall": 0.9229807451862966,
+      "cat_f1": 0.5784767190872648,
+      "not_cat_f1": 0.8437535718367813,
+      "macro_f1": 0.711115145462023,
+      "confusion_matrix": [
+        [
+          3691,
+          308
+        ],
+        [
+          1059,
+          938
+        ]
+      ],
+      "roc_auc": 0.8180404515249994,
+      "cross_entropy": 2.197242259979248
+    }
   },
-  "mac_quality_pid": 17805,
-  "mac_finish_pid": 21209,
-  "mac_finish_keep_awake_pid": 80646,
+  "mac_quality_pid": null,
+  "mac_finish_pid": null,
+  "mac_finish_keep_awake_pid": null,
   "local_heartbeat": "finish-cat-classifier-paper-materials",
   "windows_heartbeat": "finish-dual-gpu-equalized-300-epoch-study-on-windows",
   "paper_entry": "paper/README.md",
   "combined_analysis_source": "experiments/equalized_300/analyze.py",
   "analysis_owner": "Windows raw-prediction CPU execution and publication; Mac verification, figure inspection and final paper packet",
   "analysis_output": "reports/equalized_300_20261115/analysis",
-  "current_draft_snapshot": "paper/current-draft, being exported from authoritative Overleaf source by the Windows task",
+  "current_draft_snapshot": "Original Overleaf source is preserved in paper/current-draft. The delivered editable copy has its initial source in paper/send-now-draft.",
   "remaining": [
-    "Complete both quality queues and full Mac artifact import",
-    "Complete all native replay and 108 matched checkpoint explanation sets",
-    "Run combined CPU analysis and verify all 54 runs and 2160 saved prediction sets",
-    "Inspect all new explanation galleries and statistical figures",
-    "Finish result captions, source links, manuscript/evidence guide and portable research packet",
-    "Verify publication, VS Code access and final completion receipt; remove finite monitors"
+    "Complete and publish Windows combined CPU analysis of54runs and2160saved prediction sets",
+    "Assemble hash-linked final paper figures and inspect statistical plots",
+    "Finish quantitative interpretations, captions, source links, and separate manuscript inserts",
+    "Verify GitHub publication, VS Code access, and final completion receipt; remove finite monitors"
   ],
   "direct_assignment_message": {
     "source": "Douglas Finkbeiner, Example class papers and deadlines, November 4, 2026",
@@ -56,6 +75,12 @@
     "state": "work/equalized-300-20261115/mac-analysis-export-state.json",
     "output": "reports/equalized_300_20261115/mac-analysis-inputs",
     "windows_analysis_mac_work": "reports/equalized_300_20261115/mac-analysis-inputs",
-    "native_checkpoint_replay": "Existing Mac MPS finisher continues locally and publishes its native maps/receipts to GitHub."
-  }
+    "native_checkpoint_replay": "Existing Mac MPS finisher continues locally and publishes its native maps/receipts to GitHub.",
+    "phase": "published",
+    "export_commit": "fc9985fadaf0b3ad4c884ac12f1fab9681c396c1"
+  },
+  "mac_training_complete": true,
+  "windows_training_complete": true,
+  "verified_training_runs": 54,
+  "native_checkpoint_sets_complete": 108
 }

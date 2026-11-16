@@ -139,7 +139,7 @@ def render_common(photos, records, sample, output):
     fig.suptitle("Matched signed occlusion · 19,994 photos · seed 42 · epoch 300", fontsize=11)
     cax = fig.add_axes([.30, .035, .55, .008])
     colorbar = fig.colorbar(ScalarMappable(norm=Normalize(-1, 1), cmap=cmap), cax=cax, orientation="horizontal")
-    colorbar.set_ticks([-1, 0, 1], ["−0.25", "0", "+0.25"])
+    colorbar.set_ticks([-1, 0, 1], labels=["−0.25", "0", "+0.25"])
     colorbar.set_label("Original minus masked cat score · shared nonlinear color scale", fontsize=8)
     for suffix in ("png", "pdf"):
         fig.savefig(output / f"matched_occlusion.{suffix}", dpi=240, bbox_inches="tight")
