@@ -1,0 +1,29 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "User-requested token, dropout, parameter training, and regularization explanations",
+  "changes": [
+    "Defined patch and class tokens in the first ViT paragraph",
+    "Explained dropout at its first CNN use",
+    "Added parameter training before regularization",
+    "Added actual model-specific regularization settings",
+    "Added the original dropout reference"
+  ],
+  "preserved_byte_identically": [
+    "The full Data section and every subsequent section",
+    "All existing source outside the three requested insertions",
+    "Existing reference entries"
+  ],
+  "recipe_sources": [
+    "experiments/equalized_300/protocol.json",
+    "experiments/equalized_300/worker.py",
+    "experiments/equalized_300/models.py",
+    "models/cat_CNN.py",
+    "models/cat_ViT.py",
+    "reports/long_horizon_vit_20261029/protocol.json"
+  ],
+  "dropout_reference": "https://jmlr.org/papers/v15/srivastava14a.html",
+  "files_sha256": {
+    "main.tex": "f92cf87b1cd48a969163390d7f883180d69c447c564e269ec71f09736ca72145",
+    "references.tex": "2230c0a16065a12b0f61da25b4971be8b69297a8f8c39d1e1030fcbbe0f65fb5"
+  }
+}
