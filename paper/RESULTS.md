@@ -105,14 +105,16 @@ The November 17 draft incorporates the completed results, uncertainty intervals,
 five final experiment-figure pages, and new discussion, limitations, and conclusion sections.
 It was copied from the user's edited manuscript. Requested revisions add the
 ReLU equation, CNN dimensions and pooling calculation, original Transformer
-attention diagrams, and expanded ViT equations and encoder schematic. The latest
-revision defines tokens and dropout, explains parameter training, then describes
+attention diagrams, and expanded ViT equations and encoder schematic. The draft
+defines tokens and dropout, explains parameter training, then describes
 the regularization techniques with their recorded model-specific settings.
-It also adds the original dropout reference. The native Overleaf source export
-matches all thirteen expected files. The compiled 24-page PDF has zero reported
+It also adds the original dropout reference. Evaluation criteria now open Analysis,
+with definitions and formulas for every recorded metric before the reported results.
+The native Overleaf source export matches all thirteen expected files.
+The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](training-regularization-20261117/overleaf-verification.json)
+[current source and verification records](evaluation-criteria-20261117/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The

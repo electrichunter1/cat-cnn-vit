@@ -1,0 +1,36 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Expand evaluation criteria before the reported results",
+  "placement": "Opening subsection of Analysis, following Data",
+  "placement_reason": "The reader has the dataset composition available before interpreting the metrics and results",
+  "placement_sources": [
+    "https://cs231n.stanford.edu/2015/project.html",
+    "https://neurips.cc/public/guides/PaperChecklist"
+  ],
+  "metrics_explained": [
+    "confusion counts",
+    "cat recall",
+    "non-cat recall",
+    "cat precision",
+    "accuracy",
+    "balanced accuracy",
+    "cat F1",
+    "macro F1",
+    "ROC AUC",
+    "evaluation cross-entropy"
+  ],
+  "implementation_sources": [
+    "experiments/equalized_300/mac_finish.py",
+    "experiments/equalized_300/analyze.py",
+    "evaluation/metrics.py"
+  ],
+  "preserved_byte_identically": [
+    "All source before the evaluation subsection",
+    "All experiment results and subsequent sections",
+    "All existing reference entries"
+  ],
+  "files_sha256": {
+    "main.tex": "8cbf5a5a2eadda50f568be758200c62ce522bdb28a174b436a6b75d1241f5721",
+    "references.tex": "d52c1b0c3254be5a961e4389d1c26cad8d5f083c6b3f602503d0a5c1782c1aa2"
+  }
+}
