@@ -1,0 +1,29 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "User-requested CNN and ViT exposition edits",
+  "preserved_byte_identically": [
+    "All content before the CNN subsection",
+    "Model variants and every subsequent section",
+    "Existing references and experiment assets"
+  ],
+  "changes": [
+    "Example filter wording",
+    "ReLU piecewise equation",
+    "Figure 4 CNN-32 dimensions and Claude attribution",
+    "Global average pooling equation and explicit h-to-classifier connection",
+    "Patch embedding and attention equations with implemented dimensions",
+    "Two original attention panels and one pre-normalization encoder schematic"
+  ],
+  "attention_figure_source": "https://arxiv.org/html/1706.03762v7",
+  "attention_figure_source_panels": {
+    "attention-scaled-dot-product.png": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-19.png",
+    "attention-multi-head.png": "https://arxiv.org/html/1706.03762v7/Figures/ModalNet-20.png"
+  },
+  "attention_permission": "Source states that Google permits tables and figures in journalistic or scholarly works with proper attribution",
+  "vit_encoder_schematic_source": "Dosovitskiy et al. (2021), Figure 1, adapted to models/cat_ViT.py",
+  "files_sha256": {
+    "attention-multi-head.png": "ba8a3ede5d40183ce8c18de249be60bec692646d53db108a3df51797a3c8634a",
+    "attention-scaled-dot-product.png": "6d40a44e2ec3f0cdab207c768a9085b6b908bbefa82c5af6613dc8233bee6a42",
+    "main.tex": "c0495a47ca1210fa4402b9f682dddcf05ffbcf69cd41e16fd18b679770f5081b"
+  }
+}

@@ -102,13 +102,16 @@ maps while margin-based Grad-CAM retains visible variation.
 ## Use these materials for revision
 
 The November 17 draft incorporates the completed results, uncertainty intervals,
-five final figure pages, and new discussion, limitations, and conclusion sections.
+five final experiment-figure pages, and new discussion, limitations, and conclusion sections.
 It was copied from the user's current edited manuscript. The introduction,
 literature review, original data paragraphs, historical analysis, and scholarly
 references were preserved byte-identically. The native Overleaf source export
-matches all eleven uploaded files, and the compiled 20-page PDF has zero reported
-errors and warnings. [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[source and verification records](overleaf-20261117/overleaf-verification.json)
+matches all thirteen files after the requested CNN/ViT explanation revision.
+That revision adds the ReLU equation, CNN dimensions and pooling calculation,
+original Transformer attention diagrams, and expanded ViT equations and encoder
+schematic. The compiled 23-page PDF has zero reported errors and warnings.
+[Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
+[current source and verification records](architecture-revision-20261117/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The
