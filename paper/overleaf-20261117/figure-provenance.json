@@ -1,0 +1,18 @@
+{
+  "render_script_sha256": "ece212a4847fa9bae6e8bc7b271662d28e187e99597df8ee0ce1f35973d55856",
+  "source_sample_sha256": "eeafacc1aac729c501b2adbd4b9f4f92fa5ccc6b57892ac97a4e8f239ac648dc",
+  "verified_gallery_indexes": {
+    "reports/equalized_300_20261115/windows-gallery/index.json": "be0391dd4ead54d4f1e8777c87cd6648dae678026f2703087155bde27ded066e",
+    "reports/equalized_300_20261115/mac-gallery/index.json": "bcc35586d35d781ea4820f6798c23c91bb3ccb24fe987f0a3273c6b4f5161a80"
+  },
+  "selection": "19,994 photos, seed42, epoch300, first source-cat/dog/other sample",
+  "display": "Same signed masking arrays, asinh scale, opacity, and photograph bounds as the verified common figure",
+  "files_sha256": {
+    "final_data_scaling.pdf": "e6fd8b1b7131dee6f563f057d23f5f1c730c09284759a24c4067fa6028c16985",
+    "final_epoch_windows.pdf": "039baf01b57e6b991b276192cc916cac967be145115f6d18a154882317ef5b3f",
+    "final_matched_occlusion_all.pdf": "f58f9cd7fc77c6bfd0b0ec68d4723d8cd3798c2ced83cc81b6ce947bd2579abb",
+    "final_occlusion_convolutional.pdf": "7c1acdca63b22ecd6ebda64e7d00cc0a3395a775a1fd574fe4d23e1c5825d2cd",
+    "final_occlusion_transformer.pdf": "7d36130b82779bdd37c7b25c2c78b704a3ca3a532ed65e343607c6dc8e3b1c63",
+    "final_seed_sensitivity.pdf": "bc4b0b542aef89d30542ff0ad1c118713bda63a4f0440a4af3e9b9cb1fabbfae"
+  }
+}

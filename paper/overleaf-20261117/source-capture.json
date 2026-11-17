@@ -1,0 +1,10 @@
+{
+  "captured_utc": "2026-11-17T05:24:38.240928+00:00",
+  "source_project": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
+  "method": "Native Overleaf source download from the signed-in current Chrome tab",
+  "archive_sha256": "ccd55feed63c521deb68fd572b180d6bf9f9bc6737feca4bb3173ac502f3575a",
+  "files_sha256": {
+    "main.tex": "c19f7398304520eba8a0b92593815e9df3548173279639bf7163a3817660952c",
+    "references.tex": "e0020cc57c7e90616afa782120fd4542d5aed71ea120918f708805ac634de993"
+  }
+}

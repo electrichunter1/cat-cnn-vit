@@ -1,0 +1,34 @@
+{
+  "source_project": "https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d",
+  "new_project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "study_revision": "24ae5d9db61ad21ae882b7ae975c827a1449b047",
+  "copied_source_identical_to_capture": true,
+  "preserved_byte_identically": {
+    "introduction": true,
+    "literature_review": true,
+    "original_data_paragraphs": true,
+    "historical_analysis": true,
+    "scholarly_references": true
+  },
+  "changes": [
+    "Completed primary table and abstract",
+    "Added final analysis and paired contrasts",
+    "Filled empty discussion, limitations, and conclusion",
+    "Added five figure pages",
+    "Updated project record links",
+    "Included complete CSV summaries"
+  ],
+  "files_sha256": {
+    "checkpoint_metrics.csv": "06f7f7f3ecefcae9a8ad3bd361cc7e6ec4d1d7e28ad7e3b3fe6c54c8cb7131c8",
+    "final-study-figures.tex": "e7459e9a2e100928abb2ea73892d8f6005d0f59568d387b0a28f6aaa8b7e0d97",
+    "final_data_scaling.pdf": "e6fd8b1b7131dee6f563f057d23f5f1c730c09284759a24c4067fa6028c16985",
+    "final_epoch_windows.pdf": "039baf01b57e6b991b276192cc916cac967be145115f6d18a154882317ef5b3f",
+    "final_occlusion_convolutional.pdf": "7c1acdca63b22ecd6ebda64e7d00cc0a3395a775a1fd574fe4d23e1c5825d2cd",
+    "final_occlusion_transformer.pdf": "7d36130b82779bdd37c7b25c2c78b704a3ca3a532ed65e343607c6dc8e3b1c63",
+    "final_seed_sensitivity.pdf": "bc4b0b542aef89d30542ff0ad1c118713bda63a4f0440a4af3e9b9cb1fabbfae",
+    "main.tex": "5002ae5f4d2075440f166d44de641f75a1a0bc5320f16a95244f0f4505664ea1",
+    "per_seed_windows.csv": "0f078ecd553f882be3cc5595b38510fa04bdd00b8220ebd9fa72ee946f304f45",
+    "primary_windows.csv": "e2817cf2aa7a3d511db71e02d9abb590d0bb31a765d9b1bdad5440e232e7f6ca",
+    "references.tex": "c4e02f40272a0497cdaf1ccae60dd0385081d8541d4acd77b3d407b6ced4c420"
+  }
+}

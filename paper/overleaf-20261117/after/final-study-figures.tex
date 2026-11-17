@@ -1,0 +1,49 @@
+% Final figures for the verified 54-run study.
+% Required packages in the parent document are graphicx and pdflscape.
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{final_epoch_windows.pdf}
+\caption{Validation balanced accuracy over the fixed three-look windows ending at epochs 20, 50, 100, 200, and 300. Each point averages the three consecutive epochs ending at the labeled milestone within a seed, then averages seeds 42 and 123. Panels share the vertical scale and show the three nested training sizes. Lines connect the five window means. All points use the reused 5,996-photo validation fold and the recorded model-specific recipes.}
+\label{fig:final-epoch-windows}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{final_data_scaling.pdf}
+\caption{Balanced accuracy, cat recall, and cat precision at the epoch-300 window as the number of distinct training photos increases. Points average epochs 298--300 within each seed and then the two seeds. The horizontal axis is logarithmic. At fixed 300 epochs, increasing the subset also increases the image-presentation and optimizer-update budgets. Precision is measured at the enriched validation prevalence of 1,997 cat-primary photos out of 5,996.}
+\label{fig:final-data-scaling}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{final_seed_sensitivity.pdf}
+\caption{Observed individual-seed balanced accuracy over epochs 298--300. Circles show seed 42, crosses show seed 123, and horizontal segments connect the two values for a pipeline. Each panel uses its own horizontal-axis range. Both seeds use one nested training draw and the reused validation fold. These pairs describe the training variability observed in this experiment.}
+\label{fig:final-seed-sensitivity}
+\end{figure}
+\end{landscape}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=.77\textheight,keepaspectratio]{final_occlusion_convolutional.pdf}
+\caption{Matched signed occlusion for the five convolutional pipelines at 19,994 training photos, seed 42, and epoch 300. The first row shows the prepared inputs for the first source-cat, dog, and other example in the frozen sample. Each mask replaces a $16\times16$ pixel patch with the fixed mean RGB. Red means that masking lowers the cat score, and blue means that masking raises it. The shared nonlinear color and opacity scale clips at $\pm0.25$. Cyan outlines the photograph inside the letterboxed input. The source-cat example 361077 has class 282 and visibly depicts a tiger. Scores are softmax model scores.}
+\label{fig:final-occlusion-convolutional}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=.77\textheight,keepaspectratio]{final_occlusion_transformer.pdf}
+\caption{Matched signed occlusion for the four transformer pipelines, using the same inputs, training size, seed, epoch, masking rule, and shared display scale as Figure~\ref{fig:final-occlusion-convolutional}. The conv-stem model includes a convolutional input stage. The complete galleries contain both selected-best and epoch-300 checkpoints for all 54 runs on all 16 frozen photos, together with cat-margin Grad-CAM or class-agnostic attention rollout. Probability saturation can produce faint probability-change maps.}
+\label{fig:final-occlusion-transformer}
+\end{figure}
+\clearpage

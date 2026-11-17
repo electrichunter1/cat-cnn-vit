@@ -101,10 +101,14 @@ maps while margin-based Grad-CAM retains visible variation.
 
 ## Use these materials for revision
 
-The live editable rough draft is the copy delivered on November 16. Its initial
-snapshot contains provisional largest-subset results. The completed table,
-figures, captions, methods, and evidence here supply the separate revision
-materials. [Editable Overleaf copy](https://www.overleaf.com/project/6afabe0e5478fd602ad47e8d)
+The November 17 draft incorporates the completed results, uncertainty intervals,
+five final figure pages, and new discussion, limitations, and conclusion sections.
+It was copied from the user's current edited manuscript. The introduction,
+literature review, original data paragraphs, historical analysis, and scholarly
+references were preserved byte-identically. The native Overleaf source export
+matches all eleven uploaded files, and the compiled 20-page PDF has zero reported
+errors and warnings. [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
+[source and verification records](overleaf-20261117/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The

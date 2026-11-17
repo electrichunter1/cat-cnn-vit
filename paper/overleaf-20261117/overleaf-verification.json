@@ -1,0 +1,30 @@
+{
+  "verified_utc": "2026-11-17T06:06:32.493374+00:00",
+  "new_project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "method": "Native Overleaf source export after UI upload and compile",
+  "downloaded_source_sha256": "f27e81f230711274134607d91031dae04dc123b161cf6c9c6b046697f53bb2ad",
+  "all_11_files_match_local_revision": true,
+  "files_sha256": {
+    "references.tex": "c4e02f40272a0497cdaf1ccae60dd0385081d8541d4acd77b3d407b6ced4c420",
+    "checkpoint_metrics.csv": "06f7f7f3ecefcae9a8ad3bd361cc7e6ec4d1d7e28ad7e3b3fe6c54c8cb7131c8",
+    "per_seed_windows.csv": "0f078ecd553f882be3cc5595b38510fa04bdd00b8220ebd9fa72ee946f304f45",
+    "primary_windows.csv": "e2817cf2aa7a3d511db71e02d9abb590d0bb31a765d9b1bdad5440e232e7f6ca",
+    "final_occlusion_transformer.pdf": "7d36130b82779bdd37c7b25c2c78b704a3ca3a532ed65e343607c6dc8e3b1c63",
+    "final_occlusion_convolutional.pdf": "7c1acdca63b22ecd6ebda64e7d00cc0a3395a775a1fd574fe4d23e1c5825d2cd",
+    "final_seed_sensitivity.pdf": "bc4b0b542aef89d30542ff0ad1c118713bda63a4f0440a4af3e9b9cb1fabbfae",
+    "final_data_scaling.pdf": "e6fd8b1b7131dee6f563f057d23f5f1c730c09284759a24c4067fa6028c16985",
+    "final_epoch_windows.pdf": "039baf01b57e6b991b276192cc916cac967be145115f6d18a154882317ef5b3f",
+    "final-study-figures.tex": "e7459e9a2e100928abb2ea73892d8f6005d0f59568d387b0a28f6aaa8b7e0d97",
+    "main.tex": "5002ae5f4d2075440f166d44de641f75a1a0bc5320f16a95244f0f4505664ea1"
+  },
+  "compiled_pdf": "paper/overleaf-20261117/compiled/Cat-Classifier-Updated-Draft-2026-11-17.pdf",
+  "compiled_pdf_sha256": "3007ce5fe80757338f1a978671ef33039f34fa4464f2828a95b8ed71d61b0471",
+  "pages": 20,
+  "overleaf_errors": 0,
+  "overleaf_warnings": 0,
+  "pdf_visual_review": "All 20 native PDF pages inspected in overview, with detailed primary-table and heatmap review",
+  "numeric_checks": "All nine terminal balanced-accuracy cells verified against source CSV, all CSV exports match verified study data",
+  "preservation_checks": "Introduction, literature review, existing Data paragraphs, historical analysis, and scholarly references preserved byte-identically",
+  "proof_screenshot": "paper/overleaf-20261117/overleaf-final-preview.jpg",
+  "proof_screenshot_sha256": "762656f0218609ac115f81031a5a0aca0beaea7a266e24e314542ec4e615cb84"
+}
