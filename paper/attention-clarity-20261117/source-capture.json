@@ -1,0 +1,21 @@
+{
+  "captured_utc": "2026-11-17T22:45:06.651033+00:00",
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "method": "Native Overleaf source export before attention clarification and redundancy edits",
+  "archive_sha256": "4b562508c26726a42a1e9396e5de2770da1c108296e7f892dc9eba225fc85908",
+  "files_sha256": {
+    "references.tex": "d52c1b0c3254be5a961e4389d1c26cad8d5f083c6b3f602503d0a5c1782c1aa2",
+    "attention-scaled-dot-product.png": "6d40a44e2ec3f0cdab207c768a9085b6b908bbefa82c5af6613dc8233bee6a42",
+    "attention-multi-head.png": "ba8a3ede5d40183ce8c18de249be60bec692646d53db108a3df51797a3c8634a",
+    "checkpoint_metrics.csv": "06f7f7f3ecefcae9a8ad3bd361cc7e6ec4d1d7e28ad7e3b3fe6c54c8cb7131c8",
+    "per_seed_windows.csv": "0f078ecd553f882be3cc5595b38510fa04bdd00b8220ebd9fa72ee946f304f45",
+    "primary_windows.csv": "e2817cf2aa7a3d511db71e02d9abb590d0bb31a765d9b1bdad5440e232e7f6ca",
+    "final_occlusion_transformer.pdf": "7d36130b82779bdd37c7b25c2c78b704a3ca3a532ed65e343607c6dc8e3b1c63",
+    "final_occlusion_convolutional.pdf": "7c1acdca63b22ecd6ebda64e7d00cc0a3395a775a1fd574fe4d23e1c5825d2cd",
+    "final_seed_sensitivity.pdf": "bc4b0b542aef89d30542ff0ad1c118713bda63a4f0440a4af3e9b9cb1fabbfae",
+    "final_data_scaling.pdf": "e6fd8b1b7131dee6f563f057d23f5f1c730c09284759a24c4067fa6028c16985",
+    "final_epoch_windows.pdf": "039baf01b57e6b991b276192cc916cac967be145115f6d18a154882317ef5b3f",
+    "final-study-figures.tex": "e7459e9a2e100928abb2ea73892d8f6005d0f59568d387b0a28f6aaa8b7e0d97",
+    "main.tex": "8cbf5a5a2eadda50f568be758200c62ce522bdb28a174b436a6b75d1241f5721"
+  }
+}

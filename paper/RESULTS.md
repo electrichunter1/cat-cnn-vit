@@ -110,11 +110,14 @@ defines tokens and dropout, explains parameter training, then describes
 the regularization techniques with their recorded model-specific settings.
 It also adds the original dropout reference. Evaluation criteria now open Analysis,
 with definitions and formulas for every recorded metric before the reported results.
+The attention explanation follows a single token through the equations and one
+numerical weighted average. Repeated token, dropout, recipe, and result commentary
+has been consolidated across the manuscript.
 The native Overleaf source export matches all thirteen expected files.
 The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](evaluation-criteria-20261117/overleaf-verification.json)
+[current source and verification records](attention-clarity-20261117/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The

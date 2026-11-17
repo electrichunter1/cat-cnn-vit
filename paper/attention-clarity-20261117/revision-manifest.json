@@ -1,0 +1,106 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "User-requested token-by-token attention explanation and paper-wide removal of repeated material",
+  "changes": [
+    {
+      "change": "Replace parallel attention descriptions with a row-by-row explanation and one numerical example",
+      "removed_bytes": -375
+    },
+    {
+      "change": "Remove project-status repetition from the abstract",
+      "removed_bytes": 26
+    },
+    {
+      "change": "Keep a brief dropout introduction and its full definition in the regularization subsection",
+      "removed_bytes": 224
+    },
+    {
+      "change": "Consolidate the initial token definition with the detailed patch-embedding explanation",
+      "removed_bytes": 510
+    },
+    {
+      "change": "Remove a second class-token definition following the embedding equation",
+      "removed_bytes": 143
+    },
+    {
+      "change": "Collect the training dropout locations in one subsection",
+      "removed_bytes": 81
+    },
+    {
+      "change": "Use one reference to dropout for the encoder equations",
+      "removed_bytes": -23
+    },
+    {
+      "change": "Remove the repeated feedforward-dropout description",
+      "removed_bytes": 60
+    },
+    {
+      "change": "Explain fixed-window averaging once beside its formula",
+      "removed_bytes": 343
+    },
+    {
+      "change": "Remove augmentation details already defined in regularization while retaining the matched-data scope",
+      "removed_bytes": 450
+    },
+    {
+      "change": "Keep the unique compute inventory and learning rates while consolidating optimizer and regularization definitions",
+      "removed_bytes": 104
+    },
+    {
+      "change": "Remove duplicated completion status from the primary-table caption",
+      "removed_bytes": 41
+    },
+    {
+      "change": "Condense overlapping explanations of the terminal-window mean",
+      "removed_bytes": 126
+    },
+    {
+      "change": "State the data-size trend and changing gap once without repeating its arithmetic interpretation",
+      "removed_bytes": 485
+    },
+    {
+      "change": "Consolidate the conv-stem comparison and recipe qualification in one paragraph",
+      "removed_bytes": 434
+    },
+    {
+      "change": "Remove project-status wording from the trajectory interpretation",
+      "removed_bytes": 19
+    },
+    {
+      "change": "Remove repeated study status and an interpretation restated in Discussion",
+      "removed_bytes": 172
+    },
+    {
+      "change": "Remove the duplicate all-model data-scaling trend",
+      "removed_bytes": 99
+    },
+    {
+      "change": "Combine the three conv-stem gaps with one explanation of the learning-rate difference",
+      "removed_bytes": -164
+    },
+    {
+      "change": "Focus the Discussion on checkpoint interpretation instead of restating the trajectory results",
+      "removed_bytes": 244
+    },
+    {
+      "change": "Remove the Discussion paragraph repeating the heatmap analysis",
+      "removed_bytes": 362
+    },
+    {
+      "change": "Condense the conclusion to the main findings and their evaluation scope",
+      "removed_bytes": 268
+    }
+  ],
+  "before_source_bytes": 65348,
+  "after_source_bytes": 61719,
+  "preservation_checks": {
+    "introduction": true,
+    "all_figure_environments": true,
+    "all_table_contents": true,
+    "all_labels": true,
+    "references_and_experiment_assets": "unchanged"
+  },
+  "files_sha256": {
+    "main.tex": "ec7f9a5dccf2548db6ae620a486c93bbc33bc34c3163eb94fff2cf6cfebb18c3"
+  }
+}
