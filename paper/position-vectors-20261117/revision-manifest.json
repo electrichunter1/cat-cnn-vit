@@ -1,0 +1,10 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Brief definition and purpose of learned position vectors beside the embedding equation",
+  "change": "Explain slot vectors, token-plus-position addition, spatial information, reuse across images, and joint parameter learning",
+  "preservation": "All source outside this single explanatory passage is byte-identical",
+  "implementation_source": "models/cat_ViT.py",
+  "files_sha256": {
+    "main.tex": "79e02d2e6cd25416c22d35f35eb463115180d366cdaaca10f54f3f2eeaa8cae3"
+  }
+}
