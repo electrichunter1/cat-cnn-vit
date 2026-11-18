@@ -1,0 +1,12 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Remove pictured numerical attention example and following class-token paragraph",
+  "all_13_files_verified": true,
+  "other_12_files_unchanged": true,
+  "source_sha256": "65b4a2dbcab24a0dfbb96c03595626de21fd6ea4f8096f236616d84cbe18d6f3",
+  "overleaf_errors": 0,
+  "overleaf_warnings": 0,
+  "compiled_pdf": "output/pdf/cat-classifier-attention-trim-20261118.pdf",
+  "compiled_pdf_sha256": "dc99a58483520e511ce65ecb94d194969537b5304ca9b5511e115013bc41ee4d",
+  "verified_utc": "2026-11-18T14:44:22.292525+00:00"
+}

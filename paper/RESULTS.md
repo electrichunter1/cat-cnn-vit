@@ -110,8 +110,9 @@ defines tokens and dropout, explains parameter training, then describes
 the regularization techniques with their recorded model-specific settings.
 It also adds the original dropout reference. Evaluation criteria now open Analysis,
 with definitions and formulas for every recorded metric before the reported results.
-The attention explanation follows a single token through the equations and one
-numerical weighted average. Repeated token, dropout, recipe, and result commentary
+The attention explanation follows a single token through the equations.
+The numerical example and its following explanatory paragraph have been removed.
+Repeated token, dropout, recipe, and result commentary
 has been consolidated across the manuscript.
 The embedding equation now explains learned position vectors, how they add spatial
 information to patch content, and why each slot reuses its vector across images.
@@ -121,7 +122,7 @@ The native Overleaf source export matches all thirteen expected files.
 The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](classifier-head-20261118/overleaf-verification.json)
+[current source and verification records](attention-trim-20261118/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The
