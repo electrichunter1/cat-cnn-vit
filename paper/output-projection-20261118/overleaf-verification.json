@@ -1,0 +1,16 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Clarify concatenation followed by the shared linear output layer before Equation 3",
+  "all_13_files_verified": true,
+  "other_12_files_unchanged": true,
+  "source_sha256": "30c0afac2ce2c61acf468d52ec0bc0668c0cd17cfef9cc7b6503a76d14580a13",
+  "verified_utc": "2026-11-18T14:53:11.347260+00:00",
+  "overleaf_errors": 0,
+  "overleaf_warnings": 0,
+  "pages": 25,
+  "compiled_pdf": "output/pdf/cat-classifier-output-projection-20261118.pdf",
+  "compiled_pdf_sha256": "5a3c11e055bee95b72237941fa3b60bec1aed1aacf8c620a7bb0c8812c5c0c07",
+  "visual_review": "Native PDF page 5: concise paragraph appears before Equation 3 and fits cleanly.",
+  "preview": "paper/output-projection-20261118/overleaf-revision-preview.jpg",
+  "preview_sha256": "e068eea4c26cae8a27e1c11d3b82024665423496e4110766960cbb9a2ef4e5b7"
+}

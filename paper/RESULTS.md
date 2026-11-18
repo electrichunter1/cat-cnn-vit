@@ -118,11 +118,13 @@ The embedding equation now explains learned position vectors, how they add spati
 information to patch content, and why each slot reuses its vector across images.
 Figure 4 now places a separate linear-classifier box before the logits.
 Equation 2 defines the attention-head output matrix O_r and its token rows.
+The paragraph before Equation 3 explicitly describes concatenation followed by
+the shared linear layer that mixes the heads' information for each token.
 The native Overleaf source export matches all thirteen expected files.
 The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](attention-trim-20261118/overleaf-verification.json)
+[current source and verification records](output-projection-20261118/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The
