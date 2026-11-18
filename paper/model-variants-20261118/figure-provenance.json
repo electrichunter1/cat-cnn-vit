@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "resnet-residual-original.png",
+    "source_url": "https://arxiv.org/pdf/1512.03385",
+    "credit": "He et al. (2016), Figure 2",
+    "source_pdf_page": 2,
+    "crop_top_left_pdf_points": [
+      93,
+      76,
+      237,
+      155
+    ],
+    "source_pdf_sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+    "asset_sha256": "10650a96fdb74a84148b2d6d60d79d12a604a1162bfe565887507f2ed9a54970",
+    "extraction": "Original diagram cropped from PDF and rendered at 450 dpi; labels unchanged."
+  },
+  {
+    "asset": "se-gating-original.png",
+    "source_url": "https://arxiv.org/pdf/1709.01507v2",
+    "credit": "Hu et al. (2018), Figure 1",
+    "source_pdf_page": 2,
+    "crop_top_left_pdf_points": [
+      103,
+      67,
+      510,
+      155
+    ],
+    "source_pdf_sha256": "b53bcb6a0d9a41924859cab87414058faef4d81ce80aa38415a7399676610a2d",
+    "asset_sha256": "4440d4fa4f5b313c8593230256becb39018f9ce4f8d84283c26167d96e25900c",
+    "extraction": "Original diagram cropped from PDF and rendered at 450 dpi; labels unchanged."
+  },
+  {
+    "asset": "convstem-patchify-original.png",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/ff1418e8cc993fe8abcfe3ce2003e5c5-Paper.pdf",
+    "credit": "Xiao et al. (2021), Figure 1, patchify stem",
+    "source_pdf_page": 2,
+    "crop_top_left_pdf_points": [
+      104,
+      71,
+      244,
+      126
+    ],
+    "source_pdf_sha256": "fc3782e0da99fd932ec66ae1f28beed6ec8a668e476d28dd5acb009e8002c6ab",
+    "asset_sha256": "7e1483dd470a9301854d67f71e815c00a2e53bafadfb926ea40399cc6d3eab26",
+    "extraction": "Original diagram cropped from PDF and rendered at 450 dpi; labels unchanged."
+  },
+  {
+    "asset": "convstem-convolutional-original.png",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/ff1418e8cc993fe8abcfe3ce2003e5c5-Paper.pdf",
+    "credit": "Xiao et al. (2021), Figure 1, convolutional stem",
+    "source_pdf_page": 2,
+    "crop_top_left_pdf_points": [
+      104,
+      138,
+      244,
+      194
+    ],
+    "source_pdf_sha256": "fc3782e0da99fd932ec66ae1f28beed6ec8a668e476d28dd5acb009e8002c6ab",
+    "asset_sha256": "cb262e3036b5344d9414e137590056587a5c6958889ea2172bae944e901d695d",
+    "extraction": "Original diagram cropped from PDF and rendered at 450 dpi; labels unchanged."
+  }
+]
