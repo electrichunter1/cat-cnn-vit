@@ -115,11 +115,13 @@ numerical weighted average. Repeated token, dropout, recipe, and result commenta
 has been consolidated across the manuscript.
 The embedding equation now explains learned position vectors, how they add spatial
 information to patch content, and why each slot reuses its vector across images.
+Figure 4 now places a separate linear-classifier box before the logits.
+Equation 2 defines the attention-head output matrix O_r and its token rows.
 The native Overleaf source export matches all thirteen expected files.
 The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](position-vectors-20261117/overleaf-verification.json)
+[current source and verification records](classifier-head-20261118/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The
