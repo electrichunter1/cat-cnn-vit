@@ -1,0 +1,16 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Label U_l in Figure 7 and explain its relation to T_l in the caption",
+  "all_13_files_verified": true,
+  "other_12_files_unchanged": true,
+  "source_sha256": "3dbbad8fa2b9d6332d2b44b05eecfd5a84fe6ef4dc4ed537be0559b7a5b0025b",
+  "verified_utc": "2026-11-18T15:29:49.809564+00:00",
+  "overleaf_errors": 0,
+  "overleaf_warnings": 0,
+  "pages": 25,
+  "compiled_pdf": "output/pdf/cat-classifier-encoder-states-20261118.pdf",
+  "compiled_pdf_sha256": "30aee8eb7e8e19f8d8fdd93ccdc7d7d5bfefbf8b1bc048010008e8e0c6e14250",
+  "visual_review": "Figure 7: U_l is labeled between the first residual addition and second normalization; both residual states and the U_l to T_l caption are readable.",
+  "preview": "paper/encoder-states-20261118/overleaf-revision-preview.jpg",
+  "preview_sha256": "76171e7b7b6439c23e15d36b23c5f7c4f28db29779f77f3c53e85f067a7295de"
+}

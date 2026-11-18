@@ -122,11 +122,13 @@ The paragraph before Equation 3 explicitly describes concatenation followed by
 the shared linear layer that mixes the heads' information for each token.
 The text after Equation 3 defines MSA and distinguishes its token-feature output
 from class probabilities obtained later from the classifier's logits.
+Figure 7 labels the intermediate U_l state and both residual paths, and its
+caption explains how the feedforward update turns U_l into T_l.
 The native Overleaf source export matches all thirteen expected files.
 The compiled 25-page PDF has zero reported
 errors and warnings.
 [Updated editable Overleaf draft](https://www.overleaf.com/project/6afbe5250d82ba4ce666864e),
-[current source and verification records](msa-definition-20261118/overleaf-verification.json)
+[current source and verification records](encoder-states-20261118/overleaf-verification.json)
 
 The [Overleaf materials archive](matched-study-overleaf-materials.zip) contains
 the LaTeX table, four vector PDF figures, captions, and reading notes. The
