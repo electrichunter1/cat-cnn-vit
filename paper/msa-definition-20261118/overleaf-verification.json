@@ -1,0 +1,16 @@
+{
+  "project": "https://www.overleaf.com/project/6afbe5250d82ba4ce666864e",
+  "scope": "Define MSA output as token features and distinguish it from later class probabilities",
+  "all_13_files_verified": true,
+  "other_12_files_unchanged": true,
+  "source_sha256": "f0a286571351ee4698bae7d7719e0c7b5f92cdf715ca05ab75d7f4c573f7c929",
+  "verified_utc": "2026-11-18T14:58:41.705824+00:00",
+  "overleaf_errors": 0,
+  "overleaf_warnings": 0,
+  "pages": 25,
+  "compiled_pdf": "output/pdf/cat-classifier-msa-definition-20261118.pdf",
+  "compiled_pdf_sha256": "03de8513b38449431c260c3ba4e889e87ec13194d11e58207763de8f12985c0d",
+  "visual_review": "Native PDF page 5: the definition follows Equation 3 and fits cleanly.",
+  "preview": "paper/msa-definition-20261118/overleaf-revision-preview.jpg",
+  "preview_sha256": "f63145b08823579d3294effbfeddad294c4cbd77cad20b912f464833e42bca5c"
+}
